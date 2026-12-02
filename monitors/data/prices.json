@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-12-02T20:47:10Z",
-  "fetched_at_cst": "2026-12-03 04:47:10 CST",
-  "checked_at": "2026-12-02T20:47:10Z",
-  "checked_at_cst": "2026-12-03 04:47:10 CST",
+  "fetched_at": "2026-12-02T21:47:09Z",
+  "fetched_at_cst": "2026-12-03 05:47:09 CST",
+  "checked_at": "2026-12-02T21:47:09Z",
+  "checked_at_cst": "2026-12-03 05:47:09 CST",
   "ok": true,
   "sources": {
     "openrouter": {
       "ok": true,
       "http": 200,
       "source": "https://openrouter.ai/api/v1/models",
-      "total_models": 464,
+      "total_models": 466,
       "flagship_ids": [
         "openai/gpt-6.1-terra",
         "openai/gpt-6.1-sol",
@@ -232,6 +232,13 @@
       "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
       "prompt_per_m": 0.035,
       "completion_per_m": 0.149,
+      "context_length": 1048576
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (tee)",
+      "prompt_per_m": 0.3,
+      "completion_per_m": 1.2,
       "context_length": 1048576
     },
     {
@@ -526,6 +533,13 @@
       "name": "Z.ai: GLM 5.3 Flash (batch)",
       "prompt_per_m": 0.023,
       "completion_per_m": 0.068,
+      "context_length": 1048576
+    },
+    {
+      "id": "z-ai/glm-5.3-flash:tee",
+      "name": "Z.ai: GLM 5.3 Flash (tee)",
+      "prompt_per_m": 0.08,
+      "completion_per_m": 0.5,
       "context_length": 1048576
     },
     {
@@ -944,8 +958,8 @@
     {
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
-      "prompt_per_m": 0.117,
-      "completion_per_m": 0.875,
+      "prompt_per_m": 0.111,
+      "completion_per_m": 0.833,
       "context_length": 262144
     },
     {
@@ -986,8 +1000,8 @@
     {
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
-      "prompt_per_m": 0.6711,
-      "completion_per_m": 1.5663,
+      "prompt_per_m": 0.6322,
+      "completion_per_m": 1.5875,
       "context_length": 1048576
     },
     {
@@ -28490,6 +28504,10 @@
         "prompt_per_m": 0.035,
         "completion_per_m": 0.149
       },
+      "deepseek/deepseek-v4.1-flash-1017:tee": {
+        "prompt_per_m": 0.3,
+        "completion_per_m": 1.2
+      },
       "google/gemini-4-argon": {
         "prompt_per_m": 4.0,
         "completion_per_m": 20.0
@@ -28657,6 +28675,10 @@
       "z-ai/glm-5.3-flash:batch": {
         "prompt_per_m": 0.023,
         "completion_per_m": 0.068
+      },
+      "z-ai/glm-5.3-flash:tee": {
+        "prompt_per_m": 0.08,
+        "completion_per_m": 0.5
       },
       "deepseek/deepseek-v4-flash-vision-exp": {
         "prompt_per_m": 0.2156,
@@ -28895,8 +28917,8 @@
         "completion_per_m": 1.125
       },
       "qwen/qwen3.6-35b-a3b": {
-        "prompt_per_m": 0.117,
-        "completion_per_m": 0.875
+        "prompt_per_m": 0.111,
+        "completion_per_m": 0.833
       },
       "qwen/qwen3.6-27b": {
         "prompt_per_m": 0.32,
@@ -28919,8 +28941,8 @@
         "completion_per_m": 15.0
       },
       "deepseek/deepseek-v4-pro": {
-        "prompt_per_m": 0.6711,
-        "completion_per_m": 1.5663
+        "prompt_per_m": 0.6322,
+        "completion_per_m": 1.5875
       },
       "deepseek/deepseek-v4-flash": {
         "prompt_per_m": 0.09,
