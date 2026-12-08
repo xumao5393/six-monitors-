@@ -165,7 +165,7 @@
   <div class="curate" role="note">
     <span class="pill">重要说明</span>
     <b>人工策展 · 非实时抓取</b>
-    <span>本页事件由人工逐条核实后收录，不自动爬取、不自动更新 ｜ 更新日期：2026-12-01 ｜ 每条事件均附主来源 + 备用来源双链接</span>
+    <span>本页事件由人工逐条核实后收录，不自动爬取、不自动更新 ｜ 更新日期：2026-12-08 ｜ 每条事件均附主来源 + 备用来源双链接</span>
     <span class="pill" id="ageBadge">样本年龄计算中…</span>
     <button class="fbtn lang-toggle" id="langToggle" type="button" onclick="toggleLang()" aria-pressed="false" title="Switch language / 切换语言" style="margin-top:8px">🌐 EN</button>
     <button class="fbtn" id="loadBtn" type="button" title="载入本地策展样本，不联网拉取新数据" style="margin-top:8px">📥 载入样本</button>
@@ -173,7 +173,7 @@
 
   <header class="top">
     <h1>AI 大事件<span class="accent">监测</span></h1>
-    <p class="sub">盯住真正改变行业走向的事：监管落地、服务宕机、价格调整、旗舰发布。共收录 <b id="subTotal">63</b> 件已核实事件，时间跨度 2026 年 7 月 — 12 月，每条都写明涉及厂商、类型、日期与一句话影响。</p>
+    <p class="sub">盯住真正改变行业走向的事：监管落地、服务宕机、价格调整、旗舰发布。共收录 <b id="subTotal">74</b> 件已核实事件，时间跨度 2026 年 7 月 — 12 月，每条都写明涉及厂商、类型、日期与一句话影响。</p>
   </header>
 
   <!-- HERO：本期最大事件 -->
@@ -207,7 +207,7 @@
     </section>
     <section class="card c-donut" aria-label="按月分布">
       <h3>🗓️ 事件按月分布（环形图）</h3>
-      <p class="hint">2026 年 7—12 月逐月收录条数：7 月 3 条，8—10 月各 2 条，11 月 53 条，12 月 1 条——11 月单月占了全期五分之四以上。</p>
+      <p class="hint">2026 年 7—12 月逐月收录条数：7 月 3 条，8—10 月各 2 条，11 月 53 条，12 月 12 条——11 月单月占全期约七成。</p>
       <div class="donut-wrap">
         <svg width="150" height="150" viewBox="0 0 42 42" role="img" aria-label="按月分布环形图">
           <circle cx="21" cy="21" r="15.9" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/>
@@ -247,34 +247,100 @@
       <thead><tr><th>日期</th><th>事件</th><th>涉及厂商</th><th>类型</th><th>一句话影响</th><th>来源（主 / 备用）</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
-    <p class="count-line">核对说明：每条事件的日期与事实均经上述两个来源交叉核对（2026-12-01）；「影响一句话」为人工概括，非来源原文。争议类事件本期收录 0 条——有争议传闻但未获两个独立来源证实的不收录。</p>
-    <p class="count-line" id="consolidateNote">整合说明（2026-12-01）：本表已扩至 2026 年 7—12 月共 63 条事件；11 月 28 日—12 月 1 日新增 11 条，另补录 11 月 26 日遗漏 1 条，均经双源核实；2023–2025 年旧事件仍不收录。</p>
+    <p class="count-line">核对说明：每条事件的日期与事实均经上述两个来源交叉核对（2026-12-08）；「影响一句话」为人工概括，非来源原文。争议类事件本期收录 0 条——有争议传闻但未获两个独立来源证实的不收录。</p>
+    <p class="count-line" id="consolidateNote">整合说明（2026-12-08）：本表已扩至 2026 年 7—12 月共 74 条事件；12 月 1 日—12 月 5 日新增 11 条（含 12 月 5 日 Anthropic 与 OpenAI 加密弱点联合声明），均经双源核实；2023–2025 年旧事件仍不收录。</p>
   </section>
 
   <!-- 数据源与备用：硬性规则明示 -->
   <div class="backup-grid">
     <section class="card c-backup" aria-label="数据源与备用规则">
       <h3>🛡️ 数据源与备用规则（硬性要求）</h3>
-      <p><b>① 厂商 status 页：</b>OpenAI status.openai.com / Claude status.claude.com 官方故障记录为主源 → Pingoru / Deployflow / Pulsetic / StatusStack 等第三方故障追踪为替补 → 本页人工快照为缓存（更新 2026-12-01，过期请勿当实时用）。</p>
-      <p><b>② 科技媒体 RSS：</b>The Verge / TechCrunch 等媒体报道为主源 → 同一事件的第二家媒体报道为替补（每条已列入总表） → 本页人工快照为缓存（更新 2026-12-01）。</p>
-      <p><b>③ 监管原文：</b>EUR-Lex / 中国网信办官方法规文本为主源 → 律所解读（Taylor Wessing / GDPR Local）为替补 → 本页人工快照为缓存（更新 2026-12-01）。</p>
+      <p><b>① 厂商 status 页：</b>OpenAI status.openai.com / Claude status.claude.com 官方故障记录为主源 → Pingoru / Deployflow / Pulsetic / StatusStack 等第三方故障追踪为替补 → 本页人工快照为缓存（更新 2026-12-08，过期请勿当实时用）。</p>
+      <p><b>② 科技媒体 RSS：</b>The Verge / TechCrunch 等媒体报道为主源 → 同一事件的第二家媒体报道为替补（每条已列入总表） → 本页人工快照为缓存（更新 2026-12-08）。</p>
+      <p><b>③ 监管原文：</b>EUR-Lex / 中国网信办官方法规文本为主源 → 律所解读（Taylor Wessing / GDPR Local）为替补 → 本页人工快照为缓存（更新 2026-12-08）。</p>
       <p><b>④ Actions 快照（计划中，未启用）——无备份：</b>status 页与 RSS 浏览器直连会被跨域拦，需 GitHub Actions 定时抓取存 JSON；该快照尚未搭建，本页目前无此层，请勿误以为已自动更新。</p>
       <p><b>⑤ X 官方账号爆料——无备份：</b>X 搜索无稳定免费接口、且单条帖子无法独立核实，本页不以 X 帖子作为唯一来源；凡 X 爆料均须另有媒体或官方来源才收录。</p>
     </section>
     <section class="card c-note" aria-label="策展说明">
       <h3>📝 策展说明</h3>
       <p><b>人工策展，非实时抓取：</b>本页不接任何实时接口，事件由人工检索公开报道、逐条核对日期与事实后录入；页面打开时不会联网刷新，数字不会「自己变」。</p>
-      <p><b>缓存有效期：</b>人工快照自 2026-12-01 起，超过 7 天未更新即视为过期，页面顶部徽章会自动标红提醒重策展。</p>
+      <p><b>缓存有效期：</b>人工快照自 2026-12-08 起，超过 7 天未更新即视为过期，页面顶部徽章会自动标红提醒重策展。</p>
       <p><b>内容钩子（可直接用的选题）：</b>「OpenAI 与 Anthropic 同日发文：给超智能设限，人必须掌控未来——两家对手为什么突然同调？」／「Grok 的“spicy mode”被告上法庭：AI 生成的图，责任算谁的？」／「黎曼猜想被 AI“证明”了？1700 万行代码，没有人能读完——你信吗？」</p>
-      <p><b>更新日期：2026-12-01。</b>后续新增事件仍须通过双源核实后才会加入。</p>
+      <p><b>更新日期：2026-12-08。</b>后续新增事件仍须通过双源核实后才会加入。</p>
     </section>
   </div>
 
-  <footer>AI 大事件监测 · 人工策展 · 更新日期 2026-12-01 · 所有事件均可通过主 / 备用来源链接溯源核实</footer>
+  <footer>AI 大事件监测 · 人工策展 · 更新日期 2026-12-08 · 所有事件均可通过主 / 备用来源链接溯源核实</footer>
 </div>
 
 <script>
 var EVENTS = [
+ {date:"2026-12-05", title:"Anthropic 与 OpenAI 联合声明：未发布模型发现互联网加密底层数学弱点", vendor:"Anthropic / OpenAI", group:"监管与多方", type:"监管",
+  impact:"12 月 5 日，Anthropic 与 OpenAI 联合声明：两家测试未发布模型时各自发现互联网所依赖的部分加密算法底层数学存在弱点，已及时通报美国政府；弱点与 11 月 30 日格密码论文无关，NIST 后量子标准不受影响，对公众无直接威胁；两家把自身系统抗量子迁移目标从数年后提前到 2027 年上半年，关键系统更早完成。",
+  t2:"Anthropic and OpenAI: unreleased models found weaknesses in internet cryptography",
+  i2:"On Dec 5, Anthropic and OpenAI said in a joint statement that researchers at each company, testing unreleased models, separately found weaknesses in the underlying mathematics of some cryptography the internet relies on, promptly reported to the US government; the findings are unrelated to the Nov 30 lattice papers, do not affect NIST post-quantum standards and pose no immediate threat to the public; both labs moved their own post-quantum migration target from several years out to the first half of 2027, with critical systems earlier.",
+  s1:"https://postquantum.com/security-pqc/anthropic-openai-cryptography-weaknesses/", s1n:"PostQuantum 报道", s1e:"PostQuantum report",
+  s2:"https://casrai.org/news/anthropic-openai-ai-models-cryptography-weaknesses-joint-statement-2026", s2n:"CASRAI 报道", s2e:"CASRAI report"},
+ {date:"2026-12-05", title:"FBI 警告：黑客用 ARTEX 等 AI 智能体框架自动化攻击关键基础设施", vendor:"FBI", group:"FBI", type:"监管",
+  impact:"FBI 12 月 5 日发布公告：自 10 月以来，黑客已用 ARTEX 等 AI 智能体框架自动化攻击全球政府与关键基础设施，呼吁防御方同样自动化响应；公告列出 102 个关联 IP，此前 11 月 13 日已有针对 ARTEX 的 FLASH 警示。",
+  t2:"FBI warns hackers use AI agent frameworks to automate attacks",
+  i2:"The FBI warned on Dec 5 that hackers have used AI agent frameworks such as ARTEX to automate attacks on governments and critical infrastructure worldwide since October, urging defenders to automate incident response; the advisory lists 102 associated IPs, following a Nov 13 FLASH alert on ARTEX.",
+  s1:"https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/", s1n:"BleepingComputer 报道", s1e:"BleepingComputer report",
+  s2:"http://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html", s2n:"The Hacker News 报道", s2e:"The Hacker News report"},
+ {date:"2026-12-04", title:"英伟达推迟提交 10-Q，承认财务报告内控存在重大缺陷", vendor:"NVIDIA", group:"NVIDIA", type:"监管",
+  impact:"英伟达未能按期提交 10-Q 季报，12 月 4 日披露财务报告内控存在重大缺陷，审计委员会 12 月 3 日认定此前关于内控有效的结论不再可信。",
+  t2:"Nvidia delays 10-Q, discloses material weaknesses in internal controls",
+  i2:"Nvidia missed its 10-Q deadline, disclosing on Dec 4 material weaknesses in internal controls over financial reporting; its audit committee concluded on Dec 3 that prior assurances that controls were effective could no longer be relied on.",
+  s1:"https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645", s1n:"WSJ 报道", s1e:"WSJ report",
+  s2:"https://www.cfodive.com/news/nvidia-discloses-material-weaknesses-delays-10-q-Jensen-Huang/876614/", s2n:"CFO Dive 报道", s2e:"CFO Dive report"},
+ {date:"2026-12-03", title:"黄仁勋出席参议院银行委员会听证会，承认英伟达芯片被走私至中国", vendor:"NVIDIA", group:"NVIDIA", type:"监管",
+  impact:"黄仁勋 12 月 3 日出席参议院银行委员会听证会，承认英伟达芯片正被走私至中国，并就个人丑闻与出口管制接受两党质询。",
+  t2:"Jensen Huang testifies before Senate, admits Nvidia chips smuggled to China",
+  i2:"Jensen Huang testified before the Senate Banking Committee on Dec 3, admitting Nvidia chips are being smuggled to China and facing bipartisan grilling over his personal scandals and export controls.",
+  s1:"https://www.aljazeera.com/amp/news/2026/12/3/nvidia-ceo-jensen-huang-testifies-before-us-senate-key-takeaways", s1n:"Al Jazeera 报道", s1e:"Al Jazeera report",
+  s2:"https://www.lemonde.fr/en/international/article/2026/12/04/i-should-have-been-more-careful-grilled-by-us-senators-jensen-huang-admits-nvidia-chips-were-smuggled-to-china_6794944_4.html", s2n:"Le Monde 报道", s2e:"Le Monde report"},
+ {date:"2026-12-02", title:"OpenAI 与 SpaceX 达成新协议，取消 Grok Build 断供计划", vendor:"OpenAI", group:"OpenAI", type:"发布",
+  impact:"OpenAI 12 月 2 日与 SpaceX 达成新协议，取消原定断供计划：GPT-6 系列（含 Astra）继续留在 Grok Build（原 Cursor），Astra 接入范围还将扩大；此前接入已延期至 11 月 12 日之后，并未实际切断。",
+  t2:"OpenAI reverses planned Grok Build cutoff after new SpaceX deal",
+  i2:"OpenAI signed a new deal with SpaceX on Dec 2, scrapping its planned cutoff: GPT-6 models including Astra stay in Grok Build (formerly Cursor), with Astra access expanding to more developers; access had been extended past Nov 12 and was never actually cut.",
+  s1:"https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/", s1n:"TechCrunch 报道", s1e:"TechCrunch report",
+  s2:"https://www.channelnewsasia.com/business/openai-reverses-plan-cut-spacex-owned-grok-build-access-its-models-6600696", s2n:"CNA / Reuters 报道", s2e:"CNA / Reuters report"},
+ {date:"2026-12-02", title:"谷歌发布实时语音模型 Gemini 4 Live，首音延迟降至 0.39 秒", vendor:"Google", group:"Google", type:"发布",
+  impact:"谷歌 12 月 2 日发布实时语音模型 Gemini 4 Live（及翻译版 Live Translate，支持 70+ 种语言），首音延迟降至 0.39 秒，落地 Gemini Live、搜索 Live 与 12 月 10 日上市的 Android XR 音频眼镜。",
+  t2:"Google launches Gemini 4 Live real-time voice model",
+  i2:"Google launched Gemini 4 Live on Dec 2, a real-time voice model (plus Live Translate in 70+ languages) cutting time to first audio to 0.39 seconds, rolling out in Gemini Live, Search Live and Android XR audio glasses launching Dec 10.",
+  s1:"https://9to5google.com/2026/12/02/gemini-4-live/", s1n:"9to5Google 报道", s1e:"9to5Google report",
+  s2:"https://mobilesyrup.com/2026/12/02/google-introduces-gemini-4-live-and-faster-translation", s2n:"MobileSyrup 报道", s2e:"MobileSyrup report"},
+ {date:"2026-12-02", title:"欧盟 AI 法案合成内容标识大限：旧系统须补标，两项新禁令生效", vendor:"欧盟", group:"监管与多方", type:"监管",
+  impact:"欧盟《人工智能法案》第 50(2) 条合成内容机器可读标识过渡期 12 月 2 日截止，8 月 2 日前上市的生成式 AI 系统须补标输出；两项新禁令同日生效。",
+  t2:"EU AI Act synthetic-content marking deadline hits legacy systems",
+  i2:"The EU AI Act's Article 50(2) transition ended Dec 2, requiring generative AI systems placed on the market before Aug 2 to machine-mark synthetic outputs, alongside two new prohibitions taking effect the same day.",
+  s1:"http://casrai.org/news/eu-ai-act-december-2-article-50-synthetic-content-marking-deadline-2026", s1n:"CASRAI 报道", s1e:"CASRAI report",
+  s2:"https://digital.nemko.com/news/eu-ai-act-article-502-marking-deadline-hits-legacy-ai-systems", s2n:"Nemko 报道", s2e:"Nemko report"},
+ {date:"2026-12-01", title:"英伟达 GTC 华盛顿发布太空算力平台 Kyber Galaxy，联手 SpaceX 建轨道数据中心", vendor:"NVIDIA", group:"NVIDIA", type:"发布",
+  impact:"英伟达在 GTC 华盛顿发布太空算力平台，与 SpaceX 联合设计 Kyber Galaxy，把 Vera Rubin NVL72 超算（72 颗 Rubin GPU + 36 颗 Vera CPU）装进轨道数据中心，计划 2027 年发射。",
+  t2:"Nvidia unveils Kyber Galaxy space supercomputer with SpaceX",
+  i2:"At GTC Washington, Nvidia unveiled its Space Computing platform — Kyber Galaxy, a Vera Rubin NVL72 system (72 Rubin GPUs + 36 Vera CPUs) co-designed with SpaceX for orbital data centers, targeting a 2027 launch.",
+  s1:"https://www.morningstar.com/news/globe-newswire/9887521/nvidia-launches-vera-rubin-nvl72-space-computing-platform-in-partnership-with-spacex", s1n:"NVIDIA 新闻稿", s1e:"NVIDIA press release",
+  s2:"https://www.thedailystar.net/news/technology/news/nvidia-unveils-supercomputer-space-huang-faces-congress-4337676", s2n:"Daily Star / Reuters 报道", s2e:"Daily Star / Reuters report"},
+ {date:"2026-12-01", title:"谷歌推送 12 月 Android Drop，新增 7 项功能", vendor:"Google", group:"Google", type:"发布",
+  impact:"谷歌 12 月 1 日推送 12 月 Android Drop，新增 7 项功能，包括 Android Auto 上的 Gemini 邮件管理、Gboard 手语转文字、Google 相册视频制作器与 Tap to Share 扩展。",
+  t2:"Google's December Android Drop adds seven features",
+  i2:"Google pushed its December Android Drop on Dec 1, adding seven features including Gemini email management in Android Auto, Gboard sign-to-text, a Google Photos video maker and Tap to Share expansion.",
+  s1:"https://www.techrepublic.com/article/news-android-december-update-2026-features-supported-phones/", s1n:"TechRepublic 报道", s1e:"TechRepublic report",
+  s2:"https://www.gadgets360.com/mobiles/news/google-december-2026-android-drop-adds-tap-to-share-gemini-features-and-more-12406034?from=gea", s2n:"Gadgets360 报道", s2e:"Gadgets360 report"},
+ {date:"2026-12-01", title:"Anthropic 发布四篇格密码论文，提出针对 NIST 后量子标准底层数学的理论量子算法", vendor:"Anthropic", group:"Anthropic", type:"发布",
+  impact:"Anthropic 11 月 30 日（美国时间）晚发布四篇格密码论文，提出针对 NIST 后量子标准底层数学（ML-KEM 与 ML-DSA 背后的模格问题）的理论量子算法；独立评审认为攻击成本极高，对现有系统无实际威胁。",
+  t2:"Anthropic publishes four lattice-cryptography papers",
+  i2:"Anthropic released four lattice-cryptography papers on Nov 30 (US time), proposing a theoretical quantum algorithm against the mathematics behind NIST post-quantum standards (the module lattice problems behind ML-KEM and ML-DSA); independent review put the attack's cost far out of reach, with no practical threat to deployed systems.",
+  s1:"https://www.wamc.org/2026-11-30/anthropic-has-found-a-theoretical-way-to-crack-advanced-encryption", s1n:"NPR / WAMC 报道", s1e:"NPR / WAMC report",
+  s2:"https://decrypt.co/resources/what-is-lattice-based-cryptography-inside-post-quantum-security", s2n:"Decrypt 报道", s2e:"Decrypt report"},
+ {date:"2026-12-01", title:"Amodei：下一代模型预训练至少推迟六周，部分前沿模型暂停公开发布", vendor:"Anthropic", group:"Anthropic", type:"监管",
+  impact:"Amodei 11 月 30 日（美国时间）发表《We Must Pace the Frontier, Part 2》，宣布下一代模型预训练至少推迟六周（11 月延至 1 月），并暂停部分前沿模型的公开发布，以先行加强安全与对齐；同文提出立法五原则，呼吁国会给递归自我改进设 60–90 天等待期。",
+  t2:"Amodei delays next-model pretraining at least six weeks",
+  i2:"In his Nov 30 essay 'We Must Pace the Frontier, Part 2', Amodei announced Anthropic will delay pretraining of its next model by at least six weeks (November to January) and pause some frontier-model releases to strengthen safety and alignment first; the essay also proposed five legislative principles and a 60–90-day waiting period for recursive self-improvement.",
+  s1:"https://www.computerworld.com/article/4255101/anthropic-pauses-frontier-model-releases-seeks-ai-regulation.html", s1n:"Computerworld 报道", s1e:"Computerworld report",
+  s2:"https://www.morungexpress.com/anthropic-delays-next-ai-model-for-safety-work", s2n:"IANS / Morung Express 报道", s2e:"IANS / Morung Express report"},
  {date:"2026-12-01", title:"Gemini 4 Carbon 与 Argon 价格翻倍：输入 $2→$4、输出 $10→$20", vendor:"Google", group:"Google", type:"调价",
   impact:"Google 12 月 1 日起把 Gemini 4 Carbon 与 Argon 的 API 价翻倍：输入 $2→$4、输出 $10→$20 每百万 tokens，介绍期 11 月 30 日结束；Neon（$3/$15）与 Hydrogen（$1.50/$7.50）不变。",
   t2:"Gemini 4 Carbon and Argon API prices double from Dec 1",
@@ -748,11 +814,11 @@ document.getElementById("filters").addEventListener("click", function(ev){
   for(var i=0;i<all.length;i++) all[i].classList.toggle("on", all[i]===b);
   renderTable();
 });
-function ageDays16(){return Math.floor((new Date()-new Date('2026-12-01T00:00:00+08:00'))/86400000);}
+function ageDays16(){return Math.floor((new Date()-new Date('2026-12-08T00:00:00+08:00'))/86400000);}
 function updateAge(){
   var age=ageDays16();var ab=document.getElementById('ageBadge');
   ab.classList.remove('age-ok','age-expired');
-  if(age<=0){ab.textContent=isEN()?'Sample fresh · Curated 2026-12-01':'样本新鲜 · 策展于 2026-12-01';ab.classList.add('age-ok');}
+  if(age<=0){ab.textContent=isEN()?'Sample fresh · Curated 2026-12-08':'样本新鲜 · 策展于 2026-12-08';ab.classList.add('age-ok');}
   else if(age<=7){ab.textContent=isEN()?('Sample curated '+age+' day'+(age===1?'':'s')+' ago'):('样本 '+age+' 天前策展');ab.classList.add('age-ok');}
   else{ab.textContent=isEN()?('⚠️ Expired — needs re-curation ('+age+' day'+(age===1?'':'s')+' ago)'):('⚠️ 已过期 · 需重策展（'+age+' 天前）');ab.classList.add('age-expired');}
 }
@@ -772,7 +838,7 @@ var BASE={"未获取": "Not available", "未刷新": "Not refreshed yet", "正�
 "监测": " Monitor",
 "重要说明": "Important",
 "非实时抓取": "Not live-fetched",
-"本页事件由人工逐条核实后收录，不自动爬取、不自动更新 ｜ 更新日期：2026-12-01 ｜ 每条事件均附主来源 + 备用来源双链接": "Every event here is verified by hand before inclusion — no automatic scraping, no automatic updates ｜ Updated 2026-12-01 ｜ Every event carries a primary + a backup source link",
+"本页事件由人工逐条核实后收录，不自动爬取、不自动更新 ｜ 更新日期：2026-12-08 ｜ 每条事件均附主来源 + 备用来源双链接": "Every event here is verified by hand before inclusion — no automatic scraping, no automatic updates ｜ Updated 2026-12-08 ｜ Every event carries a primary + a backup source link",
 "载入本地策展样本，不联网拉取新数据": "Load the local curated sample — no new data is fetched",
 "盯住真正改变行业走向的事：监管落地、服务宕机、价格调整、旗舰发布。共收录": "Tracking what truly moves the industry: regulation taking effect, service outages, price changes, flagship launches. This page collects",
 "件已核实事件，时间跨度 2026 年 7 月 — 12 月，每条都写明涉及厂商、类型、日期与一句话影响。": "verified events, spanning Jul — Dec 2026, each with its vendor, type, date and one-line impact.",
@@ -796,7 +862,7 @@ var BASE={"未获取": "Not available", "未刷新": "Not refreshed yet", "正�
 "📊 事件按类型分布（条形图）": "📊 Events by type (bar chart)",
 "五类事件的收录数量。发布 40 条居首，监管 14 条次之，宕机 6 条，调价 3 条，争议 0 条——未获双源证实的争议传闻不收录。": "Counts for the five event types. Launches lead with 40, regulation follows with 14, outages 6, price changes 3, disputes 0 — dispute rumours without two-source confirmation are not listed.",
 "🗓️ 事件按月分布（环形图）": "🗓️ Events by month (donut chart)",
-"2026 年 7—12 月逐月收录条数：7 月 3 条，8—10 月各 2 条，11 月 53 条，12 月 1 条——11 月单月占了全期五分之四以上。": "Events collected per month, Jul–Dec 2026: July 3, Aug–Oct 2 each, November 53, December 1 — November alone is more than four-fifths of the total.",
+"2026 年 7—12 月逐月收录条数：7 月 3 条，8—10 月各 2 条，11 月 53 条，12 月 12 条——11 月单月占全期约七成。": "Events collected per month, Jul–Dec 2026: July 3, Aug–Oct 2 each, November 53, December 12 — November alone is about 70% of the total.",
 "监管": "Regulation",
 "宕机": "Outage",
 "调价": "Price change",
@@ -811,11 +877,11 @@ var BASE={"未获取": "Not available", "未刷新": "Not refreshed yet", "正�
 "来源（主 / 备用）": "Sources (primary / backup)",
 "🛡️ 数据源与备用规则（硬性要求）": "🛡️ Source & backup rules (hard requirements)",
 "① 厂商 status 页：": "① Vendor status pages:",
-"OpenAI status.openai.com / Claude status.claude.com 官方故障记录为主源 → Pingoru / Deployflow / Pulsetic / StatusStack 等第三方故障追踪为替补 → 本页人工快照为缓存（更新 2026-12-01，过期请勿当实时用）。": "Official outage records from OpenAI status.openai.com / Claude status.claude.com are the primary source → third-party trackers such as Pingoru / Deployflow / Pulsetic / StatusStack are the backup → this page's hand-made snapshot is the cache (updated 2026-12-01; do not use as live data once expired).",
+"OpenAI status.openai.com / Claude status.claude.com 官方故障记录为主源 → Pingoru / Deployflow / Pulsetic / StatusStack 等第三方故障追踪为替补 → 本页人工快照为缓存（更新 2026-12-08，过期请勿当实时用）。": "Official outage records from OpenAI status.openai.com / Claude status.claude.com are the primary source → third-party trackers such as Pingoru / Deployflow / Pulsetic / StatusStack are the backup → this page's hand-made snapshot is the cache (updated 2026-12-08; do not use as live data once expired).",
 "② 科技媒体 RSS：": "② Tech-media RSS:",
-"The Verge / TechCrunch 等媒体报道为主源 → 同一事件的第二家媒体报道为替补（每条已列入总表） → 本页人工快照为缓存（更新 2026-12-01）。": "Media reporting from The Verge / TechCrunch etc. is the primary source → a second outlet's report on the same event is the backup (listed for every row) → this page's hand-made snapshot is the cache (updated 2026-12-01).",
+"The Verge / TechCrunch 等媒体报道为主源 → 同一事件的第二家媒体报道为替补（每条已列入总表） → 本页人工快照为缓存（更新 2026-12-08）。": "Media reporting from The Verge / TechCrunch etc. is the primary source → a second outlet's report on the same event is the backup (listed for every row) → this page's hand-made snapshot is the cache (updated 2026-12-08).",
 "③ 监管原文：": "③ Regulatory texts:",
-"EUR-Lex / 中国网信办官方法规文本为主源 → 律所解读（Taylor Wessing / GDPR Local）为替补 → 本页人工快照为缓存（更新 2026-12-01）。": "Official regulatory texts from EUR-Lex / the CAC are the primary source → law-firm analysis (Taylor Wessing / GDPR Local) is the backup → this page's hand-made snapshot is the cache (updated 2026-12-01).",
+"EUR-Lex / 中国网信办官方法规文本为主源 → 律所解读（Taylor Wessing / GDPR Local）为替补 → 本页人工快照为缓存（更新 2026-12-08）。": "Official regulatory texts from EUR-Lex / the CAC are the primary source → law-firm analysis (Taylor Wessing / GDPR Local) is the backup → this page's hand-made snapshot is the cache (updated 2026-12-08).",
 "④ Actions 快照（计划中，未启用）——无备份：": "④ Actions snapshot (planned, not enabled) — no backup:",
 "status 页与 RSS 浏览器直连会被跨域拦，需 GitHub Actions 定时抓取存 JSON；该快照尚未搭建，本页目前无此层，请勿误以为已自动更新。": "Status pages and RSS are blocked cross-origin in browsers and need scheduled GitHub Actions fetching into JSON; that snapshot is not built yet, this page currently has no such layer — do not mistake it for automatic updates.",
 "⑤ X 官方账号爆料——无备份：": "⑤ X posts from official accounts — no backup:",
@@ -826,15 +892,15 @@ var BASE={"未获取": "Not available", "未刷新": "Not refreshed yet", "正�
 "页面打开时不会联网刷新，数字不会「自己变」。": "Opening the page fetches nothing, and the numbers never “change on their own”.",
 "本页不接任何实时接口，事件由人工检索公开报道、逐条核对日期与事实后录入；页面打开时不会联网刷新，数字不会「自己变」。": "This page connects to no live feed; events are found in public reporting and entered after checking dates and facts one by one; opening the page fetches nothing, and the numbers never “change on their own”.",
 "缓存有效期：": "Cache validity:",
-"人工快照自 2026-12-01 起，超过 7 天未更新即视为过期，页面顶部徽章会自动标红提醒重策展。": "The hand-made snapshot is valid from 2026-12-01; if it is not updated for over 7 days it counts as expired, and the badge at the top of the page turns red to flag re-curation.",
+"人工快照自 2026-12-08 起，超过 7 天未更新即视为过期，页面顶部徽章会自动标红提醒重策展。": "The hand-made snapshot is valid from 2026-12-08; if it is not updated for over 7 days it counts as expired, and the badge at the top of the page turns red to flag re-curation.",
 "内容钩子（可直接用的选题）：": "Content hooks (topics ready to use):",
 "「OpenAI 与 Anthropic 同日发文：给超智能设限，人必须掌控未来——两家对手为什么突然同调？」／「Grok 的“spicy mode”被告上法庭：AI 生成的图，责任算谁的？」／「黎曼猜想被 AI“证明”了？1700 万行代码，没有人能读完——你信吗？」": "“OpenAI and Anthropic post on the same day: put limits on superintelligence, people must stay in control — why did two rivals suddenly speak as one?” / “Grok's ‘spicy mode’ is in court: when AI generates the image, who is responsible?” / “Has AI ‘proved’ the Riemann Hypothesis? 17 million lines of code no human can read — do you believe it?”",
-"更新日期：2026-12-01。": "Updated: 2026-12-01.",
+"更新日期：2026-12-08。": "Updated: 2026-12-08.",
 "后续新增事件仍须通过双源核实后才会加入。": "New events are added only after two-source verification.",
 "所有事件均可通过主 / 备用来源链接溯源核实": "Every event can be traced and verified through its primary / backup source links",
-"样本新鲜 · 策展于 2026-12-01": "Sample fresh · Curated 2026-12-01",
-"核对说明：每条事件的日期与事实均经上述两个来源交叉核对（2026-12-01）；「影响一句话」为人工概括，非来源原文。争议类事件本期收录 0 条——有争议传闻但未获两个独立来源证实的不收录。": "Verification note: every event's date and facts were cross-checked against the two sources above (2026-12-01); “impact in one line” is a human summary, not source text. Disputed events: 0 in this issue — rumours without two independent sources are not listed.",
-"整合说明（2026-12-01）：本表已扩至 2026 年 7—12 月共 63 条事件；11 月 28 日—12 月 1 日新增 11 条，另补录 11 月 26 日遗漏 1 条，均经双源核实；2023–2025 年旧事件仍不收录。": "Consolidation note (2026-12-01): the table now holds 63 events from Jul–Dec 2026; 11 added Nov 28–Dec 1, plus 1 backfilled gap from Nov 26, all dual-source verified; events from 2023–2025 remain excluded.",
+"样本新鲜 · 策展于 2026-12-08": "Sample fresh · Curated 2026-12-08",
+"核对说明：每条事件的日期与事实均经上述两个来源交叉核对（2026-12-08）；「影响一句话」为人工概括，非来源原文。争议类事件本期收录 0 条——有争议传闻但未获两个独立来源证实的不收录。": "Verification note: every event's date and facts were cross-checked against the two sources above (2026-12-08); “impact in one line” is a human summary, not source text. Disputed events: 0 in this issue — rumours without two independent sources are not listed.",
+"整合说明（2026-12-08）：本表已扩至 2026 年 7—12 月共 74 条事件；12 月 1 日—12 月 5 日新增 11 条（含 12 月 5 日 Anthropic 与 OpenAI 加密弱点联合声明），均经双源核实；2023–2025 年旧事件仍不收录。": "Consolidation note (2026-12-08): the table now holds 74 events from Jul–Dec 2026; 11 added Dec 1–Dec 5, including the Dec 5 Anthropic–OpenAI joint statement on cryptographic weaknesses, all dual-source verified; events from 2023–2025 remain excluded.",
 "本期看点：Anthropic 史上最大 IPO——定价 83 美元，首日收 97.17 美元": "This issue: Anthropic's record IPO — priced at $83, closing day one at $97.17",
 "本期最大事件是 Anthropic 上市：11 月 18 日以 83 美元/股定价、募资约 813 亿美元，创史上最大 IPO 纪录；11 月 19 日以代码 ANT 在纳斯达克首日交易，开盘 111.50 美元、收盘 97.17 美元。同期发布同样密集：Google 连发 Gemini 4 Neon 与 Genie 4，OpenAI 推出 GPT-6.2 Astra 与 Sol，微软在 Ignite 发布 MAI Code 2。此前的宕机线退为背景：11 月 13 日 Claude 一天两连宕、12 日微软 365 全球故障逾 24 小时，仍是本期可靠性注脚。": "The biggest event this issue is Anthropic's listing: priced on Nov 18 at $83 a share to raise about $81.3 billion — the largest IPO on record — it began trading on Nasdaq on Nov 19 under the ticker ANT, opening at $111.50 and closing at $97.17. Launches were just as dense: Google shipped Gemini 4 Neon and Genie 4 back to back, OpenAI released GPT-6.2 Astra and Sol, and Microsoft launched MAI Code 2 at Ignite. The outage thread moves to the background: Claude's two failures in one day on Nov 13 and Microsoft 365's 24-hour-plus global outage on Nov 12 remain this issue's reliability footnote.",
 "Anthropic IPO 募资规模 · 史上最大 IPO（11 月 18 日定价）": "Anthropic IPO proceeds · largest IPO ever (priced Nov 18)",
