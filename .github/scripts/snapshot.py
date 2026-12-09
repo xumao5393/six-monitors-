@@ -1035,18 +1035,32 @@ def _parse_xt_hn(body):
 
 
 def _xt_combine_lane(old_lane, parts, cap=20):
-    """parts: [(display_name, ok, items, error)]. Fresh items from ok parts
-    (source order), capped. If nothing is fresh, keep the old items with
-    ok False. Per-part status travels in `sources` so the page can show
-    which sub-source failed instead of inventing a reason."""
+    """parts: (display_name, ok, items, error) or
+    (display_name, ok, items, error, keep, status).
+    keep: old items to retain when a part is *skipped* (not failed) — used
+    by selective runs that deliberately don't touch a sub-source (Reddit,
+    to protect quotas). status: 'ok' | 'failed' | 'skipped' (default from
+    ok). Fresh = ok parts' items + skipped parts' kept items, capped. If
+    nothing is fresh, keep the old items with ok False. Per-part status
+    travels in `sources` so the page can show which sub-source failed or
+    was skipped instead of inventing a reason."""
     old_items = (old_lane or {}).get("items", []) if isinstance(old_lane, dict) else []
     fresh, sources = [], []
-    for name, ok, items, err in parts:
-        sources.append({"name": name, "ok": bool(ok),
-                        "count": len(items) if ok else 0,
-                        **({} if ok else {"error": err or "未获取"})})
+    for part in parts:
+        name, ok, items, err = part[:4]
+        keep = part[4] if len(part) > 4 else []
+        status = part[5] if len(part) > 5 else ("ok" if ok else "failed")
+        entry = {"name": name, "ok": bool(ok), "status": status,
+                 "count": len(items) if ok else len(keep)}
+        if status == "skipped":
+            entry["error"] = err or "本轮跳过"
+        elif not ok:
+            entry["error"] = err or "未获取"
+        sources.append(entry)
         if ok:
             fresh.extend(items)
+        elif keep:
+            fresh.extend(keep)
     fresh = fresh[:cap]
     if fresh:
         err = audit_collapse(fresh, old_items)
@@ -1056,7 +1070,7 @@ def _xt_combine_lane(old_lane, parts, cap=20):
         return {"ok": True, "http": 200, "items": fresh, "sources": sources,
                 "updated_at": FETCHED_AT, "updated_at_cst": FETCHED_CST}
     errs = "; ".join(f"{s['name']}：{s.get('error', '未获取')}"
-                     for s in sources if not s["ok"])
+                     for s in sources if not s["ok"] and s.get("status") != "skipped")
     return dict(old_lane or {"ok": False, "items": []}, ok=False, http=0,
                 error=errs or "本轮没有拿到数据", sources=sources)
 
@@ -1270,18 +1284,44 @@ def _xt_recommendations(lanes, idx, meta):
     return recs, avoid
 
 
-def build_x_trends():
+# Selective refresh: ONLY is a set of lane keys to refresh, or None for a
+# full run. Set by `snapshot.py --only x,youtube,...`. Non-selected lanes
+# are carried forward unchanged from the existing JSON (same preservation
+# pattern as the facebook lane). Reddit sub-fetches are always skipped in
+# a selective run (their old items are kept) to protect daily quotas and
+# rate limits; the fragile lanes (TikTok, 小红书） are simply not listed.
+ONLY = None
+_XT_LANE_KEYS = ("x", "youtube", "tiktok", "douyin", "xiaohongshu",
+                 "instagram", "facebook", "weird", "human", "gnews_us",
+                 "gnews_cn", "bili", "baidu", "weibo", "hn")
+
+
+def _xt_lane(key, breaker, old_entry, url, parse, headers=None):
+    """hot_platform, unless selective mode skips this lane: then the old
+    entry is carried forward unchanged (no fetch, no breaker changes)."""
+    if ONLY is not None and key not in ONLY:
+        return dict(old_entry or {"ok": False, "items": []})
+    return hot_platform(breaker, old_entry, url, parse, headers=headers)
+
+
+def build_x_trends(only=None):
+    global ONLY
+    ONLY = set(only) if only else None
+    if ONLY is not None:
+        unknown = sorted(ONLY - set(_XT_LANE_KEYS))
+        if unknown:
+            raise ValueError(f"unknown x-trends lanes: {', '.join(unknown)}")
     old = load_old("x-trends.json") or {}
     old_lanes = old.get("lanes", {}) if isinstance(old, dict) else {}
     lanes = {}
-    lanes["x"] = hot_platform("xt-x", old_lanes.get("x"),
+    lanes["x"] = _xt_lane("x", "xt-x", old_lanes.get("x"),
         "https://trends24.in/united-states/", _parse_xt_x, headers=BROWSER_UA)
-    lanes["youtube"] = hot_platform("xt-yt", old_lanes.get("youtube"),
+    lanes["youtube"] = _xt_lane("youtube", "xt-yt", old_lanes.get("youtube"),
         "https://youtube.trends24.in/", _parse_xt_yt, headers=BROWSER_UA)
-    lanes["tiktok"] = hot_platform("xt-tt", old_lanes.get("tiktok"),
+    lanes["tiktok"] = _xt_lane("tiktok", "xt-tt", old_lanes.get("tiktok"),
         "https://www.tikwm.com/api/feed/list?region=US&count=30", _parse_xt_tiktok,
         headers=BROWSER_UA)
-    lanes["douyin"] = hot_platform("xt-dy", old_lanes.get("douyin"),
+    lanes["douyin"] = _xt_lane("douyin", "xt-dy", old_lanes.get("douyin"),
         "https://www.douyin.com/aweme/v1/web/hot/search/list/"
         "?device_platform=webapp&aid=6383&channel=channel_pc_web&count=20",
         _parse_xt_douyin,
@@ -1290,7 +1330,10 @@ def build_x_trends():
     # through. No breaker: the mirror fetch itself usually succeeds (200)
     # while its XHS board is empty/rate-limited — that is data state, not
     # a fetch failure to rest from.
-    if cb_tripped("xt-xhs") and not cb_probe_due("xt-xhs"):
+    if ONLY is not None and "xiaohongshu" not in ONLY:
+        lanes["xiaohongshu"] = dict(old_lanes.get("xiaohongshu")
+                                    or {"ok": False, "items": []})
+    elif cb_tripped("xt-xhs") and not cb_probe_due("xt-xhs"):
         lanes["xiaohongshu"] = cb_skipped(old_lanes.get("xiaohongshu"), "xt-xhs")
     else:
         st, body = fetch("https://solarhell.github.io/hot-search-crawler/latest.json",
@@ -1328,45 +1371,92 @@ def build_x_trends():
     # Weird news: Oddity Central homepage (directly fetchable) + r/nottheonion.
     # Human stories: three Reddit subs; Weibo hot search only if all Reddit
     # subs fail this run (monitor 13's endpoint, no second fetcher).
-    odd = hot_platform("xt-oddity", None, "https://www.odditycentral.com/",
-                       _parse_xt_oddity, headers=BROWSER_UA)
-    rn_ok, rn_items, rn_err = _xt_reddit_sub("xt-nottheonion", "nottheonion", 8)
-    lanes["weird"] = _xt_combine_lane(old_lanes.get("weird"), [
-        ("Oddity Central", odd.get("ok"), odd.get("items", []), odd.get("error", "")),
-        ("r/nottheonion", rn_ok, rn_items, rn_err)])
-    lanes["weird"]["source"] = "https://www.odditycentral.com/"
+    if ONLY is not None and "weird" not in ONLY:
+        lanes["weird"] = dict(old_lanes.get("weird") or {"ok": False, "items": []})
+    else:
+        odd = hot_platform("xt-oddity", None, "https://www.odditycentral.com/",
+                           _parse_xt_oddity, headers=BROWSER_UA)
+        if ONLY is not None:
+            # Selective run: skip Reddit (quota protection), keep its old
+            # items so the lane doesn't lose that half every hour.
+            old_rn = [it for it in (old_lanes.get("weird") or {}).get("items", [])
+                      if it.get("src") == "reddit"][:8]
+            rn_part = ("r/nottheonion", False, [], "本轮跳过（保护额度）",
+                       old_rn, "skipped")
+        else:
+            rn_ok, rn_items, rn_err = _xt_reddit_sub("xt-nottheonion", "nottheonion", 8)
+            rn_part = ("r/nottheonion", rn_ok, rn_items, rn_err)
+        # Oddity Central is sliced to 12 only when the Reddit half actually
+        # has items (fresh or kept) — otherwise it fills all 20, since
+        # slicing unconditionally would shrink the lane whenever Reddit is
+        # blocked (403/429 from datacenter IPs).
+        rn_items = rn_part[2]
+        rn_keep = rn_part[4] if len(rn_part) > 4 else []
+        oc_cap = 12 if (rn_items or rn_keep) else 20
+        lanes["weird"] = _xt_combine_lane(old_lanes.get("weird"), [
+            ("Oddity Central", odd.get("ok"), odd.get("items", [])[:oc_cap],
+             odd.get("error", "")),
+            rn_part])
+        lanes["weird"]["source"] = "https://www.odditycentral.com/"
     # Weibo hot search: fetched once, shared by the dedicated lane and the
     # human-stories fallback (monitor 13's endpoint, no second fetcher).
-    wb = hot_platform("xt-weibo", old_lanes.get("weibo"),
-        "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
-        _parse_xt_weibo20)
-    lanes["weibo"] = wb
-    human_parts = []
-    for sub, n in (("AmItheAsshole", 7), ("TrueOffMyChest", 7), ("HumansBeingBros", 6)):
-        ok, items, err = _xt_reddit_sub("xt-" + sub.lower(), sub, n)
-        human_parts.append((f"r/{sub}", ok, items, err))
-    if not any(p[1] for p in human_parts):
-        human_parts.append(("微博热搜", wb.get("ok"), wb.get("items", []),
-                            wb.get("error", "")))
-        lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
-        lanes["human"]["source"] = "https://s.weibo.com/top/summary"
+    # In a selective run it is fetched whenever the weibo lane or its
+    # human-lane fallback is being refreshed; otherwise carried forward.
+    wb_fetched = ONLY is None or "weibo" in ONLY or "human" in ONLY
+    if wb_fetched:
+        wb = hot_platform("xt-weibo", old_lanes.get("weibo"),
+            "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
+            _parse_xt_weibo20)
     else:
-        lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
-        lanes["human"]["source"] = "https://www.reddit.com/r/AmItheAsshole/top/?t=day"
+        wb = dict(old_lanes.get("weibo") or {"ok": False, "items": []})
+    lanes["weibo"] = wb if (ONLY is None or "weibo" in ONLY) else \
+        dict(old_lanes.get("weibo") or {"ok": False, "items": []})
+    if ONLY is not None and "human" not in ONLY:
+        lanes["human"] = dict(old_lanes.get("human") or {"ok": False, "items": []})
+    else:
+        human_parts = []
+        for sub, n, keep_n in (("AmItheAsshole", 7, 3), ("TrueOffMyChest", 7, 3),
+                               ("HumansBeingBros", 6, 4)):
+            if ONLY is not None:
+                # Selective run: skip Reddit (quota protection). Keep a
+                # small slice of each sub's old items (10 total) so the
+                # fresh Weibo fallback still has room in the 20-item cap.
+                old_sub = [it for it in (old_lanes.get("human") or {}).get("items", [])
+                           if it.get("src") == "reddit" and
+                           f"/r/{sub}/" in (it.get("link") or "")][:keep_n]
+                human_parts.append((f"r/{sub}", False, [],
+                                    "本轮跳过（保护额度）", old_sub, "skipped"))
+            else:
+                ok, items, err = _xt_reddit_sub("xt-" + sub.lower(), sub, n)
+                human_parts.append((f"r/{sub}", ok, items, err))
+        if not any(p[1] for p in human_parts):
+            # All Reddit subs failed (or were skipped): Weibo fallback, but
+            # only with data actually fetched this run — never present a
+            # carried-forward Weibo list as fresh.
+            if wb_fetched:
+                human_parts.append(("微博热搜", wb.get("ok"), wb.get("items", []),
+                                    wb.get("error", "")))
+            else:
+                human_parts.append(("微博热搜", False, [], "本轮未刷新"))
+            lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
+            lanes["human"]["source"] = "https://s.weibo.com/top/summary"
+        else:
+            lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
+            lanes["human"]["source"] = "https://www.reddit.com/r/AmItheAsshole/top/?t=day"
     # News lanes.
-    lanes["gnews_us"] = hot_platform("xt-gnews-us", old_lanes.get("gnews_us"),
+    lanes["gnews_us"] = _xt_lane("gnews_us", "xt-gnews-us", old_lanes.get("gnews_us"),
         "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
         _parse_xt_gnews, headers=BROWSER_UA)
-    lanes["gnews_cn"] = hot_platform("xt-gnews-cn", old_lanes.get("gnews_cn"),
+    lanes["gnews_cn"] = _xt_lane("gnews_cn", "xt-gnews-cn", old_lanes.get("gnews_cn"),
         "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh",
         _parse_xt_gnews, headers=BROWSER_UA)
-    lanes["bili"] = hot_platform("xt-bili", old_lanes.get("bili"),
+    lanes["bili"] = _xt_lane("bili", "xt-bili", old_lanes.get("bili"),
         "https://api.bilibili.com/x/web-interface/popular?ps=20",
         _parse_xt_bili, headers=BROWSER_UA)
-    lanes["baidu"] = hot_platform("xt-baidu", old_lanes.get("baidu"),
+    lanes["baidu"] = _xt_lane("baidu", "xt-baidu", old_lanes.get("baidu"),
         "https://top.baidu.com/api/board?platform=wise&tab=realtime",
         _parse_xt_baidu, headers=BROWSER_UA)
-    lanes["hn"] = hot_platform("xt-hn", old_lanes.get("hn"),
+    lanes["hn"] = _xt_lane("hn", "xt-hn", old_lanes.get("hn"),
         "https://hn.algolia.com/api/v1/search?tags=front_page",
         _parse_xt_hn, headers=BROWSER_UA)
     # Chinese glosses for English-titled items (graceful fallback: None).
@@ -1374,7 +1464,8 @@ def build_x_trends():
     # translate endpoint.
     for key, entry in lanes.items():
         if entry.get("ok") and entry.get("items"):
-            _xt_gloss_items(entry["items"])
+            if ONLY is None or key in ONLY:
+                _xt_gloss_items(entry["items"])
     # Cross-platform overview themes + per-lane summaries (data only).
     lane_items = {k: v.get("items", []) for k, v in lanes.items() if v.get("ok")}
     idx = _xt_collect_terms(lane_items) if lane_items else {}
@@ -1437,15 +1528,24 @@ def build_x_trends():
 
 
 if __name__ == "__main__":
-    # 每个文件单独 try：一个源抛异常不能让后面几个文件都不更新。
-    import traceback
-    errors = 0
-    for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu,
-                build_x_trends):
-        try:
-            job()
-        except Exception:
-            errors += 1
-            print("FAILED", job.__name__)
-            traceback.print_exc()
-    print("snapshot done", FETCHED_AT, FETCHED_CST, "errors:", errors)
+    import sys
+    if "--only" in sys.argv:
+        # Selective x-trends refresh only: snapshot.py --only x,youtube,...
+        # (used by the hourly on-the-hour VM cron; fragile lanes are left
+        # to the GitHub Actions run at :47).
+        i = sys.argv.index("--only")
+        only = sys.argv[i + 1].split(",") if i + 1 < len(sys.argv) else []
+        build_x_trends(only=[x.strip() for x in only if x.strip()])
+    else:
+        # 每个文件单独 try：一个源抛异常不能让后面几个文件都不更新。
+        import traceback
+        errors = 0
+        for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu,
+                    build_x_trends):
+            try:
+                job()
+            except Exception:
+                errors += 1
+                print("FAILED", job.__name__)
+                traceback.print_exc()
+        print("snapshot done", FETCHED_AT, FETCHED_CST, "errors:", errors)
