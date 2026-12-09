@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-09T17:47:09Z",
-  "fetched_at_cst": "2026-12-10 01:47:09 CST",
-  "checked_at": "2026-12-09T17:47:09Z",
-  "checked_at_cst": "2026-12-10 01:47:09 CST",
+  "fetched_at": "2026-12-09T18:47:08Z",
+  "fetched_at_cst": "2026-12-10 02:47:08 CST",
+  "checked_at": "2026-12-09T18:47:08Z",
+  "checked_at_cst": "2026-12-10 02:47:08 CST",
   "ok": true,
   "sources": {
     "openrouter": {
@@ -272,8 +272,8 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
-      "prompt_per_m": 0.0019,
-      "completion_per_m": 0.33,
+      "prompt_per_m": 0.02,
+      "completion_per_m": 0.2,
       "context_length": 1048576
     },
     {
@@ -489,8 +489,8 @@
     {
       "id": "deepseek/deepseek-v4.1-flash",
       "name": "DeepSeek: DeepSeek V4.1 Flash",
-      "prompt_per_m": 0.0019,
-      "completion_per_m": 0.5,
+      "prompt_per_m": 0.12,
+      "completion_per_m": 0.48,
       "context_length": 1048576
     },
     {
@@ -1077,8 +1077,8 @@
     {
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek: DeepSeek V4 Pro 0423",
-      "prompt_per_m": 0.7674,
-      "completion_per_m": 1.5781,
+      "prompt_per_m": 0.737,
+      "completion_per_m": 1.5075,
       "context_length": 1048576
     },
     {
@@ -1196,8 +1196,8 @@
     {
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen: Qwen3.5-9B",
-      "prompt_per_m": 0.085,
-      "completion_per_m": 0.125,
+      "prompt_per_m": 0.083,
+      "completion_per_m": 0.122,
       "context_length": 262144
     },
     {
@@ -2000,26 +2000,12 @@
     }
   ],
   "models_dev_models": {
-    "deepseek/deepseek-v4-pro": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "input_per_m": 0.66,
-      "output_per_m": 1.98
-    },
-    "deepseek/deepseek-v4-flash-vision-exp": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash-vision-exp",
-      "name": "DeepSeek V4 Flash Vision Exp",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
-    },
-    "deepseek/deepseek-v4-flash": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
+    "anthropic/claude-opus-4-5-20251101": {
+      "provider": "anthropic",
+      "id": "claude-opus-4-5-20251101",
+      "name": "Claude Opus 4.5",
+      "input_per_m": 5,
+      "output_per_m": 25
     },
     "anthropic/claude-opus-5-5": {
       "provider": "anthropic",
@@ -2027,13 +2013,6 @@
       "name": "Claude Opus 5.5",
       "input_per_m": 4,
       "output_per_m": 20
-    },
-    "anthropic/claude-opus-4-5-20251101": {
-      "provider": "anthropic",
-      "id": "claude-opus-4-5-20251101",
-      "name": "Claude Opus 4.5",
-      "input_per_m": 5,
-      "output_per_m": 25
     },
     "anthropic/claude-opus-5": {
       "provider": "anthropic",
@@ -2049,34 +2028,6 @@
       "input_per_m": 5,
       "output_per_m": 25
     },
-    "google/gemini-4-hydrogen": {
-      "provider": "google",
-      "id": "gemini-4-hydrogen",
-      "name": "Gemini 4 Hydrogen",
-      "input_per_m": 1.5,
-      "output_per_m": 7.5
-    },
-    "google/gemini-4-neon": {
-      "provider": "google",
-      "id": "gemini-4-neon",
-      "name": "Gemini 4 Neon",
-      "input_per_m": 3,
-      "output_per_m": 15
-    },
-    "google/gemini-4-argon": {
-      "provider": "google",
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "google/gemini-4-carbon": {
-      "provider": "google",
-      "id": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
     "openai/gpt-6.1-terra": {
       "provider": "openai",
       "id": "gpt-6.1-terra",
@@ -2084,17 +2035,17 @@
       "input_per_m": 1,
       "output_per_m": 5
     },
-    "openai/gpt-6.1-sol": {
-      "provider": "openai",
-      "id": "gpt-6.1-sol",
-      "name": "GPT-6.1 Sol",
-      "input_per_m": 2,
-      "output_per_m": 10
-    },
     "openai/gpt-6.1-sol-healthcare": {
       "provider": "openai",
       "id": "gpt-6.1-sol-healthcare",
       "name": "GPT-6.1 Sol Healthcare",
+      "input_per_m": 2,
+      "output_per_m": 10
+    },
+    "openai/gpt-6.1-sol": {
+      "provider": "openai",
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
       "input_per_m": 2,
       "output_per_m": 10
     },
@@ -2118,6 +2069,55 @@
       "name": "Kimi K3.1 Pro",
       "input_per_m": 2,
       "output_per_m": 10
+    },
+    "google/gemini-4-neon": {
+      "provider": "google",
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "input_per_m": 3,
+      "output_per_m": 15
+    },
+    "google/gemini-4-argon": {
+      "provider": "google",
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "google/gemini-4-carbon": {
+      "provider": "google",
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "google/gemini-4-hydrogen": {
+      "provider": "google",
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "input_per_m": 1.5,
+      "output_per_m": 7.5
+    },
+    "deepseek/deepseek-v4-flash-vision-exp": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
+    "deepseek/deepseek-v4-flash": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
+    "deepseek/deepseek-v4-pro": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "input_per_m": 0.66,
+      "output_per_m": 1.98
     }
   },
   "history": {
@@ -35243,8 +35243,8 @@
         "completion_per_m": 5.583
       },
       "deepseek/deepseek-v4.1-flash-1017": {
-        "prompt_per_m": 0.0019,
-        "completion_per_m": 0.33
+        "prompt_per_m": 0.02,
+        "completion_per_m": 0.2
       },
       "deepseek/deepseek-v4.1-flash-1017:batch": {
         "prompt_per_m": 0.035,
@@ -35367,8 +35367,8 @@
         "completion_per_m": 1.25
       },
       "deepseek/deepseek-v4.1-flash": {
-        "prompt_per_m": 0.0019,
-        "completion_per_m": 0.5
+        "prompt_per_m": 0.12,
+        "completion_per_m": 0.48
       },
       "deepseek/deepseek-v4.1-flash:batch": {
         "prompt_per_m": 0.05,
@@ -35703,8 +35703,8 @@
         "completion_per_m": 15.0
       },
       "deepseek/deepseek-v4-pro": {
-        "prompt_per_m": 0.7674,
-        "completion_per_m": 1.5781
+        "prompt_per_m": 0.737,
+        "completion_per_m": 1.5075
       },
       "deepseek/deepseek-v4-flash": {
         "prompt_per_m": 0.09,
@@ -35771,8 +35771,8 @@
         "completion_per_m": 4.0
       },
       "qwen/qwen3.5-9b": {
-        "prompt_per_m": 0.085,
-        "completion_per_m": 0.125
+        "prompt_per_m": 0.083,
+        "completion_per_m": 0.122
       },
       "openai/gpt-5.4-pro": {
         "prompt_per_m": 30.0,
