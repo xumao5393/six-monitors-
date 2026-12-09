@@ -961,6 +961,79 @@ def _parse_xt_weibo20(body):
     return out
 
 
+def _parse_xt_gnews(body):
+    """Google News RSS: <item><title>Headline - Publisher</title><link>…"""
+    root = ET.fromstring(body)
+    out = []
+    for it in root.iter("item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        if not title or not link:
+            continue
+        out.append({"title": title, "link": link})
+        if len(out) >= 20:
+            break
+    return out
+
+
+def _parse_xt_bili(body):
+    d = json.loads(body)
+    if d.get("code") != 0:
+        raise ValueError("B站：" + str(d.get("message") or "接口返回异常"))
+    out = []
+    for v in (d.get("data") or {}).get("list", [])[:20]:
+        title = (v.get("title") or "").strip()
+        bvid = v.get("bvid") or ""
+        if not title or not bvid:
+            continue
+        out.append({"title": title, "heat": (v.get("stat") or {}).get("view"),
+                    "link": "https://www.bilibili.com/video/" + bvid})
+    return out
+
+
+def _parse_xt_baidu(body):
+    """Baidu board: hot words live at
+    data.cards[].content[0].content[].word (each carries its own url).
+    The main agent's cards[0].content[].word parse came back empty because
+    content[0] is a wrapper with a single 'content' key. No numeric heat
+    in this structure — rank only."""
+    d = json.loads(body)
+    if not d.get("success"):
+        raise ValueError("百度：" + str(d.get("error") or "接口返回异常"))
+    out = []
+    for c in (d.get("data") or {}).get("cards", []):
+        if c.get("component") != "tabTextList":
+            continue
+        for group in c.get("content", []):
+            items = group.get("content", []) if isinstance(group, dict) else []
+            for x in items:
+                w = x.get("word")
+                if not w:
+                    continue
+                out.append({"title": w, "link": x.get("url") or
+                            "https://www.baidu.com/s?wd=" + urllib.parse.quote(w)})
+        break
+    return out[:20]
+
+
+def _parse_xt_hn(body):
+    """HN Algolia front_page: hits[] with title / points / url / objectID."""
+    d = json.loads(body)
+    out = []
+    for h in (d.get("hits") or [])[:20]:
+        title = (h.get("title") or "").strip()
+        if not title:
+            continue
+        url = h.get("url") or ""
+        oid = h.get("objectID") or ""
+        link = url if url else (
+            f"https://news.ycombinator.com/item?id={oid}" if oid else "")
+        if not link:
+            continue
+        out.append({"title": title, "heat": h.get("points"), "link": link})
+    return out
+
+
 def _xt_combine_lane(old_lane, parts, cap=20):
     """parts: [(display_name, ok, items, error)]. Fresh items from ok parts
     (source order), capped. If nothing is fresh, keep the old items with
@@ -1053,14 +1126,17 @@ def build_x_trends():
         ("Oddity Central", odd.get("ok"), odd.get("items", []), odd.get("error", "")),
         ("r/nottheonion", rn_ok, rn_items, rn_err)])
     lanes["weird"]["source"] = "https://www.odditycentral.com/"
+    # Weibo hot search: fetched once, shared by the dedicated lane and the
+    # human-stories fallback (monitor 13's endpoint, no second fetcher).
+    wb = hot_platform("xt-weibo", old_lanes.get("weibo"),
+        "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
+        _parse_xt_weibo20)
+    lanes["weibo"] = wb
     human_parts = []
     for sub, n in (("AmItheAsshole", 7), ("TrueOffMyChest", 7), ("HumansBeingBros", 6)):
         ok, items, err = _xt_reddit_sub("xt-" + sub.lower(), sub, n)
         human_parts.append((f"r/{sub}", ok, items, err))
     if not any(p[1] for p in human_parts):
-        wb = hot_platform("xt-weibo", None,
-            "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
-            _parse_xt_weibo20)
         human_parts.append(("微博热搜", wb.get("ok"), wb.get("items", []),
                             wb.get("error", "")))
         lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
@@ -1068,10 +1144,28 @@ def build_x_trends():
     else:
         lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
         lanes["human"]["source"] = "https://www.reddit.com/r/AmItheAsshole/top/?t=day"
+    # News lanes.
+    lanes["gnews_us"] = hot_platform("xt-gnews-us", old_lanes.get("gnews_us"),
+        "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+        _parse_xt_gnews, headers=BROWSER_UA)
+    lanes["gnews_cn"] = hot_platform("xt-gnews-cn", old_lanes.get("gnews_cn"),
+        "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh",
+        _parse_xt_gnews, headers=BROWSER_UA)
+    lanes["bili"] = hot_platform("xt-bili", old_lanes.get("bili"),
+        "https://api.bilibili.com/x/web-interface/popular?ps=20",
+        _parse_xt_bili, headers=BROWSER_UA)
+    lanes["baidu"] = hot_platform("xt-baidu", old_lanes.get("baidu"),
+        "https://top.baidu.com/api/board?platform=wise&tab=realtime",
+        _parse_xt_baidu, headers=BROWSER_UA)
+    lanes["hn"] = hot_platform("xt-hn", old_lanes.get("hn"),
+        "https://hn.algolia.com/api/v1/search?tags=front_page",
+        _parse_xt_hn, headers=BROWSER_UA)
     # Chinese glosses for English-titled items (graceful fallback: None).
-    for key in ("x", "youtube", "tiktok", "weird", "human"):
-        if lanes[key].get("ok") and lanes[key].get("items"):
-            _xt_gloss_items(lanes[key]["items"])
+    # CJK titles return None without a request; only English lanes hit the
+    # translate endpoint.
+    for key, entry in lanes.items():
+        if entry.get("ok") and entry.get("items"):
+            _xt_gloss_items(entry["items"])
     # Cross-platform overview themes + per-lane summaries (data only).
     lane_items = {k: v.get("items", []) for k, v in lanes.items() if v.get("ok")}
     idx = _xt_collect_terms(lane_items) if lane_items else {}
@@ -1097,7 +1191,11 @@ def build_x_trends():
             "tiktok": ("TikTok", "美国"), "instagram": ("Instagram", "—"),
             "facebook": ("Facebook", "—"), "douyin": ("抖音", "中国"),
             "xiaohongshu": ("小红书", "中国"),
-            "weird": ("奇葩新闻", "全球"), "human": ("人性故事", "全球")}
+            "weird": ("奇葩新闻", "全球"), "human": ("人性故事", "全球"),
+            "gnews_us": ("Google 新闻·美国", "美国"),
+            "gnews_cn": ("Google 新闻·中国", "中国"),
+            "bili": ("B站热门", "中国"), "baidu": ("百度热搜", "中国"),
+            "weibo": ("微博热搜", "中国"), "hn": ("Hacker News", "美国")}
     out_lanes = {}
     for key, entry in lanes.items():
         summary, sthemes = _xt_lane_summary(key, entry.get("items", []), idx) \
@@ -1115,7 +1213,8 @@ def build_x_trends():
         "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，"
                 "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。"
                 "奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。"
-                "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。",
+                "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。"
+                "新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。",
         "overview": overview,
         "lanes": out_lanes})
 
