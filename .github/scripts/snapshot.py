@@ -256,7 +256,8 @@ def hot_platform(name, old_entry, url, parse, headers=None):
         cb_record(name, False)
         return dict(old_entry or {"ok": False, "items": []}, ok=False, http=st or 0,
                     error="空响应（列表为空）" if "empty" in str(e) else
-                    ("条目暴跌疑似异常，已保留旧数据" if "collapse" in str(e) else "parse failed"))
+                    ("条目暴跌疑似异常，已保留旧数据" if "collapse" in str(e)
+                     else (str(e) or "parse failed")))
 
 
 def _parse_weibo(body):
@@ -607,11 +608,391 @@ def build_yiwu():
     save("yiwu-hotwords.json", out)
 
 
+# ------------------------------------------------------- x-trends.json
+# Cross-platform trending for the X-posting Space (kua-ping-tai-re-bang):
+# 7 lanes x 20 items, each item links to the original. Server-side snapshot
+# (same pipeline as hot.json); the Space only reads monitors/data/x-trends.json.
+# Lane sources, all verified 2026-12-09 from a plain server (no login):
+#   X         trends24.in/united-states/ (HTML: trend name + data-count)
+#   YouTube   youtube.trends24.in/ (JSON-LD VideoObject: name + views)
+#   TikTok    Tikwm /api/feed/list?region=US (video caption + play_count)
+#   Douyin    douyin.com hot search API (Referer required; word + hot_value)
+#   Xiaohongshu solarhell.github.io/hot-search-crawler/latest.json
+#             (third-party mirror; XHS rate-limited it on 2026-12-09, 0 items)
+#   Instagram / Facebook: no public trending endpoint exists (login walls);
+#             lanes stay ok:false with a one-line reason, never invented items.
+# English titles get a Chinese gloss via the no-key Google translate
+# endpoint with client=dict-chrome-ex (client=gtx is Sorry-blocked from
+# datacenter IPs; MyMemory's anonymous quota is exhausted). Any translate
+# failure -> gloss None (original title only). Overview clustering is
+# deterministic and data-only: terms shared across lanes, ranked by lanes
+# then items. No content is ever invented.
+import urllib.parse
+
+XT_GT_URL = "https://translate.googleapis.com/translate_a/single"
+STOP_EN = set("""the a an and or of to in on for with by at from is are was were be been
+this that it its you your we our they their he she his her as but not have has had
+will would can could about after before over under new official video live watch now
+today top best full part episode season trailer teaser hd 4k vs amp lyrics prime letra
+audio remix slowed sped edit shorts short reverb""".split())
+STOP_ZH = set("""今日 最新 视频 直播 官方 独家 现场 曝光 回应 宣布 发布 中国 我们 他们 什么
+怎么 这个 一个 就是 可以 因为 所以 但是 如果 时候 现在 已经 还是 没有 不是 进行
+成为 发现 出现 引发 关注 热议 网友 大家 首次 正式 全网 突发 刚刚 昨晚 今天 明天
+今年 去年 刚刚 正在 将于 前瞻 盘点 合集 教程 攻略 回顾 速看 必看 持续 更新 官宣
+现场 完整 高清 生活""".split())
+
+
+def _xt_clean_title(t):
+    t = re.sub(r"https?://\S+", " ", t or "")
+    t = re.sub(r"[@#][\w\u4e00-\u9fff]+", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def _xt_gloss_one(text):
+    """One Chinese gloss via the no-key Google endpoint. None on any failure."""
+    text = _xt_clean_title(text)
+    if not text or len(text) < 2 or re.search(r"[\u4e00-\u9fff]", text):
+        return None
+    params = [("client", "dict-chrome-ex"), ("sl", "en"), ("tl", "zh-CN"), ("dt", "t"),
+              ("q", text[:200])]
+    url = XT_GT_URL + "?" + urllib.parse.urlencode(params)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            d = json.load(r)
+        parts = []
+        for sent in d[0]:
+            if isinstance(sent, list) and sent and isinstance(sent[0], str):
+                parts.append(sent[0])
+        g = "".join(parts).strip()
+        return g or None
+    except Exception:
+        return None
+
+
+def _xt_gloss_items(items):
+    """Add gloss to English-titled items, in place. Gentle pacing; failures
+    leave gloss None (original title only)."""
+    for it in items:
+        title = it.get("title") or ""
+        if re.search(r"[\u4e00-\u9fff]", title):
+            it["gloss"] = None
+            continue
+        it["gloss"] = _xt_gloss_one(title)
+        time.sleep(0.12)
+
+
+def _parse_xt_x(body):
+    s = body.decode("utf-8", errors="ignore")
+    # NOTE: some trends carry an empty data-count; the anchor text must not
+    # span tags (([^<]*)), or empty-count items merge into the next match.
+    pat = re.compile(r'<a[^>]*href="https://twitter\.com/search\?q=([^"]+)"[^>]*>([^<]*)</a>'
+                     r'\s*<span[^>]*class=tweet-count[^>]*data-count="(\d*)"', re.S)
+    seen, out = set(), []
+    for q, raw, cnt in pat.findall(s):
+        term = html.unescape(raw).strip()
+        if not term or term in X_US_NAV or len(term) < 2 or term in seen:
+            continue
+        seen.add(term)
+        out.append({"title": term,
+                    "heat": int(cnt) if cnt else None,
+                    "link": "https://x.com/search?q=" + urllib.parse.quote(term)})
+    return out[:20]
+
+
+def _parse_xt_yt(body):
+    s = body.decode("utf-8", errors="ignore")
+    pat = re.compile(r'"name":"((?:[^"\\]|\\.)*)","description":.*?"url":'
+                     r'"https://youtube\.com/watch\?v=([A-Za-z0-9_-]{11})".*?"userInteractionCount":(\d+)',
+                     re.S)
+    seen, out = set(), []
+    for name, vid, views in pat.findall(s):
+        if vid in seen:
+            continue
+        seen.add(vid)
+        title = name
+        try:
+            title = json.loads('"' + name + '"')
+        except Exception:
+            pass
+        out.append({"title": title, "heat": int(views),
+                    "link": "https://www.youtube.com/watch?v=" + vid})
+    return out[:20]
+
+
+def _parse_xt_tiktok(body):
+    d = json.loads(body)
+    if d.get("code") not in (0, "0", None):
+        # Tikwm free tier reports its own limit, e.g. "Free Api Limit:
+        # 10000 request/ 1 day." — surface it instead of "empty list".
+        raise ValueError("Tikwm：" + str(d.get("msg") or "接口返回异常"))
+    out = []
+    for v in (d.get("data") or [])[:20]:
+        title = (v.get("title") or "").strip()
+        tags = re.findall(r"#([\w\u4e00-\u9fff]+)", title)
+        if not title:
+            title = ("#" + " #".join(tags)) if tags else "无标题视频"
+        author = v.get("author") or {}
+        uid = author.get("unique_id") or ""
+        vid = v.get("video_id") or ""
+        link = (f"https://www.tiktok.com/@{uid}/video/{vid}" if uid and vid
+                else "https://www.tiktok.com/")
+        out.append({"title": title, "heat": v.get("play_count"),
+                    "author": author.get("nickname") or uid, "link": link})
+    return out
+
+
+def _parse_xt_douyin(body):
+    data = json.loads(body).get("data", {}).get("word_list", [])
+    out = []
+    for x in data[:20]:
+        w = x.get("word")
+        if not w:
+            continue
+        out.append({"title": w, "heat": x.get("hot_value"),
+                    "link": "https://www.douyin.com/search/" + urllib.parse.quote(w)})
+    return out
+
+
+def _parse_xt_xhs(body):
+    d = json.loads(body)
+    for b in d.get("boards", []):
+        if b.get("platform") == "xiaohongshu":
+            if not b.get("ok") or not b.get("items"):
+                raise ValueError(b.get("error") or "第三方镜像暂无数据")
+            out = []
+            for it in b["items"][:20]:
+                out.append({"title": it.get("title"),
+                            "heat": it.get("hot"),
+                            "link": it.get("url") or
+                            "https://www.xiaohongshu.com/search_result?keyword=" +
+                            urllib.parse.quote(it.get("title") or "")})
+            return out
+    raise ValueError("第三方镜像无小红书榜单")
+
+
+def _cjk_lcs(a, b):
+    """Longest common CJK substring (len>=2) between two titles."""
+    best = ""
+    prev = [0] * (len(b) + 1)
+    for i in range(1, len(a) + 1):
+        cur = [0] * (len(b) + 1)
+        for j in range(1, len(b) + 1):
+            if a[i - 1] == b[j - 1]:
+                cur[j] = prev[j - 1] + 1
+                if cur[j] > len(best):
+                    best = a[i - cur[j]:i]
+        prev = cur
+    return best if len(best) >= 2 else ""
+
+
+def _xt_terms(title):
+    """Candidate terms from one title: hashtags, English words + bigrams.
+    CJK terms come from cross-title LCS (see _xt_collect_terms)."""
+    terms = set()
+    for h in re.findall(r"#([\w\u4e00-\u9fff]+)", title or ""):
+        if len(h) >= 2:
+            terms.add("#" + h)
+    low = (title or "").lower()
+    raw_words = re.findall(r"[a-z][a-z\-']{2,}", low)
+    # Bigrams only for words adjacent in the original title: joining across
+    # removed stopwords ("Mars - It Will Rain" -> "mars rain") is an artifact.
+    terms.update(w for w in raw_words if w not in STOP_EN)
+    for a, b in zip(raw_words, raw_words[1:]):
+        if a not in STOP_EN and b not in STOP_EN:
+            terms.add(a + " " + b)
+    return terms
+
+
+def _xt_collect_terms(lane_items):
+    """term -> {'lanes': set, 'items': [(lane, rank, title)], 'count': n}.
+    lane_items: {lane: [items]}. English/hashtag terms via index; CJK terms
+    via pairwise longest-common-substring between titles of different items."""
+    idx = {}
+    for lane, items in lane_items.items():
+        for rank, it in enumerate(items):
+            heat = it.get("heat") if isinstance(it.get("heat"), (int, float)) else 0
+            for t in _xt_terms(it.get("title")):
+                e = idx.setdefault(t, {"lanes": set(), "items": [], "heat": 0})
+                e["lanes"].add(lane)
+                e["items"].append((lane, rank, it.get("title") or ""))
+                e["heat"] = max(e["heat"], heat)
+    # CJK: shared substrings between any two items (any lanes)
+    flat = [(lane, it.get("title") or "",
+             it.get("heat") if isinstance(it.get("heat"), (int, float)) else 0)
+            for lane, items in lane_items.items() for it in items]
+    for i in range(len(flat)):
+        for j in range(i + 1, len(flat)):
+            a = "".join(re.findall(r"[\u4e00-\u9fff]", flat[i][1]))
+            b = "".join(re.findall(r"[\u4e00-\u9fff]", flat[j][1]))
+            if len(a) < 2 or len(b) < 2:
+                continue
+            term = _cjk_lcs(a, b)
+            if not term or term in STOP_ZH or term.isdigit():
+                continue
+            e = idx.setdefault(term, {"lanes": set(), "items": [], "heat": 0})
+            e["lanes"].add(flat[i][0])
+            e["lanes"].add(flat[j][0])
+            e["items"].append((flat[i][0], i, flat[i][1]))
+            e["items"].append((flat[j][0], j, flat[j][1]))
+            e["heat"] = max(e["heat"], flat[i][2], flat[j][2])
+    for t, e in idx.items():
+        seen = set()
+        uniq = []
+        for lane, rank, title in e["items"]:
+            if (lane, title) not in seen:
+                seen.add((lane, title))
+                uniq.append((lane, rank, title))
+        e["items"] = uniq
+        e["count"] = len(uniq)
+    return idx
+
+
+def _xt_rank_terms(idx, min_lanes=1):
+    """Rank terms: lanes desc, item count desc, avg rank asc. Drop a term
+    that is a substring of a stronger kept term with equal-or-better lanes."""
+    cands = [(t, e) for t, e in idx.items()
+             if len(e["lanes"]) >= min_lanes and e["count"] >= 2]
+    def key(kv):
+        t, e = kv
+        avg = sum(r for _, r, _ in e["items"]) / max(1, len(e["items"]))
+        return (len(e["lanes"]), e["count"], e.get("heat", 0), -avg, len(t))
+    cands.sort(key=key, reverse=True)
+    kept = []
+    for t, e in cands:
+        if any(t != u and t in u and len(e["lanes"]) <= len(f["lanes"])
+               for u, f in kept):
+            continue
+        kept.append((t, e))
+    return kept
+
+
+def _xt_lane_summary(lane, items, idx):
+    """One-line summary from the lane's own top terms, else its top titles.
+    Reuses the ranked-term helper (substring dedupe + length tiebreak) so
+    'mars' never beats 'bruno mars'."""
+    own = {t: e for t, e in idx.items()
+           if e["count"] >= 2 and all(l == lane for l, _, _ in e["items"])}
+    ranked = _xt_rank_terms(own, min_lanes=1)[:3]
+    if ranked:
+        return "热议：" + "、".join(f"{t}（{e['count']} 条）" for t, e in ranked), \
+            [{"term": t, "count": e["count"]} for t, e in ranked]
+    if items:
+        tops = [(it.get("title") or "")[:18] for it in items[:2] if it.get("title")]
+        return "最热：" + "、".join(tops), []
+    return "", []
+
+
+def build_x_trends():
+    old = load_old("x-trends.json") or {}
+    old_lanes = old.get("lanes", {}) if isinstance(old, dict) else {}
+    lanes = {}
+    lanes["x"] = hot_platform("xt-x", old_lanes.get("x"),
+        "https://trends24.in/united-states/", _parse_xt_x, headers=BROWSER_UA)
+    lanes["youtube"] = hot_platform("xt-yt", old_lanes.get("youtube"),
+        "https://youtube.trends24.in/", _parse_xt_yt, headers=BROWSER_UA)
+    lanes["tiktok"] = hot_platform("xt-tt", old_lanes.get("tiktok"),
+        "https://www.tikwm.com/api/feed/list?region=US&count=30", _parse_xt_tiktok,
+        headers=BROWSER_UA)
+    lanes["douyin"] = hot_platform("xt-dy", old_lanes.get("douyin"),
+        "https://www.douyin.com/aweme/v1/web/hot/search/list/"
+        "?device_platform=webapp&aid=6383&channel=channel_pc_web&count=20",
+        _parse_xt_douyin,
+        headers={**BROWSER_UA, "Referer": "https://www.douyin.com/"})
+    # Xiaohongshu: third-party mirror JSON; its own ok flag + error travel
+    # through. No breaker: the mirror fetch itself usually succeeds (200)
+    # while its XHS board is empty/rate-limited — that is data state, not
+    # a fetch failure to rest from.
+    if cb_tripped("xt-xhs") and not cb_probe_due("xt-xhs"):
+        lanes["xiaohongshu"] = cb_skipped(old_lanes.get("xiaohongshu"), "xt-xhs")
+    else:
+        st, body = fetch("https://solarhell.github.io/hot-search-crawler/latest.json",
+                         headers=BROWSER_UA)
+        if st == 200:
+            try:
+                items = _parse_xt_xhs(body)
+                cb_record("xt-xhs", True)
+                lanes["xiaohongshu"] = {"ok": True, "http": 200,
+                    "source": "https://solarhell.github.io/hot-search-crawler/latest.json"
+                              "（第三方镜像；小红书不开放官方热榜接口）",
+                    "items": items, "updated_at": FETCHED_AT, "updated_at_cst": FETCHED_CST}
+            except Exception as e:
+                cb_record("xt-xhs", False)
+                lanes["xiaohongshu"] = dict(
+                    old_lanes.get("xiaohongshu") or {"ok": False, "items": []},
+                    ok=False, http=st or 0,
+                    source="https://solarhell.github.io/hot-search-crawler/latest.json",
+                    error=str(e) or "第三方镜像暂无数据")
+        else:
+            cb_record("xt-xhs", False)
+            lanes["xiaohongshu"] = dict(
+                old_lanes.get("xiaohongshu") or {"ok": False, "items": []},
+                ok=False, http=st or 0,
+                source="https://solarhell.github.io/hot-search-crawler/latest.json",
+                error=f"HTTP {st}" if st else "network failure")
+    # Instagram / Facebook: no public trending endpoint (login walls).
+    # Recorded every run; never invented items.
+    for key, name, reason in (
+            ("instagram", "Instagram", "无公开热榜接口（需登录）"),
+            ("facebook", "Facebook", "无公开热榜接口")):
+        lanes[key] = dict(old_lanes.get(key) or {"ok": False, "items": []},
+                          ok=False, http=0,
+                          source="无公开来源", error=reason)
+    # Chinese glosses for English-titled items (graceful fallback: None).
+    for key in ("x", "youtube", "tiktok"):
+        if lanes[key].get("ok") and lanes[key].get("items"):
+            _xt_gloss_items(lanes[key]["items"])
+    # Cross-platform overview themes + per-lane summaries (data only).
+    lane_items = {k: v.get("items", []) for k, v in lanes.items() if v.get("ok")}
+    idx = _xt_collect_terms(lane_items) if lane_items else {}
+    overview = []
+    ranked = _xt_rank_terms(idx, min_lanes=2)
+    if len(ranked) < 8:
+        # No (or few) cross-lane themes today: fill with the strongest
+        # single-lane themes so the overview still answers "what is hot".
+        # The lanes list on each theme keeps the distinction visible.
+        seen_terms = {t for t, _ in ranked}
+        ranked += [(t, e) for t, e in _xt_rank_terms(idx, min_lanes=1)
+                   if t not in seen_terms][:8 - len(ranked)]
+    for t, e in ranked[:8]:
+        gloss = None if re.search(r"[\u4e00-\u9fff]", t) else _xt_gloss_one(t.lstrip("#"))
+        examples = []
+        for _, _, title in e["items"][:3]:
+            if title not in examples:
+                examples.append(title)
+        overview.append({"theme": t, "gloss": gloss,
+                         "lanes": sorted(e["lanes"]), "items": e["count"],
+                         "examples": examples})
+    meta = {"x": ("X", "美国"), "youtube": ("YouTube", "美国"),
+            "tiktok": ("TikTok", "美国"), "instagram": ("Instagram", "—"),
+            "facebook": ("Facebook", "—"), "douyin": ("抖音", "中国"),
+            "xiaohongshu": ("小红书", "中国")}
+    out_lanes = {}
+    for key, entry in lanes.items():
+        summary, sthemes = _xt_lane_summary(key, entry.get("items", []), idx) \
+            if entry.get("ok") else ("", [])
+        out_lanes[key] = dict(entry, name=meta[key][0], region=meta[key][1],
+                              summary=summary, summary_themes=sthemes)
+    t = time_fields(old, any(v.get("ok") for v in lanes.values()))
+    save("x-trends.json", {
+        "fetched_at": t["fetched_at"], "fetched_at_cst": t["fetched_at_cst"],
+        "checked_at": t["checked_at"], "checked_at_cst": t["checked_at_cst"],
+        "ok": any(v.get("ok") for v in lanes.values()),
+        "source": "GitHub Actions snapshot (server-side) — see .github/workflows/snapshot.yml; "
+                  "cadence is every 6 hours (cron '0 */6 * * *'). Browser direct fetch is "
+                  "CORS-blocked for most of these sources.",
+        "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，"
+                "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。",
+        "overview": overview,
+        "lanes": out_lanes})
+
+
 if __name__ == "__main__":
     # 每个文件单独 try：一个源抛异常不能让后面几个文件都不更新。
     import traceback
     errors = 0
-    for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu):
+    for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu,
+                build_x_trends):
         try:
             job()
         except Exception:
