@@ -1061,6 +1061,215 @@ def _xt_combine_lane(old_lane, parts, cap=20):
                 error=errs or "本轮没有拿到数据", sources=sources)
 
 
+# ---------------------------------------------------------------- recommendation layer
+# Deterministic scoring for Mao's X posts (no LLM, no invented data).
+# Weights: heat 0.30 / cross-platform 0.30 / fit 0.40.
+#   heat: 0.7 * rank score ((20-rank)/20) + 0.3 * heat normalized within
+#     its lane (0.5 when the source gives no heat number).
+#   cross: 1.0 when the item's terms appear in 2+ lanes (reuse the
+#     overview clustering), else 0.
+#   fit: starts 0.5; +0.15 per boost bucket hit (cap +0.30); items already
+#     in the weird/human lanes count as a hit in that bucket; -0.35
+#     AI-circle, -0.35 US politics/culture war, -0.25 pure finance,
+#     -0.30 pets; clamped 0..1. Recommendations require fit >= 0.5 (a
+#     net-penalized item can never be recommended, however hot it is).
+# Keyword buckets are explicit lists (ZH substring, EN word-boundary
+# regex) so they can be tuned without touching the scoring code.
+FIT_BOOST_ZH = {
+    "human": ["妈妈", "父亲", "母亲", "儿子", "女儿", "家庭", "夫妻", "离婚",
+              "借钱", "救人", "道歉", "道德", "善良", "感动", "眼泪", "婆婆",
+              "彩礼", "分手", "出轨", "原谅", "救命", "陌生人", "邻居", "老板",
+              "同事", "孩子", "兄弟", "姐妹", "闺蜜", "婚礼", "葬礼"],
+    "weird": ["奇葩", "离谱", "震惊", "不可思议", "怪事", "奇闻", "荒唐",
+              "乌龙", "反转", "意想不到"],
+    "science": ["科学", "发现", "研究", "实验", "宇宙", "黑洞", "恐龙",
+                "机器人", "发明", "诺贝尔", "考古", "化石", "火星", "月球",
+                "量子", "大脑", "基因"],
+    "emotion": ["生活", "人生", "选择", "后悔", "梦想", "坚持", "放弃",
+                "爱情", "友情", "青春", "回忆", "遗憾", "孤独", "治愈", "温暖"],
+}
+FIT_BOOST_EN = {
+    "human": [r"\bmother\b", r"\bfather\b", r"\bfamily\b", r"\bwife\b",
+              r"\bhusband\b", r"\bdivorce\b", r"\bbaby\b", r"\bwedding\b",
+              r"\bfuneral\b", r"\bteacher\b", r"\bstranger\b",
+              r"\bneighbou?r\b", r"\bkindness\b", r"\bcheating\b",
+              r"\baffair\b", r"\bmoral\b"],
+    "weird": [r"\bbizarre\b", r"\bweird\b", r"\bstrange\b",
+              r"\bunbelievable\b", r"\bodd\b", r"\bflorida man\b"],
+    "science": [r"\bscientist\b", r"\bdiscovered\b", r"\bstudy\b",
+                r"\bresearch\b", r"\bspace\b", r"\bnasa\b", r"\bdinosaur\b",
+                r"\bexperiment\b", r"\bphysics\b", r"\bbrain\b", r"\bgene\b",
+                r"\bquantum\b", r"\bmars\b", r"\bmoon\b", r"\bfossil\b",
+                r"\brobot\b"],
+    "emotion": [r"\blife\b", r"\blove\b", r"\bdream\b", r"\bchoice\b",
+                r"\bregret\b", r"\bfriendship\b", r"\byouth\b",
+                r"\bmemory\b", r"\blonely\b", r"\bhealing\b"],
+}
+FIT_PENALTY_ZH = {
+    "ai": ["ChatGPT", "Grok", "Claude", "OpenAI", "Anthropic", "Gemini",
+           "DeepSeek", "大模型", "AI模型", "模型发布", "人工智能",
+           "纳米香蕉", "即梦", "可灵", "海螺AI"],
+    "politics": ["特朗普", "拜登", "共和党", "民主党", "大选", "国会", "党争",
+                 "文化战争", "堕胎", "枪支", "参议院", "众议院", "白宫",
+                 "普京", "泽连斯基"],
+    "finance": ["股票", "股市", "基金", "比特币", "以太坊", "股价", "A股",
+                "港股", "美联储", "利率", "黄金", "币圈"],
+    "pets": ["宠物", "猫咪", "狗狗", "猫狗", "流浪猫", "流浪狗", "铲屎官",
+             "汪星人", "喵星人"],
+}
+FIT_PENALTY_EN = {
+    "ai": [r"\bchatgpt\b", r"\bgrok\b", r"\bclaude\b", r"\bopenai\b",
+           r"\banthropic\b", r"\bgemini\b", r"\bdeepseek\b", r"\bllama\b",
+           r"\bmistral\b", r"\bgpt\b", r"\bai\b", r"\bllm\b",
+           r"\bnano banana\b", r"\bveo\b", r"\bsora\b", r"\bmidjourney\b",
+           r"\bstable diffusion\b", r"\bflux\b", r"\brunway\b",
+           r"\bkling\b"],
+    "politics": [r"\btrump\b", r"\bbiden\b", r"\brepublican\b",
+                 r"\bdemocrat\b", r"\belection\b", r"\bcongress\b",
+                 r"\bsenate\b", r"\bwhite house\b", r"\bputin\b",
+                 r"\bzelensky\b", r"\bculture war\b", r"\bwoke\b",
+                 r"\babortion\b", r"\bgun control\b"],
+    "finance": [r"\bbitcoin\b", r"\bethereum\b", r"\bstock\b", r"\bstocks\b",
+                r"\bshares\b", r"\bfed\b", r"\bfederal reserve\b",
+                r"\binterest rate\b", r"\bgold price\b", r"\bcrypto\b"],
+    "pets": [r"\bcat\b", r"\bdog\b", r"\bpuppy\b", r"\bkitten\b", r"\bpet\b"],
+}
+FIT_PENALTY_WEIGHT = {"ai": 0.35, "politics": 0.35, "finance": 0.25, "pets": 0.30}
+FIT_PENALTY_LABEL = {"ai": "AI 圈内话题", "politics": "美国党争",
+                     "finance": "纯财经", "pets": "宠物话题"}
+FIT_CATEGORY_PHRASE = {"human": "人性话题，易引发讨论",
+                       "weird": "奇葩新闻，反差大",
+                       "science": "科学好奇，适合提问",
+                       "emotion": "情感/生活话题，容易共鸣",
+                       "general": "热度高"}
+FIT_QUESTION = {"human": "如果是你，你会怎么做？",
+                "weird": "这事你信吗？",
+                "science": "如果……会怎样？",
+                "emotion": "你有过这样的时刻吗？",
+                "general": "你怎么看这件事？"}
+FIT_CATEGORY_ORDER = ("human", "weird", "science", "emotion")
+
+
+def _xt_fit_buckets(title):
+    """(boost buckets hit, penalty buckets hit) for one title."""
+    t = title or ""
+    low = t.lower()
+    boost, penalty = [], []
+    for key, words in FIT_BOOST_ZH.items():
+        if any(w in t for w in words):
+            boost.append(key)
+    for key, pats in FIT_BOOST_EN.items():
+        if any(re.search(p, low) for p in pats):
+            boost.append(key)
+    for key, words in FIT_PENALTY_ZH.items():
+        if any(w in t for w in words):
+            penalty.append(key)
+    for key, pats in FIT_PENALTY_EN.items():
+        if any(re.search(p, low) for p in pats):
+            penalty.append(key)
+    return boost, penalty
+
+
+def _xt_fit(title, lane):
+    """(fit 0..1, category, boost, penalty). The lane itself is a fit
+    signal: weird/human-lane items count as a hit in that bucket."""
+    boost, penalty = _xt_fit_buckets(title)
+    if lane == "weird" and "weird" not in boost:
+        boost.append("weird")
+    if lane == "human" and "human" not in boost:
+        boost.append("human")
+    fit = 0.5 + 0.15 * min(len(boost), 2)
+    for p in penalty:
+        fit -= FIT_PENALTY_WEIGHT[p]
+    fit = max(0.0, min(1.0, fit))
+    category = "general"
+    for c in FIT_CATEGORY_ORDER:
+        if c in boost:
+            category = c
+            break
+    return fit, category, boost, penalty
+
+
+def _xt_item_cross(title, idx):
+    """Most lanes sharing any of this title's terms (1 = no cross-lane)."""
+    best = 1
+    for t in _xt_terms(title):
+        e = idx.get(t)
+        if e and len(e["lanes"]) > best:
+            best = len(e["lanes"])
+    cjk = "".join(re.findall(r"[\u4e00-\u9fff]", title or ""))
+    if len(cjk) >= 2:
+        for t, e in idx.items():
+            if (len(e["lanes"]) >= 2 and len(t) >= 2 and t in cjk
+                    and re.search(r"[\u4e00-\u9fff]", t)
+                    and len(e["lanes"]) > best):
+                best = len(e["lanes"])
+    return best
+
+
+def _xt_recommendations(lanes, idx, meta):
+    """(top-10 recommendations, avoid list). Every reason cites real
+    signals: cross-lane count, lane rank, category. Scores are 0..1."""
+    cands = []
+    for key, entry in lanes.items():
+        if not entry.get("ok"):
+            continue
+        items = entry.get("items", [])
+        heats = [it.get("heat") for it in items
+                 if isinstance(it.get("heat"), (int, float))]
+        max_heat = max(heats) if heats else 0
+        for rank, it in enumerate(items):
+            title = it.get("title") or ""
+            link = it.get("link") or ""
+            if not title or not link:
+                continue
+            rank_score = (20 - rank) / 20.0
+            h = it.get("heat")
+            heat_norm = (h / max_heat) if isinstance(h, (int, float)) and max_heat else 0.5
+            heat_score = 0.7 * rank_score + 0.3 * heat_norm
+            cross_lanes = _xt_item_cross(title, idx)
+            cross_score = 1.0 if cross_lanes >= 2 else 0.0
+            fit, category, boost, penalty = _xt_fit(title, key)
+            total = 0.30 * heat_score + 0.30 * cross_score + 0.40 * fit
+            cands.append({"title": title, "gloss": it.get("gloss"),
+                          "link": link, "lane": key,
+                          "lane_name": meta.get(key, (key, ""))[0],
+                          "rank": rank, "heat_score": round(heat_score, 3),
+                          "cross_lanes": cross_lanes,
+                          "fit": round(fit, 3), "category": category,
+                          "penalty": penalty, "score": round(total, 3)})
+    # Dedupe by normalized title, keep the best score.
+    seen = {}
+    for c in cands:
+        k = re.sub(r"\W+", "", c["title"].lower())
+        if k not in seen or c["score"] > seen[k]["score"]:
+            seen[k] = c
+    uniq = list(seen.values())
+    recs = []
+    for c in sorted((c for c in uniq if c["fit"] >= 0.5),
+                    key=lambda c: (-c["score"], c["lane"], c["rank"]))[:10]:
+        parts = []
+        if c["cross_lanes"] >= 2:
+            parts.append(f"{c['cross_lanes']} 个平台都在热")
+        parts.append(f"{c['lane_name']}第 {c['rank'] + 1} 名")
+        parts.append(FIT_CATEGORY_PHRASE[c["category"]])
+        recs.append({"title": c["title"], "gloss": c["gloss"], "link": c["link"],
+                     "lane": c["lane"], "lane_name": c["lane_name"],
+                     "score": c["score"], "reason": " · ".join(parts),
+                     "category": c["category"],
+                     "question": FIT_QUESTION[c["category"]]})
+    avoid = []
+    for c in sorted((c for c in uniq if c["fit"] <= 0.30 and c["rank"] < 10),
+                    key=lambda c: (-c["heat_score"], c["lane"], c["rank"]))[:5]:
+        worst = sorted(c["penalty"],
+                       key=lambda p: -FIT_PENALTY_WEIGHT[p])[0]
+        avoid.append({"title": c["title"], "gloss": c["gloss"],
+                      "link": c["link"], "lane": c["lane"],
+                      "lane_name": c["lane_name"], "score": c["score"],
+                      "reason": FIT_PENALTY_LABEL[worst]})
+    return recs, avoid
+
+
 def build_x_trends():
     old = load_old("x-trends.json") or {}
     old_lanes = old.get("lanes", {}) if isinstance(old, dict) else {}
@@ -1202,6 +1411,10 @@ def build_x_trends():
             if entry.get("ok") else ("", [])
         out_lanes[key] = dict(entry, name=meta[key][0], region=meta[key][1],
                               summary=summary, summary_themes=sthemes)
+    # Recommendation layer: deterministic scoring (heat 0.30 / cross 0.30 /
+    # fit 0.40); see _xt_recommendations. Lanes for the overview use the
+    # raw entries; recommendations reuse the same idx clustering.
+    recommendations, avoid = _xt_recommendations(lanes, idx, meta)
     t = time_fields(old, any(v.get("ok") for v in lanes.values()))
     save("x-trends.json", {
         "fetched_at": t["fetched_at"], "fetched_at_cst": t["fetched_at_cst"],
@@ -1214,8 +1427,12 @@ def build_x_trends():
                 "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。"
                 "奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。"
                 "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。"
-                "新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。",
+                "新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。"
+                "今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则"
+                "（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
         "overview": overview,
+        "recommendations": recommendations,
+        "avoid": avoid,
         "lanes": out_lanes})
 
 
