@@ -55,7 +55,12 @@ def _fetch_once(url, timeout, h):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read()
     except urllib.error.HTTPError as e:
-        return e.code, e.read() if hasattr(e, "read") else b""
+        # Some block pages (Reddit's 403) cut the connection mid-body and
+        # e.read() raises IncompleteRead — the status is what callers need.
+        try:
+            return e.code, e.read()
+        except Exception:
+            return e.code, b""
     except Exception:
         return None, b""
 
@@ -634,7 +639,10 @@ STOP_EN = set("""the a an and or of to in on for with by at from is are was were
 this that it its you your we our they their he she his her as but not have has had
 will would can could about after before over under new official video live watch now
 today top best full part episode season trailer teaser hd 4k vs amp lyrics prime letra
-audio remix slowed sped edit shorts short reverb""".split())
+audio remix slowed sped edit shorts short reverb how why what when where which who
+whom whose just get gets got make makes made take takes say says said one two first
+put puts putting behind around into out up down back still even also than then there
+here really very year years day days man woman people""".split())
 STOP_ZH = set("""今日 最新 视频 直播 官方 独家 现场 曝光 回应 宣布 发布 中国 我们 他们 什么
 怎么 这个 一个 就是 可以 因为 所以 但是 如果 时候 现在 已经 还是 没有 不是 进行
 成为 发现 出现 引发 关注 热议 网友 大家 首次 正式 全网 突发 刚刚 昨晚 今天 明天
@@ -883,6 +891,103 @@ def _xt_lane_summary(lane, items, idx):
     return "", []
 
 
+# ---------------------------------------------------------------- x-trends: weird news + human stories
+def _parse_xt_oddity(body):
+    """Oddity Central homepage: latest story links are
+    https://www.odditycentral.com/<category>/<slug>.html anchors.
+    The site's /feed/ redirects to the homepage, so parse the page.
+    No heat on the page — rank only, never fabricated."""
+    s = body.decode("utf-8", errors="ignore")
+    pat = re.compile(r'<a[^>]*href="(https://www\.odditycentral\.com/[a-z0-9-]+/[^"]+\.html)"[^>]*>(.*?)</a>', re.S)
+    seen, out = set(), []
+    for href, raw in pat.findall(s):
+        if "/category/" in href or "/tag/" in href or "/author/" in href or "/page/" in href:
+            continue
+        title = html.unescape(re.sub(r"<[^>]+>", "", raw)).strip()
+        if not title or len(title) < 10 or href in seen:
+            continue
+        seen.add(href)
+        out.append({"title": title, "link": href, "src": "oddity"})
+    return out[:20]
+
+
+def _parse_xt_reddit(body):
+    d = json.loads(body)
+    out = []
+    for c in (d.get("data") or {}).get("children", []):
+        x = c.get("data") or {}
+        title = (x.get("title") or "").strip()
+        perm = x.get("permalink") or ""
+        if not title or not perm:
+            continue
+        out.append({"title": title, "heat": x.get("score"),
+                    "link": "https://www.reddit.com" + perm, "src": "reddit"})
+    return out
+
+
+def _xt_reddit_sub(name, sub, limit):
+    """One subreddit top-of-day fetch, breaker-guarded. Reddit blocks
+    unauthenticated fetches from many datacenter IPs (403/429 seen from
+    this VM 2026-12-09); a failure here is recorded, never invented."""
+    if cb_tripped(name) and not cb_probe_due(name):
+        return False, [], "熔断冷却中"
+    st, body = fetch(f"https://www.reddit.com/r/{sub}/top.json?t=day&limit={limit}",
+                     headers=BROWSER_UA)
+    if st != 200:
+        cb_record(name, False)
+        return False, [], f"HTTP {st}" if st else "network failure"
+    try:
+        items = _parse_xt_reddit(body)
+        if not items:
+            raise ValueError("empty list")
+        cb_record(name, True)
+        return True, items, ""
+    except Exception as e:
+        cb_record(name, False)
+        return False, [], str(e) or "parse failed"
+
+
+def _parse_xt_weibo20(body):
+    """Same Weibo intl endpoint as hot.json (monitor 13's method), 20 items."""
+    data = json.loads(body).get("data", [])
+    out = []
+    for x in data[:20]:
+        t = x.get("title")
+        if not t:
+            continue
+        out.append({"title": t, "heat": x.get("number"),
+                    "link": "https://s.weibo.com/weibo?q=" + urllib.parse.quote(t),
+                    "src": "weibo"})
+    return out
+
+
+def _xt_combine_lane(old_lane, parts, cap=20):
+    """parts: [(display_name, ok, items, error)]. Fresh items from ok parts
+    (source order), capped. If nothing is fresh, keep the old items with
+    ok False. Per-part status travels in `sources` so the page can show
+    which sub-source failed instead of inventing a reason."""
+    old_items = (old_lane or {}).get("items", []) if isinstance(old_lane, dict) else []
+    fresh, sources = [], []
+    for name, ok, items, err in parts:
+        sources.append({"name": name, "ok": bool(ok),
+                        "count": len(items) if ok else 0,
+                        **({} if ok else {"error": err or "未获取"})})
+        if ok:
+            fresh.extend(items)
+    fresh = fresh[:cap]
+    if fresh:
+        err = audit_collapse(fresh, old_items)
+        if err:
+            return dict(old_lane or {"ok": False, "items": []}, ok=False,
+                        error=err, sources=sources)
+        return {"ok": True, "http": 200, "items": fresh, "sources": sources,
+                "updated_at": FETCHED_AT, "updated_at_cst": FETCHED_CST}
+    errs = "; ".join(f"{s['name']}：{s.get('error', '未获取')}"
+                     for s in sources if not s["ok"])
+    return dict(old_lane or {"ok": False, "items": []}, ok=False, http=0,
+                error=errs or "本轮没有拿到数据", sources=sources)
+
+
 def build_x_trends():
     old = load_old("x-trends.json") or {}
     old_lanes = old.get("lanes", {}) if isinstance(old, dict) else {}
@@ -938,8 +1043,33 @@ def build_x_trends():
         lanes[key] = dict(old_lanes.get(key) or {"ok": False, "items": []},
                           ok=False, http=0,
                           source="无公开来源", error=reason)
+    # Weird news: Oddity Central homepage (directly fetchable) + r/nottheonion.
+    # Human stories: three Reddit subs; Weibo hot search only if all Reddit
+    # subs fail this run (monitor 13's endpoint, no second fetcher).
+    odd = hot_platform("xt-oddity", None, "https://www.odditycentral.com/",
+                       _parse_xt_oddity, headers=BROWSER_UA)
+    rn_ok, rn_items, rn_err = _xt_reddit_sub("xt-nottheonion", "nottheonion", 8)
+    lanes["weird"] = _xt_combine_lane(old_lanes.get("weird"), [
+        ("Oddity Central", odd.get("ok"), odd.get("items", []), odd.get("error", "")),
+        ("r/nottheonion", rn_ok, rn_items, rn_err)])
+    lanes["weird"]["source"] = "https://www.odditycentral.com/"
+    human_parts = []
+    for sub, n in (("AmItheAsshole", 7), ("TrueOffMyChest", 7), ("HumansBeingBros", 6)):
+        ok, items, err = _xt_reddit_sub("xt-" + sub.lower(), sub, n)
+        human_parts.append((f"r/{sub}", ok, items, err))
+    if not any(p[1] for p in human_parts):
+        wb = hot_platform("xt-weibo", None,
+            "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
+            _parse_xt_weibo20)
+        human_parts.append(("微博热搜", wb.get("ok"), wb.get("items", []),
+                            wb.get("error", "")))
+        lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
+        lanes["human"]["source"] = "https://s.weibo.com/top/summary"
+    else:
+        lanes["human"] = _xt_combine_lane(old_lanes.get("human"), human_parts)
+        lanes["human"]["source"] = "https://www.reddit.com/r/AmItheAsshole/top/?t=day"
     # Chinese glosses for English-titled items (graceful fallback: None).
-    for key in ("x", "youtube", "tiktok"):
+    for key in ("x", "youtube", "tiktok", "weird", "human"):
         if lanes[key].get("ok") and lanes[key].get("items"):
             _xt_gloss_items(lanes[key]["items"])
     # Cross-platform overview themes + per-lane summaries (data only).
@@ -966,7 +1096,8 @@ def build_x_trends():
     meta = {"x": ("X", "美国"), "youtube": ("YouTube", "美国"),
             "tiktok": ("TikTok", "美国"), "instagram": ("Instagram", "—"),
             "facebook": ("Facebook", "—"), "douyin": ("抖音", "中国"),
-            "xiaohongshu": ("小红书", "中国")}
+            "xiaohongshu": ("小红书", "中国"),
+            "weird": ("奇葩新闻", "全球"), "human": ("人性故事", "全球")}
     out_lanes = {}
     for key, entry in lanes.items():
         summary, sthemes = _xt_lane_summary(key, entry.get("items", []), idx) \
@@ -982,7 +1113,9 @@ def build_x_trends():
                   "cadence is every 6 hours (cron '0 */6 * * *'). Browser direct fetch is "
                   "CORS-blocked for most of these sources.",
         "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，"
-                "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。",
+                "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。"
+                "奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。"
+                "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。",
         "overview": overview,
         "lanes": out_lanes})
 
