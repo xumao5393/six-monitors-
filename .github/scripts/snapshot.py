@@ -1293,7 +1293,8 @@ def _xt_recommendations(lanes, idx, meta):
 ONLY = None
 _XT_LANE_KEYS = ("x", "youtube", "tiktok", "douyin", "xiaohongshu",
                  "instagram", "facebook", "weird", "human", "gnews_us",
-                 "gnews_cn", "bili", "baidu", "weibo", "hn")
+                 "gnews_cn", "bili", "baidu", "weibo", "hn", "gossip",
+                 "adult")
 
 
 def _xt_lane(key, breaker, old_entry, url, parse, headers=None):
@@ -1459,6 +1460,27 @@ def build_x_trends(only=None):
     lanes["hn"] = _xt_lane("hn", "xt-hn", old_lanes.get("hn"),
         "https://hn.algolia.com/api/v1/search?tags=front_page",
         _parse_xt_hn, headers=BROWSER_UA)
+    # Gossip: TMZ (celebrity breaking news) + Dexerto (internet culture,
+    # streamers, X drama) — both RSS, 10 + 10. Adult: AVN industry news
+    # RSS only. The 黑料 leak sites are deliberately NOT sources: they
+    # are mostly non-consensual leaked private material, not postable
+    # gossip, and posting it risks the X account.
+    if ONLY is not None and "gossip" not in ONLY:
+        lanes["gossip"] = dict(old_lanes.get("gossip") or {"ok": False, "items": []})
+    else:
+        tmz = hot_platform("xt-tmz", None, "https://www.tmz.com/rss.xml",
+                           _parse_xt_gnews, headers=BROWSER_UA)
+        dex = hot_platform("xt-dexerto", None, "https://www.dexerto.com/feed/",
+                           _parse_xt_gnews, headers=BROWSER_UA)
+        lanes["gossip"] = _xt_combine_lane(old_lanes.get("gossip"), [
+            ("TMZ", tmz.get("ok"), tmz.get("items", [])[:10],
+             tmz.get("error", "")),
+            ("Dexerto", dex.get("ok"), dex.get("items", [])[:10],
+             dex.get("error", ""))])
+        lanes["gossip"]["source"] = "https://www.tmz.com/"
+    lanes["adult"] = _xt_lane("adult", "xt-avn", old_lanes.get("adult"),
+        "https://avn.com/feed/articles.rss",
+        _parse_xt_gnews, headers=BROWSER_UA)
     # Chinese glosses for English-titled items (graceful fallback: None).
     # CJK titles return None without a request; only English lanes hit the
     # translate endpoint.
@@ -1495,7 +1517,8 @@ def build_x_trends(only=None):
             "gnews_us": ("Google 新闻·美国", "美国"),
             "gnews_cn": ("Google 新闻·中国", "中国"),
             "bili": ("B站热门", "中国"), "baidu": ("百度热搜", "中国"),
-            "weibo": ("微博热搜", "中国"), "hn": ("Hacker News", "美国")}
+            "weibo": ("微博热搜", "中国"), "hn": ("Hacker News", "美国"),
+            "gossip": ("八卦", "全球"), "adult": ("成人", "全球")}
     out_lanes = {}
     for key, entry in lanes.items():
         summary, sthemes = _xt_lane_summary(key, entry.get("items", []), idx) \
@@ -1519,6 +1542,8 @@ def build_x_trends(only=None):
                 "奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。"
                 "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。"
                 "新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。"
+                "八卦栏：TMZ + Dexerto 的 RSS（各 10 条）；成人栏：AVN 行业新闻 RSS。"
+                "黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，不是可发的八卦。"
                 "今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则"
                 "（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
         "overview": overview,
