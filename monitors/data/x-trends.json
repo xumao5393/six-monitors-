@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-12T09:47:15Z",
-  "fetched_at_cst": "2026-12-12 17:47:15 CST",
-  "checked_at": "2026-12-12T09:47:15Z",
-  "checked_at_cst": "2026-12-12 17:47:15 CST",
+  "fetched_at": "2026-12-12T10:47:08Z",
+  "fetched_at_cst": "2026-12-12 18:47:08 CST",
+  "checked_at": "2026-12-12T10:47:08Z",
+  "checked_at_cst": "2026-12-12 18:47:08 CST",
   "ok": true,
   "source": "GitHub Actions snapshot (server-side) — see .github/workflows/snapshot.yml; cadence is every 6 hours (cron '0 */6 * * *'). Browser direct fetch is CORS-blocked for most of these sources.",
   "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。八卦栏：TMZ + Dexerto 的 RSS（各 10 条）；成人栏：AVN 行业新闻 RSS。黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，不是可发的八卦。今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
@@ -25,7 +25,7 @@
       ]
     },
     {
-      "theme": "四级翻译",
+      "theme": "六级",
       "gloss": null,
       "lanes": [
         "baidu",
@@ -33,9 +33,27 @@
         "human",
         "weibo"
       ],
-      "items": 4,
+      "items": 12,
       "examples": [
-        "四级翻译"
+        "四六级今日开考",
+        "六级",
+        "六级答案"
+      ]
+    },
+    {
+      "theme": "国家",
+      "gloss": null,
+      "lanes": [
+        "baidu",
+        "gnews_cn",
+        "human",
+        "weibo"
+      ],
+      "items": 6,
+      "examples": [
+        "国家电网致歉",
+        "柬埔寨吊销或暂停全国49家赌场营业执照 - 中国新闻网",
+        "国家医保局：追回医保基金312亿元"
       ]
     },
     {
@@ -54,24 +72,8 @@
       ]
     },
     {
-      "theme": "塞尔维亚",
-      "gloss": null,
-      "lanes": [
-        "baidu",
-        "gnews_cn",
-        "human",
-        "weibo"
-      ],
-      "items": 4,
-      "examples": [
-        "塞尔维亚爆炸已有700人受伤",
-        "塞尔维亚一军工厂爆炸致人员死亡 约700人受伤 - 新华网客户端",
-        "塞尔维亚首都郊区爆炸 画面如火海"
-      ]
-    },
-    {
       "theme": "game",
-      "gloss": null,
+      "gloss": "游戏",
       "lanes": [
         "gossip",
         "hn",
@@ -85,21 +87,7 @@
       ]
     },
     {
-      "theme": "霍启山",
-      "gloss": null,
-      "lanes": [
-        "baidu",
-        "human",
-        "weibo"
-      ],
-      "items": 8,
-      "examples": [
-        "霍启山娜然婚礼酒会",
-        "婚礼前两天霍启山继祖母去世"
-      ]
-    },
-    {
-      "theme": "霍启山娜然婚",
+      "theme": "霍启山娜然婚礼",
       "gloss": null,
       "lanes": [
         "baidu",
@@ -108,23 +96,38 @@
       ],
       "items": 6,
       "examples": [
-        "霍启山娜然婚礼酒会",
-        "霍启山娜然婚宴现场曝光",
+        "霍启山娜然婚礼",
         "霍启刚为霍启山娜然婚礼迎宾"
       ]
     },
     {
-      "theme": "六级",
-      "gloss": null,
+      "theme": "off",
+      "gloss": "离开",
       "lanes": [
-        "douyin",
-        "human",
-        "weibo"
+        "gnews_us",
+        "gossip",
+        "tiktok"
       ],
       "items": 5,
       "examples": [
-        "四六级今日开考",
-        "六级"
+        "A flying house suspended beneath more than 600 helium-filled balloons took off from Temecula, California, as pilot Jonathan Trappe attempts to break his own world record for the longest-duration flight by helium balloons. #nbcla",
+        "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally - Reuters",
+        "Elon Musk Broke His Silence on the Failed Tesla-SpaceX Merger With a 9-Word Joke. Shareholders of Both Stocks Shouldn't Laugh It Off. - The Motley Fool"
+      ]
+    },
+    {
+      "theme": "goes",
+      "gloss": "去",
+      "lanes": [
+        "adult",
+        "gossip",
+        "weird"
+      ],
+      "items": 4,
+      "examples": [
+        "The request to open your airplane window shade has a safety reason that goes both ways",
+        "Michael B. Jordan Goes Shirtless, Shows Off Ripped Physique on 'Miami Vice '85' Set",
+        "VTuber goes viral explaining her rare disease after Twitch Partner mocks her voice"
       ]
     }
   ],
@@ -136,25 +139,25 @@
       "lane": "human",
       "lane_name": "人性故事",
       "score": 0.86,
-      "reason": "3 个平台都在热 · 人性故事第 1 名 · 人性话题，易引发讨论",
+      "reason": "4 个平台都在热 · 人性故事第 1 名 · 人性话题，易引发讨论",
       "category": "human",
       "question": "如果是你，你会怎么做？"
     },
     {
       "title": "An Amazon delivery driver sang at their door, now the family is collecting a Christmas bonus for him",
-      "gloss": null,
+      "gloss": "亚马逊送货司机在门口唱歌，现在家人正在为他领取圣诞奖金",
       "link": "https://www.odditycentral.com/news/an-amazon-delivery-driver-sang-at-their-door-now-the-family-is-collecting-a-christmas-bonus-for-him-ia82.html",
       "lane": "weird",
       "lane_name": "奇葩新闻",
-      "score": 0.854,
-      "reason": "2 个平台都在热 · 奇葩新闻第 3 名 · 人性话题，易引发讨论",
+      "score": 0.844,
+      "reason": "2 个平台都在热 · 奇葩新闻第 4 名 · 人性话题，易引发讨论",
       "category": "human",
       "question": "如果是你，你会怎么做？"
     },
     {
-      "title": "One part of this protected Spanish monument can’t be photographed. Here’s what the law is preserving",
-      "gloss": null,
-      "link": "https://www.odditycentral.com/technology/spain-protected-a-blast-furnace-and-the-sound-that-once-told-its-workers-to-change-shifts-ia82.html",
+      "title": "Designing a 358-foot plane for giant wind turbine blades: why Radia wants so much room",
+      "gloss": "为巨型风力涡轮机叶片设计 358 英尺的飞机：为什么 Radia 需要如此大的空间",
+      "link": "https://www.odditycentral.com/technology/designing-a-358-foot-plane-for-giant-wind-turbine-blades-why-radia-wants-so-much-room-ia82.html",
       "lane": "weird",
       "lane_name": "奇葩新闻",
       "score": 0.815,
@@ -163,37 +166,48 @@
       "question": "这事你信吗？"
     },
     {
-      "title": "四级翻译",
-      "gloss": null,
-      "link": "https://www.douyin.com/search/%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
-      "lane": "douyin",
-      "lane_name": "抖音",
-      "score": 0.789,
-      "reason": "4 个平台都在热 · 抖音第 2 名 · 热度高",
-      "category": "general",
-      "question": "你怎么看这件事？"
-    },
-    {
-      "title": "四六级",
-      "gloss": null,
-      "link": "https://s.weibo.com/weibo?q=%E5%9B%9B%E5%85%AD%E7%BA%A7",
-      "lane": "human",
-      "lane_name": "人性故事",
-      "score": 0.784,
-      "reason": "3 个平台都在热 · 人性故事第 2 名 · 人性话题，易引发讨论",
-      "category": "human",
-      "question": "如果是你，你会怎么做？"
-    },
-    {
       "title": "从“主动”看中国经济三大趋势",
       "gloss": null,
       "link": "https://www.douyin.com/search/%E4%BB%8E%E2%80%9C%E4%B8%BB%E5%8A%A8%E2%80%9D%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF",
       "lane": "douyin",
       "lane_name": "抖音",
-      "score": 0.778,
-      "reason": "5 个平台都在热 · 抖音第 3 名 · 热度高",
+      "score": 0.787,
+      "reason": "5 个平台都在热 · 抖音第 2 名 · 热度高",
       "category": "general",
       "question": "你怎么看这件事？"
+    },
+    {
+      "title": "六级答案",
+      "gloss": null,
+      "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E7%AD%94%E6%A1%88",
+      "lane": "human",
+      "lane_name": "人性故事",
+      "score": 0.779,
+      "reason": "4 个平台都在热 · 人性故事第 2 名 · 人性话题，易引发讨论",
+      "category": "human",
+      "question": "如果是你，你会怎么做？"
+    },
+    {
+      "title": "四级翻译",
+      "gloss": null,
+      "link": "https://www.douyin.com/search/%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
+      "lane": "douyin",
+      "lane_name": "抖音",
+      "score": 0.776,
+      "reason": "3 个平台都在热 · 抖音第 3 名 · 热度高",
+      "category": "general",
+      "question": "你怎么看这件事？"
+    },
+    {
+      "title": "He made about six Christmas trees for his yard. Now nearly 900 of his creations light up an Ohio trail",
+      "gloss": "他为他的院子制作了大约六棵圣诞树。现在，他的近 900 件作品照亮了俄亥俄州的小径",
+      "link": "https://www.odditycentral.com/news/he-made-about-six-christmas-trees-for-his-yard-now-nearly-900-of-his-creations-light-up-an-ohio-trail-ia82.html",
+      "lane": "weird",
+      "lane_name": "奇葩新闻",
+      "score": 0.773,
+      "reason": "2 个平台都在热 · 奇葩新闻第 5 名 · 奇葩新闻，反差大",
+      "category": "weird",
+      "question": "这事你信吗？"
     },
     {
       "title": "中国经济主动背后的三大趋势",
@@ -201,15 +215,15 @@
       "link": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF",
       "lane": "human",
       "lane_name": "人性故事",
-      "score": 0.764,
+      "score": 0.763,
       "reason": "5 个平台都在热 · 人性故事第 3 名 · 人性话题，易引发讨论",
       "category": "human",
       "question": "如果是你，你会怎么做？"
     },
     {
-      "title": "How old is too old to shovel snow? Why one heart researcher urges caution after a certain age",
-      "gloss": null,
-      "link": "https://www.odditycentral.com/news/how-old-is-too-old-to-shovel-snow-why-one-heart-researcher-urges-caution-after-a-certain-age-ia82.html",
+      "title": "It looks like a giant inflatable unicorn. It’s actually a 9-foot LEGO sculpture",
+      "gloss": "它看起来像一个巨大的充气独角兽。它实际上是一个 9 英尺高的乐高雕塑",
+      "link": "https://www.odditycentral.com/art/it-looks-like-a-giant-inflatable-unicorn-its-actually-a-9-foot-lego-sculpture-ia82.html",
       "lane": "weird",
       "lane_name": "奇葩新闻",
       "score": 0.762,
@@ -223,19 +237,8 @@
       "link": "https://www.douyin.com/search/%E5%9B%9B%E5%85%AD%E7%BA%A7%E4%BB%8A%E6%97%A5%E5%BC%80%E8%80%83",
       "lane": "douyin",
       "lane_name": "抖音",
-      "score": 0.759,
-      "reason": "3 个平台都在热 · 抖音第 4 名 · 热度高",
-      "category": "general",
-      "question": "你怎么看这件事？"
-    },
-    {
-      "title": "两个超大规模 中国经济里的世界机遇",
-      "gloss": null,
-      "link": "https://m.baidu.com/s?word=%E4%B8%A4%E4%B8%AA%E8%B6%85%E5%A4%A7%E8%A7%84%E6%A8%A1+%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E9%87%8C%E7%9A%84%E4%B8%96%E7%95%8C%E6%9C%BA%E9%81%87&sa=fyb_news",
-      "lane": "baidu",
-      "lane_name": "百度热搜",
-      "score": 0.755,
-      "reason": "5 个平台都在热 · 百度热搜第 1 名 · 热度高",
+      "score": 0.761,
+      "reason": "4 个平台都在热 · 抖音第 4 名 · 热度高",
       "category": "general",
       "question": "你怎么看这件事？"
     }
@@ -243,7 +246,7 @@
   "avoid": [
     {
       "title": "GPT-6.3 Astra",
-      "gloss": null,
+      "gloss": "GPT-6.3 阿斯特拉",
       "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "lane": "hn",
       "lane_name": "Hacker News",
@@ -251,39 +254,39 @@
       "reason": "AI 圈内话题"
     },
     {
-      "title": "VOA今日焦点 (2026年12月11日) 特朗普总统将在G20期间 与中国国家主席习近平会晤 - 美国之音",
+      "title": "习近平赴迈阿密出席G20：贸易休战续约、半导体管制升级，普京成\"房间里的大象\" - DW.com",
       "gloss": null,
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE95MkVaX19Za1lVMV9vZDJtaWNXN19XY3NLSjVnZDZzSkJkNFplWE1Pbl9HMndJaGx0V214QUFBY2x2MFVGTEF4YmJjWl93VE4xTjByTkR0Z1F3Mlh5UzJXckZyVWZENktQZ21n0gFuQVVfeXFMT2wyTEstaXk5MFpVakNhX3hqMFM4OXFUU2ZBZ0FLXzFNYnBNajVzblRURnlVRlFDZ0luczJxQVpHN0ZzVTloYW80TUxmeHNmbUducEotekxTbndKZ2VsMkhUS0Z5bEhrajNmWnY4SUE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNOS1ETThrV0NUZFJIWUtVR3V1WFpIWGo4NmN6RjVlMmkwZG9iSFoxMl9DRDdqR0w5MWxaWFB6STVVdmctd1EwcldjOFQyNjAybHI1VWJEenBmZVNzR2IwWGtZTENyTXNNWGJIV2tWMDlMbF9yVFlBcUZ0WHlvbGxFQ25RSEwzWWNMeVR0OHVQeEZNYXE5REc4UzVydVZvS2lSZkVBc3IyQURua2lteWxMUnVUVERGaEpwNlkxbjg2SnJ0eTF0S0RScnRIM2xzaXh4eUFkbFJ0TEdPMXlMQTlRckw2NVhpaFZ2bmVWQUhuWkV5OVVsNkowZzczNVZ3aUQxWlU5bURkN3A1UV9WUmfSAY4CQVVfeXFMTzh0N3lBZWtwUmZ5MVhfTndfS2JZRTcxSjdFOVFrVU9lWHVDZWRneDluX1pzaUhlcEVESmljWUJTT1VSM0ROX3BOVFVQYTh0b1JkemdIWmVUc0hNSWFqUkh4N21vbjI5WXdxLUdIbkxvS3BkT0Y5SXFrOTRDb3pSR0xYNG9wNXAyTDJ6S3R4MXJVczlvRGRELXR6UzFQdXNsUXVtYzZJb2ZuanFWRWd2LVUyN2diOVVwUG1HZndIZDZKNi1RVEJ5b09DVzU0V2Z2UzRMeVJWNUgxTDN4aFJTSU9wVnQ2ZFpwbjBac0s0cUtzNVBtX2tmenl5dFlUMXdvWWF6TlZoTVNnbFprdVl3?oc=5",
       "lane": "gnews_cn",
       "lane_name": "Google 新闻·中国",
       "score": 0.615,
       "reason": "美国党争"
     },
     {
-      "title": "US Senate passes bill to avert government shutdown, sending it to Trump - Reuters",
-      "gloss": null,
-      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVk4yNTRGY0Nxdjc3SWxaLUx2RDNqZGZoTERYZEpoN2k1TjRWd1daZ3YwS3lGdWtFVjdva2I0TVVSUThqN0hWUmQzYnkzblRfVENtZVVjMjVZc2UwQnBRcndEUWtEX1hoTVlXcy11SGpJSFo0TGpyWnVCcVh2UnFrSERjV3V4dzdVVGZIbnoxUFVGZjhTbVBla084aE5kNk1NVW9pQUctUWY2cDc3U1NmM1pIR0w?oc=5",
+      "title": "Senate passes funding bill to avert US government shutdown - BBC",
+      "gloss": "参议院通过拨款法案以避免美国政府关门 - BBC",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1RbWxKS3Y0cE84RzAyRm54RVV0cWNDRXBoekwwRlY1OEVZWWxxQ0d6WVQ0aEZST2VSU2ZWRGdOZDVLVEl3UERLSzdSaEh1MWhhMkw0TVM0MEtRNVk?oc=5",
       "lane": "gnews_us",
       "lane_name": "Google 新闻·美国",
-      "score": 0.315,
-      "reason": "美国党争"
-    },
-    {
-      "title": "普京与特朗普通话谈新年停火",
-      "gloss": null,
-      "link": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E4%B8%8E%E7%89%B9%E6%9C%97%E6%99%AE%E9%80%9A%E8%AF%9D%E8%B0%88%E6%96%B0%E5%B9%B4%E5%81%9C%E7%81%AB",
-      "lane": "douyin",
-      "lane_name": "抖音",
-      "score": 0.587,
+      "score": 0.605,
       "reason": "美国党争"
     },
     {
       "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-      "gloss": null,
+      "gloss": "GPT-6.3 Astra 落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍",
       "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
       "lane": "hn",
       "lane_name": "Hacker News",
       "score": 0.504,
+      "reason": "AI 圈内话题"
+    },
+    {
+      "title": "搞笑小品之当人工智能有意识",
+      "gloss": null,
+      "link": "https://www.bilibili.com/video/BV1wikUzwET7",
+      "lane": "bili",
+      "lane_name": "B站热门",
+      "score": 0.249,
       "reason": "AI 圈内话题"
     }
   ],
@@ -294,45 +297,105 @@
       "source": "https://trends24.in/united-states/",
       "items": [
         {
-          "title": "Belgrade",
+          "title": "Papoose",
           "heat": null,
-          "link": "https://x.com/search?q=Belgrade",
-          "gloss": null
-        },
-        {
-          "title": "Barič",
-          "heat": null,
-          "link": "https://x.com/search?q=Bari%C4%8D",
-          "gloss": null
+          "link": "https://x.com/search?q=Papoose",
+          "gloss": "帕普斯"
         },
         {
           "title": "AK-47",
           "heat": null,
           "link": "https://x.com/search?q=AK-47",
+          "gloss": "AK-47"
+        },
+        {
+          "title": "Prva Iskra",
+          "heat": null,
+          "link": "https://x.com/search?q=Prva%20Iskra",
+          "gloss": "每日火星报"
+        },
+        {
+          "title": "#Wrestlepalooza",
+          "heat": null,
+          "link": "https://x.com/search?q=%23Wrestlepalooza",
           "gloss": null
         },
         {
           "title": "Grupo Firme",
           "heat": null,
           "link": "https://x.com/search?q=Grupo%20Firme",
+          "gloss": "集团公司"
+        },
+        {
+          "title": "Eazy",
+          "heat": null,
+          "link": "https://x.com/search?q=Eazy",
+          "gloss": "轻松"
+        },
+        {
+          "title": "#TurnItAllTeal",
+          "heat": null,
+          "link": "https://x.com/search?q=%23TurnItAllTeal",
           "gloss": null
+        },
+        {
+          "title": "Gangle",
+          "heat": null,
+          "link": "https://x.com/search?q=Gangle",
+          "gloss": "刚乐"
+        },
+        {
+          "title": "Jake Paul",
+          "heat": null,
+          "link": "https://x.com/search?q=Jake%20Paul",
+          "gloss": "杰克·保罗"
+        },
+        {
+          "title": "Mitchell Robinson",
+          "heat": null,
+          "link": "https://x.com/search?q=Mitchell%20Robinson",
+          "gloss": "米切尔罗宾逊"
+        },
+        {
+          "title": "Sherwood",
+          "heat": null,
+          "link": "https://x.com/search?q=Sherwood",
+          "gloss": "舍伍德"
+        },
+        {
+          "title": "Piers Morgan",
+          "heat": null,
+          "link": "https://x.com/search?q=Piers%20Morgan",
+          "gloss": "皮尔斯·摩根"
+        },
+        {
+          "title": "Rony",
+          "heat": null,
+          "link": "https://x.com/search?q=Rony",
+          "gloss": "罗尼"
+        },
+        {
+          "title": "Aaron Fox",
+          "heat": null,
+          "link": "https://x.com/search?q=Aaron%20Fox",
+          "gloss": "亚伦·福克斯"
+        },
+        {
+          "title": "Jannah",
+          "heat": null,
+          "link": "https://x.com/search?q=Jannah",
+          "gloss": "詹纳"
+        },
+        {
+          "title": "Drew Brees",
+          "heat": null,
+          "link": "https://x.com/search?q=Drew%20Brees",
+          "gloss": "德鲁·布里斯"
         },
         {
           "title": "#oplive",
           "heat": null,
           "link": "https://x.com/search?q=%23oplive",
-          "gloss": null
-        },
-        {
-          "title": "Prva Iskra",
-          "heat": null,
-          "link": "https://x.com/search?q=Prva%20Iskra",
-          "gloss": null
-        },
-        {
-          "title": "Kuemper",
-          "heat": null,
-          "link": "https://x.com/search?q=Kuemper",
           "gloss": null
         },
         {
@@ -342,83 +405,23 @@
           "gloss": null
         },
         {
-          "title": "Papoose",
+          "title": "Mitch Johnson",
           "heat": null,
-          "link": "https://x.com/search?q=Papoose",
-          "gloss": null
-        },
-        {
-          "title": "Mitchell Robinson",
-          "heat": null,
-          "link": "https://x.com/search?q=Mitchell%20Robinson",
-          "gloss": null
-        },
-        {
-          "title": "DICKIE",
-          "heat": null,
-          "link": "https://x.com/search?q=DICKIE",
-          "gloss": null
+          "link": "https://x.com/search?q=Mitch%20Johnson",
+          "gloss": "米奇·约翰逊"
         },
         {
           "title": "MICHAEL MISA",
           "heat": null,
           "link": "https://x.com/search?q=MICHAEL%20MISA",
-          "gloss": null
-        },
-        {
-          "title": "Sherwood",
-          "heat": null,
-          "link": "https://x.com/search?q=Sherwood",
-          "gloss": null
-        },
-        {
-          "title": "Piers Morgan",
-          "heat": null,
-          "link": "https://x.com/search?q=Piers%20Morgan",
-          "gloss": null
-        },
-        {
-          "title": "Baylor Scheierman",
-          "heat": null,
-          "link": "https://x.com/search?q=Baylor%20Scheierman",
-          "gloss": null
-        },
-        {
-          "title": "Purdue",
-          "heat": null,
-          "link": "https://x.com/search?q=Purdue",
-          "gloss": null
-        },
-        {
-          "title": "Beavs",
-          "heat": null,
-          "link": "https://x.com/search?q=Beavs",
-          "gloss": null
-        },
-        {
-          "title": "Jake Paul",
-          "heat": null,
-          "link": "https://x.com/search?q=Jake%20Paul",
-          "gloss": null
-        },
-        {
-          "title": "PG13",
-          "heat": null,
-          "link": "https://x.com/search?q=PG13",
-          "gloss": null
-        },
-        {
-          "title": "Aaron Fox",
-          "heat": null,
-          "link": "https://x.com/search?q=Aaron%20Fox",
-          "gloss": null
+          "gloss": "迈克尔·米萨"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "X",
       "region": "美国",
-      "summary": "最热：Belgrade、Barič",
+      "summary": "最热：Papoose、AK-47",
       "summary_themes": []
     },
     "youtube": {
@@ -430,125 +433,125 @@
           "title": "The Best Game Awards 2026 Trailers",
           "heat": 1689143,
           "link": "https://www.youtube.com/watch?v=OtEpPJTBTVQ",
-          "gloss": null
+          "gloss": "2026 年最佳游戏奖预告片"
         },
         {
           "title": "Resident Evil Requiem - Echoes of Spencer - Reveal Trailer",
           "heat": 995432,
           "link": "https://www.youtube.com/watch?v=vaRgPK7ZuRs",
-          "gloss": null
+          "gloss": "生化危机安魂曲 - 斯宾塞的回声 - 预告片"
         },
         {
           "title": "God of War Laufey - Story Trailer | PS5 Games",
           "heat": 1183492,
           "link": "https://www.youtube.com/watch?v=wtjGNj3tBtg",
-          "gloss": null
+          "gloss": "战神劳菲 - 故事预告片 | PS5游戏"
         },
         {
           "title": "10,000 Minecraft Player War: END vs NETHER",
           "heat": 2900124,
           "link": "https://www.youtube.com/watch?v=FZcTjE_PdBU",
-          "gloss": null
+          "gloss": "10,000 名 Minecraft 玩家战争：END vs NETHER"
         },
         {
           "title": "The Witcher 4 - Official Story Trailer | The Game Awards 2026",
           "heat": 6384350,
           "link": "https://www.youtube.com/watch?v=-98iY1V__Dk",
-          "gloss": null
+          "gloss": "《巫师 4》- 官方故事预告片 | 2026 年游戏奖"
         },
         {
           "title": "A Knight of the Seven Kingdoms Season 2 | Official Teaser | HBO Max",
           "heat": 7108734,
           "link": "https://www.youtube.com/watch?v=FO7n-DOtRaQ",
-          "gloss": null
+          "gloss": "七国骑士第二季|官方预告片 | HBO 最大"
         },
         {
           "title": "Knights of the Old Republic Remake™ | Announcement Trailer",
           "heat": 1746364,
           "link": "https://www.youtube.com/watch?v=NmhPnuzCcqk",
-          "gloss": null
+          "gloss": "旧共和国骑士重制™ |公告预告片"
         },
         {
           "title": "THE GAME AWARDS 2026: Official 4K60 Livestream (The Weeknd, The Witcher 4, Lady Gaga + More)",
           "heat": 15579971,
           "link": "https://www.youtube.com/watch?v=2BzzL39yxYU",
-          "gloss": null
+          "gloss": "2026 年游戏大奖：官方 4K60 直播（The Weeknd、《巫师 4》、Lady Gaga 等）"
         },
         {
           "title": "How To Train Your Dragon 2 | Official Trailer",
           "heat": 11821789,
           "link": "https://www.youtube.com/watch?v=M34P44nuRRc",
-          "gloss": null
+          "gloss": "驯龙高手2 | 驯龙高手2官方预告片"
         },
         {
           "title": "Injustice 3 | Official Reveal Trailer",
           "heat": 3584046,
           "link": "https://www.youtube.com/watch?v=gkBKupFHmWc",
-          "gloss": null
+          "gloss": "不义联盟3 |官方预告片"
         },
         {
           "title": "Avengers: Doomsday – Sentry vs Doom Fight Scene | Doomsday Trailer",
           "heat": 2194111,
           "link": "https://www.youtube.com/watch?v=peU23nKPHG0",
-          "gloss": null
+          "gloss": "复仇者联盟：世界末日 – 哨兵与末日战斗场景 |世界末日预告片"
         },
         {
           "title": "The Weeknd, Michael McDonald, Justice “My Only Vice” & “Starting From Zero” GTAVI - The Game Awards",
           "heat": 1384164,
           "link": "https://www.youtube.com/watch?v=casgaAIJcSs",
-          "gloss": null
+          "gloss": "The Weeknd、Michael McDonald、Justice“我唯一的恶习”和“从零开始”GTAVI - 游戏奖"
         },
         {
           "title": "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & The Lizard Wizard)",
           "heat": 820548,
           "link": "https://www.youtube.com/watch?v=eGEHubiSgXg",
-          "gloss": null
+          "gloss": "飓风中的花（壮举：Tame Impala、SZA、King Gizzard 和 The Lizard Wizard）"
         },
         {
           "title": "Sonic the Hedgehog 4 | Official Trailer (2027 movie)",
           "heat": 16349004,
           "link": "https://www.youtube.com/watch?v=lbnbHkpQRPw",
-          "gloss": null
+          "gloss": "刺猬索尼克 4 |官方预告片（2027 年电影）"
         },
         {
           "title": "Astartes II Final Trailer | Warhammer+",
           "heat": 1200148,
           "link": "https://www.youtube.com/watch?v=AEGP8Vi6_k4",
-          "gloss": null
+          "gloss": "阿斯塔特 II 最终预告片 |战锤+"
         },
         {
           "title": "Love & War | Official Trailer | Sanjay Leela Bhansali | Ranbir Kapoor | Alia Bhatt | Vicky Kaushal",
           "heat": 93354895,
           "link": "https://www.youtube.com/watch?v=Tu2Akm0mWTM",
-          "gloss": null
+          "gloss": "爱情与战争 |官方预告片|桑杰·里拉·班萨利 | Sanjay Leela Bhansali兰比尔·卡普尔 |阿莉娅·布哈特 |维琪·考沙尔"
         },
         {
           "title": "New Gotham Chess Bot (It's Terrifying)",
           "heat": 3014106,
           "link": "https://www.youtube.com/watch?v=R_DbzVz_1bo",
-          "gloss": null
+          "gloss": "新的哥谭国际象棋机器人（太可怕了）"
         },
         {
           "title": "The Lord of the Rings: Legolas - Official Reveal Trailer | The Game Awards 2026",
           "heat": 3333016,
           "link": "https://www.youtube.com/watch?v=YyH8ehquUZM",
-          "gloss": null
+          "gloss": "指环王：莱戈拉斯 - 官方预告片 | 2026 年游戏奖"
         },
         {
           "title": "Godzilla x Kong: Supernova | Official Teaser Trailer",
           "heat": 27132455,
           "link": "https://www.youtube.com/watch?v=7-H5jiGZeTM",
-          "gloss": null
+          "gloss": "哥斯拉 x 金刚：超新星 |官方预告片"
         },
         {
           "title": "Innominate Negative Trailer — \"Final Stop: Scene 1\" | Honkai: Star Rail",
           "heat": 1142053,
           "link": "https://www.youtube.com/watch?v=HyZCRRHn7YM",
-          "gloss": null
+          "gloss": "无名负面预告片 — “最后一站：场景 1”|崩坏：星轨"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "YouTube",
       "region": "美国",
       "summary": "热议：game awards（5 条）、reveal（3 条）、weeknd（2 条）",
@@ -573,134 +576,130 @@
       "source": "https://www.tikwm.com/api/feed/list?region=US&count=30",
       "items": [
         {
-          "title": "Thank you for 30,000 followers♥️ #ralphthegentleman",
-          "heat": 20956511,
-          "author": "ralphthegentleman",
-          "link": "https://www.tiktok.com/@ralphthegentleman_/video/7711146374472961293",
+          "title": "My phone doesn’t even do this view justice ! 📍 Pictured Rocks National Lakeshore #hikersoftiktok #hike #michigan #michiganhiking #hikewithme",
+          "heat": 400893,
+          "author": "cassidyyyle",
+          "link": "https://www.tiktok.com/@cassidyyleee/video/7693274733978094879",
+          "gloss": "我的手机甚至无法正确显示此视图！ 📍 图画岩石国家湖岸"
+        },
+        {
+          "title": "#Love #ilovemygf #couple #gf #real  Heheee@✨Baylee🥹✨",
+          "heat": 392716,
+          "author": "✨DaGoat🥹✨",
+          "link": "https://www.tiktok.com/@adannaps/video/7702291298396671262",
+          "gloss": "呵呵@✨Baylee🥹✨"
+        },
+        {
+          "title": "The prettiest place in Cabo 🌅 #cabosanlucasmexico #cabo #traveltok",
+          "heat": 249106,
+          "author": "dianabek",
+          "link": "https://www.tiktok.com/@dianabekarian/video/7687734045760883982",
+          "gloss": "卡波最美丽的地方🌅"
+        },
+        {
+          "title": "When a Legendary Arkansas Trooper Meets His Toughest Challenger Yet #PoliceChase #DodgeChallenger #ArkansasStatePolice #HighSpeedChase #FinalFreedom",
+          "heat": 20099,
+          "author": "LastFreedomCat.",
+          "link": "https://www.tiktok.com/@olivewhiteheadoknfnf/video/7718250586025544973",
+          "gloss": "当传奇的阿肯色州士兵遇到迄今为止最艰难的挑战者时"
+        },
+        {
+          "title": "#quinceañera #amandanovias #Quinceanera #quincedress #15años",
+          "heat": 1107654,
+          "author": "Quince Dress Factory",
+          "link": "https://www.tiktok.com/@quince.dress.fact/video/7699713991257443597",
           "gloss": null
         },
         {
-          "title": "Dos camiones del Departamento de Bomberos de Nueva York chocaron durante la madrugada de este viernes en Brooklyn, lo que provocó que uno de los vehículos volcara. El accidente dejó 11 bomberos heridos, cuatro de ellos de gravedad; sin embargo, todos se encuentran estables. No hubo civiles lesionados. #Latinus #InformaciónParaTi",
-          "heat": 237606,
-          "author": "Latinus",
-          "link": "https://www.tiktok.com/@latinus_us/video/7718249904069414151",
+          "title": "Make sure to have some skewers like these this Christmas.今年圣诞节记得吃个这样的烤串。#ChineseFood #delicious",
+          "heat": 14276723,
+          "author": "funwuhan",
+          "link": "https://www.tiktok.com/@52whan/video/7714529085535292685",
           "gloss": null
         },
         {
-          "title": "demon slayer infinity castle || #demonslayer #demonslayeredit #tanjiro #targetaudience",
-          "heat": 10455,
-          "author": "￴ ￴￴￴ ￴￴￴￴￴ ￴￴￴￴ ￴￴ ￴ ￴ ￴ ￴￴￴￴",
-          "link": "https://www.tiktok.com/@itz_kaisen0/video/7717929775846771969",
-          "gloss": null
-        },
-        {
-          "title": "giyuu  . . #demonslayer #demonslayeredit #edit  #animeedit #kimetsunoyaiba #giyuu",
-          "heat": 25147,
-          "author": "spryzen.ae",
-          "link": "https://www.tiktok.com/@spryzen.ae/video/7716667610800114975",
-          "gloss": null
-        },
-        {
-          "title": "#pensionpatta",
-          "heat": 48735,
-          "author": "सिम्रन",
-          "link": "https://www.tiktok.com/@simran_op/video/7692377960031997191",
-          "gloss": null
-        },
-        {
-          "title": "🏆 Dylan Harper takes flight 🫨🏆 #NBA #EmiratesNBACup #basketball #DylanHarper #Spurs",
-          "heat": 155493,
-          "author": "NBA",
-          "link": "https://www.tiktok.com/@nba/video/7718224492836834591",
-          "gloss": null
-        },
-        {
-          "title": "Y’all didn’t think I’d end the night without addressing the stilettos in the alley, did you? 👠😂 I don’t think anyone is having more fun at this year’s NFR than JJ Alley! #WranglerNFR #NFR #Round9 #BarrelRacing #JJAlley",
-          "heat": 24504,
-          "author": "Inside The Riggin Bag",
-          "link": "https://www.tiktok.com/@insidetherigginbag/video/7718279723586981134",
-          "gloss": null
-        },
-        {
-          "title": "Crimber celebrates his 93.75 dub 🔥🔥🔥",
-          "heat": 54101,
-          "author": "cowboy_plus",
-          "link": "https://www.tiktok.com/@cowboy_plus/video/7718272512689278221",
+          "title": "翻墙后必备的软件#翻墙#节点#外贸#跨境电商#住宅ip",
+          "heat": 344107,
+          "author": "TK茂老师",
+          "link": "https://www.tiktok.com/@tkmaolaoshi555/video/7696378670360857886",
           "gloss": null
         },
         {
           "title": "无标题视频",
-          "heat": 862053,
-          "author": "Lil’ Lo",
-          "link": "https://www.tiktok.com/@lilloworldwide/video/7711946747555204383",
+          "heat": 486800,
+          "author": "khashayar vaziri",
+          "link": "https://www.tiktok.com/@khashayar.vaziri/video/7685730341830675732",
           "gloss": null
         },
         {
-          "title": "#Deltones #verymuchai #shreddinsht",
-          "heat": 399123,
-          "author": "GrantDelpit",
-          "link": "https://www.tiktok.com/@realgrantdelpit/video/7716383211768663310",
+          "title": "#fyp #kungfu #babiesoftiktok #trend",
+          "heat": 265346060,
+          "author": "Alyson Kern",
+          "link": "https://www.tiktok.com/@alysonkern/video/7700012004093791501",
           "gloss": null
         },
         {
-          "title": "How to Kill Your Attachment to Someone Who Doesn’t Deserve You",
-          "heat": 6499492,
-          "author": "Jonathan Brisco",
-          "link": "https://www.tiktok.com/@matchapapii/video/7700379406115540238",
+          "title": "This girl right here!! @Megan Thee Stallion can we just be friends!  #fypシ #megantheestallion #tiktok #funnyvideo #reaction",
+          "heat": 6455697,
+          "author": "VSGbaddie🖤",
+          "link": "https://www.tiktok.com/@vsgbaddie24/video/7693974495580753183",
+          "gloss": "这个女孩就在这里！！你种马我们可以只是朋友吗！"
+        },
+        {
+          "title": "所有免费VPN排名#节点搭建教学 #副业 #VPN #跨境电商 #节点搭建",
+          "heat": 138391,
+          "author": "节点搭建",
+          "link": "https://www.tiktok.com/@user73001399001191/video/7716112312267967757",
           "gloss": null
         },
         {
-          "title": "#nyc #brooklynbridge #mega #foryoupage #delilah",
-          "heat": 9630,
-          "author": "ZARA 🇵🇰🇺🇸👩‍⚖️⚖️",
-          "link": "https://www.tiktok.com/@zaraz60/video/7687055519692950814",
+          "title": "Amin diyen burçları görelim 🫠",
+          "heat": 537124,
+          "author": "1995_todd_n",
+          "link": "https://www.tiktok.com/@1995_todd_n/video/7707259691771956502",
+          "gloss": "Amin diyen burçları görelim 🫠"
+        },
+        {
+          "title": "#drpepper",
+          "heat": 733268,
+          "author": "hailey skye 🩰🤍🍒",
+          "link": "https://www.tiktok.com/@cherryhthyme/video/7706755291039190302",
           "gloss": null
         },
         {
-          "title": "Police were responding Friday to a shooting at an Islamic center in Milwaukee, where there were possibly “multiple victims,” the mayor’s office said. At least 1 victim was killed, according to the Associated Press. The gunman is alive but in critical condition, according to law enforcement officials briefed on the matter. He is in custody.",
-          "heat": 699576,
-          "author": "CNN",
-          "link": "https://www.tiktok.com/@cnn/video/7718173233211526431",
+          "title": "A flying house suspended beneath more than 600 helium-filled balloons took off from Temecula, California, as pilot Jonathan Trappe attempts to break his own world record for the longest-duration flight by helium balloons. #nbcla",
+          "heat": 1869247,
+          "author": "NBC Los Angeles",
+          "link": "https://www.tiktok.com/@nbcla/video/7718175277829934349",
+          "gloss": "一座悬挂在 600 多个氦气球下方的飞行屋从加利福尼亚州特曼库拉起飞，飞行员乔纳森·特拉普 (Jonathan Trappe) 试图打破他自己保持的最长飞行时间世界纪录"
+        },
+        {
+          "title": "#RollingSky #satisfying #paidpartnership #fouryoupage #asmr",
+          "heat": 2419186,
+          "author": "mini gameplay free",
+          "link": "https://www.tiktok.com/@minigameplay45/video/7711647181320555784",
           "gloss": null
         },
         {
-          "title": "For the girlies who asked for purple ☺️ how to set a moving tiktok profile banner 🎞️ 1. save the banner as a video 2. post the video to your account 3. go to edit profile → set banner 4. select “choose from posts” and pick your video! that's it! your profile banner should now be moving ♡ #tiktokbanner #profilebanner #movingbanner #tiktoktips #banner",
-          "heat": 5058979,
-          "author": "💋",
-          "link": "https://www.tiktok.com/@deardiarygurl/video/7717802109919333645",
-          "gloss": null
-        },
-        {
-          "title": "honey garlic chicken • • • • • #homemade #Recipe #cooking #Foodie #chicken",
-          "heat": 26205961,
-          "author": "ifoodwithu",
-          "link": "https://www.tiktok.com/@ifoodwithu/video/7698178582895529236",
-          "gloss": null
-        },
-        {
-          "title": "Este fin de semana es la fiesta navideña más famosa de la isla: Fiesta Jíbara del Barrio Charcas en Quebradillas. Si vas por primera vez, te comparto información importante. 🎄🇵🇷🫶🏻 #fyp",
-          "heat": 49157,
-          "author": "Frances Vera",
-          "link": "https://www.tiktok.com/@veraviajera/video/7718016593359424782",
+          "title": "#ishowspeed @Balun",
+          "heat": 90360588,
+          "author": "IShowSpeed",
+          "link": "https://www.tiktok.com/@ishowspeed/video/7715653287764102431",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "TikTok",
       "region": "美国",
-      "summary": "热议：informaci（2 条）、este（2 条）、del（2 条）",
+      "summary": "热议：fyp（2 条）、#跨境电商（2 条）",
       "summary_themes": [
         {
-          "term": "informaci",
+          "term": "fyp",
           "count": 2
         },
         {
-          "term": "este",
-          "count": 2
-        },
-        {
-          "term": "del",
+          "term": "#跨境电商",
           "count": 2
         }
       ]
@@ -712,135 +711,140 @@
       "items": [
         {
           "title": "AG对阵LEV",
-          "heat": 11443604,
+          "heat": 11431437,
           "link": "https://www.douyin.com/search/AG%E5%AF%B9%E9%98%B5LEV",
           "gloss": null
         },
         {
-          "title": "四级翻译",
-          "heat": 11386477,
-          "link": "https://www.douyin.com/search/%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
-          "gloss": null
-        },
-        {
           "title": "从“主动”看中国经济三大趋势",
-          "heat": 11279813,
+          "heat": 11101365,
           "link": "https://www.douyin.com/search/%E4%BB%8E%E2%80%9C%E4%B8%BB%E5%8A%A8%E2%80%9D%E7%9C%8B%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF",
           "gloss": null
         },
         {
+          "title": "四级翻译",
+          "heat": 11060418,
+          "link": "https://www.douyin.com/search/%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
+          "gloss": null
+        },
+        {
           "title": "四六级今日开考",
-          "heat": 10196179,
+          "heat": 10481960,
           "link": "https://www.douyin.com/search/%E5%9B%9B%E5%85%AD%E7%BA%A7%E4%BB%8A%E6%97%A5%E5%BC%80%E8%80%83",
           "gloss": null
         },
         {
           "title": "黄河石林的弯挡不住上进的心",
-          "heat": 10167779,
+          "heat": 10477189,
           "link": "https://www.douyin.com/search/%E9%BB%84%E6%B2%B3%E7%9F%B3%E6%9E%97%E7%9A%84%E5%BC%AF%E6%8C%A1%E4%B8%8D%E4%BD%8F%E4%B8%8A%E8%BF%9B%E7%9A%84%E5%BF%83",
           "gloss": null
         },
         {
-          "title": "普京与特朗普通话谈新年停火",
-          "heat": 8880788,
-          "link": "https://www.douyin.com/search/%E6%99%AE%E4%BA%AC%E4%B8%8E%E7%89%B9%E6%9C%97%E6%99%AE%E9%80%9A%E8%AF%9D%E8%B0%88%E6%96%B0%E5%B9%B4%E5%81%9C%E7%81%AB",
-          "gloss": null
-        },
-        {
-          "title": "穿了和穿搭是两回事",
-          "heat": 8855801,
-          "link": "https://www.douyin.com/search/%E7%A9%BF%E4%BA%86%E5%92%8C%E7%A9%BF%E6%90%AD%E6%98%AF%E4%B8%A4%E5%9B%9E%E4%BA%8B",
-          "gloss": null
-        },
-        {
-          "title": "NBA杯凯尔特人夺冠",
-          "heat": 8689405,
-          "link": "https://www.douyin.com/search/NBA%E6%9D%AF%E5%87%AF%E5%B0%94%E7%89%B9%E4%BA%BA%E5%A4%BA%E5%86%A0",
-          "gloss": null
-        },
-        {
           "title": "盘点航展多国飞行队名场面",
-          "heat": 8627319,
+          "heat": 9048662,
           "link": "https://www.douyin.com/search/%E7%9B%98%E7%82%B9%E8%88%AA%E5%B1%95%E5%A4%9A%E5%9B%BD%E9%A3%9E%E8%A1%8C%E9%98%9F%E5%90%8D%E5%9C%BA%E9%9D%A2",
           "gloss": null
         },
         {
-          "title": "终于找到适合本命年穿的红裙",
-          "heat": 8245233,
-          "link": "https://www.douyin.com/search/%E7%BB%88%E4%BA%8E%E6%89%BE%E5%88%B0%E9%80%82%E5%90%88%E6%9C%AC%E5%91%BD%E5%B9%B4%E7%A9%BF%E7%9A%84%E7%BA%A2%E8%A3%99",
+          "title": "NBA杯凯尔特人夺冠",
+          "heat": 8627746,
+          "link": "https://www.douyin.com/search/NBA%E6%9D%AF%E5%87%AF%E5%B0%94%E7%89%B9%E4%BA%BA%E5%A4%BA%E5%86%A0",
+          "gloss": null
+        },
+        {
+          "title": "穿了和穿搭是两回事",
+          "heat": 8590050,
+          "link": "https://www.douyin.com/search/%E7%A9%BF%E4%BA%86%E5%92%8C%E7%A9%BF%E6%90%AD%E6%98%AF%E4%B8%A4%E5%9B%9E%E4%BA%8B",
+          "gloss": null
+        },
+        {
+          "title": "江西省委宣传部原部长卢小青被查",
+          "heat": 8557894,
+          "link": "https://www.douyin.com/search/%E6%B1%9F%E8%A5%BF%E7%9C%81%E5%A7%94%E5%AE%A3%E4%BC%A0%E9%83%A8%E5%8E%9F%E9%83%A8%E9%95%BF%E5%8D%A2%E5%B0%8F%E9%9D%92%E8%A2%AB%E6%9F%A5",
           "gloss": null
         },
         {
           "title": "退役空军老兵在航展圆梦了",
-          "heat": 8167083,
+          "heat": 8324383,
           "link": "https://www.douyin.com/search/%E9%80%80%E5%BD%B9%E7%A9%BA%E5%86%9B%E8%80%81%E5%85%B5%E5%9C%A8%E8%88%AA%E5%B1%95%E5%9C%86%E6%A2%A6%E4%BA%86",
           "gloss": null
         },
         {
+          "title": "芒市这趟不赶景点赶饭点",
+          "heat": 7919693,
+          "link": "https://www.douyin.com/search/%E8%8A%92%E5%B8%82%E8%BF%99%E8%B6%9F%E4%B8%8D%E8%B5%B6%E6%99%AF%E7%82%B9%E8%B5%B6%E9%A5%AD%E7%82%B9",
+          "gloss": null
+        },
+        {
           "title": "人血白蛋白能增强免疫力吗",
-          "heat": 7909971,
+          "heat": 7847902,
           "link": "https://www.douyin.com/search/%E4%BA%BA%E8%A1%80%E7%99%BD%E8%9B%8B%E7%99%BD%E8%83%BD%E5%A2%9E%E5%BC%BA%E5%85%8D%E7%96%AB%E5%8A%9B%E5%90%97",
           "gloss": null
         },
         {
-          "title": "2027奥特曼新作商标曝光",
-          "heat": 7859703,
-          "link": "https://www.douyin.com/search/2027%E5%A5%A5%E7%89%B9%E6%9B%BC%E6%96%B0%E4%BD%9C%E5%95%86%E6%A0%87%E6%9B%9D%E5%85%89",
-          "gloss": null
-        },
-        {
-          "title": "王楚钦4:1击败邱党晋级四强",
-          "heat": 7825665,
-          "link": "https://www.douyin.com/search/%E7%8E%8B%E6%A5%9A%E9%92%A64%3A1%E5%87%BB%E8%B4%A5%E9%82%B1%E5%85%9A%E6%99%8B%E7%BA%A7%E5%9B%9B%E5%BC%BA",
-          "gloss": null
-        },
-        {
           "title": "全员进入豆包听写时代",
-          "heat": 7821405,
+          "heat": 7833448,
           "link": "https://www.douyin.com/search/%E5%85%A8%E5%91%98%E8%BF%9B%E5%85%A5%E8%B1%86%E5%8C%85%E5%90%AC%E5%86%99%E6%97%B6%E4%BB%A3",
           "gloss": null
         },
         {
+          "title": "王楚钦4:1击败邱党晋级四强",
+          "heat": 7816033,
+          "link": "https://www.douyin.com/search/%E7%8E%8B%E6%A5%9A%E9%92%A64%3A1%E5%87%BB%E8%B4%A5%E9%82%B1%E5%85%9A%E6%99%8B%E7%BA%A7%E5%9B%9B%E5%BC%BA",
+          "gloss": null
+        },
+        {
+          "title": "四级中式翻译大比拼",
+          "heat": 7798249,
+          "link": "https://www.douyin.com/search/%E5%9B%9B%E7%BA%A7%E4%B8%AD%E5%BC%8F%E7%BF%BB%E8%AF%91%E5%A4%A7%E6%AF%94%E6%8B%BC",
+          "gloss": null
+        },
+        {
+          "title": "2027奥特曼新作商标曝光",
+          "heat": 7787305,
+          "link": "https://www.douyin.com/search/2027%E5%A5%A5%E7%89%B9%E6%9B%BC%E6%96%B0%E4%BD%9C%E5%95%86%E6%A0%87%E6%9B%9D%E5%85%89",
+          "gloss": null
+        },
+        {
           "title": "蓝牙正在配对中",
-          "heat": 7800302,
+          "heat": 7775062,
           "link": "https://www.douyin.com/search/%E8%93%9D%E7%89%99%E6%AD%A3%E5%9C%A8%E9%85%8D%E5%AF%B9%E4%B8%AD",
           "gloss": null
         },
         {
-          "title": "一张照片回到小时候",
-          "heat": 7793772,
-          "link": "https://www.douyin.com/search/%E4%B8%80%E5%BC%A0%E7%85%A7%E7%89%87%E5%9B%9E%E5%88%B0%E5%B0%8F%E6%97%B6%E5%80%99",
-          "gloss": null
-        },
-        {
-          "title": "玩商很高的人开始发力了",
-          "heat": 7788849,
-          "link": "https://www.douyin.com/search/%E7%8E%A9%E5%95%86%E5%BE%88%E9%AB%98%E7%9A%84%E4%BA%BA%E5%BC%80%E5%A7%8B%E5%8F%91%E5%8A%9B%E4%BA%86",
-          "gloss": null
-        },
-        {
           "title": "黄景瑜现发转场都是神图回忆杀",
-          "heat": 7779119,
+          "heat": 7758500,
           "link": "https://www.douyin.com/search/%E9%BB%84%E6%99%AF%E7%91%9C%E7%8E%B0%E5%8F%91%E8%BD%AC%E5%9C%BA%E9%83%BD%E6%98%AF%E7%A5%9E%E5%9B%BE%E5%9B%9E%E5%BF%86%E6%9D%80",
           "gloss": null
         },
         {
-          "title": "在阿勒泰这样玩雪才有意思",
-          "heat": 7777983,
-          "link": "https://www.douyin.com/search/%E5%9C%A8%E9%98%BF%E5%8B%92%E6%B3%B0%E8%BF%99%E6%A0%B7%E7%8E%A9%E9%9B%AA%E6%89%8D%E6%9C%89%E6%84%8F%E6%80%9D",
+          "title": "Lisa螃蟹舞挑战",
+          "heat": 7752866,
+          "link": "https://www.douyin.com/search/Lisa%E8%9E%83%E8%9F%B9%E8%88%9E%E6%8C%91%E6%88%98",
+          "gloss": null
+        },
+        {
+          "title": "一张照片回到小时候",
+          "heat": 7751267,
+          "link": "https://www.douyin.com/search/%E4%B8%80%E5%BC%A0%E7%85%A7%E7%89%87%E5%9B%9E%E5%88%B0%E5%B0%8F%E6%97%B6%E5%80%99",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "抖音",
       "region": "中国",
-      "summary": "最热：AG对阵LEV、四级翻译",
-      "summary_themes": []
+      "summary": "热议：四级（2 条）",
+      "summary_themes": [
+        {
+          "term": "四级",
+          "count": 2
+        }
+      ]
     },
     "xiaohongshu": {
       "ok": false,
-      "http": 200,
+      "http": 0,
       "source": "https://solarhell.github.io/hot-search-crawler/latest.json",
       "items": [
         {
@@ -970,7 +974,7 @@
       "region": "中国",
       "summary": "",
       "summary_themes": [],
-      "error": "小红书热搜被限流: code=300013, msg=检测到异常访问，为保障账号安全本次访问已被限制，如有问题可提交反馈，我们会尽快解决"
+      "error": "熔断冷却中，连续失败 4 次，下次试探 2026-12-12T11:47:15Z"
     },
     "instagram": {
       "ok": false,
@@ -999,124 +1003,124 @@
       "http": 200,
       "items": [
         {
+          "title": "Designing a 358-foot plane for giant wind turbine blades: why Radia wants so much room",
+          "link": "https://www.odditycentral.com/technology/designing-a-358-foot-plane-for-giant-wind-turbine-blades-why-radia-wants-so-much-room-ia82.html",
+          "src": "oddity",
+          "gloss": "为巨型风力涡轮机叶片设计 358 英尺的飞机：为什么 Radia 需要如此大的空间"
+        },
+        {
           "title": "One part of this protected Spanish monument can’t be photographed. Here’s what the law is preserving",
           "link": "https://www.odditycentral.com/technology/spain-protected-a-blast-furnace-and-the-sound-that-once-told-its-workers-to-change-shifts-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "这座受保护的西班牙纪念碑的一部分无法拍照。这就是法律所保护的内容"
         },
         {
           "title": "Less than an inch thick, this Space Armor stopped a tiny metal ball traveling at 16,100 mph",
           "link": "https://www.odditycentral.com/space/less-than-an-inch-thick-this-space-armor-stopped-a-tiny-metal-ball-traveling-at-16-100-mph-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "这款太空装甲厚度不到一英寸，可以阻止一个以 16,100 英里/小时的速度行驶的小金属球"
         },
         {
           "title": "An Amazon delivery driver sang at their door, now the family is collecting a Christmas bonus for him",
           "link": "https://www.odditycentral.com/news/an-amazon-delivery-driver-sang-at-their-door-now-the-family-is-collecting-a-christmas-bonus-for-him-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "亚马逊送货司机在门口唱歌，现在家人正在为他领取圣诞奖金"
         },
         {
           "title": "He made about six Christmas trees for his yard. Now nearly 900 of his creations light up an Ohio trail",
           "link": "https://www.odditycentral.com/news/he-made-about-six-christmas-trees-for-his-yard-now-nearly-900-of-his-creations-light-up-an-ohio-trail-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "他为他的院子制作了大约六棵圣诞树。现在，他的近 900 件作品照亮了俄亥俄州的小径"
         },
         {
           "title": "It looks like a giant inflatable unicorn. It’s actually a 9-foot LEGO sculpture",
           "link": "https://www.odditycentral.com/art/it-looks-like-a-giant-inflatable-unicorn-its-actually-a-9-foot-lego-sculpture-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "它看起来像一个巨大的充气独角兽。它实际上是一个 9 英尺高的乐高雕塑"
         },
         {
           "title": "How old is too old to shovel snow? Why one heart researcher urges caution after a certain age",
           "link": "https://www.odditycentral.com/news/how-old-is-too-old-to-shovel-snow-why-one-heart-researcher-urges-caution-after-a-certain-age-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "多大岁数才不能铲雪呢？为什么一位心脏研究人员在一定年龄后敦促谨慎"
         },
         {
           "title": "Scientists sequenced whale genomes from what the animals breathed out. A drone collected the samples",
           "link": "https://www.odditycentral.com/animals/scientists-sequenced-whale-genomes-from-what-the-animals-breathed-out-a-drone-collected-the-samples-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "科学家们根据鲸鱼呼出的气体对鲸鱼基因组进行了测序。无人机采集了样本"
         },
         {
           "title": "Sean McCormack, veterinarian: “It really shouldn’t be a big scary unknown”, the conversation before a pet’s goodbye",
           "link": "https://www.odditycentral.com/animals/sean-mccormack-veterinarian-it-really-shouldnt-be-a-big-scary-unknown-the-conversation-before-a-pets-goodbye-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "兽医肖恩·麦科马克：“这真的不应该是一个可怕的未知数”，宠物告别前的对话"
         },
         {
           "title": "Fighting measles in Amish communities starts with a question: who will people listen to?",
           "link": "https://www.odditycentral.com/news/fighting-measles-in-amish-communities-starts-with-a-question-who-will-people-listen-to-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "在阿米什社区抗击麻疹始于一个问题：人们会听谁的？"
         },
         {
           "title": "Some old New York apartments hid a bathtub beneath the kitchen counter",
           "link": "https://www.odditycentral.com/home/some-old-new-york-apartments-hid-a-bathtub-beneath-the-kitchen-counter-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "纽约的一些老公寓在厨房柜台下面藏了一个浴缸"
         },
         {
           "title": "The request to open your airplane window shade has a safety reason that goes both ways",
           "link": "https://www.odditycentral.com/travel/the-request-to-open-your-airplane-window-shade-has-a-safety-reason-that-goes-both-ways-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "打开飞机窗帘的请求有一个双向的安全原因"
         },
         {
           "title": "Mahatma Gandhi on possessions: “We are thieves in a way.” Here’s what he meant",
           "link": "https://www.odditycentral.com/world/gandhi-argued-that-keeping-things-you-do-not-need-takes-something-from-someone-else-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "圣雄甘地论财产：“在某种程度上，我们是小偷。”这就是他的意思"
         },
         {
           "title": "Putting aluminum foil behind your Wi-Fi router: what it really does and why it’s recommended",
           "link": "https://www.odditycentral.com/technology/putting-aluminum-foil-behind-your-wi-fi-router-what-it-really-does-and-why-its-recommended-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "将铝箔放在 Wi-Fi 路由器后面：它的真正作用以及为什么推荐它"
         },
         {
           "title": "Why you need to check the full moon calendar if you’re getting a haircut this December",
           "link": "https://www.odditycentral.com/news/why-you-need-to-check-the-full-moon-calendar-if-youre-getting-a-haircut-this-december-ia82.html",
           "src": "oddity",
-          "gloss": null
-        },
-        {
-          "title": "Returning an Amazon package: how one woman’s cat ended up nearly 600 miles from home",
-          "link": "https://www.odditycentral.com/animals/returning-an-amazon-package-how-one-womans-cat-ended-up-nearly-600-miles-from-home-ia82.html",
-          "src": "oddity",
-          "gloss": null
+          "gloss": "如果今年 12 月要理发，为什么需要查看满月日历"
         },
         {
           "title": "Adding rubber bands for 11 years: how a small hobby outgrew a garage",
           "link": "https://www.odditycentral.com/news/adding-rubber-bands-for-11-years-how-a-small-hobby-outgrew-a-garage-ia82.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "添加橡皮筋 11 年：一个小爱好如何超越车库"
         },
         {
           "title": "After a Career in Restaurants, Shanghai’s Yingzi Found an Audience for Her Street Style",
           "link": "https://www.odditycentral.com/pics/74-year-old-grandma-stuns-internet-with-her-youthful-looks-and-bold-fashion-style.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "离开餐厅后，上海英子的街头风格找到了受众"
         },
         {
           "title": "Nguyễn Việt Anh’s modeling story, beyond the transformation claims",
           "link": "https://www.odditycentral.com/pics/male-model-credits-weightloss-and-mewing-exercises-for-shocking-physical-transformation.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "Nguyễn Việt Anh 的模特故事，超越转型主张"
         },
         {
           "title": "Summer Heat Turns Adorable Store Sign into Nightmare-Inducing Horror",
           "link": "https://www.odditycentral.com/pics/summer-heat-turns-adorable-store-sign-into-nightmare-inducing-horror.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "夏日炎热将可爱的商店招牌变成了噩梦般的恐怖"
         },
         {
           "title": "A beetle collector arranged 450 specimens into a color gradient",
           "link": "https://www.odditycentral.com/pics/man-with-too-much-time-creates-color-gradient-collection-of-dung-beetles.html",
           "src": "oddity",
-          "gloss": null
+          "gloss": "甲虫收藏家将 450 个标本排列成颜色渐变"
         }
       ],
       "sources": [
@@ -1134,23 +1138,19 @@
           "error": "熔断冷却中"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "source": "https://www.odditycentral.com/",
       "name": "奇葩新闻",
       "region": "全球",
-      "summary": "热议：christmas（2 条）、amazon（2 条）、nearly（2 条）",
+      "summary": "热议：giant（2 条）、foot（2 条）",
       "summary_themes": [
         {
-          "term": "christmas",
+          "term": "giant",
           "count": 2
         },
         {
-          "term": "amazon",
-          "count": 2
-        },
-        {
-          "term": "nearly",
+          "term": "foot",
           "count": 2
         }
       ]
@@ -1162,150 +1162,150 @@
       "items": [
         {
           "title": "六级",
-          "heat": 7686233,
+          "heat": 8098220,
           "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "四六级",
-          "heat": 2097504,
-          "link": "https://s.weibo.com/weibo?q=%E5%9B%9B%E5%85%AD%E7%BA%A7",
+          "title": "六级答案",
+          "heat": 1790243,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E7%AD%94%E6%A1%88",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "中国经济主动背后的三大趋势",
-          "heat": 1284011,
+          "heat": 1284081,
           "link": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "塞尔维亚爆炸已有700人受伤",
-          "heat": 595404,
-          "link": "https://s.weibo.com/weibo?q=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E6%9C%89700%E4%BA%BA%E5%8F%97%E4%BC%A4",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "金价60多年来罕见大跌",
-          "heat": 519869,
-          "link": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "淡水鱼生 肝吸虫",
-          "heat": 367932,
-          "link": "https://s.weibo.com/weibo?q=%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "付费AI短剧",
-          "heat": 362143,
-          "link": "https://s.weibo.com/weibo?q=%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "孙颖莎回应把桥本帆乃香打哭",
-          "heat": 348690,
-          "link": "https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%9B%9E%E5%BA%94%E6%8A%8A%E6%A1%A5%E6%9C%AC%E5%B8%86%E4%B9%83%E9%A6%99%E6%89%93%E5%93%AD",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "白玉兰视帝预测",
-          "heat": 335531,
+          "heat": 650564,
           "link": "https://s.weibo.com/weibo?q=%E7%99%BD%E7%8E%89%E5%85%B0%E8%A7%86%E5%B8%9D%E9%A2%84%E6%B5%8B",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "许飞银河左岸音乐节取消",
-          "heat": 312006,
-          "link": "https://s.weibo.com/weibo?q=%E8%AE%B8%E9%A3%9E%E9%93%B6%E6%B2%B3%E5%B7%A6%E5%B2%B8%E9%9F%B3%E4%B9%90%E8%8A%82%E5%8F%96%E6%B6%88",
+          "title": "六级作文 没看懂",
+          "heat": 507396,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87%20%E6%B2%A1%E7%9C%8B%E6%87%82",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "霍启山娜然婚礼酒会",
-          "heat": 311815,
-          "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E9%85%92%E4%BC%9A",
+          "title": "金价60多年来罕见大跌",
+          "heat": 389567,
+          "link": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "所谓撞题风波须尽快查清",
-          "heat": 311413,
-          "link": "https://s.weibo.com/weibo?q=%E6%89%80%E8%B0%93%E6%92%9E%E9%A2%98%E9%A3%8E%E6%B3%A2%E9%A1%BB%E5%B0%BD%E5%BF%AB%E6%9F%A5%E6%B8%85",
+          "title": "塞尔维亚爆炸已有700人受伤",
+          "heat": 362853,
+          "link": "https://s.weibo.com/weibo?q=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E6%9C%89700%E4%BA%BA%E5%8F%97%E4%BC%A4",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "六级作文",
+          "heat": 358972,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "国家电网致歉",
+          "heat": 353264,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E8%87%B4%E6%AD%89",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "付费AI短剧",
+          "heat": 348387,
+          "link": "https://s.weibo.com/weibo?q=%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "霍启山娜然婚礼",
+          "heat": 340243,
+          "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "六级翻译 脱贫攻坚",
+          "heat": 338884,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E8%84%B1%E8%B4%AB%E6%94%BB%E5%9D%9A",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "国家电网报案",
+          "heat": 336920,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E6%8A%A5%E6%A1%88",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "马斯克发Wow成网络热梗",
+          "heat": 324573,
+          "link": "https://s.weibo.com/weibo?q=%E9%A9%AC%E6%96%AF%E5%85%8B%E5%8F%91Wow%E6%88%90%E7%BD%91%E7%BB%9C%E7%83%AD%E6%A2%97",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "现发4不收官",
-          "heat": 310699,
+          "heat": 311128,
           "link": "https://s.weibo.com/weibo?q=%E7%8E%B0%E5%8F%914%E4%B8%8D%E6%94%B6%E5%AE%98",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "王橹杰 我的蛇根本不亲人",
-          "heat": 310292,
-          "link": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A9%B9%E6%9D%B0%20%E6%88%91%E7%9A%84%E8%9B%87%E6%A0%B9%E6%9C%AC%E4%B8%8D%E4%BA%B2%E4%BA%BA",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "四级翻译",
-          "heat": 309390,
-          "link": "https://s.weibo.com/weibo?q=%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "霍启刚为霍启山娜然婚礼迎宾",
-          "heat": 309164,
+          "heat": 296642,
           "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%88%9A%E4%B8%BA%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E8%BF%8E%E5%AE%BE",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "婚礼前两天霍启山继祖母去世",
-          "heat": 308454,
-          "link": "https://s.weibo.com/weibo?q=%E5%A9%9A%E7%A4%BC%E5%89%8D%E4%B8%A4%E5%A4%A9%E9%9C%8D%E5%90%AF%E5%B1%B1%E7%BB%A7%E7%A5%96%E6%AF%8D%E5%8E%BB%E4%B8%96",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "白鹿和替身同吃一根烤肠",
-          "heat": 307925,
+          "heat": 287172,
           "link": "https://s.weibo.com/weibo?q=%E7%99%BD%E9%B9%BF%E5%92%8C%E6%9B%BF%E8%BA%AB%E5%90%8C%E5%90%83%E4%B8%80%E6%A0%B9%E7%83%A4%E8%82%A0",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "网红柒阿姨澄清1200万黄金",
-          "heat": 307106,
-          "link": "https://s.weibo.com/weibo?q=%E7%BD%91%E7%BA%A2%E6%9F%92%E9%98%BF%E5%A7%A8%E6%BE%84%E6%B8%851200%E4%B8%87%E9%BB%84%E9%87%91",
+          "title": "冯小刚 你也没面子我也没面子",
+          "heat": 275309,
+          "link": "https://s.weibo.com/weibo?q=%E5%86%AF%E5%B0%8F%E5%88%9A%20%E4%BD%A0%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%E6%88%91%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "截至11月底共追回医保基金312亿元",
-          "heat": 306684,
-          "link": "https://s.weibo.com/weibo?q=%E6%88%AA%E8%87%B311%E6%9C%88%E5%BA%95%E5%85%B1%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83",
+          "title": "淡水鱼生 肝吸虫",
+          "heat": 259235,
+          "link": "https://s.weibo.com/weibo?q=%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "王俊凯跨年场",
+          "heat": 252716,
+          "link": "https://s.weibo.com/weibo?q=%E7%8E%8B%E4%BF%8A%E5%87%AF%E8%B7%A8%E5%B9%B4%E5%9C%BA",
           "src": "weibo",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "微博热搜",
       "region": "中国",
-      "summary": "最热：六级、四六级",
+      "summary": "最热：六级、六级答案",
       "summary_themes": []
     },
     "human": {
@@ -1314,141 +1314,141 @@
       "items": [
         {
           "title": "六级",
-          "heat": 7686233,
+          "heat": 8098220,
           "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "四六级",
-          "heat": 2097504,
-          "link": "https://s.weibo.com/weibo?q=%E5%9B%9B%E5%85%AD%E7%BA%A7",
+          "title": "六级答案",
+          "heat": 1790243,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E7%AD%94%E6%A1%88",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "中国经济主动背后的三大趋势",
-          "heat": 1284011,
+          "heat": 1284081,
           "link": "https://s.weibo.com/weibo?q=%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E4%B8%BB%E5%8A%A8%E8%83%8C%E5%90%8E%E7%9A%84%E4%B8%89%E5%A4%A7%E8%B6%8B%E5%8A%BF",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "塞尔维亚爆炸已有700人受伤",
-          "heat": 595404,
-          "link": "https://s.weibo.com/weibo?q=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E6%9C%89700%E4%BA%BA%E5%8F%97%E4%BC%A4",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "金价60多年来罕见大跌",
-          "heat": 519869,
-          "link": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "淡水鱼生 肝吸虫",
-          "heat": 367932,
-          "link": "https://s.weibo.com/weibo?q=%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "付费AI短剧",
-          "heat": 362143,
-          "link": "https://s.weibo.com/weibo?q=%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "孙颖莎回应把桥本帆乃香打哭",
-          "heat": 348690,
-          "link": "https://s.weibo.com/weibo?q=%E5%AD%99%E9%A2%96%E8%8E%8E%E5%9B%9E%E5%BA%94%E6%8A%8A%E6%A1%A5%E6%9C%AC%E5%B8%86%E4%B9%83%E9%A6%99%E6%89%93%E5%93%AD",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "白玉兰视帝预测",
-          "heat": 335531,
+          "heat": 650564,
           "link": "https://s.weibo.com/weibo?q=%E7%99%BD%E7%8E%89%E5%85%B0%E8%A7%86%E5%B8%9D%E9%A2%84%E6%B5%8B",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "许飞银河左岸音乐节取消",
-          "heat": 312006,
-          "link": "https://s.weibo.com/weibo?q=%E8%AE%B8%E9%A3%9E%E9%93%B6%E6%B2%B3%E5%B7%A6%E5%B2%B8%E9%9F%B3%E4%B9%90%E8%8A%82%E5%8F%96%E6%B6%88",
+          "title": "六级作文 没看懂",
+          "heat": 507396,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87%20%E6%B2%A1%E7%9C%8B%E6%87%82",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "霍启山娜然婚礼酒会",
-          "heat": 311815,
-          "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E9%85%92%E4%BC%9A",
+          "title": "金价60多年来罕见大跌",
+          "heat": 389567,
+          "link": "https://s.weibo.com/weibo?q=%E9%87%91%E4%BB%B760%E5%A4%9A%E5%B9%B4%E6%9D%A5%E7%BD%95%E8%A7%81%E5%A4%A7%E8%B7%8C",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "所谓撞题风波须尽快查清",
-          "heat": 311413,
-          "link": "https://s.weibo.com/weibo?q=%E6%89%80%E8%B0%93%E6%92%9E%E9%A2%98%E9%A3%8E%E6%B3%A2%E9%A1%BB%E5%B0%BD%E5%BF%AB%E6%9F%A5%E6%B8%85",
+          "title": "塞尔维亚爆炸已有700人受伤",
+          "heat": 362853,
+          "link": "https://s.weibo.com/weibo?q=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E7%88%86%E7%82%B8%E5%B7%B2%E6%9C%89700%E4%BA%BA%E5%8F%97%E4%BC%A4",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "六级作文",
+          "heat": 358972,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E4%BD%9C%E6%96%87",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "国家电网致歉",
+          "heat": 353264,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E8%87%B4%E6%AD%89",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "付费AI短剧",
+          "heat": 348387,
+          "link": "https://s.weibo.com/weibo?q=%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "霍启山娜然婚礼",
+          "heat": 340243,
+          "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "六级翻译 脱贫攻坚",
+          "heat": 338884,
+          "link": "https://s.weibo.com/weibo?q=%E5%85%AD%E7%BA%A7%E7%BF%BB%E8%AF%91%20%E8%84%B1%E8%B4%AB%E6%94%BB%E5%9D%9A",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "国家电网报案",
+          "heat": 336920,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%BD%E5%AE%B6%E7%94%B5%E7%BD%91%E6%8A%A5%E6%A1%88",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "马斯克发Wow成网络热梗",
+          "heat": 324573,
+          "link": "https://s.weibo.com/weibo?q=%E9%A9%AC%E6%96%AF%E5%85%8B%E5%8F%91Wow%E6%88%90%E7%BD%91%E7%BB%9C%E7%83%AD%E6%A2%97",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "现发4不收官",
-          "heat": 310699,
+          "heat": 311128,
           "link": "https://s.weibo.com/weibo?q=%E7%8E%B0%E5%8F%914%E4%B8%8D%E6%94%B6%E5%AE%98",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "王橹杰 我的蛇根本不亲人",
-          "heat": 310292,
-          "link": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A9%B9%E6%9D%B0%20%E6%88%91%E7%9A%84%E8%9B%87%E6%A0%B9%E6%9C%AC%E4%B8%8D%E4%BA%B2%E4%BA%BA",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "四级翻译",
-          "heat": 309390,
-          "link": "https://s.weibo.com/weibo?q=%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "霍启刚为霍启山娜然婚礼迎宾",
-          "heat": 309164,
+          "heat": 296642,
           "link": "https://s.weibo.com/weibo?q=%E9%9C%8D%E5%90%AF%E5%88%9A%E4%B8%BA%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E8%BF%8E%E5%AE%BE",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "婚礼前两天霍启山继祖母去世",
-          "heat": 308454,
-          "link": "https://s.weibo.com/weibo?q=%E5%A9%9A%E7%A4%BC%E5%89%8D%E4%B8%A4%E5%A4%A9%E9%9C%8D%E5%90%AF%E5%B1%B1%E7%BB%A7%E7%A5%96%E6%AF%8D%E5%8E%BB%E4%B8%96",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "白鹿和替身同吃一根烤肠",
-          "heat": 307925,
+          "heat": 287172,
           "link": "https://s.weibo.com/weibo?q=%E7%99%BD%E9%B9%BF%E5%92%8C%E6%9B%BF%E8%BA%AB%E5%90%8C%E5%90%83%E4%B8%80%E6%A0%B9%E7%83%A4%E8%82%A0",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "网红柒阿姨澄清1200万黄金",
-          "heat": 307106,
-          "link": "https://s.weibo.com/weibo?q=%E7%BD%91%E7%BA%A2%E6%9F%92%E9%98%BF%E5%A7%A8%E6%BE%84%E6%B8%851200%E4%B8%87%E9%BB%84%E9%87%91",
+          "title": "冯小刚 你也没面子我也没面子",
+          "heat": 275309,
+          "link": "https://s.weibo.com/weibo?q=%E5%86%AF%E5%B0%8F%E5%88%9A%20%E4%BD%A0%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90%E6%88%91%E4%B9%9F%E6%B2%A1%E9%9D%A2%E5%AD%90",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "截至11月底共追回医保基金312亿元",
-          "heat": 306684,
-          "link": "https://s.weibo.com/weibo?q=%E6%88%AA%E8%87%B311%E6%9C%88%E5%BA%95%E5%85%B1%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83",
+          "title": "淡水鱼生 肝吸虫",
+          "heat": 259235,
+          "link": "https://s.weibo.com/weibo?q=%E6%B7%A1%E6%B0%B4%E9%B1%BC%E7%94%9F%20%E8%82%9D%E5%90%B8%E8%99%AB",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "王俊凯跨年场",
+          "heat": 252716,
+          "link": "https://s.weibo.com/weibo?q=%E7%8E%8B%E4%BF%8A%E5%87%AF%E8%B7%A8%E5%B9%B4%E5%9C%BA",
           "src": "weibo",
           "gloss": null
         }
@@ -1482,12 +1482,12 @@
           "count": 20
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "source": "https://s.weibo.com/top/summary",
       "name": "人性故事",
       "region": "全球",
-      "summary": "最热：六级、四六级",
+      "summary": "最热：六级、六级答案",
       "summary_themes": []
     },
     "gnews_us": {
@@ -1496,122 +1496,122 @@
       "source": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
       "items": [
         {
-          "title": "US Senate passes bill to avert government shutdown, sending it to Trump - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPVk4yNTRGY0Nxdjc3SWxaLUx2RDNqZGZoTERYZEpoN2k1TjRWd1daZ3YwS3lGdWtFVjdva2I0TVVSUThqN0hWUmQzYnkzblRfVENtZVVjMjVZc2UwQnBRcndEUWtEX1hoTVlXcy11SGpJSFo0TGpyWnVCcVh2UnFrSERjV3V4dzdVVGZIbnoxUFVGZjhTbVBla084aE5kNk1NVW9pQUctUWY2cDc3U1NmM1pIR0w?oc=5",
-          "gloss": null
-        },
-        {
           "title": "Shooter kills 1 person and wounds another in “targeted attack” at Milwaukee Islamic center - CNN",
           "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaUhVNmRxSmcxZjVXNjlDTmMxQjZ4dUhvTDBfV2RaVkZyZW5tWlh1aDZha1N0RXVkRHRLZHFYanJnU3RBWHl1Q1VQVU5jazRvOFh1RDBCRGVtcHZhOUZuWnVTclA2eTVxQ0NxU0RuNE9JXzJ3V19udktnSWRGODZtdjBuVQ?oc=5",
-          "gloss": null
+          "gloss": "密尔沃基伊斯兰中心发生“有针对性的袭击”，枪手造成 1 人死亡、1 人受伤 - CNN"
         },
         {
-          "title": "Hundreds injured and others killed after massive blasts rip through Serbian explosives factory - CNN",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxORC1NQ2Z6RGlXRU1LOW5mUGV3Q1JkQ0xiTjVYNDB2c083RUx5UXRnek9TM2dmTjlWQlJibzhkOURzTFA2YVowNHI2NHd6NzhJUGtOcDBTZFFqVEpWUFI2YkxjY0M2LXhoblQ5QVR6WUtCMTRTM0V2Z21QMG9fWXJrWUhyY2VZdWpxQ01QYzY0MXk?oc=5",
-          "gloss": null
+          "title": "Senate passes funding bill to avert US government shutdown - BBC",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1RbWxKS3Y0cE84RzAyRm54RVV0cWNDRXBoekwwRlY1OEVZWWxxQ0d6WVQ0aEZST2VSU2ZWRGdOZDVLVEl3UERLSzdSaEh1MWhhMkw0TVM0MEtRNVk?oc=5",
+          "gloss": "参议院通过拨款法案以避免美国政府关门 - BBC"
+        },
+        {
+          "title": "Breaking news. - Major explosion in Serbia: Hundreds injured, village evacuated - Euronews.com",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSnBiRWNMV2ZzcU1GZmJGeXBKZF8tVk5UMkpEQkpEOWVNQnVWc1dOcGtCWnNPZERpRF9LcjlnVExvQWc0YmhUZ211Vy1tWGEwOHV3bzYtMTM1UEU1Z2RnSnlnMDYyUTdlSl9nWHZ1cEIxS09nZXA3LTBMV2l4V1ZVYndpbVNBY0hKRmZBeG5xTkk3Y3ZDV3BOV1lMZU8?oc=5",
+          "gloss": "突发新闻。 - 塞尔维亚发生重大爆炸：数百人受伤，村庄被疏散 - Euronews.com"
         },
         {
           "title": "Nationwide rallies planned for Liang Jie Cai, chef who died after Brooklyn subway beating - NBC News",
           "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPb1RFdzdvWW4xUVZSeGZ4aFE4TUNrdjRqU1cxamxfTEMxQUgyS1h2cWZ2S05CMW04Z1pUVWd3T1RlbllkTjFBdHpNVXlGVVoxQXc4TXJmRm5YaG81SVY2SEQ2TkV4Vk5ycFVuaXV3bUc1YkpmZEJIOXE5Wkt5U1hMV1c3c3N4V1V4ZWxhVmZrbDVyeFcxZ2c?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "Waters says congressional career ‘will be over when I die’ - The Hill",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOM3hYSWcwNzhDUXR3anRON1B3aHZ6NlJZdDMwTHRVOFFCZ2xIakpubVN6TndhTVJBQ1hFVXd3S1d6QmIwTUlYU0lDNkx3N0s1NkpleExfN3BCRXYxS1lRZkg3aUtpNHhuNFBHMUdyUWNzQnpud3B0Y3lBVmVIRWpqakQ2dDAzbXFkbFhEeHZOcGJmUnPSAZgBQVVfeXFMUFNwVzlmZG9FY3N3QTI3ZnJzQ2RFT3hvbmtEcjRKdXRVN3dRYjNLRTdhVW9pWFgtWHE2Tl8tMWJpZERJWlB2QU5HM3l4WGtRUGpPN3F1QXZWSGs4Ul9TZjJPSnVUNWRmT1dyWGE4UjNuWDBvRU03ZERuM1VlSlhIb3o3bUdhS011RnN4R21WN3AyeFpwa1dJUjE?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "What Was the Cause of Death for Punch, the Beloved Viral Monkey? - TODAY.com",
-          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxON0tIQU83VC0yS3N5VmVMY1JoQ2ZORlhya0diSmJaSnlhcFE3TnBhR3N6cGVtMHRWU1V5UkRhWkRnSVJDcTJBalA3b1BDYm95SVduc1Jjc3FHRVMwamRRZnRCeDJTUUp2OXdiSW9FNFZJLWppdTNtcFJ3cjVOWkJTLXZsNDFsdw?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "Appeals court rules Pentagon can’t punish Mark Kelly for urging troops to refuse illegal orders - AP News",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdy1PeVdPQXlxVHhDVWZNSlFEekdrTEFFSERhWmtEM0M5VFUtN1pwd3NUSU9NaFBoSVZmZVkwbGxrTDljWm1pdkJjMk96YWg4YlVsSVlIMWlxdlRIeURPZ1B6U0lhRzNoZ0RHNWlTM3FLa2sydEt3VTZlZ2ZYUjA4U2VCdW5xODNldXBmeQ?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "Why Democrats chose to duck a shutdown fight over Iran — for now - Politico",
-          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMmphMGY2WlJ4QUxHTTJUSjB1aVJIYkEtUEkxRk5IclBEay1pbWNGYU8wc2JEdHJ6WUdIc09yVFNMdTNuSGtGdFhMWWxjdS1IXzNIYUp5aVJkOHVtYzkyN2FRVnRSclJYXzBueGZaQVpORVFrYWp5b0xndmJBYmZ4OVZOdE5Bdw?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "Trump Allies Lutnick, Bessent Feud Explained: Timeline and Nvidia Fallout - Newsweek",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNanBOWEoxVldVUzA4d3JTdGVyQUxScEphQmNVNHU3Z3VMbjdvbWFMQWhFMUE2TmVkeU1YMExSZ0lxbnBpWEFIN3o4b0llSFVZbDlvSUhVeHlZdmUtdUdHUjhFMWRjZ3c2cE1CRm9NRS10R092amdNQ3BQRTcwZU5VbW1LXzE1aC1VQWliYlpXSjRFb183c20wWFVkWVBpNmJPMGNN?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
-          "gloss": null
+          "gloss": "布鲁克林地铁袭击事件中丧生的厨师梁杰才计划举行全国集会 - NBC新闻"
         },
         {
           "title": "Netanyahu Vows to Fight Israel’s New Government. It Might Be His Last Stand. - The New York Times",
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUEtWRzJsUHVQelE1ZkRXb1JIb0dHODNfMC1xaElCQUV0czJhR21uVFB1TjJadWkyendEYzFEbjViRjFJQmsyRFRRR19tRF9CSkl2NV9yQUJPQjRIaEt6SVJpYW9hWURINmNvVDFhYzlLWDV2cEt5Nlc1TVMyWTRoY1dCR3l4S2J5ZWE5RVhZZE5uZw?oc=5",
-          "gloss": null
+          "gloss": "内塔尼亚胡誓言对抗以色列新政府。这可能是他的最后一站。 - 纽约时报"
+        },
+        {
+          "title": "Maryland governor declares state of emergency amid cyberattacks on unemployment insurance system - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOcGFUeVJ3SmFPTUFNYlJ6TThaYjFmN05jUURqOWtuc3gtTU5wY2xCUnBQN0Fidmd3SmJDSzZ0ZGZYbmh2X1hFQTdDNEVhOVN5SGlSRnZKVmdkZ2dLT0IzQkpvQ1ZnNW9SQWRYaUVManc5eEtHLVltcEZSUE04S3ZjM3hsbW1WUGlRVG04S0RYWUFQM3NwYWxBNVg1aDh5MnR6bWhPQXF4VHMxbDdTMGw0S2NzdEJCVHE4Zkg1VDM5RWtrYmwy?oc=5",
+          "gloss": "马里兰州州长因失业保险系统遭受网络攻击而宣布进入紧急状态 - 路透中文网"
+        },
+        {
+          "title": "Appeals court rules Pentagon can’t punish Mark Kelly for urging troops to refuse illegal orders - AP News",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdy1PeVdPQXlxVHhDVWZNSlFEekdrTEFFSERhWmtEM0M5VFUtN1pwd3NUSU9NaFBoSVZmZVkwbGxrTDljWm1pdkJjMk96YWg4YlVsSVlIMWlxdlRIeURPZ1B6U0lhRzNoZ0RHNWlTM3FLa2sydEt3VTZlZ2ZYUjA4U2VCdW5xODNldXBmeQ?oc=5",
+          "gloss": "上诉法院裁定五角大楼不能惩罚马克·凯利敦促部队拒绝非法命令 - 美联社新闻"
+        },
+        {
+          "title": "Defying voters, Congress fails to block Iran war funding - Responsible Statecraft",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rZ0Ffdk95LUFFcDBDbGt2M3FOQWI3TlNrWHY1bWNlUk1xd3l2YjZSZ3RxR3N2aFhsTDNaZTU0MHIwNWZDWnZ1eTNkdl9FT1BFM3AxVDBCVFpCSk1WTzcxR0Z1MnBtTzU2OXc?oc=5",
+          "gloss": "国会无视选民，未能阻止伊朗战争资金 - Responsible Statecraft"
+        },
+        {
+          "title": "GOP senators don’t expect WH to assert executive privilege over Lutnick’s testimony - Politico",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcUVBSTA4NXVndmE2STFTS21xUS11UFQwOHBHZGdoSjFCeDNXNENjeS1iemFUaFRLMVZMTEs1Ym5BNzhnZTBJSk1JNURERTVGai1YTXJKZWItd2Z5VTFDX0E0UGRZdWw0cUFucHE0Z3VuY3ZTRnRoY2pmeWpIOUFMTzM4ankyZl9fa05NM2M1VWNCbjdvVW12X1lZTVZuYnJ5M2k2RmFDOA?oc=5",
+          "gloss": "共和党参议员预计白宫不会对卢特尼克的证词主张行政特权 - Politico"
+        },
+        {
+          "title": "Russia's Putin agrees to a holiday ceasefire in Ukraine - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQTlhTQXZtbFdmcWV3R3EzbzV6ZjBxWFNxbVpzd29aUTRBSU9wcGJ5ZmFjSzkwSEgxOGR0QWFlX2xXR01sektvVjEtVmJaVWl4SWtYcEpPXzNtdTRURS16Nng4akNHWEM1UXJ5YjV3bWJtRkZzRXR0dmhhRjZKcDNMdWdDMWotVGlkN2ZWQ25ES3lrWnNGemhqZVM0UURDOVNTQjZtSw?oc=5",
+          "gloss": "俄罗斯总统普京同意乌克兰假期停火 - 路透中文网"
+        },
+        {
+          "title": "A pro-business mayor is shaking up France’s presidential race - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPN1NhTmlUcHd3ZFBSeTdyR3JWTmJmTVktTUJpcnhlRDFmUTRBT1BleFFUcHhkZGt5ZEJaV05Tby1sVGduSzhRUWtOeVdwNEFqVk1TWnFnTEY4RnRHOS1jelZ0Nm1JMS1kT1VwQXVYRlZrazI0T1VYNEhGaDc0TmwtQ3VoVVRkTmc4SUV4bFowVdIBlAFBVV95cUxNdWY0UGxiN1hCenZEd3J6M1ktMzU1ajlsSzR2TFc1eWJFMVBvSTJPX2xiNUljSXYtV05OamQ5TmZaSTVBeWNPLVRGaWx1cDl1ZWhzTm1WYThScUdjNC1CRTJPeW5pNTZNY2p0bFJPNXE1Rk1tTUhWcnlXMl9MMXAwTkxsUDhheXpsQWRCMWFYdzM1WHNq?oc=5",
+          "gloss": "一位亲商业的市长正在改变法国总统竞选 - CNBC"
         },
         {
           "title": "Europe Is On the Brink of War. Nobody Wants To Admit It. - WSJ",
           "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBUZEpGYlNadTI0bTJobnRwX3dmNm1DejNEN2o1b1VXaS1YSlotbDJ1eVRha1dkSUVQSTQ2N2pUSUV4ZHBROWlNbXg1LTBfSWpNb0FYN1NuQ1JUa1N3QXpnSFdqU2o0M01jLUNEQ3dnNWwtNWRLanY1VVpkOU1NUWs?oc=5",
-          "gloss": null
+          "gloss": "欧洲正处于战争边缘。没有人愿意承认这一点。 - 华尔街日报"
         },
         {
           "title": "Yemen's Houthis threaten attacks on Riyadh financial district, Jeddah port - Reuters",
           "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeVlSc1VxNUZod1FSNVZtY2F0SkhSbU1yRWpfLTRTSjBaWS1Sd0R5VHN6ZjFaaEx0SEJZako2ODdVeU1UaWF4OHNmT2h1MEJsV2FHcTZyTE1oYXUyUUNseEVFZV9QbW5odU56LXI2eF9naEg3WUxmcHYzUExLaTlxTEljNkl6YXNMT2dGOG80V2xxMlYzQmRvd1V0UHVzUjNYUTFQTmFPOERVcFpjdFRIeg?oc=5",
-          "gloss": null
+          "gloss": "也门胡塞武装威胁袭击利雅得金融区和吉达港 - 路透"
         },
         {
-          "title": "India’s Modi arrives in Canada with a trade deal in sight 2 years after diplomatic expulsions - AP News",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRHJNS0VWQ3NSY1BBYS10NHp2NER2UjVueEVUWTU3dDlZdkNIV0o4T3BKT2hBY0I5UGFYdTBoN1F5cDdCd1VUOXVlTEFqQXVVY3pfLWFXUjdJRkJoTGhCREFocEZjYV9ZdEZabUZPeHpvVHo5dm1QZjdnVWFROWNXQUNLMVlYVmpWWEg1a2VTdXM5a1BY?oc=5",
-          "gloss": null
+          "title": "Modi kicks off trip to repair Canada ties, boost trade with Toronto mega rally - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa1o0ZVRCUTF2eEZHZ0VwRzJnWmpEbWFOWExDZUVzbVNOdzNFbWd2ZU9rUjY3NzYwSkFQSWl0Nk9NcjV6amlnYUdwLWhtWXlKQ2dmT3dwZ0U3N1BzcWJ0T3dBNU5feGU4azk2RkhKNFNIVkFaTENxb1hpMnN1aE1kTnM4M3l2SnNCbHBTb0w2RFppN0VDaG84TGRkWlpVS0w3cXZDRVg2cmN4V09QU0txUWdKdjFJN3JJ?oc=5",
+          "gloss": "莫迪开启修复加拿大关系之行，并通过多伦多大型集会促进贸易 - 路透中文网"
         },
         {
           "title": "Jensen Huang had another bad day in Congress - TechCrunch",
           "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQS1ZwcHN0N0hvMU05MDRRTWpxU0VNRV8wV0IxN1MtNy1ZeHpXRUp6Ulo5YVRfaWxNZUpiU0hMZ2Rkc1pHVmZSSDBQdHZMbmhhQk54VlREOC1fc0RBN1dha1RNWTRVWGdnRzBXZVNtN0RsaGRjd0EwVWNYUkpSNVRNNVBBMHcyUQ?oc=5",
-          "gloss": null
+          "gloss": "黄仁勋在国会又经历了糟糕的一天 - TechCrunch"
         },
         {
           "title": "'Just terrifying': Customers are furious about cyber incident locking down Principal retirement accounts - Business Insider",
           "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPSVBEWXV1NGdHUmhvWXcxQlhSbFdTeE9KWUNhTE1VZ3RjelhiMlNJbFIwWnJVMGtJOUhLNlJRUTBZYmtwejljcGN4UnpKZWZlUVQxQkk1N0dzNUJtWFEycVVZbDNlOFBTaDYzRUxLaU9YZkRuWmIyV1hMOTlGa282S1RTRHFMVjdmeERSUjdPZ25vVVc5bFR6V2ZuOWxOYTFWRm0teDVCeTB5QU0wd2c?oc=5",
-          "gloss": null
+          "gloss": "“太可怕了”：客户对锁定主要退休账户的网络事件感到愤怒 - Business Insider"
         },
         {
-          "title": "Elon Musk Issues Serious ‘Debt Crisis’ Warning That Could Trigger A Bitcoin Price Boom - Forbes",
-          "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOelM1Ujlna2k1c3VYTmZtdGVVUWQya2dsMG9mOE9aSWwxbklzd3hVMGhzNmdKdDFBTkh3Zk1vYjJZT0NVcVg5cU9UaVpza0tabUdZX3FMem90NjV4em9iX0ZJWDhMVFBGVF8yaUhOa2lVTm1WRW82U29JWHpyUkVPRGFfQWhrWnJod01qUmd2QU50SVhiQnFwaEM4WmcwV3QyRTBrM3N0Nm4tTlRPSjQxT1dIcUliQ24wZWNwcUY5OTcySlZiVlNSbk5wQVpseEtMMFIyTVdCTlRnTTk2Si1XdjBfRVc5b0ZpbVdaMTFTQWNMRWF4UjVfclJYM3VpOVFoWFE?oc=5",
-          "gloss": null
+          "title": "Elon Musk Broke His Silence on the Failed Tesla-SpaceX Merger With a 9-Word Joke. Shareholders of Both Stocks Shouldn't Laugh It Off. - The Motley Fool",
+          "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNUFBnRVB6QU9UWUhoeXRxdjVjc2JIMTJlTVNQbEFFZkdkSnk1OFBKNDRUWkJYYXViMGhvakp6aV9vTTdEN2tXNUQ0dmZWOXppX3dudzJ3S3R0d2F3cDZ6Q1AzalIwTkdZWkwtX1RFeS1ZN2hDY0FaNEdGZGVqdFpia1Z1azA5d3o0RkgzTVZwNVk4RXAyQmV3THEyNlQ4QmVvME9zMGM5RTJmZkYtSVAteEljZjJXaU9OUVhjaUw4bjFjOWJuOVh3Tk41VndkQVd5TzdSUkdmdDFGblMtQlN2U0t4alVTZmRxM1liUFplWXVVSXBPdW5iMFU4VjFOUHhUeFIxVA?oc=5",
+          "gloss": "埃隆·马斯克 (Elon Musk) 用一个 9 个字的笑话打破了他对特斯拉与 SpaceX 合并失败的沉默。这两只股票的股东不应该一笑置之。 - 杂七杂八的傻瓜"
         },
         {
           "title": "SoftBank Sold Data-Center Startup Over Possible Alice Huang Link - WSJ",
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSkc1cTNBWWo5aHk5U2g1Z2pmVGhVWXppRjJFczJXNVRBNVc3d2tUSTBkaGFXQ2hkeDk4T2lpTklyTm1tTzdkQ295NHd6dDNHTjNBR2pHUWFrMU5PdjhhN1NfdEJ4QVlocU9KaTBSV0JVbEdJdTNVVzVBWDd1ZEc2YU1ERExpYWwwRjhDbFFGZ2xsWmRaTm1LWU5CM1BVTGs?oc=5",
-          "gloss": null
+          "gloss": "软银因可能与 Alice Huang 关联而出售数据中心初创公司 - 华尔街日报"
         },
         {
           "title": "Google’s SynthID Detector is checking for C2PA metadata now - The Verge",
           "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWno5eFdDNXdYZFlZWFI3Z21oWC1BS3cwNWpLYlVDMUNZR0pDbEFzSDh2eDVlTlVNaTRxN3AxRWlZeVhoLWxJV01VeXY1emdnRmFuOFRnaHB1elpMOHRheERpTUdYMUo5UG42T1BkNzZJWTdkamZCUy0wR2RpSUhyV0t2ZTAzeE9kb2xMR1doWEQ2Q0xfRUlwbkVLYw?oc=5",
-          "gloss": null
+          "gloss": "Google 的 SynthID 检测器现在正在检查 C2PA 元数据 - 边缘"
         },
         {
           "title": "Threads gets its own version of Instagram’s ‘Close Friends’ - TechCrunch",
           "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNWktDMTJ2LXlFVmZmU3BZdXpBNTZnSXhOWjBSTWVZYXo4TXNESTFDWnlRcFBGUXMwN052OGoxUVJSLVc1dWgxZUxGOXZWTFo4WUJiS2R6bkQ5UG1WM3hoMzE0ODNyUjVtdGxrQkJndUszbXpmczg4SU54b3IwVS1OQVRTYXhMMlZnMGQ2YmN3eDlUQlZXNGc?oc=5",
-          "gloss": null
+          "gloss": "Threads 推出了自己版本的 Instagram“亲密朋友” - TechCrunch"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "Google 新闻·美国",
       "region": "美国",
-      "summary": "热议：reuters（3 条）、news（3 条）、cnn（2 条）",
+      "summary": "热议：reuters（4 条）、news（3 条）、government（2 条）",
       "summary_themes": [
         {
           "term": "reuters",
-          "count": 3
+          "count": 4
         },
         {
           "term": "news",
           "count": 3
         },
         {
-          "term": "cnn",
+          "term": "government",
           "count": 2
         }
       ]
@@ -1622,13 +1622,23 @@
       "source": "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh",
       "items": [
         {
-          "title": "VOA今日焦点 (2026年12月11日) 特朗普总统将在G20期间 与中国国家主席习近平会晤 - 美国之音",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE95MkVaX19Za1lVMV9vZDJtaWNXN19XY3NLSjVnZDZzSkJkNFplWE1Pbl9HMndJaGx0V214QUFBY2x2MFVGTEF4YmJjWl93VE4xTjByTkR0Z1F3Mlh5UzJXckZyVWZENktQZ21n0gFuQVVfeXFMT2wyTEstaXk5MFpVakNhX3hqMFM4OXFUU2ZBZ0FLXzFNYnBNajVzblRURnlVRlFDZ0luczJxQVpHN0ZzVTloYW80TUxmeHNmbUducEotekxTbndKZ2VsMkhUS0Z5bEhrajNmWnY4SUE?oc=5",
+          "title": "习近平赴迈阿密出席G20：贸易休战续约、半导体管制升级，普京成\"房间里的大象\" - DW.com",
+          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNOS1ETThrV0NUZFJIWUtVR3V1WFpIWGo4NmN6RjVlMmkwZG9iSFoxMl9DRDdqR0w5MWxaWFB6STVVdmctd1EwcldjOFQyNjAybHI1VWJEenBmZVNzR2IwWGtZTENyTXNNWGJIV2tWMDlMbF9yVFlBcUZ0WHlvbGxFQ25RSEwzWWNMeVR0OHVQeEZNYXE5REc4UzVydVZvS2lSZkVBc3IyQURua2lteWxMUnVUVERGaEpwNlkxbjg2SnJ0eTF0S0RScnRIM2xzaXh4eUFkbFJ0TEdPMXlMQTlRckw2NVhpaFZ2bmVWQUhuWkV5OVVsNkowZzczNVZ3aUQxWlU5bURkN3A1UV9WUmfSAY4CQVVfeXFMTzh0N3lBZWtwUmZ5MVhfTndfS2JZRTcxSjdFOVFrVU9lWHVDZWRneDluX1pzaUhlcEVESmljWUJTT1VSM0ROX3BOVFVQYTh0b1JkemdIWmVUc0hNSWFqUkh4N21vbjI5WXdxLUdIbkxvS3BkT0Y5SXFrOTRDb3pSR0xYNG9wNXAyTDJ6S3R4MXJVczlvRGRELXR6UzFQdXNsUXVtYzZJb2ZuanFWRWd2LVUyN2diOVVwUG1HZndIZDZKNi1RVEJ5b09DVzU0V2Z2UzRMeVJWNUgxTDN4aFJTSU9wVnQ2ZFpwbjBac0s0cUtzNVBtX2tmenl5dFlUMXdvWWF6TlZoTVNnbFprdVl3?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "14446.9亿斤 “十五五”开局之年我国粮食再获丰收 - 求是",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9oX1hNUFpHYlIxbTRXLXFreFgycXpEWGx1Q1dEYndRejJva3RTandKdUV3V25zQWFCUGtWNldOLWZvZW5tT3cwSjdDY1FVTmNBN19sTVc3c0p2WVVuT3M4R25BcExGMGpMSWVVYV9RVktpY3hkRlVhMTliNDE?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "纽约家事法庭审理梁杰财案两未成年被告：13岁被告免出庭，15岁被告审理或延期 - 紫牛新闻",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBibnAxbkFvTzluYTN0Nk54MmVaVHQwV25YdkNCMWtsc3Q4TVkyc1g0WWF4cTRvQVFWRHA4UnBJaWg0LWlRTk9PcHBReTAyaThSUUtFTjNmanl3YWJmQWp6YkNzcW5nTFdpSGc?oc=5",
           "gloss": null
         },
         {
           "title": "2026年中央经济工作会议侧记 - 新华网",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3RTB6dEJ4cW9zYXFLeGh1X2lOVmh0VHRIeENQcjl5eWxGVWVBVHBXM1pudDh2MG5jeURva1IxeF9hWkhmMmpXdWk0VjJ5MVBwM0h5dG9EZUpVdHlRbzM1aE9fOV94UVZYeHYzTndlMUJwaS1FV2VZ?oc=5",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQb2tlWnMySTlzVDBNbGpJT1dpWXlQWG9FUDBoVW5ON3ZSQ2xDanIxeWtuQ3hZcG5DUF9SMU5pSHFLYTVzVVczQWN0cDdFNHFydU1vWEx0Z3Y5VlhXX25IZVV1UVFTM05LQ05tWVRTY3VnaFBsNlRwQWZnQnJUXzdBRHVGRHJwRzdBWUV1aGRR?oc=5",
           "gloss": null
         },
         {
@@ -1642,23 +1652,8 @@
           "gloss": null
         },
         {
-          "title": "纽约家事法庭审理梁杰财案两未成年被告：13岁被告免出庭，15岁被告审理或延期 - 紫牛新闻",
-          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBibnAxbkFvTzluYTN0Nk54MmVaVHQwV25YdkNCMWtsc3Q4TVkyc1g0WWF4cTRvQVFWRHA4UnBJaWg0LWlRTk9PcHBReTAyaThSUUtFTjNmanl3YWJmQWp6YkNzcW5nTFdpSGc?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "谷爱凌代言风波持续！网友喊话、品牌回应—— - 东方财富网",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBTcVBOaGJwWmFRcnZ3WmdyY2JOVVBkWjFlUmprLUhGODZqVFFIWkFkbGRZSl8zQm1BYW9IZER5SjRjVUlWaldhZDBGTUZNQXpta0lOVnBSQUE3MUFOLVhYdVRUa1V4dw?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "陈丽君李云霄被破格晋升正高级职称背后：青年文艺工作者何以挑大梁？ - ThePaper.cn",
-          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9aZDJ0NWJLTDdTeHhtQW52bWh0XzRNNGxIU2l1OGNXVVZOZEtWc0xVQmpMbUE4MUMxUjlMRzJGbWtmZVI5VTN0TlJmTzUzdE9BeDRIODNTUG5ON2lvc2NCTw?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "中国气象局启动重大气象灾害（暴雪、低温、冰冻）Ⅲ级应急响应 - 中国科技网",
-          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IVko4N29haG1leXNhUEZ3elFsdDRrTnB4Skl3R2pTdS1yWl9aU21OX2QwR09aWWR4Z2hlTjd2MGdMTXowejNkLTl3RjdYaElfcjVld1I0Y0h5ejR5NURXLUF0ZGhOTGNuYklmTXNQYkI?oc=5",
+          "title": "中国气象局启动重大气象灾害Ⅲ级应急响应：12日至15日，湖北、河南有大暴雪，山东、江苏、安徽有大到暴雪，湖南、重庆有冻雨或冰粒 - ThePaper.cn",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PelZMTXlQZ2ViZllBa0R4cmo4bDAxVFVlSjdvUTJqcWIzZmhVdXBFX2xlX0V1R1ZIUE1DWmgxRWNEVW92T1h5emlKYmtCYTVCV2F3RUg1TE5qYlpzZk1COA?oc=5",
           "gloss": null
         },
         {
@@ -1667,28 +1662,33 @@
           "gloss": null
         },
         {
-          "title": "2026年全国粮食实现增产丰收 单产首次突破400公斤 - 中国之声",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5hXzBkX25nc1NNNFNwNDJTdVdzNUc3MzBQZDE5UDN0NGFPRHp3dS1hbjZzaEQtdlFmdFJfYS1yeno1SVRyUlhFV1JoeDNvM2tURXQxV0lKUm5HcklHQkI1a18yVVI1MWp0NzRKLQ?oc=5",
+          "title": "第十三届全国大众冰雪季（内蒙古站）启动 - 新华网",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBaR3U0c1paMWlTanR0TzItdjNraU5nOTdCZHpLdU1QWl95alR4Ymd6OHFoUG9YVVRlZHp2SFdvQzNqbVY4YjEyWk1TTllxYjJkeDVPbXU4dlAtZ2luOHJMd0xMTWxOcXZVNWRCam5MTWlaR25aWmlQazdlRDNwOWM?oc=5",
           "gloss": null
         },
         {
-          "title": "美国国会通过预算案 避免圣诞节前联邦政府停摆 - RFI",
-          "link": "https://news.google.com/rss/articles/CBMi3AJBVV95cUxNV2VzYVFJekxsS3JUMjMteGM3NHpOLW9La0JHQ1BuWk11YmFTUEQ3WDhiTzRBVnlWelZWRmhQSDJ5MkFFWUlWSlQ2bTV3SDV5RUhlYmR1WkRwelpheXlzanBqWV80NVMxMVhtQ29lMkJZMHlwUmcweXZkSC1tYndVYi12aDNyS0E4M2M5ZXlBY1JaNGxhNWZGU0g5bmE5ekozNmdmeVVHMDFTem1jU2ZkVWViV0x1YUN3aTkyVnBHYW1Veno2TGNEb2VHY0k5eDFnT00zT1FjajdNZDFHeUx2WlZkeEFTdUFwLXV5QTJERHhRVDRLMXNWdmJ3ZDFnWERpWVpra014MnZJWmNGdVZmXy1WV1BneXpvc00ySjhCZWVrNFFDc0pNYVNvaEd4RXlhcmFBUUszX0JqX0xKcmo1S1B4WWpXRF9Da203a1RqZndoMkIyX0Z5WFdrZ1g?oc=5",
+          "title": "视频丨加入世贸组织25周年 中国恪守承诺 推动共同发展 - 凤凰网",
+          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9ncGFtWUNOMjZ5Q2dFZ0ZQVjBIUVZFcHc3VzBPVDVhd2VKZDJFcHhTdXUyc2ZHVUhnR0NGM2tOMmtPbGR5QjRMaUJQb2Q?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "塞尔维亚一军工厂爆炸：遇难者有消防救援人员 - 京报网",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9aRmg2NDdtRWdWOFc4RzRJd2FqZDM5Z000T0tGcEhpSVRpNDFHakoyaHJXWTJrSGo0a1VIT2QwRnZUVkZ0UzhDUkMybkpjSjRYZEUxdXFlUU1mbFYtb3VDT2tHbFpKa2Yta0tIV0xla1ZiZw?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "美参议院通过临时预算案以避免联邦政府“停摆” - 东方财富网",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9PSlFmX19ZdlBSWjZ4NjZfREhhVnVaeFV1VERVRWlkLXZhd0wwUzF3T2dESFg0dDhsXzFpYW5nREp4RWpQcWVmc25rcXJqYlI5RVBvaUhQNTNKaXowb0UySF9fVlJZQQ?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "柬埔寨吊销或暂停全国49家赌场营业执照 - 中国新闻网",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5YYmhidkVyUk8zYXJ3TUpfSkRUcW5NR3dlVkVzM1FaWmNtWGJ5VFFRMW1KQk85amhTanpFWE9aQ3NJWlQwTE84WTZjeDJkRVAtRHc3ejA5NUVPOE94ZUdERHVnVGZtTldO?oc=5",
           "gloss": null
         },
         {
           "title": "外交部：日本部署远程导弹再次暴露“再军事化”动向 - 习近平外交思想和新时代中国外交",
           "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5CS3JCcldDZ0p2b0NsNlFyekZNSllSUVJKUzBjSGxmNGF0VWxTQkZtcU1DTGRxYlQ0aTRMcXQ0WTVBUTVrV3hfQzhmM2lTWUpHSi1ERDVRMVJidXRHYkxSc1JfWUNMZ2RrTzhRd0pKODBmTGkyTmc?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "塞尔维亚一军工厂爆炸致人员死亡 约700人受伤 - 新华网客户端",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMHY0c0FDSVlOSVZyR29UQ3RoM1QzMkJDdnNpRUpxaVZfN0J0WkVha3ViUFVwZ3llb2lnbUdScDVwclFmd205QXVnUFpyalg3dFU3eThxWHBfUHQxX3FBT0ROYmI3SVkweFVCNjZVV0N2eHNvRXNhTXVHT1BSTlp3WGxJU09pa0NqcUNJUkstX1ZQcjFZaWxaSmF3?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "特朗普的“私人度假村”，何以成为G20峰会主会场？ - ThePaper.cn",
-          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1wMEhhVUkxTVhKYzJEQ2RSQ0JfOVFHTFlGNV9sU0NCTnd2RWh0VWpNRHZQNElrUFlGdnBkM3dCZEJBUnQzcjRZcXY1cE5LRFNQc2FwOVNWOS1lX2JjUnc?oc=5",
           "gloss": null
         },
         {
@@ -1702,18 +1702,18 @@
           "gloss": null
         },
         {
-          "title": "盖茨锐评黄仁勋复职风波：他很出色，但没他英伟达也能蓬勃发展 - IT之家",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBHTU5Xcm9xQWcwMkFRb0JqMnR5b1A0cG84YXJhUF9PRFd2U2oyb1JlZVkwZ1JkYnU5U0lSTFNXdUQwc0FpVS1PZzl5c1M?oc=5",
-          "gloss": null
-        },
-        {
           "title": "21快评丨以广东产业生态之实托举AI跃迁之势 - 东方财富网",
           "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBWX2ZGOXRJRTVqQWRPb3VKYUJCZ2o1ZUxTMkQ4R3BNVFdBdUVvZ2JRSEIzZkhuQjJYWXBKU1VsRXBYWUoyUExuMENjSGtwV0t3UUs3TG1Ebm1Wd3ViQUs3SlNfbjdwdw?oc=5",
           "gloss": null
         },
         {
-          "title": "前沿特效影厅亮相北京，观众在影院沉浸式 “赴”演唱会之约 - 中国日报网",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5QbEoxNVdwQ2N3a0R4ZmhMQVR0TGJ4Ql9zbHVQazBuSkExR2hYQmJqc215cVZBcmRpWkFiVy1fQWw0S25HRlRuaFVNZ1p6d0JlczdNWmpBclFjN1dQNzA3bE1jYUh4NHlhc2Q3czBhZU1rMDdWckpUMlRoc3M?oc=5",
+          "title": "华夏基金：稳市机制更趋制度化体系化 看好A股中长期投资价值 - 证券日报",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE54TElaS2w2Q2RqQ1cya2JrQVRWQ2FJR3QteXlWRkgwREJMRmNqUDlIZTBBMEFqMk04aEpTRGdTZEd1Ql91Y2FsMl9wSy1PeUY5SVRwMXo2QmxPY3FESDdxRjVHSXFWOG1pNUlBUmNNZjFkeElUOWc?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "演唱会票抢不到？五月天、王俊凯把舞台搬进了电影院 - 新浪财经",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPZEZuZEdwMXFzX3E5WUlLMnB1d215UmVMUUVURWVwVUd5WUx0RDBmSFFpWjdXVkt1czBNVHM0QndCTmdVQWdjWmQ5RWJEbGVrNmp2SHNTVDFhN01GQnQ2QnVjX00wTGk3Z3kyLUozbjJ3cnh0M29NdzhqQmtzb1JTX3ExRFFIV0lwOFJr?oc=5",
           "gloss": null
         },
         {
@@ -1722,22 +1722,22 @@
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "Google 新闻·中国",
       "region": "中国",
-      "summary": "热议：thepaper（3 条）、工作（3 条）、国国（2 条）",
+      "summary": "热议：thepaper（2 条）、新华网（2 条）、年中（2 条）",
       "summary_themes": [
         {
           "term": "thepaper",
-          "count": 3
+          "count": 2
         },
         {
-          "term": "工作",
-          "count": 3
+          "term": "新华网",
+          "count": 2
         },
         {
-          "term": "国国",
+          "term": "年中",
           "count": 2
         }
       ]
@@ -1749,141 +1749,137 @@
       "items": [
         {
           "title": "《白银之城》角色PV - 灰姑娘：灰烬的童话",
-          "heat": 1723319,
+          "heat": 2084847,
           "link": "https://www.bilibili.com/video/BV11pCEzHEA2",
           "gloss": null
         },
         {
           "title": "我用10000张卡纸，做星月夜",
-          "heat": 1147047,
+          "heat": 1394576,
           "link": "https://www.bilibili.com/video/BV1J8CtzBE6k",
           "gloss": null
         },
         {
           "title": "【独家】《凡人修仙传之慕兰之战》第28集【总第204集】",
-          "heat": 3094358,
+          "heat": 3343020,
           "link": "https://www.bilibili.com/video/BV1fwCozJEgq",
           "gloss": null
         },
         {
+          "title": "搞笑小品之当人工智能有意识",
+          "heat": 859684,
+          "link": "https://www.bilibili.com/video/BV1wikUzwET7",
+          "gloss": null
+        },
+        {
           "title": "不是武峰不给面子",
-          "heat": 930829,
+          "heat": 1052889,
           "link": "https://www.bilibili.com/video/BV1iQCszdEWV",
           "gloss": null
         },
         {
+          "title": "12月12日12点！《流放之路：降临》1.0正式版永久免费",
+          "heat": 1536483,
+          "link": "https://www.bilibili.com/video/BV1e6CjzwEiX",
+          "gloss": null
+        },
+        {
+          "title": "《无礼治无理》1-4合集【AI月月抢位赛】",
+          "heat": 7562510,
+          "link": "https://www.bilibili.com/video/BV1EVC7zzEFw",
+          "gloss": null
+        },
+        {
+          "title": "尸潮将至｜《喋血复仇2》首曝PV",
+          "heat": 4562761,
+          "link": "https://www.bilibili.com/video/BV16PCiztEJM",
+          "gloss": null
+        },
+        {
+          "title": "如何造假一件国宝？",
+          "heat": 886952,
+          "link": "https://www.bilibili.com/video/BV1vzCtzaECm",
+          "gloss": null
+        },
+        {
+          "title": "【纪录片】守护解放西·传承季 第4集 角落的微痕",
+          "heat": 1628618,
+          "link": "https://www.bilibili.com/video/BV1g6CWzLEQ3",
+          "gloss": null
+        },
+        {
+          "title": "盘点外网AI高手的Skills，解读Matt跟土豆姐AI核心思想",
+          "heat": 41876,
+          "link": "https://www.bilibili.com/video/BV1vfyczoE7U",
+          "gloss": null
+        },
+        {
+          "title": "太有感觉辣！忍不住画了下来暂不考虑接稿^_^",
+          "heat": 1160651,
+          "link": "https://www.bilibili.com/video/BV17HCHzSEQs",
+          "gloss": null
+        },
+        {
+          "title": "《命运扳机》双生测试现已正式开启！",
+          "heat": 785881,
+          "link": "https://www.bilibili.com/video/BV1LGCszWEmP",
+          "gloss": null
+        },
+        {
           "title": "《崩坏：星穹铁道》无名太空狂想：「流萤•末光」",
-          "heat": 1643549,
+          "heat": 1808881,
           "link": "https://www.bilibili.com/video/BV1DACxzEEy1",
           "gloss": null
         },
         {
           "title": "在B站就能玩到的搜打撤，点击即玩！【B站AI创造公开赛】",
-          "heat": 256968,
+          "heat": 271904,
           "link": "https://www.bilibili.com/video/BV1AcC4zzEhA",
           "gloss": null
         },
         {
-          "title": "《无礼治无理》1-4合集【AI月月抢位赛】",
-          "heat": 7349394,
-          "link": "https://www.bilibili.com/video/BV1EVC7zzEFw",
-          "gloss": null
-        },
-        {
           "title": "你是我带过最差的一届……",
-          "heat": 956522,
+          "heat": 1076949,
           "link": "https://www.bilibili.com/video/BV1bgCtzHEbA",
           "gloss": null
         },
         {
-          "title": "把棉花种到世界第一，就是最好的回答",
-          "heat": 1619024,
-          "link": "https://www.bilibili.com/video/BV1rYCnzpE34",
-          "gloss": null
-        },
-        {
-          "title": "【纪录片】守护解放西·传承季 第4集 角落的微痕",
-          "heat": 1536130,
-          "link": "https://www.bilibili.com/video/BV1g6CWzLEQ3",
-          "gloss": null
-        },
-        {
-          "title": "尸潮将至｜《喋血复仇2》首曝PV",
-          "heat": 4369052,
-          "link": "https://www.bilibili.com/video/BV16PCiztEJM",
-          "gloss": null
-        },
-        {
-          "title": "搞笑小品之当人工智能有意识",
-          "heat": 749198,
-          "link": "https://www.bilibili.com/video/BV1wikUzwET7",
-          "gloss": null
-        },
-        {
           "title": "实拍白内障手术，医生在你的眼球里做了什么？",
-          "heat": 2072744,
+          "heat": 2196708,
           "link": "https://www.bilibili.com/video/BV1rCCszwEzx",
           "gloss": null
         },
         {
-          "title": "太有感觉辣！忍不住画了下来暂不考虑接稿^_^",
-          "heat": 940206,
-          "link": "https://www.bilibili.com/video/BV17HCHzSEQs",
-          "gloss": null
-        },
-        {
-          "title": "12月12日12点！《流放之路：降临》1.0正式版永久免费",
-          "heat": 1414071,
-          "link": "https://www.bilibili.com/video/BV1e6CjzwEiX",
-          "gloss": null
-        },
-        {
           "title": "《崩坏：星穹铁道》无名底片PV：「终点站：第1场」",
-          "heat": 3138517,
+          "heat": 3191582,
           "link": "https://www.bilibili.com/video/BV19ECLztELy",
           "gloss": null
         },
         {
-          "title": "如何造假一件国宝？",
-          "heat": 817986,
-          "link": "https://www.bilibili.com/video/BV1vzCtzaECm",
-          "gloss": null
-        },
-        {
-          "title": "情书",
-          "heat": 2029560,
-          "link": "https://www.bilibili.com/video/BV1STCxz1Evr",
-          "gloss": null
-        },
-        {
-          "title": "老板：带着你的32KG拖把，离开健身房！",
-          "heat": 1070850,
-          "link": "https://www.bilibili.com/video/BV1uvCJzAEE5",
+          "title": "特厨探店|标准，好吃，好看的天津菜！",
+          "heat": 451820,
+          "link": "https://www.bilibili.com/video/BV1gpCfzyEzN",
           "gloss": null
         },
         {
           "title": "我发现了动画中的奇葩细节？",
-          "heat": 1392752,
+          "heat": 1518574,
           "link": "https://www.bilibili.com/video/BV1bTCxz1EwZ",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "B站热门",
       "region": "中国",
-      "summary": "热议：崩坏星穹铁道无名（2 条）、第集（2 条）、你的（2 条）",
+      "summary": "热议：第集（2 条）、崩坏星穹铁道无名（2 条）",
       "summary_themes": [
-        {
-          "term": "崩坏星穹铁道无名",
-          "count": 2
-        },
         {
           "term": "第集",
           "count": 2
         },
         {
-          "term": "你的",
+          "term": "崩坏星穹铁道无名",
           "count": 2
         }
       ]
@@ -1914,33 +1910,13 @@
           "gloss": null
         },
         {
-          "title": "甘肃省博“马踏飞燕”将被国博借走",
-          "link": "https://m.baidu.com/s?word=%E7%94%98%E8%82%83%E7%9C%81%E5%8D%9A%E2%80%9C%E9%A9%AC%E8%B8%8F%E9%A3%9E%E7%87%95%E2%80%9D%E5%B0%86%E8%A2%AB%E5%9B%BD%E5%8D%9A%E5%80%9F%E8%B5%B0&sa=fyb_news",
+          "title": "一涨再涨 “牛肉自由”没了吗",
+          "link": "https://m.baidu.com/s?word=%E4%B8%80%E6%B6%A8%E5%86%8D%E6%B6%A8+%E2%80%9C%E7%89%9B%E8%82%89%E8%87%AA%E7%94%B1%E2%80%9D%E6%B2%A1%E4%BA%86%E5%90%97&sa=fyb_news",
           "gloss": null
         },
         {
-          "title": "塞尔维亚首都郊区爆炸 画面如火海",
-          "link": "https://m.baidu.com/s?word=%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E9%A6%96%E9%83%BD%E9%83%8A%E5%8C%BA%E7%88%86%E7%82%B8+%E7%94%BB%E9%9D%A2%E5%A6%82%E7%81%AB%E6%B5%B7&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "国家医保局：追回医保基金312亿元",
-          "link": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "空军军乐团奏响《射雕英雄传》主题曲",
-          "link": "https://m.baidu.com/s?word=%E7%A9%BA%E5%86%9B%E5%86%9B%E4%B9%90%E5%9B%A2%E5%A5%8F%E5%93%8D%E3%80%8A%E5%B0%84%E9%9B%95%E8%8B%B1%E9%9B%84%E4%BC%A0%E3%80%8B%E4%B8%BB%E9%A2%98%E6%9B%B2&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "辅助生殖进医保 一年多生30万个娃",
-          "link": "https://m.baidu.com/s?word=%E8%BE%85%E5%8A%A9%E7%94%9F%E6%AE%96%E8%BF%9B%E5%8C%BB%E4%BF%9D+%E4%B8%80%E5%B9%B4%E5%A4%9A%E7%94%9F30%E4%B8%87%E4%B8%AA%E5%A8%83&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "四级翻译 全程瞎写",
-          "link": "https://m.baidu.com/s?word=%E5%9B%9B%E7%BA%A7%E7%BF%BB%E8%AF%91+%E5%85%A8%E7%A8%8B%E7%9E%8E%E5%86%99&sa=fyb_news",
+          "title": "甲亢哥 史上最强闯中态度",
+          "link": "https://m.baidu.com/s?word=%E7%94%B2%E4%BA%A2%E5%93%A5+%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%BC%BA%E9%97%AF%E4%B8%AD%E6%80%81%E5%BA%A6&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1949,38 +1925,8 @@
           "gloss": null
         },
         {
-          "title": "人血白蛋白能增强免疫力？不实",
-          "link": "https://m.baidu.com/s?word=%E4%BA%BA%E8%A1%80%E7%99%BD%E8%9B%8B%E7%99%BD%E8%83%BD%E5%A2%9E%E5%BC%BA%E5%85%8D%E7%96%AB%E5%8A%9B%EF%BC%9F%E4%B8%8D%E5%AE%9E&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "何超琼等人现身霍启山娜然婚礼",
-          "link": "https://m.baidu.com/s?word=%E4%BD%95%E8%B6%85%E7%90%BC%E7%AD%89%E4%BA%BA%E7%8E%B0%E8%BA%AB%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "霍启山娜然婚宴现场曝光",
-          "link": "https://m.baidu.com/s?word=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E5%AE%B4%E7%8E%B0%E5%9C%BA%E6%9B%9D%E5%85%89&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "“甲亢哥”贵州行",
-          "link": "https://m.baidu.com/s?word=%E2%80%9C%E7%94%B2%E4%BA%A2%E5%93%A5%E2%80%9D%E8%B4%B5%E5%B7%9E%E8%A1%8C&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "四大平台 付费AI短剧",
-          "link": "https://m.baidu.com/s?word=%E5%9B%9B%E5%A4%A7%E5%B9%B3%E5%8F%B0+%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "朱珠回应“斑秃富太”外貌争议",
-          "link": "https://m.baidu.com/s?word=%E6%9C%B1%E7%8F%A0%E5%9B%9E%E5%BA%94%E2%80%9C%E6%96%91%E7%A7%83%E5%AF%8C%E5%A4%AA%E2%80%9D%E5%A4%96%E8%B2%8C%E4%BA%89%E8%AE%AE&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "“滴滴代孝”120元/小时 创业者发声",
-          "link": "https://m.baidu.com/s?word=%E2%80%9C%E6%BB%B4%E6%BB%B4%E4%BB%A3%E5%AD%9D%E2%80%9D120%E5%85%83%2F%E5%B0%8F%E6%97%B6+%E5%88%9B%E4%B8%9A%E8%80%85%E5%8F%91%E5%A3%B0&sa=fyb_news",
+          "title": "国家医保局：追回医保基金312亿元",
+          "link": "https://m.baidu.com/s?word=%E5%9B%BD%E5%AE%B6%E5%8C%BB%E4%BF%9D%E5%B1%80%EF%BC%9A%E8%BF%BD%E5%9B%9E%E5%8C%BB%E4%BF%9D%E5%9F%BA%E9%87%91312%E4%BA%BF%E5%85%83&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1989,17 +1935,71 @@
           "gloss": null
         },
         {
-          "title": "“我被这段视频硬控半小时了”",
-          "link": "https://m.baidu.com/s?word=%E2%80%9C%E6%88%91%E8%A2%AB%E8%BF%99%E6%AE%B5%E8%A7%86%E9%A2%91%E7%A1%AC%E6%8E%A7%E5%8D%8A%E5%B0%8F%E6%97%B6%E4%BA%86%E2%80%9D&sa=fyb_news",
+          "title": "全球走红的孤独小猴Punch去世",
+          "link": "https://m.baidu.com/s?word=%E5%85%A8%E7%90%83%E8%B5%B0%E7%BA%A2%E7%9A%84%E5%AD%A4%E7%8B%AC%E5%B0%8F%E7%8C%B4Punch%E5%8E%BB%E4%B8%96&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "四大平台 付费AI短剧",
+          "link": "https://m.baidu.com/s?word=%E5%9B%9B%E5%A4%A7%E5%B9%B3%E5%8F%B0+%E4%BB%98%E8%B4%B9AI%E7%9F%AD%E5%89%A7&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "人血白蛋白能增强免疫力？不实",
+          "link": "https://m.baidu.com/s?word=%E4%BA%BA%E8%A1%80%E7%99%BD%E8%9B%8B%E7%99%BD%E8%83%BD%E5%A2%9E%E5%BC%BA%E5%85%8D%E7%96%AB%E5%8A%9B%EF%BC%9F%E4%B8%8D%E5%AE%9E&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "霍启山娜然婚礼合照",
+          "link": "https://m.baidu.com/s?word=%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC%E5%90%88%E7%85%A7&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "鱼生 肝吸虫",
+          "link": "https://m.baidu.com/s?word=%E9%B1%BC%E7%94%9F+%E8%82%9D%E5%90%B8%E8%99%AB&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "甘肃省博“马踏飞燕”将被国博借走",
+          "link": "https://m.baidu.com/s?word=%E7%94%98%E8%82%83%E7%9C%81%E5%8D%9A%E2%80%9C%E9%A9%AC%E8%B8%8F%E9%A3%9E%E7%87%95%E2%80%9D%E5%B0%86%E8%A2%AB%E5%9B%BD%E5%8D%9A%E5%80%9F%E8%B5%B0&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "何超琼等人现身霍启山娜然婚礼",
+          "link": "https://m.baidu.com/s?word=%E4%BD%95%E8%B6%85%E7%90%BC%E7%AD%89%E4%BA%BA%E7%8E%B0%E8%BA%AB%E9%9C%8D%E5%90%AF%E5%B1%B1%E5%A8%9C%E7%84%B6%E5%A9%9A%E7%A4%BC&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "千万网红柒阿姨自曝挣着钱也守不住",
+          "link": "https://m.baidu.com/s?word=%E5%8D%83%E4%B8%87%E7%BD%91%E7%BA%A2%E6%9F%92%E9%98%BF%E5%A7%A8%E8%87%AA%E6%9B%9D%E6%8C%A3%E7%9D%80%E9%92%B1%E4%B9%9F%E5%AE%88%E4%B8%8D%E4%BD%8F&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "英语六级题目 阿黛尔",
+          "link": "https://m.baidu.com/s?word=%E8%8B%B1%E8%AF%AD%E5%85%AD%E7%BA%A7%E9%A2%98%E7%9B%AE+%E9%98%BF%E9%BB%9B%E5%B0%94&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "湖北河南多地降鹅毛大雪",
+          "link": "https://m.baidu.com/s?word=%E6%B9%96%E5%8C%97%E6%B2%B3%E5%8D%97%E5%A4%9A%E5%9C%B0%E9%99%8D%E9%B9%85%E6%AF%9B%E5%A4%A7%E9%9B%AA&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "女子美容店充值189万退费发现仅剩2万",
+          "link": "https://m.baidu.com/s?word=%E5%A5%B3%E5%AD%90%E7%BE%8E%E5%AE%B9%E5%BA%97%E5%85%85%E5%80%BC189%E4%B8%87%E9%80%80%E8%B4%B9%E5%8F%91%E7%8E%B0%E4%BB%85%E5%89%A92%E4%B8%87&sa=fyb_news",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "百度热搜",
       "region": "中国",
-      "summary": "热议：力不（2 条）",
+      "summary": "热议：世界（2 条）、力不（2 条）",
       "summary_themes": [
+        {
+          "term": "世界",
+          "count": 2
+        },
         {
           "term": "力不",
           "count": 2
@@ -2013,127 +2013,127 @@
       "items": [
         {
           "title": "GPT-6.3 Astra",
-          "heat": 1427,
+          "heat": 1458,
           "link": "https://openai.com/index/introducing-gpt-6-3-astra/",
-          "gloss": null
-        },
-        {
-          "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
-          "heat": 579,
-          "link": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
-          "gloss": null
+          "gloss": "GPT-6.3 阿斯特拉"
         },
         {
           "title": "A Statement from Cryptography Researchers",
-          "heat": 443,
+          "heat": 450,
           "link": "https://cryptography-letter.ai",
-          "gloss": null
-        },
-        {
-          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-          "heat": 410,
-          "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-          "gloss": null
+          "gloss": "密码学研究人员的声明"
         },
         {
           "title": "Portable Markdown – A PDF Alternative",
-          "heat": 396,
+          "heat": 418,
           "link": "https://portablemarkdown.com",
-          "gloss": null
+          "gloss": "便携式 Markdown – PDF 替代品"
+        },
+        {
+          "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+          "heat": 416,
+          "link": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "gloss": "GPT-6.3 Astra 落后 Claude Fable 5.2 1 个百分点，每项任务的成本降低约 4 倍"
         },
         {
           "title": "Jank is being renamed to ClojureNative",
-          "heat": 374,
+          "heat": 381,
           "link": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
-          "gloss": null
+          "gloss": "Jank 已更名为 ClojureNative"
         },
         {
           "title": "Detecting unreported random number generation in scientific papers",
-          "heat": 318,
+          "heat": 335,
           "link": "https://moreisdifferent.blog/p/detecting-random-number-generator",
-          "gloss": null
-        },
-        {
-          "title": "Radius",
-          "heat": 289,
-          "link": "https://earendil.com/posts/radius/",
-          "gloss": null
+          "gloss": "检测科学论文中未报告的随机数生成"
         },
         {
           "title": "Cosmopolitan v5.0",
-          "heat": 278,
+          "heat": 300,
           "link": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
-          "gloss": null
+          "gloss": "大都会 v5.0"
+        },
+        {
+          "title": "Radius",
+          "heat": 295,
+          "link": "https://earendil.com/posts/radius/",
+          "gloss": "半径"
         },
         {
           "title": "Don McLean has died",
-          "heat": 270,
+          "heat": 273,
           "link": "https://apnews.com/article/don-mclean-dead-american-pie-095dd9178ebf867f1994e44b65100dfa",
-          "gloss": null
-        },
-        {
-          "title": "Show HN: I built a retro game console for my kids",
-          "heat": 250,
-          "link": "https://simedw.com/2026/12/10/skiva-retro-console/",
-          "gloss": null
-        },
-        {
-          "title": "Crush v1.0",
-          "heat": 233,
-          "link": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
-          "gloss": null
+          "gloss": "唐·麦克莱恩去世"
         },
         {
           "title": "How Diplomats See the World",
-          "heat": 229,
+          "heat": 262,
           "link": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
-          "gloss": null
+          "gloss": "外交官如何看待世界"
+        },
+        {
+          "title": "Show HN: I built a retro game console for my kids",
+          "heat": 262,
+          "link": "https://simedw.com/2026/12/10/skiva-retro-console/",
+          "gloss": "Show HN：我为我的孩子们打造了一台复古游戏机"
+        },
+        {
+          "title": "Crush v1.0",
+          "heat": 240,
+          "link": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+          "gloss": "粉碎 v1.0"
         },
         {
           "title": "Ask HN: Technical books for learning AI?",
-          "heat": 219,
+          "heat": 228,
           "link": "https://news.ycombinator.com/item?id=50854831",
-          "gloss": null
-        },
-        {
-          "title": "Lean is cool, but have you heard of Dafny?",
-          "heat": 213,
-          "link": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
-          "gloss": null
+          "gloss": "问HN：学习AI的技术书籍？"
         },
         {
           "title": "My bike was stolen. I tracked it down and got it back",
-          "heat": 207,
+          "heat": 218,
           "link": "https://duggan.ie/posts/my-bike-was-stolen-i-tracked-it-down-and-got-it-back",
-          "gloss": null
+          "gloss": "我的自行车被偷了。我追踪到它并把它找回来"
+        },
+        {
+          "title": "Lean is cool, but have you heard of Dafny?",
+          "heat": 218,
+          "link": "https://gavinray97.github.io/blog/lean-is-cool-but-have-you-heard-of-dafny",
+          "gloss": "Lean 很酷，但是你听说过 Dafny 吗？"
         },
         {
           "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
-          "heat": 206,
+          "heat": 208,
           "link": "https://arxiv.org/abs/2509.24372",
-          "gloss": null
+          "gloss": "大规模进化策略：法学硕士微调超越强化学习"
         },
         {
           "title": "A kind thing more people should do",
-          "heat": 196,
+          "heat": 199,
           "link": "https://unturnedhovel.bearblog.dev/a-really-kind-thing-more-people-should-do/",
-          "gloss": null
+          "gloss": "应该让更多人做的善事"
         },
         {
           "title": "Humans Have Rights. Machines Do Not",
-          "heat": 118,
+          "heat": 144,
           "link": "https://spectrum.ieee.org/human-vs-machine-rights",
-          "gloss": null
+          "gloss": "人类有权利。机器不"
         },
         {
           "title": "TensorFlow Enters Maintenance Mode",
-          "heat": 116,
+          "heat": 134,
           "link": "https://developers.googleblog.com/whats-new-in-tensorflow-222/",
-          "gloss": null
+          "gloss": "TensorFlow 进入维护模式"
+        },
+        {
+          "title": "Notes on the TRACE Act",
+          "heat": 131,
+          "link": "https://neilmacintyre.com/posts/trace-act/",
+          "gloss": "TRACE 法案注释"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "Hacker News",
       "region": "美国",
       "summary": "热议：gpt- astra（2 条）、learning（2 条）",
@@ -2155,102 +2155,102 @@
         {
           "title": "Presley Gerber Was Alarmingly High With No One In Sight In Hours Before Death",
           "link": "https://www.tmz.com/2026/12/12/presley-gerber-final-hours-alone/",
-          "gloss": null
+          "gloss": "普雷斯利·格伯 (Presley Gerber) 去世前数小时内，身体高度惊人，无人看见"
         },
         {
           "title": "Justin Timberlake Grilled Over Britney Spears Breakup by Keke Palmer",
           "link": "https://www.tmz.com/2026/12/11/justin-timberlake-questioned-by-keke-palmer-over-britney-spears-breakup/",
-          "gloss": null
+          "gloss": "贾斯汀·汀布莱克 (Justin Timberlake) 因布兰妮·斯皮尔斯 (Britney Spears) 分手而被柯克·帕尔默 (Keke Palmer) 拷问"
         },
         {
           "title": "Stars and Scars -- You Be the Judge",
           "link": "https://www.tmz.com/2026/12/12/polls-you-be-the-judge/",
-          "gloss": null
+          "gloss": "星星与伤痕——你来评判"
         },
         {
           "title": "Michael B. Jordan Goes Shirtless, Shows Off Ripped Physique on 'Miami Vice '85' Set",
           "link": "https://www.tmz.com/2026/12/11/michael-b-jordan-shirtless-basketball/",
-          "gloss": null
+          "gloss": "迈克尔·B·乔丹 (Michael B. Jordan) 在《迈阿密风云 85》片场赤裸上身，展示撕裂的体格"
         },
         {
           "title": "Disney Sued by 'Devil Wears Prada 2' Crew Member Over On Set Injuries",
           "link": "https://www.tmz.com/2026/12/11/devil-wears-prada-2-crew-member-sues-disney-over-on-set-injuries/",
-          "gloss": null
+          "gloss": "《穿普拉达的女魔头 2》剧组成员因片场受伤起诉迪士尼"
         },
         {
           "title": "Austin Butler Shows Off Massive Biceps on 'Miami Vice '85' Set",
           "link": "https://www.tmz.com/2026/12/11/austin-butler-shows-off-biceps-on-set-of-miami-vice/",
-          "gloss": null
+          "gloss": "奥斯汀·巴特勒 (Austin Butler) 在《迈阿密风云 85》片场展示了巨大的二头肌"
         },
         {
           "title": "Janet Jackson's Designer Says We'll Never Get Full Truth About Super Bowl Stunt",
           "link": "https://www.tmz.com/2026/12/11/janet-jackson-fashion-designer-says-super-bowl-truth-wont-come-out/",
-          "gloss": null
+          "gloss": "珍妮·杰克逊的设计师表示我们永远不会了解超级碗特技的全部真相"
         },
         {
           "title": "Celebrities Decorate Gingerbread Houses During the Holidays",
           "link": "https://www.tmz.com/2026/12/12/celebrity-gingerbread-house-pictures/",
-          "gloss": null
+          "gloss": "名人在节日期间装饰姜饼屋"
         },
         {
           "title": "T.I. Doesn't Want His Kids Making Trap Music, Embraces Son Buddy Red's Sound",
           "link": "https://www.tmz.com/2026/12/11/ti-buddy-red-choosing-rock-blues-over-rap/",
-          "gloss": null
+          "gloss": "T.I.不希望他的孩子们制作 Trap 音乐，拥抱儿子巴迪·雷德 (Buddy Red) 的声音"
         },
         {
           "title": "Holiday Spirit 2026: Stars Are Decking The Halls!",
           "link": "https://www.tmz.com/2026/12/12/holiday-spirit-2026/",
-          "gloss": null
+          "gloss": "2026 年节日精神：星星装饰大厅！"
         },
         {
           "title": "VTuber goes viral explaining her rare disease after Twitch Partner mocks her voice",
           "link": "https://www.dexerto.com/twitch/vtuber-goes-viral-explaining-her-rare-disease-after-twitch-partner-mocks-her-voice-3436128/",
-          "gloss": null
+          "gloss": "Twitch 合作伙伴嘲笑她的声音后，VTuber 解释自己的罕见疾病而走红"
         },
         {
           "title": "Witcher 4 director reveals Lady Gaga’s character is a monster you’ve never seen before",
           "link": "https://www.dexerto.com/gaming/witcher-4-director-reveals-lady-gagas-character-is-a-monster-youve-never-seen-before-3436094/",
-          "gloss": null
+          "gloss": "《巫师 4》导演透露 Lady Gaga 的角色是一个你从未见过的怪物"
         },
         {
           "title": "Dont Get Tagged codes (December 2026)",
           "link": "https://www.dexerto.com/roblox/dont-get-tagged-codes-3436015/",
-          "gloss": null
+          "gloss": "不要获取标记代码（2026 年 12 月）"
         },
         {
           "title": "GTA 6 lets you steal a tourist’s camera and keep it for good",
           "link": "https://www.dexerto.com/gta/gta-6-lets-you-steal-a-tourists-camera-and-keep-it-for-good-3436113/",
-          "gloss": null
+          "gloss": "GTA 6 让你偷走游客的相机并永久保留"
         },
         {
           "title": "2027 video game release calendar: All new games coming out next year",
           "link": "https://www.dexerto.com/gaming/2027-video-game-release-calendar-new-games-3435946/",
-          "gloss": null
+          "gloss": "2027 年视频游戏发布日历：明年将推出所有新游戏"
         },
         {
           "title": "xQc is building a Roblox game with Claude and his AI workers already ‘took a break’ to play it",
           "link": "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/",
-          "gloss": null
+          "gloss": "xQc 正在与 Claude 一起构建 Roblox 游戏，他的 AI 工作人员已经“休息了一下”来玩它"
         },
         {
           "title": "ChatGPT spotted a man’s mini-stroke while helping him fix his computer",
           "link": "https://www.dexerto.com/entertainment/chatgpt-spotted-a-mans-mini-stroke-while-helping-him-fix-his-computer-3436051/",
-          "gloss": null
+          "gloss": "ChatGPT 在帮助一名男子修理电脑时发现了他的小中风"
         },
         {
           "title": "GTA 6’s Mandy actress had ‘no idea’ about her viral chapter one look",
           "link": "https://www.dexerto.com/gta/gta-6s-mandy-actress-had-no-idea-about-her-viral-chapter-one-look-3436080/",
-          "gloss": null
+          "gloss": "《侠盗猎车手 6》中曼迪的女演员对她在第一章火爆的造型“一无所知”"
         },
         {
           "title": "GTA 6 players put Jason in a fursuit and cops call him ‘extremely dangerous’",
           "link": "https://www.dexerto.com/gta/gta-6-players-put-jason-in-a-fursuit-and-cops-call-him-extremely-dangerous-3436071/",
-          "gloss": null
+          "gloss": "GTA 6 玩家让杰森穿上兽装，警察称他“极其危险”"
         },
         {
           "title": "Kingdom Hearts 4 fans say Square Enix got Sora’s fursona all wrong",
           "link": "https://www.dexerto.com/kingdom-hearts/kingdom-hearts-4-fans-say-square-enix-got-soras-fursona-all-wrong-3436054/",
-          "gloss": null
+          "gloss": "《王国之心 4》粉丝称史克威尔艾尼克斯搞错了索拉的兽毛"
         }
       ],
       "sources": [
@@ -2267,23 +2267,23 @@
           "count": 10
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "source": "https://www.tmz.com/",
       "name": "八卦",
       "region": "全球",
-      "summary": "热议：gta（3 条）、miami vice（2 条）、shows off（2 条）",
+      "summary": "热议：set（3 条）、gta（3 条）、miami vice（2 条）",
       "summary_themes": [
+        {
+          "term": "set",
+          "count": 3
+        },
         {
           "term": "gta",
           "count": 3
         },
         {
           "term": "miami vice",
-          "count": 2
-        },
-        {
-          "term": "shows off",
           "count": 2
         }
       ]
@@ -2296,106 +2296,106 @@
         {
           "title": "Full Circle Adds 13 New ‘Legend’ Designs to Pleasure Company Line",
           "link": "https://avn.com/news/novelty/full-circle-adds-13-new-legend-designs-to-pleasure-company-line-182786",
-          "gloss": null
+          "gloss": "Full Circle 为 Pleasure Company 系列增添 13 款全新“传奇”设计"
         },
         {
           "title": "Lawmakers in New Jersey Advance Age Verification Measure",
           "link": "https://avn.com/news/legal/lawmakers-in-new-jersey-advance-age-verification-measure-182784",
-          "gloss": null
+          "gloss": "新泽西州立法者提前年龄验证措施"
         },
         {
           "title": "Three Creator 'Talent Managers' Indicted on Federal Charges",
           "link": "https://avn.com/news/legal/three-creator-talent-managers-indicted-on-federal-charges-182783",
-          "gloss": null
+          "gloss": "三名创作者“人才经理”被联邦指控"
         },
         {
           "title": "CockyBoys’ 'Gods & Heroes' Now Streaming as Complete Feature",
           "link": "https://avn.com/news/gay/cockyboys-gods-heroes-now-streaming-as-complete-feature-182772",
-          "gloss": null
+          "gloss": "CockyBoys 的《Gods & Heroes》现已完整播出"
         },
         {
           "title": "‘Tad Pole Fucks Pretty Babes! Vol. 15’ Out Now on DVD, VOD",
           "link": "https://avn.com/news/video/tad-pole-fucks-pretty-babes-vol-15-out-now-on-dvd-vod-182782",
-          "gloss": null
+          "gloss": "“泰德·波尔操漂亮宝贝！”卷。 15’ 现已推出 DVD、VOD"
         },
         {
           "title": "Quasar Goes Back to the Spa for Sweetheart’s ‘Lesbian Massage 9’",
           "link": "https://avn.com/news/video/quasar-goes-back-to-the-spa-for-sweetheart-s-lesbian-massage-9-182781",
-          "gloss": null
+          "gloss": "Quasar 回到水疗中心进行甜心的“女同按摩 9”"
         },
         {
           "title": "Carmela Clutch Premieres New Website CClutch.com",
           "link": "https://avn.com/news/technology/carmela-clutch-premieres-new-website-cclutch-com-182780",
-          "gloss": null
+          "gloss": "Carmela 手拿包首映新网站 CClutch.com"
         },
         {
           "title": "Male Power Intros ‘Locked In’ Line With 3 New Styles",
           "link": "https://avn.com/news/novelty/male-power-intros-locked-in-line-with-3-new-styles-182779",
-          "gloss": null
+          "gloss": "男性力量推出“锁定”系列 3 种新款式"
         },
         {
           "title": "Beisar Intros ‘Phobos’ 3-in-1 Fantasy Sleeve",
           "link": "https://avn.com/news/novelty/beisar-intros-phobos-3-in-1-fantasy-sleeve-182777",
-          "gloss": null
+          "gloss": "Beisar 推出“Phobos”三合一梦幻袖"
         },
         {
           "title": "Fisting Inferno Releases Jaxx Cody's 1st-Ever Fisting Scene",
           "link": "https://avn.com/news/gay/fisting-inferno-releases-jaxx-cody-s-1st-ever-fisting-scene-182776",
-          "gloss": null
+          "gloss": "拳交地狱发布了 Jaxx Cody 的第一次拳交场景"
         },
         {
           "title": "Jessica Ryan Unveils New Domme Persona 'Mistress AnaMahl’",
           "link": "https://avn.com/news/video/jessica-ryan-unveils-new-domme-persona-mistress-anamahl-182775",
-          "gloss": null
+          "gloss": "杰西卡·瑞安 (Jessica Ryan) 推出新 Domme 角色“Mistress AnaMahl”"
         },
         {
           "title": "Tantaly Dolls Opens New Affiliate Program",
           "link": "https://avn.com/news/novelty/tantaly-dolls-opens-new-affiliate-program-182774",
-          "gloss": null
+          "gloss": "Tantaly Dolls 开设新的联盟计划"
         },
         {
           "title": "Stripcash Adds MCP Server Support for AI Agents, Analytics",
           "link": "https://avn.com/news/technology/stripcash-adds-mcp-server-support-for-ai-agents-analytics-182773",
-          "gloss": null
+          "gloss": "Stripcash 增加了对 AI 代理和分析的 MCP 服务器支持"
         },
         {
           "title": "Vanna Bardot Appears in 'The Further Mis-Adventures of Cliff Booth'",
           "link": "https://avn.com/news/video/vanna-bardot-appears-in-the-further-mis-adventures-of-cliff-booth-182771",
-          "gloss": null
+          "gloss": "凡娜·芭铎 (Vanna Bardot) 出演《克里夫·布斯的进一步不幸冒险》"
         },
         {
           "title": "SCOTUS Beefs Up Antiquated Video Privacy Protection Act",
           "link": "https://avn.com/news/legal/scotus-beefs-up-antiquated-video-privacy-protection-act-182768",
-          "gloss": null
+          "gloss": "最高法院加强过时的视频隐私保护法"
         },
         {
           "title": "AltErotic’s ‘Trashy Never Classy’ Hits the Street",
           "link": "https://avn.com/news/video/alterotic-s-trashy-never-classy-hits-the-street-182770",
-          "gloss": null
+          "gloss": "AltErotic 的《Trashy Never Classy》上市"
         },
         {
           "title": "Trans Adult Industry Mourns Death of Producer Moe Scoville",
           "link": "https://avn.com/news/video/trans-adult-industry-mourns-death-of-producer-moe-scoville-182769",
-          "gloss": null
+          "gloss": "跨性别成人产业哀悼制片人莫·斯科维尔去世"
         },
         {
           "title": "Sportsheets Brings ‘Amethyst’ to Retailers Along With Training Video",
           "link": "https://avn.com/news/novelty/sportsheets-brings-amethyst-to-retailers-along-with-training-video-182767",
-          "gloss": null
+          "gloss": "Sportsheets 为零售商带来“紫水晶”以及培训视频"
         },
         {
           "title": "Joyhub Launches Online Toy Store for Its ‘Connected Ecosystem’ App",
           "link": "https://avn.com/news/novelty/joyhub-launches-online-toy-store-for-its-connected-ecosystem-app-182765",
-          "gloss": null
+          "gloss": "Joyhub 为其“互联生态系统”应用程序推出在线玩具商店"
         },
         {
           "title": "Vixen Media Group Appoints Sam Spencer CEO",
           "link": "https://avn.com/news/video/vixen-media-group-appoints-sam-spencer-ceo-182766",
-          "gloss": null
+          "gloss": "Vixen Media Group 任命 Sam Spencer 为首席执行官"
         }
       ],
-      "updated_at": "2026-12-12T09:47:15Z",
-      "updated_at_cst": "2026-12-12 17:47:15 CST",
+      "updated_at": "2026-12-12T10:47:08Z",
+      "updated_at_cst": "2026-12-12 18:47:08 CST",
       "name": "成人",
       "region": "全球",
       "summary": "热议：line（2 条）、adds（2 条）、intros（2 条）",
