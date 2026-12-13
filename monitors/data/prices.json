@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-13T14:47:08Z",
-  "fetched_at_cst": "2026-12-13 22:47:08 CST",
-  "checked_at": "2026-12-13T14:47:08Z",
-  "checked_at_cst": "2026-12-13 22:47:08 CST",
+  "fetched_at": "2026-12-13T15:47:08Z",
+  "fetched_at_cst": "2026-12-13 23:47:08 CST",
+  "checked_at": "2026-12-13T15:47:08Z",
+  "checked_at_cst": "2026-12-13 23:47:08 CST",
   "ok": true,
   "sources": {
     "openrouter": {
@@ -636,8 +636,8 @@
     {
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen: Qwen3.8 27B",
-      "prompt_per_m": 0.06,
-      "completion_per_m": 1.96,
+      "prompt_per_m": 0.04,
+      "completion_per_m": 1.35,
       "context_length": 1024000
     },
     {
@@ -1042,8 +1042,8 @@
     {
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen: Qwen3.6 35B A3B",
-      "prompt_per_m": 0.12,
-      "completion_per_m": 0.9,
+      "prompt_per_m": 0.117,
+      "completion_per_m": 0.878,
       "context_length": 262144
     },
     {
@@ -1972,10 +1972,59 @@
     }
   ],
   "models_dev_models": {
+    "moonshotai/kimi-k3.1-pro-highspeed": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "input_per_m": 2,
+      "output_per_m": 10
+    },
+    "moonshotai/kimi-k3": {
+      "provider": "moonshotai",
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "input_per_m": 3,
+      "output_per_m": 15
+    },
+    "deepseek/deepseek-v4-flash-vision-exp": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
+    "deepseek/deepseek-v4-pro": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "input_per_m": 0.66,
+      "output_per_m": 1.98
+    },
+    "deepseek/deepseek-v4-flash": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
     "google/gemini-4-carbon": {
       "provider": "google",
       "id": "gemini-4-carbon",
       "name": "Gemini 4 Carbon",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "google/gemini-4-argon": {
+      "provider": "google",
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
       "input_per_m": 4,
       "output_per_m": 20
     },
@@ -1993,38 +2042,10 @@
       "input_per_m": 3,
       "output_per_m": 15
     },
-    "google/gemini-4-argon": {
-      "provider": "google",
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "deepseek/deepseek-v4-flash-vision-exp": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash-vision-exp",
-      "name": "DeepSeek V4 Flash Vision Exp",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
-    },
-    "deepseek/deepseek-v4-flash": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
-    },
-    "deepseek/deepseek-v4-pro": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "input_per_m": 0.66,
-      "output_per_m": 1.98
-    },
-    "anthropic/claude-opus-4-5-20251101": {
+    "anthropic/claude-opus-4-5": {
       "provider": "anthropic",
-      "id": "claude-opus-4-5-20251101",
-      "name": "Claude Opus 4.5",
+      "id": "claude-opus-4-5",
+      "name": "Claude Opus 4.5 (latest)",
       "input_per_m": 5,
       "output_per_m": 25
     },
@@ -2035,6 +2056,13 @@
       "input_per_m": 4,
       "output_per_m": 20
     },
+    "anthropic/claude-opus-4-5-20251101": {
+      "provider": "anthropic",
+      "id": "claude-opus-4-5-20251101",
+      "name": "Claude Opus 4.5",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
     "anthropic/claude-opus-5": {
       "provider": "anthropic",
       "id": "claude-opus-5",
@@ -2042,52 +2070,10 @@
       "input_per_m": 5,
       "output_per_m": 25
     },
-    "anthropic/claude-opus-4-5": {
-      "provider": "anthropic",
-      "id": "claude-opus-4-5",
-      "name": "Claude Opus 4.5 (latest)",
-      "input_per_m": 5,
-      "output_per_m": 25
-    },
-    "moonshotai/kimi-k3.1-pro": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "input_per_m": 2,
-      "output_per_m": 10
-    },
-    "moonshotai/kimi-k3": {
-      "provider": "moonshotai",
-      "id": "kimi-k3",
-      "name": "Kimi K3",
-      "input_per_m": 3,
-      "output_per_m": 15
-    },
-    "moonshotai/kimi-k3.1-pro-highspeed": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro-highspeed",
-      "name": "Kimi K3.1 Pro Highspeed",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "openai/gpt-6.1-terra-healthcare": {
-      "provider": "openai",
-      "id": "gpt-6.1-terra-healthcare",
-      "name": "GPT-6.1 Terra Healthcare",
-      "input_per_m": 1,
-      "output_per_m": 5
-    },
     "openai/gpt-6.1-sol": {
       "provider": "openai",
       "id": "gpt-6.1-sol",
       "name": "GPT-6.1 Sol",
-      "input_per_m": 2,
-      "output_per_m": 10
-    },
-    "openai/gpt-6.1-sol-healthcare": {
-      "provider": "openai",
-      "id": "gpt-6.1-sol-healthcare",
-      "name": "GPT-6.1 Sol Healthcare",
       "input_per_m": 2,
       "output_per_m": 10
     },
@@ -2097,6 +2083,20 @@
       "name": "GPT-6.1 Terra",
       "input_per_m": 1,
       "output_per_m": 5
+    },
+    "openai/gpt-6.1-terra-healthcare": {
+      "provider": "openai",
+      "id": "gpt-6.1-terra-healthcare",
+      "name": "GPT-6.1 Terra Healthcare",
+      "input_per_m": 1,
+      "output_per_m": 5
+    },
+    "openai/gpt-6.1-sol-healthcare": {
+      "provider": "openai",
+      "id": "gpt-6.1-sol-healthcare",
+      "name": "GPT-6.1 Sol Healthcare",
+      "input_per_m": 2,
+      "output_per_m": 10
     }
   },
   "history": {
@@ -35546,8 +35546,8 @@
         "completion_per_m": 1.249
       },
       "qwen/qwen3.8-27b": {
-        "prompt_per_m": 0.06,
-        "completion_per_m": 1.96
+        "prompt_per_m": 0.04,
+        "completion_per_m": 1.35
       },
       "qwen/qwen3.8-27b:batch": {
         "prompt_per_m": 0.16,
@@ -35778,8 +35778,8 @@
         "completion_per_m": 1.125
       },
       "qwen/qwen3.6-35b-a3b": {
-        "prompt_per_m": 0.12,
-        "completion_per_m": 0.9
+        "prompt_per_m": 0.117,
+        "completion_per_m": 0.878
       },
       "qwen/qwen3.6-27b": {
         "prompt_per_m": 0.249,
