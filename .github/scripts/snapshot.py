@@ -1034,6 +1034,84 @@ def _parse_xt_hn(body):
     return out
 
 
+# Gossip lane helpers (2026-12-18, Mao's call): heavy topics stay in the
+# lane — they are the eyeball material — but items touching sexual
+# assault/abuse, minors, death or suicide get caution=True （慎发） so the
+# posting risk is visible at a glance. Mao decides what to post.
+_CAUTION_EN = re.compile(
+    r"\b(sexual(ly)?\s+(assault|abuse|abused|misconduct)|rape|raped|"
+    r"molest\w*|child\s+(abuse|porn)|underage|suicide|died|death|dead|"
+    r"killed|murder\w*|overdose)\b", re.I)
+_CAUTION_ZH = ["性侵", "猥亵", "未成年", "自杀", "去世", "逝世", "身亡",
+               "死亡", "被杀", "吸毒", "嫖娼", "强奸", "偷拍", "泄露"]
+
+
+def _xt_tag_caution(items):
+    for it in items:
+        t = it.get("title") or ""
+        if _CAUTION_EN.search(t) or any(k in t for k in _CAUTION_ZH):
+            it["caution"] = True
+    return items
+
+
+def _xt_cap_same_person(items, cap=3):
+    """One celebrity may hold at most `cap` gossip slots; a cluster is a
+    heat signal, but it must not crowd out everything else."""
+    counts, out = {}, []
+    for it in items:
+        names = re.findall(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b",
+                           it.get("title") or "")
+        key = names[0].lower() if names else None
+        if key:
+            counts[key] = counts.get(key, 0) + 1
+            if counts[key] > cap:
+                continue
+        out.append(it)
+    return out
+
+
+# Chinese entertainment headlines, filtered from lanes already fetched
+# (weibo/douyin/baidu/bili). Headline-level awareness of what is
+# circulating — scandals surface on hot search within hours — without
+# sourcing the 黑料 leak sites themselves.
+_ENT_ZH = ["明星", "演员", "歌手", "综艺", "绯闻", "出轨", "离婚", "塌房",
+           "网红", "演唱会", "跨年", "春晚", "恋情", "分手", "结婚", "婚礼",
+           "代言", "偶像", "选秀", "官宣", "阵容", "定档", "票房", "收视",
+           "新剧", "电视剧", "电影", "粉丝", "直播带货", "翻车", "爆料",
+           "道歉", "回应", "热恋", "怀孕", "生子", "复出", "解约", "签约"]
+_ENT_BLOCK_ZH = ["通报", "会议", "政策", "外交", "我国", "全国", "政府",
+                 "警方", "法院", "检察", "国务院", "人大", "政协", "事故",
+                 "地震", "火灾", "洪水", "台风", "疫情", "疫苗", "股市",
+                 "房价", "油价", "天气", "高考", "考研", "公务员"]
+
+
+def _xt_cn_entertainment(lanes, cap=6):
+    """Rank-interleaved entertainment picks from the CN lanes."""
+    srcs = (("weibo", "微博"), ("douyin", "抖音"),
+            ("baidu", "百度"), ("bili", "B站"))
+    lists = [(label, (lanes.get(key) or {}).get("items", []))
+             for key, label in srcs]
+    out, seen = [], set()
+    for rank in range(20):
+        for label, items in lists:
+            if rank >= len(items):
+                continue
+            it = items[rank]
+            t = it.get("title") or ""
+            if not t or t in seen:
+                continue
+            if any(b in t for b in _ENT_BLOCK_ZH):
+                continue
+            if any(k in t for k in _ENT_ZH):
+                seen.add(t)
+                out.append({"title": t, "heat": it.get("heat"),
+                            "link": it.get("link"), "src": label,
+                            "section": "cn"})
+                if len(out) >= cap:
+                    return out
+    return out
+
+
 def _xt_combine_lane(old_lane, parts, cap=20):
     """parts: (display_name, ok, items, error) or
     (display_name, ok, items, error, keep, status).
@@ -1460,23 +1538,53 @@ def build_x_trends(only=None):
     lanes["hn"] = _xt_lane("hn", "xt-hn", old_lanes.get("hn"),
         "https://hn.algolia.com/api/v1/search?tags=front_page",
         _parse_xt_hn, headers=BROWSER_UA)
-    # Gossip: TMZ (celebrity breaking news) + Dexerto (internet culture,
-    # streamers, X drama) — both RSS, 10 + 10. Adult: AVN industry news
-    # RSS only. The 黑料 leak sites are deliberately NOT sources: they
-    # are mostly non-consensual leaked private material, not postable
-    # gossip, and posting it risks the X account.
+    # Gossip (2026-12-18 rework, Mao's call): Chinese entertainment
+    # headlines filtered from the CN lanes + TMZ / Page Six / Us
+    # Weekly RSS; Dexerto is backup
+    # only. Heavy topics stay, tagged caution （慎发）. Adult: AVN industry
+    # news RSS only. The 黑料 leak sites are deliberately NOT sources:
+    # they distribute non-consensual leaked private material, and
+    # linking them risks Mao's X account and blue check.
     if ONLY is not None and "gossip" not in ONLY:
         lanes["gossip"] = dict(old_lanes.get("gossip") or {"ok": False, "items": []})
     else:
         tmz = hot_platform("xt-tmz", None, "https://www.tmz.com/rss.xml",
                            _parse_xt_gnews, headers=BROWSER_UA)
-        dex = hot_platform("xt-dexerto", None, "https://www.dexerto.com/feed/",
+        psx = hot_platform("xt-pagesix", None, "https://pagesix.com/feed/",
                            _parse_xt_gnews, headers=BROWSER_UA)
-        lanes["gossip"] = _xt_combine_lane(old_lanes.get("gossip"), [
-            ("TMZ", tmz.get("ok"), tmz.get("items", [])[:10],
-             tmz.get("error", "")),
-            ("Dexerto", dex.get("ok"), dex.get("items", [])[:10],
-             dex.get("error", ""))])
+        usw = hot_platform("xt-usweekly", None,
+                           "https://www.usmagazine.com/feed/",
+                           _parse_xt_gnews, headers=BROWSER_UA)
+        en_items = []
+        for name, res, n in (("TMZ", tmz, 8), ("Page Six", psx, 6),
+                             ("Us Weekly", usw, 6)):
+            for it in (res.get("items") or [])[:n]:
+                en_items.append(dict(it, src=name, section="en"))
+        dex = None
+        if len(en_items) < 12:  # Dexerto fills only on shortfall
+            dex = hot_platform("xt-dexerto", None,
+                               "https://www.dexerto.com/feed/",
+                               _parse_xt_gnews, headers=BROWSER_UA)
+            for it in (dex.get("items") or [])[:12 - len(en_items)]:
+                en_items.append(dict(it, src="Dexerto", section="en"))
+        en_items = _xt_cap_same_person(en_items, cap=3)
+        cn_items = _xt_cn_entertainment(lanes, cap=8)
+        parts = []
+        if cn_items:
+            parts.append(("中文娱乐", True, cn_items, ""))
+        for name, res in (("TMZ", tmz), ("Page Six", psx),
+                          ("Us Weekly", usw)):
+            parts.append((name, res.get("ok"),
+                          [i for i in en_items if i["src"] == name],
+                          res.get("error", "")))
+        if dex is not None:
+            parts.append(("Dexerto（备源）", dex.get("ok"),
+                          [i for i in en_items if i["src"] == "Dexerto"],
+                          dex.get("error", "")))
+        lanes["gossip"] = _xt_combine_lane(old_lanes.get("gossip"), parts,
+                                           cap=30)
+        if lanes["gossip"].get("items"):
+            _xt_tag_caution(lanes["gossip"]["items"])
         lanes["gossip"]["source"] = "https://www.tmz.com/"
     lanes["adult"] = _xt_lane("adult", "xt-avn", old_lanes.get("adult"),
         "https://avn.com/feed/articles.rss",
@@ -1542,8 +1650,10 @@ def build_x_trends(only=None):
                 "奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。"
                 "Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。"
                 "新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。"
-                "八卦栏：TMZ + Dexerto 的 RSS（各 10 条）；成人栏：AVN 行业新闻 RSS。"
-                "黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，不是可发的八卦。"
+                "八卦栏：中文娱乐（微博/抖音/百度/B站热搜筛出）"
+                "+ TMZ / Page Six / Us Weekly RSS，Dexerto 仅作备源；重话题保留，"
+                "涉性侵/未成年/死亡等标“慎发”。成人栏：AVN 行业新闻 RSS。"
+                "黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，挂链接危及账号。"
                 "今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则"
                 "（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
         "overview": overview,
