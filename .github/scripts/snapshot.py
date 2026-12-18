@@ -1043,7 +1043,7 @@ _CAUTION_EN = re.compile(
     r"molest\w*|child\s+(abuse|porn)|underage|suicide|died|death|dead|"
     r"killed|murder\w*|overdose)\b", re.I)
 _CAUTION_ZH = ["性侵", "猥亵", "未成年", "自杀", "去世", "逝世", "身亡",
-               "死亡", "被杀", "吸毒", "嫖娼", "强奸", "偷拍", "泄露"]
+               "死亡", "被杀", "吸毒", "嫖娼", "强奸", "偷拍", "泄露", "家暴"]
 
 
 def _xt_tag_caution(items):
@@ -1055,17 +1055,19 @@ def _xt_tag_caution(items):
 
 
 def _xt_cap_same_person(items, cap=3):
-    """One celebrity may hold at most `cap` gossip slots; a cluster is a
-    heat signal, but it must not crowd out everything else."""
+    """One celebrity may hold at most `cap` gossip slots across all
+    sources; a cluster is a heat signal, but it must not crowd out
+    everything else. Counts every name mentioned in a title, not just
+    the first — TMZ/Page Six/Us Weekly covering one news cycle put
+    Timberlake in 7 of 20 slots on 2026-12-18."""
     counts, out = {}, []
     for it in items:
-        names = re.findall(r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b",
-                           it.get("title") or "")
-        key = names[0].lower() if names else None
-        if key:
-            counts[key] = counts.get(key, 0) + 1
-            if counts[key] > cap:
-                continue
+        names = {n.lower() for n in re.findall(
+            r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b", it.get("title") or "")}
+        if any(counts.get(n, 0) >= cap for n in names):
+            continue
+        for n in names:
+            counts[n] = counts.get(n, 0) + 1
         out.append(it)
     return out
 
@@ -1078,9 +1080,18 @@ _ENT_ZH = ["明星", "演员", "歌手", "综艺", "绯闻", "出轨", "离婚",
            "网红", "演唱会", "跨年", "春晚", "恋情", "分手", "结婚", "婚礼",
            "代言", "偶像", "选秀", "官宣", "阵容", "定档", "票房", "收视",
            "新剧", "电视剧", "电影", "粉丝", "直播带货", "翻车", "爆料",
-           "道歉", "回应", "热恋", "怀孕", "生子", "复出", "解约", "签约"]
-_ENT_BLOCK_ZH = ["通报", "会议", "政策", "外交", "我国", "全国", "政府",
-                 "警方", "法院", "检察", "国务院", "人大", "政协", "事故",
+           "道歉", "回应", "热恋", "怀孕", "生子", "复出", "解约", "签约",
+           # Scandal / eyeball vocabulary (2026-12-18, Mao: heavy topics
+           # are the exposure material; do not filter them out). A police
+           # or court notice naming an entertainer is exactly the item
+           # he wants to see, so 通报/警方/法院 are NOT block words.
+           "劈腿", "小三", "撕逼", "骂战", "互撕", "封杀", "劣迹", "私生",
+           "饭圈", "应援", "被抓", "拘留", "酒驾", "吸毒", "嫖娼", "偷拍",
+           "泄露", "造谣", "维权", "打人", "家暴", "婚变", "隐婚", "吃瓜",
+           "爆瓜", "主播", "博主", "顶流", "男星", "女星", "艺人", "影帝",
+           "影后", "抚养权", "财产分割"]
+_ENT_BLOCK_ZH = ["会议", "政策", "外交", "我国", "全国", "政府",
+                 "国务院", "人大", "政协", "事故",
                  "地震", "火灾", "洪水", "台风", "疫情", "疫苗", "股市",
                  "房价", "油价", "天气", "高考", "考研", "公务员"]
 
