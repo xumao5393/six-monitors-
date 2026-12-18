@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-18T22:47:14Z",
-  "fetched_at_cst": "2026-12-19 06:47:14 CST",
-  "checked_at": "2026-12-18T22:47:14Z",
-  "checked_at_cst": "2026-12-19 06:47:14 CST",
+  "fetched_at": "2026-12-18T23:47:11Z",
+  "fetched_at_cst": "2026-12-19 07:47:11 CST",
+  "checked_at": "2026-12-18T23:47:11Z",
+  "checked_at_cst": "2026-12-19 07:47:11 CST",
   "ok": true,
   "source": "GitHub Actions snapshot (server-side) — see .github/workflows/snapshot.yml; cadence is every 6 hours (cron '0 */6 * * *'). Browser direct fetch is CORS-blocked for most of these sources.",
   "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。奇葩新闻：Oddity Central 首页 + r/nottheonion；人性故事：Reddit 三栏，Reddit 不可用时用微博热搜顶替。Reddit 常对服务器 IP 限流（403/429），失败时只显示能拿到的一边，各子来源状态见 lane.sources。新闻栏：Google 新闻 RSS（美/中）、B站热门、百度热搜、微博热搜、Hacker News（Algolia 前页）。八卦栏：中文娱乐（微博/抖音/百度/B站热搜筛出）+ TMZ / Page Six / Us Weekly RSS，Dexerto 仅作备源；重话题保留，涉性侵/未成年/死亡等标“慎发”。成人栏：AVN 行业新闻 RSS。黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，挂链接危及账号。今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
@@ -13,14 +13,77 @@
       "lanes": [
         "baidu",
         "douyin",
+        "gnews_cn",
         "human",
         "weibo"
       ],
-      "items": 7,
+      "items": 6,
       "examples": [
         "日本政府正式确定新版安保三文件",
-        "日本北海道7.2级地震",
-        "日本北海道7.2级地震现场画面"
+        "日本北海道7.2级地震"
+      ]
+    },
+    {
+      "theme": "考研",
+      "gloss": null,
+      "lanes": [
+        "baidu",
+        "douyin",
+        "human",
+        "weibo"
+      ],
+      "items": 6,
+      "examples": [
+        "一人留一句考研祝福",
+        "考研",
+        "考研时间"
+      ]
+    },
+    {
+      "theme": "新剧",
+      "gloss": null,
+      "lanes": [
+        "douyin",
+        "gossip",
+        "human",
+        "weibo"
+      ],
+      "items": 5,
+      "examples": [
+        "阿如那新剧喊出老实人的委屈",
+        "孔刘宋慧乔新剧半裸镜头"
+      ]
+    },
+    {
+      "theme": "know",
+      "gloss": "知道",
+      "lanes": [
+        "gnews_us",
+        "hn",
+        "tiktok",
+        "weird"
+      ],
+      "items": 5,
+      "examples": [
+        "Stop worrying about what you have already placed in God’s hands. You may not know how He will do it, when He will do it, or what the outcome will be, but trust that He is working behind the scenes. What is beyond your control is never beyond God’s power. Keep praying, keep believing, and let God handle the rest. Bible Verse – 1 Peter 5:7 (KJV)“Casting all your care upon him; for he careth for you.” Prayer 🙏 Father Lord, I surrender every worry, every burden, every unanswered prayer, and every situation into Your hands. Fight the battles I cannot   fight, make a way where there seems to be no way, and let Your perfect will prevail in my life. In Jesus’ mighty name, Amen. Caption: It’s handled. I’m not worried, I’m trusting God. What I cannot handle, God can! ❤️ #TrustGod #GodIsInControl #FaithOverFear #ItsHandled #PrayerChangesThings GodsTiming",
+        "Message of Encouragement Sometimes what we call a delay is actually God’s protection. Not every unanswered prayer is a denial. Sometimes God sees what we cannot see, knows what we do not know, and protects us from things that are not meant for us. Trust His timing. His plans are always greater than our understanding. 📖 Bible Verse – Proverbs 3:5-6 (KJV) “Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.”Prayer Heavenly Father, give me the grace to trust You even when I don’t understand what is happening. Help me not to rush ahead of Your plans. Protect me from what is not meant for me, redirect my steps, and let Your perfect will prevail in my life. In Jesus’ mighty name, Amen. Facebook Caption: Not every delay is a denial. Sometimes God’s protection is hidden in unanswered prayers. Trust Him, even when you don’t understand. What God has prepared for you is worth the wait. ❤️ #TrustGod #DivineProtection #GodsTiming #FaithOverFear #PrayerChangesThings GodsWill",
+        "Few people know why New York still stores drinking water in wooden rooftop tanks"
+      ]
+    },
+    {
+      "theme": "like",
+      "gloss": "喜欢",
+      "lanes": [
+        "gnews_us",
+        "hn",
+        "tiktok",
+        "weird"
+      ],
+      "items": 4,
+      "examples": [
+        "Like PLSSSSSS",
+        "These California dunes can hum like an organ, but the sliding sand has to be completely dry",
+        "Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo - PCMag"
       ]
     },
     {
@@ -32,11 +95,25 @@
         "human",
         "weibo"
       ],
-      "items": 7,
+      "items": 4,
       "examples": [
         "千岛群岛发生7.0级地震",
-        "日本北海道7.2级地震",
-        "日本北海道7.2级地震现场画面"
+        "日本北海道7.2级地震"
+      ]
+    },
+    {
+      "theme": "镜头",
+      "gloss": null,
+      "lanes": [
+        "gossip",
+        "human",
+        "weibo",
+        "xiaohongshu"
+      ],
+      "items": 4,
+      "examples": [
+        "用镜头捕捉四季如画",
+        "孔刘宋慧乔新剧半裸镜头"
       ]
     },
     {
@@ -53,88 +130,13 @@
         "2027年三农工作怎么干",
         "中国三农成绩单来了"
       ]
-    },
-    {
-      "theme": "日本北海道",
-      "gloss": null,
-      "lanes": [
-        "baidu",
-        "human",
-        "weibo"
-      ],
-      "items": 5,
-      "examples": [
-        "日本北海道7.2级地震",
-        "日本北海道发生7.2级地震",
-        "日本北海道7.2级地震现场画面"
-      ]
-    },
-    {
-      "theme": "christmas",
-      "gloss": "圣诞节",
-      "lanes": [
-        "gossip",
-        "tiktok",
-        "youtube"
-      ],
-      "items": 4,
-      "examples": [
-        "Top Christmas Songs of All Time Playlist 🎄 Best Christmas Music 2026 🎅 Christmas Songs Playlist",
-        "Top 50 Christmas Songs of All Time 🎅 Best Christmas Music Playlist 🎄 Best Holiday Songs",
-        "Candy Cane Lane in South Williamsport, PA! 🎄 • #christmaslights #ChristmasMagic #christmas #Pennsylvania #williamsportpa"
-      ]
-    },
-    {
-      "theme": "ask",
-      "gloss": "问",
-      "lanes": [
-        "gnews_us",
-        "hn",
-        "weird"
-      ],
-      "items": 4,
-      "examples": [
-        "Give people what you think they need, not what they ask for: Unamuno’s advice has an uncomfortable catch",
-        "Firefighters in Chile Started a Deadly Fire. Police Still Ask Why. - The New York Times",
-        "Ask HN: Should HN have its own /meet page?"
-      ]
-    },
-    {
-      "theme": "support",
-      "gloss": "支持",
-      "lanes": [
-        "adult",
-        "gnews_us",
-        "gossip"
-      ],
-      "items": 4,
-      "examples": [
-        "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it - AP News",
-        "'90 Day Fiancé' Star Sarper Güven Demands Spousal Support From Estranged Wife",
-        "Pineapple Support to Host Sober Club at 2027 AVN Expo"
-      ]
-    },
-    {
-      "theme": "other",
-      "gloss": "其他",
-      "lanes": [
-        "hn",
-        "tiktok",
-        "weird"
-      ],
-      "items": 3,
-      "examples": [
-        "Garlic Bread Smash Burgers✨🍔 #DinnerIdeas #homecooking #smashburger #FoodTok #EasyRecipes Ingredients SMASH BURGERS * 2 lbs ground beef * Salt * Pepper * Paprika * Garlic powder * Onion powder * Oil for cooking * American cheese CARAMELIZED ONIONS * 1–2 tbsp butter * 1–2 white onions, thinly sliced * A little water BURGER SAUCE * 1/4 cup mayonnaise  * 1/4 cup Greek yogurt * Squeeze of ketchup * Squeeze of mustard * A little Worcestershire sauce * 1–2 tbsp dill pickle relish * Pepper * Paprika * Garlic powder GARLIC BUTTER * Butter * Minced garlic * Parsley FOR ASSEMBLING * Hamburger buns * Lettuce (optional) Instructions 1. Make the burgers: Start with 2 lbs of ground beef. Season with salt, pepper, paprika, garlic powder, and onion powder. Form into balls in whatever size you prefer. Add a little oil to a hot pan, place the beef balls in, and smash them down. Flip and cook the other side. Add cheese after about 1 minute and let it melt. Remove from the pan and repeat until all the beef is used. 2. Caramelize the onions: Add 1–2 tablespoons of butter to a pan along with 1–2 sliced white onions. Mix together and add a little water as needed. Cook until caramelized, then remove from the pan. 3. Make the burger sauce: Mix together equal parts mayonnaise and Greek yogurt. Add ketchup, mustard, Worcestershire sauce, dill pickle relish, pepper, paprika, and garlic powder. Mix well and set aside. 4. Make the garlic butter: Combine butter, minced garlic, and parsley. Mash everything together until well combined. 5. Toast the buns: Spread the garlic butter on the inside of your hamburger buns. Place them butter-side down in a pan and toast until golden. Remove from the pan. 6. Assemble: Start with the bottom bun, add some burger sauce, two beef patties, caramelized onions, and more burger sauce. Add lettuce if desired, then place the top bun on. 7. Serve with homemade potato wedges and use any leftover burger sauce for dipping!",
-        "The Wyoming creek that splits in two. One branch heads for the Atlantic, the other for the Pacific",
-        "Swarmholler: Search Anna's Archive and other book and paper catalogs offline"
-      ]
     }
   ],
   "recommendations": [
     {
-      "title": "QQ音乐2026年度单曲播放量TOP50",
+      "title": "因男方是试管婴儿退婚合理吗",
       "gloss": null,
-      "link": "https://s.weibo.com/weibo?q=QQ%E9%9F%B3%E4%B9%902026%E5%B9%B4%E5%BA%A6%E5%8D%95%E6%9B%B2%E6%92%AD%E6%94%BE%E9%87%8FTOP50",
+      "link": "https://s.weibo.com/weibo?q=%E5%9B%A0%E7%94%B7%E6%96%B9%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E9%80%80%E5%A9%9A%E5%90%88%E7%90%86%E5%90%97",
       "lane": "human",
       "lane_name": "人性故事",
       "score": 0.86,
@@ -143,13 +145,24 @@
       "question": "如果是你，你会怎么做？"
     },
     {
-      "title": "章莹颖遇害近10年连头发都找不到",
+      "title": "Stop worrying about what you have already placed in God’s hands. You may not know how He will do it, when He will do it, or what the outcome will be, but trust that He is working behind the scenes. What is beyond your control is never beyond God’s power. Keep praying, keep believing, and let God handle the rest. Bible Verse – 1 Peter 5:7 (KJV)“Casting all your care upon him; for he careth for you.” Prayer 🙏 Father Lord, I surrender every worry, every burden, every unanswered prayer, and every situation into Your hands. Fight the battles I cannot   fight, make a way where there seems to be no way, and let Your perfect will prevail in my life. In Jesus’ mighty name, Amen. Caption: It’s handled. I’m not worried, I’m trusting God. What I cannot handle, God can! ❤️ #TrustGod #GodIsInControl #FaithOverFear #ItsHandled #PrayerChangesThings GodsTiming",
+      "gloss": "不要再担心你已经交在上帝手中的东西了。你可能不知道他会怎么做，什么时候做，或者结果会是什么，但相信他正在幕后工作。瓦时",
+      "link": "https://www.tiktok.com/@oluwaseyi100/video/7709573409990118686",
+      "lane": "tiktok",
+      "lane_name": "TikTok",
+      "score": 0.83,
+      "reason": "4 个平台都在热 · TikTok第 1 名 · 人性话题，易引发讨论",
+      "category": "human",
+      "question": "如果是你，你会怎么做？"
+    },
+    {
+      "title": "考研",
       "gloss": null,
-      "link": "https://s.weibo.com/weibo?q=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0",
+      "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94",
       "lane": "human",
       "lane_name": "人性故事",
-      "score": 0.823,
-      "reason": "2 个平台都在热 · 人性故事第 2 名 · 人性话题，易引发讨论",
+      "score": 0.821,
+      "reason": "4 个平台都在热 · 人性故事第 2 名 · 人性话题，易引发讨论",
       "category": "human",
       "question": "如果是你，你会怎么做？"
     },
@@ -160,40 +173,18 @@
       "lane": "weird",
       "lane_name": "奇葩新闻",
       "score": 0.815,
-      "reason": "2 个平台都在热 · 奇葩新闻第 1 名 · 奇葩新闻，反差大",
+      "reason": "3 个平台都在热 · 奇葩新闻第 1 名 · 奇葩新闻，反差大",
       "category": "weird",
       "question": "这事你信吗？"
     },
     {
-      "title": "Neither foam nor fiberglass: what architects tucked inside the walls of these six stone homes",
-      "gloss": "既不是泡沫，也不是玻璃纤维：建筑师在这六座石头房屋的墙壁内藏着什么",
-      "link": "https://www.odditycentral.com/architecture/these-six-stone-homes-in-mallorca-have-recycled-cotton-inside-their-walls-ia82.html",
-      "lane": "weird",
-      "lane_name": "奇葩新闻",
-      "score": 0.804,
-      "reason": "2 个平台都在热 · 奇葩新闻第 2 名 · 奇葩新闻，反差大",
-      "category": "weird",
-      "question": "这事你信吗？"
-    },
-    {
-      "title": "2027年三农工作怎么干",
+      "title": "日本政府正式确定新版安保三文件",
       "gloss": null,
-      "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
-      "lane": "human",
-      "lane_name": "人性故事",
-      "score": 0.802,
-      "reason": "4 个平台都在热 · 人性故事第 3 名 · 人性话题，易引发讨论",
-      "category": "human",
-      "question": "如果是你，你会怎么做？"
-    },
-    {
-      "title": "吴宜泽锁定年终世界第一",
-      "gloss": null,
-      "link": "https://www.douyin.com/search/%E5%90%B4%E5%AE%9C%E6%B3%BD%E9%94%81%E5%AE%9A%E5%B9%B4%E7%BB%88%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80",
+      "link": "https://www.douyin.com/search/%E6%97%A5%E6%9C%AC%E6%94%BF%E5%BA%9C%E6%AD%A3%E5%BC%8F%E7%A1%AE%E5%AE%9A%E6%96%B0%E7%89%88%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6",
       "lane": "douyin",
       "lane_name": "抖音",
       "score": 0.8,
-      "reason": "2 个平台都在热 · 抖音第 1 名 · 热度高",
+      "reason": "5 个平台都在热 · 抖音第 1 名 · 热度高",
       "category": "general",
       "question": "你怎么看这件事？"
     },
@@ -209,9 +200,20 @@
       "question": "你怎么看这件事？"
     },
     {
-      "title": "日本政府正式确定新版安保三文件",
+      "title": "2027年三农工作怎么干",
       "gloss": null,
-      "link": "https://www.douyin.com/search/%E6%97%A5%E6%9C%AC%E6%94%BF%E5%BA%9C%E6%AD%A3%E5%BC%8F%E7%A1%AE%E5%AE%9A%E6%96%B0%E7%89%88%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6",
+      "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
+      "lane": "human",
+      "lane_name": "人性故事",
+      "score": 0.796,
+      "reason": "4 个平台都在热 · 人性故事第 3 名 · 人性话题，易引发讨论",
+      "category": "human",
+      "question": "如果是你，你会怎么做？"
+    },
+    {
+      "title": "一人留一句考研祝福",
+      "gloss": null,
+      "link": "https://www.douyin.com/search/%E4%B8%80%E4%BA%BA%E7%95%99%E4%B8%80%E5%8F%A5%E8%80%83%E7%A0%94%E7%A5%9D%E7%A6%8F",
       "lane": "douyin",
       "lane_name": "抖音",
       "score": 0.789,
@@ -221,7 +223,7 @@
     },
     {
       "title": "Instead of company jobs, they chose a deserted Spanish village. Their new livelihood was growing underground",
-      "gloss": "他们没有在公司工作，而是选择了一个废弃的西班牙村庄。他们的新生计正在地下发展",
+      "gloss": "他们没有选择在公司工作，而是选择了一个废弃的西班牙村庄。他们的新生计正在地下发展",
       "link": "https://www.odditycentral.com/news/his-family-left-a-spanish-village-behind-he-returned-to-grow-truffles-and-raise-his-children-ia82.html",
       "lane": "weird",
       "lane_name": "奇葩新闻",
@@ -231,9 +233,9 @@
       "question": "这事你信吗？"
     },
     {
-      "title": "C罗回应父子同场竞技可能性",
+      "title": "周杰伦三亚演唱会",
       "gloss": null,
-      "link": "https://www.douyin.com/search/C%E7%BD%97%E5%9B%9E%E5%BA%94%E7%88%B6%E5%AD%90%E5%90%8C%E5%9C%BA%E7%AB%9E%E6%8A%80%E5%8F%AF%E8%83%BD%E6%80%A7",
+      "link": "https://www.douyin.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6%E4%B8%89%E4%BA%9A%E6%BC%94%E5%94%B1%E4%BC%9A",
       "lane": "gossip",
       "lane_name": "八卦",
       "score": 0.779,
@@ -249,7 +251,7 @@
       "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbEZhaHVuc1RLcE90NHlmWXF5TE01cTFJYmtoM1RjRVRiNlRBanVTUFBaSVRka2NIWlFoUmJ0RDhmbDl3UDlsM0tJSkV2dG9XOGswRU1uamd5bVd1SHMxZl9uclFhbmNiS0NzSzZEclZCS29kX0NWSDdzeHk1cGhwRmxrVGtrdmM2LW9qN0hkSDBzUW5NRzJLVld0SEU?oc=5",
       "lane": "gnews_us",
       "lane_name": "Google 新闻·美国",
-      "score": 0.594,
+      "score": 0.605,
       "reason": "美国党争"
     },
     {
@@ -258,8 +260,26 @@
       "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
       "lane": "hn",
       "lane_name": "Hacker News",
-      "score": 0.533,
+      "score": 0.536,
       "reason": "AI 圈内话题"
+    },
+    {
+      "title": "日本民众国会前集会，反对修订“安保三文件” - 新浪财经",
+      "gloss": null,
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeUxjLXZneGdyQjdGZnVWN3RWSEFoWF9sZlVuRS0yblNpWldTbDVNREdBWXc1NHdqbWlob3pUVmE3eHE3T0pqbjdNNGVTR0tWSlluaDU2QkxNZkF2emNaYm12RzVBa3o1UGVtWUJqUzZQMldSTC1NTFNVU2cySDl5V3Fzd1BwT3h6ODNB?oc=5",
+      "lane": "gnews_cn",
+      "lane_name": "Google 新闻·中国",
+      "score": 0.594,
+      "reason": "美国党争"
+    },
+    {
+      "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing - CNBC",
+      "gloss": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降 - CNBC",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVZHeDl1cTNYQ1liUjhaZUNGMDNQNXF4OHdxYmRTNVhCNVI5VE9ReF9kZlJLN2dpd3NDOFdRRjhIbUcxT2FUX1JndTRoLUgyc0tqcUQwT1lOZENQbVVRVExfRE9Qc1ZmZ1FjMUEwNlBrSGVmZ1gwUXJIVUJJd29pWlBQUS3SAYoBQVVfeXFMTmtjUkl0SEhJc3pTN0JKdkdGZm5qVG9DdTlBRUVobkpVdmlGQ0xsQWhSeVVqdnAwM1oySG10bEl1RUppMDJobzE3eWdtVnVDZjZ1TUtaUlNsOC15MjJTdTNad2NLdGoyR2ttcWFKUmV4UkhEYW5jVUZQYm42TmlCQXg4T2JfMmtHOGt3?oc=5",
+      "lane": "gnews_us",
+      "lane_name": "Google 新闻·美国",
+      "score": 0.594,
+      "reason": "美国党争"
     },
     {
       "title": "Anthropic's Rattle Language",
@@ -267,25 +287,7 @@
       "link": "https://github.com/anthropics/rattle",
       "lane": "hn",
       "lane_name": "Hacker News",
-      "score": 0.52,
-      "reason": "AI 圈内话题"
-    },
-    {
-      "title": "Lies, Damned Lies, and AI Benchmarks",
-      "gloss": "谎言、该死的谎言和人工智能基准",
-      "link": "https://hamel.dev/blog/posts/benchmarks/",
-      "lane": "hn",
-      "lane_name": "Hacker News",
-      "score": 0.255,
-      "reason": "AI 圈内话题"
-    },
-    {
-      "title": "GPT‑Live‑1.2 with full-duplex video",
-      "gloss": "带全双工视频的 GPT‑Live‑1.2",
-      "link": "https://openai.com/index/introducing-gpt-live-1-2/",
-      "lane": "hn",
-      "lane_name": "Hacker News",
-      "score": 0.237,
+      "score": 0.222,
       "reason": "AI 圈内话题"
     }
   ],
@@ -296,58 +298,22 @@
       "source": "https://trends24.in/united-states/",
       "items": [
         {
-          "title": "Brian Thompson",
-          "heat": null,
-          "link": "https://x.com/search?q=Brian%20Thompson",
-          "gloss": "布赖恩·汤普森"
-        },
-        {
           "title": "Cincinnati",
           "heat": null,
           "link": "https://x.com/search?q=Cincinnati",
           "gloss": "辛辛那提"
         },
         {
+          "title": "Brian Thompson",
+          "heat": null,
+          "link": "https://x.com/search?q=Brian%20Thompson",
+          "gloss": "布赖恩·汤普森"
+        },
+        {
           "title": "Cole Tabb",
           "heat": null,
           "link": "https://x.com/search?q=Cole%20Tabb",
           "gloss": "科尔·塔布"
-        },
-        {
-          "title": "Daniel Hill",
-          "heat": null,
-          "link": "https://x.com/search?q=Daniel%20Hill",
-          "gloss": "丹尼尔·希尔"
-        },
-        {
-          "title": "$ANT",
-          "heat": null,
-          "link": "https://x.com/search?q=%24ANT",
-          "gloss": "$ANT"
-        },
-        {
-          "title": "#RaisingTheCannons",
-          "heat": null,
-          "link": "https://x.com/search?q=%23RaisingTheCannons",
-          "gloss": null
-        },
-        {
-          "title": "Danny Lewis",
-          "heat": null,
-          "link": "https://x.com/search?q=Danny%20Lewis",
-          "gloss": "丹尼·刘易斯"
-        },
-        {
-          "title": "Only 35",
-          "heat": null,
-          "link": "https://x.com/search?q=Only%2035",
-          "gloss": "只有 35"
-        },
-        {
-          "title": "Gasparilla Bowl",
-          "heat": null,
-          "link": "https://x.com/search?q=Gasparilla%20Bowl",
-          "gloss": "加斯帕里拉碗"
         },
         {
           "title": "Keelon Russell",
@@ -362,10 +328,22 @@
           "gloss": null
         },
         {
-          "title": "#Blackhawks",
+          "title": "Gasparilla Bowl",
           "heat": null,
-          "link": "https://x.com/search?q=%23Blackhawks",
+          "link": "https://x.com/search?q=Gasparilla%20Bowl",
+          "gloss": "加斯帕里拉碗"
+        },
+        {
+          "title": "#RaisingTheCannons",
+          "heat": null,
+          "link": "https://x.com/search?q=%23RaisingTheCannons",
           "gloss": null
+        },
+        {
+          "title": "Only 35",
+          "heat": null,
+          "link": "https://x.com/search?q=Only%2035",
+          "gloss": "只有 35"
         },
         {
           "title": "Muse Glimmer 1.5",
@@ -374,16 +352,52 @@
           "gloss": "缪斯微光1.5"
         },
         {
-          "title": "Dijon Lee",
+          "title": "$ANT",
           "heat": null,
-          "link": "https://x.com/search?q=Dijon%20Lee",
-          "gloss": "第戎·李"
+          "link": "https://x.com/search?q=%24ANT",
+          "gloss": "$ANT"
         },
         {
-          "title": "Timberview",
+          "title": "Nick Cannon",
           "heat": null,
-          "link": "https://x.com/search?q=Timberview",
-          "gloss": "廷伯维尤"
+          "link": "https://x.com/search?q=Nick%20Cannon",
+          "gloss": "尼克·卡农"
+        },
+        {
+          "title": "Matt Gaetz",
+          "heat": null,
+          "link": "https://x.com/search?q=Matt%20Gaetz",
+          "gloss": "马特·盖茨"
+        },
+        {
+          "title": "Daniel Hill",
+          "heat": null,
+          "link": "https://x.com/search?q=Daniel%20Hill",
+          "gloss": "丹尼尔·希尔"
+        },
+        {
+          "title": "Margaret Garnett",
+          "heat": null,
+          "link": "https://x.com/search?q=Margaret%20Garnett",
+          "gloss": "玛格丽特·加内特"
+        },
+        {
+          "title": "Danny Lewis",
+          "heat": null,
+          "link": "https://x.com/search?q=Danny%20Lewis",
+          "gloss": "丹尼·刘易斯"
+        },
+        {
+          "title": "Triads",
+          "heat": null,
+          "link": "https://x.com/search?q=Triads",
+          "gloss": "三合会"
+        },
+        {
+          "title": "Bearcats",
+          "heat": null,
+          "link": "https://x.com/search?q=Bearcats",
+          "gloss": "熊猫"
         },
         {
           "title": "NFTS LIVE FOREVER",
@@ -392,35 +406,23 @@
           "gloss": "NFTS 永远存在"
         },
         {
-          "title": "Rico Scott",
+          "title": "Shabbat Shalom",
           "heat": null,
-          "link": "https://x.com/search?q=Rico%20Scott",
-          "gloss": "里科·斯科特"
+          "link": "https://x.com/search?q=Shabbat%20Shalom",
+          "gloss": "安息日沙洛姆"
         },
         {
-          "title": "UnitedHealthcare",
+          "title": "Wommack",
           "heat": null,
-          "link": "https://x.com/search?q=UnitedHealthcare",
-          "gloss": "联合医疗保健"
-        },
-        {
-          "title": "Nick Cannon",
-          "heat": null,
-          "link": "https://x.com/search?q=Nick%20Cannon",
-          "gloss": "尼克·坎农"
-        },
-        {
-          "title": "Rattle",
-          "heat": null,
-          "link": "https://x.com/search?q=Rattle",
-          "gloss": "拨浪鼓"
+          "link": "https://x.com/search?q=Wommack",
+          "gloss": "沃马克"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "X",
       "region": "美国",
-      "summary": "最热：Brian Thompson、Cincinnati",
+      "summary": "最热：Cincinnati、Brian Thompson",
       "summary_themes": []
     },
     "youtube": {
@@ -498,7 +500,7 @@
           "title": "Picasso - Official Teaser | Dr Shivarajkumar | Abishan Jeevinth | Leon James | Gowtham Sivaraman",
           "heat": 1492479,
           "link": "https://www.youtube.com/watch?v=U_CXx_4E6xs",
-          "gloss": "毕加索 - 官方预告片 | Shivarajkumar 博士 |阿比山·杰文斯 |莱昂·詹姆斯 |戈萨姆·西瓦拉曼"
+          "gloss": "毕加索 - 官方预告片 | Shivarajkumar 博士 |阿比山·吉文斯 |莱昂·詹姆斯 |戈萨姆·西瓦拉曼"
         },
         {
           "title": "Irandu Vaanam - Official Trailer | Vishnu Vishal | Mamitha Baiju | Ramkumar | Dhibu Ninan Thomas",
@@ -549,22 +551,22 @@
           "gloss": "有史以来排名前 50 的圣诞歌曲 🎅 最佳圣诞音乐播放列表 🎄 最佳节日歌曲"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "YouTube",
       "region": "美国",
-      "summary": "热议：khan（2 条）、christmas music（2 条）、christmas songs（2 条）",
+      "summary": "热议：khan（2 条）、christmas songs（2 条）、christmas music（2 条）",
       "summary_themes": [
         {
           "term": "khan",
           "count": 2
         },
         {
-          "term": "christmas music",
+          "term": "christmas songs",
           "count": 2
         },
         {
-          "term": "christmas songs",
+          "term": "christmas music",
           "count": 2
         }
       ]
@@ -575,127 +577,120 @@
       "source": "https://www.tikwm.com/api/feed/list?region=US&count=30",
       "items": [
         {
-          "title": "无标题视频",
-          "heat": 4726,
-          "author": "Mr Togola.  SDT_-_SMD 🇲🇱",
-          "link": "https://www.tiktok.com/@mr.togola1/video/7720655278148029717",
+          "title": "Stop worrying about what you have already placed in God’s hands. You may not know how He will do it, when He will do it, or what the outcome will be, but trust that He is working behind the scenes. What is beyond your control is never beyond God’s power. Keep praying, keep believing, and let God handle the rest. Bible Verse – 1 Peter 5:7 (KJV)“Casting all your care upon him; for he careth for you.” Prayer 🙏 Father Lord, I surrender every worry, every burden, every unanswered prayer, and every situation into Your hands. Fight the battles I cannot   fight, make a way where there seems to be no way, and let Your perfect will prevail in my life. In Jesus’ mighty name, Amen. Caption: It’s handled. I’m not worried, I’m trusting God. What I cannot handle, God can! ❤️ #TrustGod #GodIsInControl #FaithOverFear #ItsHandled #PrayerChangesThings GodsTiming",
+          "heat": 99069,
+          "author": "Eyinjuoluwa",
+          "link": "https://www.tiktok.com/@oluwaseyi100/video/7709573409990118686",
+          "gloss": "不要再担心你已经交在上帝手中的东西了。你可能不知道他会怎么做，什么时候做，或者结果会是什么，但相信他正在幕后工作。瓦时"
+        },
+        {
+          "title": "#fyp",
+          "heat": 2423772,
+          "author": "🧎🏽‍♀️‍➡️🧎🏽‍♀️‍➡️🧎🏽‍♀️‍➡️",
+          "link": "https://www.tiktok.com/@.dopegirldiaries161/video/7695533358062849311",
           "gloss": null
         },
         {
-          "title": "So magical✨🤍 #colorado #polarexpress #leadvilletrain",
-          "heat": 6389719,
-          "author": "Elizabeth🐆",
-          "link": "https://www.tiktok.com/@elizabethpenaa/video/7716729855009639694",
-          "gloss": "太神奇了✨🤍"
+          "title": "Прогрев аккаунта — это ключ к попаданию в рекомендации TikTok. Он помогает алгоритмам понять, что вы реальный пользователь, а ваш контент интересен аудитории. Без прогрева новые или долго простаивающие аккаунты рискуют остаться без охватов, даже при качественных видео. Зачем это нужно? ✔️ Снизить риск теневого бана: Резкий старт с большим количеством постов или активностей может быть воспринят как подозрительный. ✔️ Обучить алгоритм: Стабильная активность помогает TikTok точнее определять вашу нишу и показывать контент нужной аудитории. ✔️ Получить первые охваты: Алгоритмы охотнее продвигают профили, где есть лайки, комментарии, сохранения и досмотры. С чего начать: базовые правила: 1. Оформите профиль: Аватарка, понятное имя, описание и ссылка повышают доверие. 2. Избегайте накрутки: Боты и сервисы «прокачки» навредят аккаунту. 3. Соблюдайте лимиты: В начале лучше умеренная активность. Как правильно прогревать аккаунт: 🗓️ Первые 3–7 дней (мягкий старт):    - Смотрите ленту в своей тематике, ставьте лайки, оставляйте короткие комментарии.    - Публикуйте 1–2 ролика в день.    - Взаимодействуйте с другими аккаунтами в вашей нише. 🗓️ Следующие 2–4 недели (наращивание активности):    - Увеличивайте частоту публикаций (до 1 ролика в день или 3–5 в неделю).    - Работайте над удержанием аудитории (досмотры видео).    - Отвечайте на комментарии для повышения вовлечённости. 🗓️ После месяца (стабилизация):    - Закрепите нишу: Старайтесь придерживаться одной тематики.    - Тестируйте форматы: Пробуйте разные типы роликов (туториалы, скетчи и т.п.), выбирая наиболее успешные. Что помогает: ✅ Регулярность: Лучше 3 ролика в неделю стабильно, чем хаотичная активность. ✅ Естественная активность: Осмысленные лайки и комментарии. ✅ Качественный монтаж и звук: Видео должно быть смотрибельным с первых секунд. Чего избегать: ❌ Массовых подписок и отписок. ❌ Одинаковых комментариев под множеством роликов. ❌ Резкого увеличения активности (например, с 0 до 50 лайков в день). ❌ Сомнительного контента, который может привести к жалобам. Пример плана прогрева на первую неделю: • День 1–2: оформление профиля, просмотр 30–50 видео по нише, 5–10 лайков, 1–2 комментария, 1 ролик. • День 3–4: просмотр 40–60 видео, 10–15 лайков, 2–3 комментария, 1 ролик. • День 5–7: просмотр 50–70 видео, 15–20 лайков, 3–4 комментария, 1–2 ролика, первый ответ на комментарий (если есть). Такой темп выглядит естественно для алгоритма и помогает собрать первые реакции. Если вы расскажете о своей нише (игры, лайфстайл, обучение) и типе контента, я смогу помочь адаптировать этот план специально для вас! #прогрев #аккаунта #прогреваккаунта #tiktok #алгоритмы",
+          "heat": 119488,
+          "author": "👻",
+          "link": "https://www.tiktok.com/@sakyr563/video/7699054927733214494",
+          "gloss": "TikTok 上的应用程序Он помогает алгоритмам понять, что вы реальный пользователь, а ваш контент интересен аудитории. Без прогрева новые или долго простаивающи"
         },
         {
-          "title": "Enjoy the ultimate mix of street racing and GTA-style roleplay!",
-          "heat": "8",
-          "author": "MadOut 2 Grand Auto Racing",
-          "link": "https://www.tiktok.com/@madout2_grandautoracing/video/7718754914901478677",
-          "gloss": "享受街头赛车和 GTA 风格角色扮演的终极组合！"
+          "title": "the party is december 18th #lanadelrey",
+          "heat": 3314637,
+          "author": "darkparadiise",
+          "link": "https://www.tiktok.com/@kilosfloridaa/video/7720388503779052802",
+          "gloss": "聚会日期是12月18日"
         },
         {
-          "title": "无标题视频",
-          "heat": 531158,
-          "author": "￴ ￴￴",
-          "link": "https://www.tiktok.com/@qz1nn/video/7719159095852289298",
+          "title": "#fyp #money #viral #relatable",
+          "heat": 1690399,
+          "author": "Demi",
+          "link": "https://www.tiktok.com/@_notdemi_x/video/7695845049409604895",
           "gloss": null
         },
         {
-          "title": "无标题视频",
-          "heat": 113643,
-          "author": "★彡𝐀𝐒𝐌𝐀★᭄ꦿ᭄ꦿ",
-          "link": "https://www.tiktok.com/@asma1g1/video/7711023324637269268",
+          "title": "#paisajes #carretera #texas",
+          "heat": 973388,
+          "author": "Viajero Tony🛣️📍",
+          "link": "https://www.tiktok.com/@viajero_tony1/video/7702121142470872350",
           "gloss": null
         },
         {
-          "title": "How to use TikTok’s new feature One Clip for easy content #goviral #oneclip #newfeature  #creatorsearchinsights #tiktoktips",
-          "heat": 31401169,
-          "author": "IB-Aybeniz",
-          "link": "https://www.tiktok.com/@ibtiktokcoach/video/7704791697636609311",
-          "gloss": "如何使用 TikTok 新功能 One Clip 轻松获取内容"
-        },
-        {
-          "title": "🍂🌞#japan #vibes #japanlife #おすすめ",
-          "heat": 153240,
-          "author": "青空",
-          "link": "https://www.tiktok.com/@soraaoi69/video/7718621180000849170",
-          "gloss": "🍂🌞"
-        },
-        {
-          "title": "Garlic Bread Smash Burgers✨🍔 #DinnerIdeas #homecooking #smashburger #FoodTok #EasyRecipes Ingredients SMASH BURGERS * 2 lbs ground beef * Salt * Pepper * Paprika * Garlic powder * Onion powder * Oil for cooking * American cheese CARAMELIZED ONIONS * 1–2 tbsp butter * 1–2 white onions, thinly sliced * A little water BURGER SAUCE * 1/4 cup mayonnaise  * 1/4 cup Greek yogurt * Squeeze of ketchup * Squeeze of mustard * A little Worcestershire sauce * 1–2 tbsp dill pickle relish * Pepper * Paprika * Garlic powder GARLIC BUTTER * Butter * Minced garlic * Parsley FOR ASSEMBLING * Hamburger buns * Lettuce (optional) Instructions 1. Make the burgers: Start with 2 lbs of ground beef. Season with salt, pepper, paprika, garlic powder, and onion powder. Form into balls in whatever size you prefer. Add a little oil to a hot pan, place the beef balls in, and smash them down. Flip and cook the other side. Add cheese after about 1 minute and let it melt. Remove from the pan and repeat until all the beef is used. 2. Caramelize the onions: Add 1–2 tablespoons of butter to a pan along with 1–2 sliced white onions. Mix together and add a little water as needed. Cook until caramelized, then remove from the pan. 3. Make the burger sauce: Mix together equal parts mayonnaise and Greek yogurt. Add ketchup, mustard, Worcestershire sauce, dill pickle relish, pepper, paprika, and garlic powder. Mix well and set aside. 4. Make the garlic butter: Combine butter, minced garlic, and parsley. Mash everything together until well combined. 5. Toast the buns: Spread the garlic butter on the inside of your hamburger buns. Place them butter-side down in a pan and toast until golden. Remove from the pan. 6. Assemble: Start with the bottom bun, add some burger sauce, two beef patties, caramelized onions, and more burger sauce. Add lettuce if desired, then place the top bun on. 7. Serve with homemade potato wedges and use any leftover burger sauce for dipping!",
-          "heat": 1688846,
-          "author": "Hazalea𑣲𝒿",
-          "link": "https://www.tiktok.com/@hazaleajone/video/7720407737800183053",
-          "gloss": "大蒜面包粉碎汉堡✨🍔 配料 粉碎汉堡 * 2 磅碎牛肉 * 盐 * 胡椒 * 辣椒粉 * 大蒜粉 * 洋葱粉 * 烹饪油 * 美国奶酪 焦糖洋葱 * 1–2 汤匙 bu"
-        },
-        {
-          "title": "So magical✨🤍 #colorado #polarexpress #leadvilletrain",
-          "heat": 6389719,
-          "author": "Elizabeth🐆",
-          "link": "https://www.tiktok.com/@elizabethpenaa/video/7716729855009639694",
-          "gloss": "太神奇了✨🤍"
-        },
-        {
-          "title": "This week on Gruden’s Glossary we’re talking about the FIRST 15! Presented by @Sport Clips Haircuts",
-          "heat": "1",
-          "author": "Barstool Gruden",
-          "link": "https://www.tiktok.com/@barstoolgruden/video/7711761035463576846",
-          "gloss": "本周，在格鲁登的词汇表中，我们将讨论前 15 个！由 Clips Haircuts 提供"
-        },
-        {
-          "title": "And not trying to knock anybody’s hustle, but this is what works for me🤞🏾🫶🏾 #delawarenailtech #naturalnails #doverdenails #blacknailtechde #licensednailtech",
-          "heat": 77153,
-          "author": "Melissa ✨ @nailworksbymkmb",
-          "link": "https://www.tiktok.com/@theworksnailstudio/video/7702476934483152142",
-          "gloss": "并不是试图打击任何人的喧嚣，但这对我有用🤞🏾🫶🏾"
-        },
-        {
-          "title": "无标题视频",
-          "heat": 2695846,
-          "author": "￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴ ￴",
-          "link": "https://www.tiktok.com/@anonyme19zz/video/7717613741688360231",
+          "title": "#OOTD #foryoupage #VIRALVIDEO #fyyyyyppppppppppppppp #fyp",
+          "heat": 22141,
+          "author": "Bilye 🌼",
+          "link": "https://www.tiktok.com/@bilye57/video/7689108051411930381",
           "gloss": null
         },
         {
-          "title": "#ad It’s Trishmas at @Benihana 🎄💕 We took the kids for a little holiday outing and they were OBSESSED with watching our chef cook right in front of us. Between the Kabuki Kids meals, the cutest mugs, and all that fried rice, everyone had a favorite.    If you’re getting together for lunch over the holidays, check out the Hibachi Bowls and book your table at Benihana! #Benihana  #BenihanaPartner",
-          "heat": "9",
-          "author": "trishapaytas",
-          "link": "https://www.tiktok.com/@trishlikefish88/video/7719562690326236429",
-          "gloss": "🎄💕 是 Trishmas，我们带着孩子们去度假，他们非常着迷于观看我们的厨师在我们面前做饭。在歌舞伎儿童餐、最可爱的杯子以及所有这些之间"
+          "title": "Message of Encouragement Sometimes what we call a delay is actually God’s protection. Not every unanswered prayer is a denial. Sometimes God sees what we cannot see, knows what we do not know, and protects us from things that are not meant for us. Trust His timing. His plans are always greater than our understanding. 📖 Bible Verse – Proverbs 3:5-6 (KJV) “Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.”Prayer Heavenly Father, give me the grace to trust You even when I don’t understand what is happening. Help me not to rush ahead of Your plans. Protect me from what is not meant for me, redirect my steps, and let Your perfect will prevail in my life. In Jesus’ mighty name, Amen. Facebook Caption: Not every delay is a denial. Sometimes God’s protection is hidden in unanswered prayers. Trust Him, even when you don’t understand. What God has prepared for you is worth the wait. ❤️ #TrustGod #DivineProtection #GodsTiming #FaithOverFear #PrayerChangesThings GodsWill",
+          "heat": 104899,
+          "author": "Eyinjuoluwa",
+          "link": "https://www.tiktok.com/@oluwaseyi100/video/7709871709834186015",
+          "gloss": "鼓励的信息 有时我们所说的延迟，实际上是神的保护。并非所有未得到回应的祈祷都是拒绝。有时上帝能看到我们所看不到的事物，知道我们所不知道的事物，并帮助我们"
         },
         {
-          "title": "Candy Cane Lane in South Williamsport, PA! 🎄 • #christmaslights #ChristmasMagic #christmas #Pennsylvania #williamsportpa",
-          "heat": 19676,
-          "author": "Logan & Stacy",
-          "link": "https://www.tiktok.com/@livinlittletravels/video/7718994068184780063",
-          "gloss": "宾夕法尼亚州南威廉斯波特的拐杖糖巷！ 🎄•"
+          "title": "Thailand - Phuket ❤️ #fyp #Thailand #120fps #4k #Quality #topaz #4u #foryou #phuket",
+          "heat": 391183,
+          "author": "MAJED | ماجد",
+          "link": "https://www.tiktok.com/@cris.9i/video/7715029754662948117",
+          "gloss": "泰国-普吉岛❤️"
         },
         {
-          "title": "🍂🌞#japan #vibes #japanlife #おすすめ",
-          "heat": 153240,
-          "author": "青空",
-          "link": "https://www.tiktok.com/@soraaoi69/video/7718621180000849170",
-          "gloss": "🍂🌞"
+          "title": "Welcome to the United States of America🇺🇸 Just 1 week until America’s 250th Birthday! 🎉✨ From spectacular fireworks and patriotic celebrations to parades, concerts, festivals and special events across the country, it’s one of the most exciting times to visit the USA❤️🤍💙 Now step into New York City 🗽✨ The city that never sleeps, where iconic landmarks, incredible architecture and unforgettable energy come together around every corner 📍 10 Must-Visit Locations in NYC 1️⃣ Statue of Liberty 🗽 The ultimate symbol of freedom and one of America’s most famous landmarks 2️⃣ Central Park 🌳 Escape the city’s hustle with beautiful paths, lakes, and iconic views 3️⃣ Times Square ✨ Bright lights, giant billboards and nonstop energy day and night 4️⃣ Brooklyn Bridge 🌉 Walk across for breathtaking skyline views and unforgettable photos 5️⃣ Empire State Building 🏙️ Experience one of the best panoramic views of New York City 6️⃣ Grand Central Terminal 🚆 A historic masterpiece with one of the world’s most beautiful train halls 7️⃣ The High Line 🌿 An elevated park filled with gardens, art and amazing city views 8️⃣ Rockefeller Center 🏙️ Home to the famous observation deck and iconic NYC",
+          "heat": 558332,
+          "author": "🇺🇸USA TRAVEL 🇺🇸",
+          "link": "https://www.tiktok.com/@usatravelingl0/video/7699625076047564063",
+          "gloss": "欢迎来到美利坚合众国🇺🇸 距离美国诞辰 250 周年仅剩 1 周时间！ 🎉✨ 从壮观的烟花和爱国庆祝活动到各地的游行、音乐会、节日和特别活动"
+        },
+        {
+          "title": "无标题视频",
+          "heat": 161644,
+          "author": "Janine Williams",
+          "link": "https://www.tiktok.com/@janine.williams6/video/7688309075091737878",
+          "gloss": null
+        },
+        {
+          "title": "Like PLSSSSSS",
+          "heat": 56732636,
+          "author": "CharlieBarbie001",
+          "link": "https://www.tiktok.com/@charliebarbie001/video/7706788133207149854",
+          "gloss": "喜欢PLSSSSSS"
+        },
+        {
+          "title": "Exactly How I’d Start TikTok Shop From Scratch Today",
+          "heat": 360722,
+          "author": "EmptyNestJess",
+          "link": "https://www.tiktok.com/@emptynestjess/video/7694668485909040397",
+          "gloss": "我今天将如何从头开始开设 TikTok 商店"
+        },
+        {
+          "title": "Slow cooker chicken Alfredo tortellini soup! 🥦 INGREDIENTS 1.5 lbs chicken breast  1/2 yellow onion diced 1 diced shallot  1 tbsp minced garlic Salt & pepper to taste  1 tsp Italian seasoning  1 tsp oregano 1 tsp garlic powder  1 tsp onion powder  1/2 tsp crushed red pepper 4 cups chicken broth  1/3 cup cornstarch  2 cups heavy cream 1 (18 oz)pack refrigerated rana 5 cheese tortellini pasta 14 oz chopped broccoli 1 block softened cream cheese  1/2 cup freshly grated Parmesan  INSTRUCTIONS 1. In a slow cooker, add chicken breast, diced onion and shallot, minced garlic, Italian seasoning, oregano, garlic powder, onion powder, crushed red pepper and 3 cups of chicken broth. 2. Next, combine 1/3 cup cornstarch with 1 cup chicken broth. Mix until well combined, and no clumps are present. Add to slow cooker. 3. Cover with lid. Cook on high for 2-3 hours or low for 3-4 hours, or until chicken can easy shred. 4. Once the chicken is cooked, remove from slow cooker and shred.  5. Set temperature to low on slow cooker if it was cooking on high.  6. Before adding chicken back into crockpot, add one block softened cream cheese. Whisk until it is incorporated evenly into the broth. No clumps should be present. 7. Next, add chicken back into crockpot, and add chopped broccoli, parmesan cheese, and 1 pack of Rana tortellini pasta. Mix together. 8. Cover and cook for an additional 30 minutes or until broccoli is softened, and pasta is cooked.  #soupseason #soup #dinneridea #chickenalfredo #fallrecipes",
+          "heat": 6897520,
+          "author": "itsmeghankay",
+          "link": "https://www.tiktok.com/@itsmeghankay/video/7692813001048542495",
+          "gloss": "慢炖锅鸡肉阿尔弗雷多饺子汤！ 🥦 材料 1.5 磅鸡胸肉 1/2 个黄洋葱丁 1 个葱丁 1 汤匙蒜末 盐和胡椒调味 1 茶匙意大利调味料 1 茶匙奥利加"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "TikTok",
       "region": "美国",
-      "summary": "热议：use（2 条）、mix（2 条）、little（2 条）",
+      "summary": "热议：#fyp（4 条）、every（3 条）、until（2 条）",
       "summary_themes": [
         {
-          "term": "use",
-          "count": 2
+          "term": "#fyp",
+          "count": 4
         },
         {
-          "term": "mix",
-          "count": 2
+          "term": "every",
+          "count": 3
         },
         {
-          "term": "little",
+          "term": "until",
           "count": 2
         }
       ]
@@ -706,137 +701,137 @@
       "source": "https://www.douyin.com/aweme/v1/web/hot/search/list/?device_platform=webapp&aid=6383&channel=channel_pc_web&count=20",
       "items": [
         {
-          "title": "吴宜泽锁定年终世界第一",
-          "heat": 12105173,
-          "link": "https://www.douyin.com/search/%E5%90%B4%E5%AE%9C%E6%B3%BD%E9%94%81%E5%AE%9A%E5%B9%B4%E7%BB%88%E4%B8%96%E7%95%8C%E7%AC%AC%E4%B8%80",
-          "gloss": null
-        },
-        {
           "title": "日本政府正式确定新版安保三文件",
-          "heat": 12060286,
+          "heat": 12112853,
           "link": "https://www.douyin.com/search/%E6%97%A5%E6%9C%AC%E6%94%BF%E5%BA%9C%E6%AD%A3%E5%BC%8F%E7%A1%AE%E5%AE%9A%E6%96%B0%E7%89%88%E5%AE%89%E4%BF%9D%E4%B8%89%E6%96%87%E4%BB%B6",
           "gloss": null
         },
         {
+          "title": "一人留一句考研祝福",
+          "heat": 12105630,
+          "link": "https://www.douyin.com/search/%E4%B8%80%E4%BA%BA%E7%95%99%E4%B8%80%E5%8F%A5%E8%80%83%E7%A0%94%E7%A5%9D%E7%A6%8F",
+          "gloss": null
+        },
+        {
           "title": "数说2026全国粮食增产",
-          "heat": 11977018,
+          "heat": 12037031,
           "link": "https://www.douyin.com/search/%E6%95%B0%E8%AF%B42026%E5%85%A8%E5%9B%BD%E7%B2%AE%E9%A3%9F%E5%A2%9E%E4%BA%A7",
           "gloss": null
         },
         {
-          "title": "千岛群岛发生7.0级地震",
-          "heat": 11871766,
-          "link": "https://www.douyin.com/search/%E5%8D%83%E5%B2%9B%E7%BE%A4%E5%B2%9B%E5%8F%91%E7%94%9F7.0%E7%BA%A7%E5%9C%B0%E9%9C%87",
-          "gloss": null
-        },
-        {
-          "title": "羽球人的神图单发",
-          "heat": 10963309,
-          "link": "https://www.douyin.com/search/%E7%BE%BD%E7%90%83%E4%BA%BA%E7%9A%84%E7%A5%9E%E5%9B%BE%E5%8D%95%E5%8F%91",
-          "gloss": null
-        },
-        {
           "title": "冬天的鲜香麻辣都在锅里",
-          "heat": 10844216,
+          "heat": 11841196,
           "link": "https://www.douyin.com/search/%E5%86%AC%E5%A4%A9%E7%9A%84%E9%B2%9C%E9%A6%99%E9%BA%BB%E8%BE%A3%E9%83%BD%E5%9C%A8%E9%94%85%E9%87%8C",
           "gloss": null
         },
         {
-          "title": "和平精英单挑王对决来了",
-          "heat": 9388093,
-          "link": "https://www.douyin.com/search/%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%8D%95%E6%8C%91%E7%8E%8B%E5%AF%B9%E5%86%B3%E6%9D%A5%E4%BA%86",
+          "title": "羽球人的神图单发",
+          "heat": 11135923,
+          "link": "https://www.douyin.com/search/%E7%BE%BD%E7%90%83%E4%BA%BA%E7%9A%84%E7%A5%9E%E5%9B%BE%E5%8D%95%E5%8F%91",
           "gloss": null
         },
         {
-          "title": "雪中悍刀行首播观后感",
-          "heat": 9333223,
-          "link": "https://www.douyin.com/search/%E9%9B%AA%E4%B8%AD%E6%82%8D%E5%88%80%E8%A1%8C%E9%A6%96%E6%92%AD%E8%A7%82%E5%90%8E%E6%84%9F",
+          "title": "千岛群岛发生7.0级地震",
+          "heat": 10954557,
+          "link": "https://www.douyin.com/search/%E5%8D%83%E5%B2%9B%E7%BE%A4%E5%B2%9B%E5%8F%91%E7%94%9F7.0%E7%BA%A7%E5%9C%B0%E9%9C%87",
           "gloss": null
         },
         {
           "title": "智神星一号完成垂直起降技术验证",
-          "heat": 9306776,
+          "heat": 9370339,
           "link": "https://www.douyin.com/search/%E6%99%BA%E7%A5%9E%E6%98%9F%E4%B8%80%E5%8F%B7%E5%AE%8C%E6%88%90%E5%9E%82%E7%9B%B4%E8%B5%B7%E9%99%8D%E6%8A%80%E6%9C%AF%E9%AA%8C%E8%AF%81",
           "gloss": null
         },
         {
-          "title": "恩德里克公开表态希望离开皇马",
-          "heat": 9294002,
-          "link": "https://www.douyin.com/search/%E6%81%A9%E5%BE%B7%E9%87%8C%E5%85%8B%E5%85%AC%E5%BC%80%E8%A1%A8%E6%80%81%E5%B8%8C%E6%9C%9B%E7%A6%BB%E5%BC%80%E7%9A%87%E9%A9%AC",
+          "title": "韩军公开新型105毫米自行火炮",
+          "heat": 9350283,
+          "link": "https://www.douyin.com/search/%E9%9F%A9%E5%86%9B%E5%85%AC%E5%BC%80%E6%96%B0%E5%9E%8B105%E6%AF%AB%E7%B1%B3%E8%87%AA%E8%A1%8C%E7%81%AB%E7%82%AE",
           "gloss": null
         },
         {
-          "title": "C罗回应父子同场竞技可能性",
-          "heat": 9285742,
-          "link": "https://www.douyin.com/search/C%E7%BD%97%E5%9B%9E%E5%BA%94%E7%88%B6%E5%AD%90%E5%90%8C%E5%9C%BA%E7%AB%9E%E6%8A%80%E5%8F%AF%E8%83%BD%E6%80%A7",
+          "title": "和平精英单挑王对决来了",
+          "heat": 9345490,
+          "link": "https://www.douyin.com/search/%E5%92%8C%E5%B9%B3%E7%B2%BE%E8%8B%B1%E5%8D%95%E6%8C%91%E7%8E%8B%E5%AF%B9%E5%86%B3%E6%9D%A5%E4%BA%86",
+          "gloss": null
+        },
+        {
+          "title": "国产海底隧道盾构机兴舟号下线",
+          "heat": 9310780,
+          "link": "https://www.douyin.com/search/%E5%9B%BD%E4%BA%A7%E6%B5%B7%E5%BA%95%E9%9A%A7%E9%81%93%E7%9B%BE%E6%9E%84%E6%9C%BA%E5%85%B4%E8%88%9F%E5%8F%B7%E4%B8%8B%E7%BA%BF",
+          "gloss": null
+        },
+        {
+          "title": "大主宰3神二代小队集结",
+          "heat": 9305544,
+          "link": "https://www.douyin.com/search/%E5%A4%A7%E4%B8%BB%E5%AE%B03%E7%A5%9E%E4%BA%8C%E4%BB%A3%E5%B0%8F%E9%98%9F%E9%9B%86%E7%BB%93",
           "gloss": null
         },
         {
           "title": "罗素兄弟透露复联6三周后开拍",
-          "heat": 9176617,
+          "heat": 9277569,
           "link": "https://www.douyin.com/search/%E7%BD%97%E7%B4%A0%E5%85%84%E5%BC%9F%E9%80%8F%E9%9C%B2%E5%A4%8D%E8%81%946%E4%B8%89%E5%91%A8%E5%90%8E%E5%BC%80%E6%8B%8D",
           "gloss": null
         },
         {
           "title": "涉喀什马鞍山两条文旅信息不实",
-          "heat": 9003103,
+          "heat": 9236582,
           "link": "https://www.douyin.com/search/%E6%B6%89%E5%96%80%E4%BB%80%E9%A9%AC%E9%9E%8D%E5%B1%B1%E4%B8%A4%E6%9D%A1%E6%96%87%E6%97%85%E4%BF%A1%E6%81%AF%E4%B8%8D%E5%AE%9E",
           "gloss": null
         },
         {
           "title": "第五人格春节前瞻",
-          "heat": 8850636,
+          "heat": 8888947,
           "link": "https://www.douyin.com/search/%E7%AC%AC%E4%BA%94%E4%BA%BA%E6%A0%BC%E6%98%A5%E8%8A%82%E5%89%8D%E7%9E%BB",
           "gloss": null
         },
         {
           "title": "克里米亚大桥再次遭袭",
-          "heat": 8784360,
+          "heat": 8783392,
           "link": "https://www.douyin.com/search/%E5%85%8B%E9%87%8C%E7%B1%B3%E4%BA%9A%E5%A4%A7%E6%A1%A5%E5%86%8D%E6%AC%A1%E9%81%AD%E8%A2%AD",
           "gloss": null
         },
         {
           "title": "樊振东乒乓欧冠首战",
-          "heat": 8694554,
+          "heat": 8624695,
           "link": "https://www.douyin.com/search/%E6%A8%8A%E6%8C%AF%E4%B8%9C%E4%B9%92%E4%B9%93%E6%AC%A7%E5%86%A0%E9%A6%96%E6%88%98",
           "gloss": null
         },
         {
           "title": "周杰伦三亚演唱会",
-          "heat": 8614269,
+          "heat": 8550706,
           "link": "https://www.douyin.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6%E4%B8%89%E4%BA%9A%E6%BC%94%E5%94%B1%E4%BC%9A",
           "gloss": null
         },
         {
           "title": "火旺开启正德寺地狱副本",
-          "heat": 8573551,
+          "heat": 8358858,
           "link": "https://www.douyin.com/search/%E7%81%AB%E6%97%BA%E5%BC%80%E5%90%AF%E6%AD%A3%E5%BE%B7%E5%AF%BA%E5%9C%B0%E7%8B%B1%E5%89%AF%E6%9C%AC",
           "gloss": null
         },
         {
-          "title": "有缘无份这结局我认",
-          "heat": 8558837,
-          "link": "https://www.douyin.com/search/%E6%9C%89%E7%BC%98%E6%97%A0%E4%BB%BD%E8%BF%99%E7%BB%93%E5%B1%80%E6%88%91%E8%AE%A4",
+          "title": "阿如那新剧喊出老实人的委屈",
+          "heat": 8245831,
+          "link": "https://www.douyin.com/search/%E9%98%BF%E5%A6%82%E9%82%A3%E6%96%B0%E5%89%A7%E5%96%8A%E5%87%BA%E8%80%81%E5%AE%9E%E4%BA%BA%E7%9A%84%E5%A7%94%E5%B1%88",
           "gloss": null
         },
         {
-          "title": "恭喜老己拿到大奖状了",
-          "heat": 8431868,
-          "link": "https://www.douyin.com/search/%E6%81%AD%E5%96%9C%E8%80%81%E5%B7%B1%E6%8B%BF%E5%88%B0%E5%A4%A7%E5%A5%96%E7%8A%B6%E4%BA%86",
+          "title": "凉山坨坨肉没有科技狠活",
+          "heat": 8153683,
+          "link": "https://www.douyin.com/search/%E5%87%89%E5%B1%B1%E5%9D%A8%E5%9D%A8%E8%82%89%E6%B2%A1%E6%9C%89%E7%A7%91%E6%8A%80%E7%8B%A0%E6%B4%BB",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "抖音",
       "region": "中国",
-      "summary": "最热：吴宜泽锁定年终世界第一、日本政府正式确定新版安保三文件",
+      "summary": "最热：日本政府正式确定新版安保三文件、一人留一句考研祝福",
       "summary_themes": []
     },
     "xiaohongshu": {
-      "ok": false,
-      "http": 0,
-      "source": "https://solarhell.github.io/hot-search-crawler/latest.json",
+      "ok": true,
+      "http": 200,
+      "source": "https://solarhell.github.io/hot-search-crawler/latest.json（第三方镜像；小红书不开放官方热榜接口）",
       "items": [
         {
           "title": "用万能旅行拍照姿势美美出片",
@@ -959,13 +954,25 @@
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-18T03:47:07Z",
-      "updated_at_cst": "2026-12-18 11:47:07 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "小红书",
       "region": "中国",
-      "summary": "",
-      "summary_themes": [],
-      "error": "熔断冷却中，连续失败 6 次，下次试探 2026-12-18T23:43:55Z"
+      "summary": "热议：旅行（3 条）、古诗词里的（2 条）、拍到了（2 条）",
+      "summary_themes": [
+        {
+          "term": "旅行",
+          "count": 3
+        },
+        {
+          "term": "古诗词里的",
+          "count": 2
+        },
+        {
+          "term": "拍到了",
+          "count": 2
+        }
+      ]
     },
     "instagram": {
       "ok": false,
@@ -1015,7 +1022,7 @@
           "title": "Instead of company jobs, they chose a deserted Spanish village. Their new livelihood was growing underground",
           "link": "https://www.odditycentral.com/news/his-family-left-a-spanish-village-behind-he-returned-to-grow-truffles-and-raise-his-children-ia82.html",
           "src": "oddity",
-          "gloss": "他们没有在公司工作，而是选择了一个废弃的西班牙村庄。他们的新生计正在地下发展"
+          "gloss": "他们没有选择在公司工作，而是选择了一个废弃的西班牙村庄。他们的新生计正在地下发展"
         },
         {
           "title": "Putting a bottle of water through a roof: how it brings daylight indoors without electricity",
@@ -1129,12 +1136,12 @@
           "error": "熔断冷却中"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "source": "https://www.odditycentral.com/",
       "name": "奇葩新闻",
       "region": "全球",
-      "summary": "热议：these（4 条）、neither（3 条）、nor（3 条）",
+      "summary": "热议：these（4 条）、neither（3 条）、water（3 条）",
       "summary_themes": [
         {
           "term": "these",
@@ -1145,7 +1152,7 @@
           "count": 3
         },
         {
-          "term": "nor",
+          "term": "water",
           "count": 3
         }
       ]
@@ -1156,151 +1163,151 @@
       "source": "https://weibointl.api.weibo.cn/portal.php?ct=feed&a=search_topic",
       "items": [
         {
+          "title": "因男方是试管婴儿退婚合理吗",
+          "heat": 1148438,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%A0%E7%94%B7%E6%96%B9%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E9%80%80%E5%A9%9A%E5%90%88%E7%90%86%E5%90%97",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "考研",
+          "heat": 788541,
+          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "2027年三农工作怎么干",
+          "heat": 597926,
+          "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
           "title": "QQ音乐2026年度单曲播放量TOP50",
-          "heat": 514343,
+          "heat": 299964,
           "link": "https://s.weibo.com/weibo?q=QQ%E9%9F%B3%E4%B9%902026%E5%B9%B4%E5%BA%A6%E5%8D%95%E6%9B%B2%E6%92%AD%E6%94%BE%E9%87%8FTOP50",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "章莹颖遇害近10年连头发都找不到",
-          "heat": 365586,
+          "heat": 260709,
           "link": "https://s.weibo.com/weibo?q=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "2027年三农工作怎么干",
-          "heat": 305232,
-          "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "在外裤里穿宽松的裤子才会暖和",
-          "heat": 108143,
+          "heat": 256648,
           "link": "https://s.weibo.com/weibo?q=%E5%9C%A8%E5%A4%96%E8%A3%A4%E9%87%8C%E7%A9%BF%E5%AE%BD%E6%9D%BE%E7%9A%84%E8%A3%A4%E5%AD%90%E6%89%8D%E4%BC%9A%E6%9A%96%E5%92%8C",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "日本北海道7.2级地震",
-          "heat": 84423,
+          "heat": 190086,
           "link": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "曝短剧演员赵早儿死因",
-          "heat": 81691,
-          "link": "https://s.weibo.com/weibo?q=%E6%9B%9D%E7%9F%AD%E5%89%A7%E6%BC%94%E5%91%98%E8%B5%B5%E6%97%A9%E5%84%BF%E6%AD%BB%E5%9B%A0",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "大多数985高校已本研倒挂",
-          "heat": 77888,
+          "heat": 182380,
           "link": "https://s.weibo.com/weibo?q=%E5%A4%A7%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "日本北海道7.2级地震现场画面",
-          "heat": 76586,
-          "link": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87%E7%8E%B0%E5%9C%BA%E7%94%BB%E9%9D%A2",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "考研时间",
-          "heat": 63568,
-          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "刘宇宁回丹东哭了",
-          "heat": 63559,
+          "heat": 145191,
           "link": "https://s.weibo.com/weibo?q=%E5%88%98%E5%AE%87%E5%AE%81%E5%9B%9E%E4%B8%B9%E4%B8%9C%E5%93%AD%E4%BA%86",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "男子订婚后因是试管婴儿被退婚",
-          "heat": 62775,
-          "link": "https://s.weibo.com/weibo?q=%E7%94%B7%E5%AD%90%E8%AE%A2%E5%A9%9A%E5%90%8E%E5%9B%A0%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E8%A2%AB%E9%80%80%E5%A9%9A",
+          "title": "泡泡玛特 星星人",
+          "heat": 144524,
+          "link": "https://s.weibo.com/weibo?q=%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%20%E6%98%9F%E6%98%9F%E4%BA%BA",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "外交部连发4个严重",
-          "heat": 62469,
+          "heat": 144156,
           "link": "https://s.weibo.com/weibo?q=%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E5%8F%914%E4%B8%AA%E4%B8%A5%E9%87%8D",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "917吨猪肉跨三省无人拦",
-          "heat": 62205,
+          "heat": 140745,
           "link": "https://s.weibo.com/weibo?q=917%E5%90%A8%E7%8C%AA%E8%82%89%E8%B7%A8%E4%B8%89%E7%9C%81%E6%97%A0%E4%BA%BA%E6%8B%A6",
           "src": "weibo",
           "gloss": null
         },
         {
+          "title": "曝短剧演员赵早儿死因",
+          "heat": 136832,
+          "link": "https://s.weibo.com/weibo?q=%E6%9B%9D%E7%9F%AD%E5%89%A7%E6%BC%94%E5%91%98%E8%B5%B5%E6%97%A9%E5%84%BF%E6%AD%BB%E5%9B%A0",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "虞书欣喝水出神图",
+          "heat": 136260,
+          "link": "https://s.weibo.com/weibo?q=%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%96%9D%E6%B0%B4%E5%87%BA%E7%A5%9E%E5%9B%BE",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "后会友期观众不满节目组",
+          "heat": 132879,
+          "link": "https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E8%A7%82%E4%BC%97%E4%B8%8D%E6%BB%A1%E8%8A%82%E7%9B%AE%E7%BB%84",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "考研时间",
+          "heat": 131601,
+          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "刘德华与妻子低调同框十指紧扣",
+          "heat": 130511,
+          "link": "https://s.weibo.com/weibo?q=%E5%88%98%E5%BE%B7%E5%8D%8E%E4%B8%8E%E5%A6%BB%E5%AD%90%E4%BD%8E%E8%B0%83%E5%90%8C%E6%A1%86%E5%8D%81%E6%8C%87%E7%B4%A7%E6%89%A3",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
           "title": "孔刘宋慧乔新剧半裸镜头",
-          "heat": 61669,
+          "heat": 124355,
           "link": "https://s.weibo.com/weibo?q=%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E6%96%B0%E5%89%A7%E5%8D%8A%E8%A3%B8%E9%95%9C%E5%A4%B4",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "5年初恋死在30分钟视频里",
-          "heat": 61095,
-          "link": "https://s.weibo.com/weibo?q=5%E5%B9%B4%E5%88%9D%E6%81%8B%E6%AD%BB%E5%9C%A830%E5%88%86%E9%92%9F%E8%A7%86%E9%A2%91%E9%87%8C",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "何猷君甲亢哥因C罗相互攀比",
-          "heat": 60960,
-          "link": "https://s.weibo.com/weibo?q=%E4%BD%95%E7%8C%B7%E5%90%9B%E7%94%B2%E4%BA%A2%E5%93%A5%E5%9B%A0C%E7%BD%97%E7%9B%B8%E4%BA%92%E6%94%80%E6%AF%94",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "梁杰财葬礼",
-          "heat": 60956,
+          "heat": 115925,
           "link": "https://s.weibo.com/weibo?q=%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%91%AC%E7%A4%BC",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "高迪公关晒与大美聊天记录",
-          "heat": 57805,
-          "link": "https://s.weibo.com/weibo?q=%E9%AB%98%E8%BF%AA%E5%85%AC%E5%85%B3%E6%99%92%E4%B8%8E%E5%A4%A7%E7%BE%8E%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "suk 青稚白小纯",
-          "heat": 51865,
-          "link": "https://s.weibo.com/weibo?q=suk%20%E9%9D%92%E7%A8%9A%E7%99%BD%E5%B0%8F%E7%BA%AF",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "虞书欣神之十秒",
-          "heat": 50610,
-          "link": "https://s.weibo.com/weibo?q=%E8%99%9E%E4%B9%A6%E6%AC%A3%E7%A5%9E%E4%B9%8B%E5%8D%81%E7%A7%92",
+          "title": "买车的底层逻辑不一样了",
+          "heat": 113332,
+          "link": "https://s.weibo.com/weibo?q=%E4%B9%B0%E8%BD%A6%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%BA%86",
           "src": "weibo",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "微博热搜",
       "region": "中国",
-      "summary": "最热：QQ音乐2026年度单曲播放量TOP、章莹颖遇害近10年连头发都找不到",
+      "summary": "最热：因男方是试管婴儿退婚合理吗、考研",
       "summary_themes": []
     },
     "human": {
@@ -1308,142 +1315,142 @@
       "http": 200,
       "items": [
         {
+          "title": "因男方是试管婴儿退婚合理吗",
+          "heat": 1148438,
+          "link": "https://s.weibo.com/weibo?q=%E5%9B%A0%E7%94%B7%E6%96%B9%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E9%80%80%E5%A9%9A%E5%90%88%E7%90%86%E5%90%97",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "考研",
+          "heat": 788541,
+          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "2027年三农工作怎么干",
+          "heat": 597926,
+          "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
           "title": "QQ音乐2026年度单曲播放量TOP50",
-          "heat": 514343,
+          "heat": 299964,
           "link": "https://s.weibo.com/weibo?q=QQ%E9%9F%B3%E4%B9%902026%E5%B9%B4%E5%BA%A6%E5%8D%95%E6%9B%B2%E6%92%AD%E6%94%BE%E9%87%8FTOP50",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "章莹颖遇害近10年连头发都找不到",
-          "heat": 365586,
+          "heat": 260709,
           "link": "https://s.weibo.com/weibo?q=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "2027年三农工作怎么干",
-          "heat": 305232,
-          "link": "https://s.weibo.com/weibo?q=2027%E5%B9%B4%E4%B8%89%E5%86%9C%E5%B7%A5%E4%BD%9C%E6%80%8E%E4%B9%88%E5%B9%B2",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "在外裤里穿宽松的裤子才会暖和",
-          "heat": 108143,
+          "heat": 256648,
           "link": "https://s.weibo.com/weibo?q=%E5%9C%A8%E5%A4%96%E8%A3%A4%E9%87%8C%E7%A9%BF%E5%AE%BD%E6%9D%BE%E7%9A%84%E8%A3%A4%E5%AD%90%E6%89%8D%E4%BC%9A%E6%9A%96%E5%92%8C",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "日本北海道7.2级地震",
-          "heat": 84423,
+          "heat": 190086,
           "link": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "曝短剧演员赵早儿死因",
-          "heat": 81691,
-          "link": "https://s.weibo.com/weibo?q=%E6%9B%9D%E7%9F%AD%E5%89%A7%E6%BC%94%E5%91%98%E8%B5%B5%E6%97%A9%E5%84%BF%E6%AD%BB%E5%9B%A0",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "大多数985高校已本研倒挂",
-          "heat": 77888,
+          "heat": 182380,
           "link": "https://s.weibo.com/weibo?q=%E5%A4%A7%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "日本北海道7.2级地震现场画面",
-          "heat": 76586,
-          "link": "https://s.weibo.com/weibo?q=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%937.2%E7%BA%A7%E5%9C%B0%E9%9C%87%E7%8E%B0%E5%9C%BA%E7%94%BB%E9%9D%A2",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "考研时间",
-          "heat": 63568,
-          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "刘宇宁回丹东哭了",
-          "heat": 63559,
+          "heat": 145191,
           "link": "https://s.weibo.com/weibo?q=%E5%88%98%E5%AE%87%E5%AE%81%E5%9B%9E%E4%B8%B9%E4%B8%9C%E5%93%AD%E4%BA%86",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "男子订婚后因是试管婴儿被退婚",
-          "heat": 62775,
-          "link": "https://s.weibo.com/weibo?q=%E7%94%B7%E5%AD%90%E8%AE%A2%E5%A9%9A%E5%90%8E%E5%9B%A0%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E8%A2%AB%E9%80%80%E5%A9%9A",
+          "title": "泡泡玛特 星星人",
+          "heat": 144524,
+          "link": "https://s.weibo.com/weibo?q=%E6%B3%A1%E6%B3%A1%E7%8E%9B%E7%89%B9%20%E6%98%9F%E6%98%9F%E4%BA%BA",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "外交部连发4个严重",
-          "heat": 62469,
+          "heat": 144156,
           "link": "https://s.weibo.com/weibo?q=%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E5%8F%914%E4%B8%AA%E4%B8%A5%E9%87%8D",
           "src": "weibo",
           "gloss": null
         },
         {
           "title": "917吨猪肉跨三省无人拦",
-          "heat": 62205,
+          "heat": 140745,
           "link": "https://s.weibo.com/weibo?q=917%E5%90%A8%E7%8C%AA%E8%82%89%E8%B7%A8%E4%B8%89%E7%9C%81%E6%97%A0%E4%BA%BA%E6%8B%A6",
           "src": "weibo",
           "gloss": null
         },
         {
+          "title": "曝短剧演员赵早儿死因",
+          "heat": 136832,
+          "link": "https://s.weibo.com/weibo?q=%E6%9B%9D%E7%9F%AD%E5%89%A7%E6%BC%94%E5%91%98%E8%B5%B5%E6%97%A9%E5%84%BF%E6%AD%BB%E5%9B%A0",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "虞书欣喝水出神图",
+          "heat": 136260,
+          "link": "https://s.weibo.com/weibo?q=%E8%99%9E%E4%B9%A6%E6%AC%A3%E5%96%9D%E6%B0%B4%E5%87%BA%E7%A5%9E%E5%9B%BE",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "后会友期观众不满节目组",
+          "heat": 132879,
+          "link": "https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E8%A7%82%E4%BC%97%E4%B8%8D%E6%BB%A1%E8%8A%82%E7%9B%AE%E7%BB%84",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "考研时间",
+          "heat": 131601,
+          "link": "https://s.weibo.com/weibo?q=%E8%80%83%E7%A0%94%E6%97%B6%E9%97%B4",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
+          "title": "刘德华与妻子低调同框十指紧扣",
+          "heat": 130511,
+          "link": "https://s.weibo.com/weibo?q=%E5%88%98%E5%BE%B7%E5%8D%8E%E4%B8%8E%E5%A6%BB%E5%AD%90%E4%BD%8E%E8%B0%83%E5%90%8C%E6%A1%86%E5%8D%81%E6%8C%87%E7%B4%A7%E6%89%A3",
+          "src": "weibo",
+          "gloss": null
+        },
+        {
           "title": "孔刘宋慧乔新剧半裸镜头",
-          "heat": 61669,
+          "heat": 124355,
           "link": "https://s.weibo.com/weibo?q=%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E6%96%B0%E5%89%A7%E5%8D%8A%E8%A3%B8%E9%95%9C%E5%A4%B4",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "5年初恋死在30分钟视频里",
-          "heat": 61095,
-          "link": "https://s.weibo.com/weibo?q=5%E5%B9%B4%E5%88%9D%E6%81%8B%E6%AD%BB%E5%9C%A830%E5%88%86%E9%92%9F%E8%A7%86%E9%A2%91%E9%87%8C",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "何猷君甲亢哥因C罗相互攀比",
-          "heat": 60960,
-          "link": "https://s.weibo.com/weibo?q=%E4%BD%95%E7%8C%B7%E5%90%9B%E7%94%B2%E4%BA%A2%E5%93%A5%E5%9B%A0C%E7%BD%97%E7%9B%B8%E4%BA%92%E6%94%80%E6%AF%94",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
           "title": "梁杰财葬礼",
-          "heat": 60956,
+          "heat": 115925,
           "link": "https://s.weibo.com/weibo?q=%E6%A2%81%E6%9D%B0%E8%B4%A2%E8%91%AC%E7%A4%BC",
           "src": "weibo",
           "gloss": null
         },
         {
-          "title": "高迪公关晒与大美聊天记录",
-          "heat": 57805,
-          "link": "https://s.weibo.com/weibo?q=%E9%AB%98%E8%BF%AA%E5%85%AC%E5%85%B3%E6%99%92%E4%B8%8E%E5%A4%A7%E7%BE%8E%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "suk 青稚白小纯",
-          "heat": 51865,
-          "link": "https://s.weibo.com/weibo?q=suk%20%E9%9D%92%E7%A8%9A%E7%99%BD%E5%B0%8F%E7%BA%AF",
-          "src": "weibo",
-          "gloss": null
-        },
-        {
-          "title": "虞书欣神之十秒",
-          "heat": 50610,
-          "link": "https://s.weibo.com/weibo?q=%E8%99%9E%E4%B9%A6%E6%AC%A3%E7%A5%9E%E4%B9%8B%E5%8D%81%E7%A7%92",
+          "title": "买车的底层逻辑不一样了",
+          "heat": 113332,
+          "link": "https://s.weibo.com/weibo?q=%E4%B9%B0%E8%BD%A6%E7%9A%84%E5%BA%95%E5%B1%82%E9%80%BB%E8%BE%91%E4%B8%8D%E4%B8%80%E6%A0%B7%E4%BA%86",
           "src": "weibo",
           "gloss": null
         }
@@ -1477,12 +1484,12 @@
           "count": 20
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "source": "https://s.weibo.com/top/summary",
       "name": "人性故事",
       "region": "全球",
-      "summary": "最热：QQ音乐2026年度单曲播放量TOP、章莹颖遇害近10年连头发都找不到",
+      "summary": "最热：因男方是试管婴儿退婚合理吗、考研",
       "summary_themes": []
     },
     "gnews_us": {
@@ -1491,14 +1498,9 @@
       "source": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
       "items": [
         {
-          "title": "Federal judge sentences Luigi Mangione to 35 years in prison - NPR",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaEVmelF5S3dncUZ3cDFoUFlIOXZFb2xqd1FmdU1NbHJRYVBLUl8tT0M0UTFtcl9IdnFJUW1LaVloVlgwRHNzaFJzd1J6Yndha3FTbVBPaHh4TEZDTzBmT2c2dTN2bmY5Y1R0dVVUZXE0RDUxTnNIcDd3Z2xONGw0cDFxdjRuTWdIQ3pkdWRseUlxTmQtWWJ0WjZvQQ?oc=5",
-          "gloss": "联邦法官判处 Luigi Mangione 35 年监禁 - NPR"
-        },
-        {
-          "title": "Commentary: Howard Lutnick just made the chips scandal look even worse - Los Angeles Times",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYTNfNlNsTktybmlfOU13N1R5c21GeUVEbElaR3FyblRqWnQ1YkZTdDEyQmREeHlGZFBmdDZyRHlvcWtpbTZyb05LY0E1SHBSa3gtX1BRUE5PQmUwWVAtQmh6QWNHanREaUstYldkY2FMM3pGdExQdHROeGp0d25BeVQxdWd6RXBtWGtUVTRKd01OSmt2N3R4ZVl4SXg0b0Q3d3U3VDRwMA?oc=5",
-          "gloss": "评论：霍华德·卢特尼克让芯片丑闻看起来更糟 - 《洛杉矶时报》"
+          "title": "Live Updates: Luigi Mangione to Be Sentenced for Stalking in UnitedHealthcare CEO Killing - The New York Times",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcnplc0NUUFFza0xlTTVISkQwaG05OGNhTVE5bzJ6ZGhFX0VEQ19DaFFoTzFzRFpXdDBURzYtaFY5U2FrV1dJdFlwOS1ObF9GUkp4UlpLZlU3Tkx2VkN4T192RlVma3Y1cFFUNW90LUdCMnEwVm9fdlBMTUJCZXBTaXBlUFd0bkx4ZVFZ?oc=5",
+          "gloss": "实时更新：路易吉·曼吉奥内 (Luigi Mangione) 因跟踪杀害联合医疗首席执行官而被判刑 - 纽约时报中文网"
         },
         {
           "title": "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it - AP News",
@@ -1506,14 +1508,19 @@
           "gloss": "参议院通过为期五年的农业法案以加强粮食和农业支持，特朗普表示他将签署该法案 - 美联社新闻"
         },
         {
-          "title": "The 5 things you need to know about the holiday week storm - NBC News",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVnpZeTdLcmxVZ1FNMGFHbXRRUkxocFpmNDlwTWJvTzBZUUx2Q1pSd0g3elFqdVVURUZMdllaSFd0d3YtZUhCQ0xna1U2eUZlbUw5SGxSMVpidHJmRkc0a3JYZFFjMjR1RVRaN1h3MEZRbkM5YnV1MEdCclo3cGs3QVh5ajdyS3RYaWo2UHVWSGxmMFVNYnBrSHNxRQ?oc=5",
-          "gloss": "关于假日周风暴您需要了解的 5 件事 - NBC 新闻"
+          "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTVZHeDl1cTNYQ1liUjhaZUNGMDNQNXF4OHdxYmRTNVhCNVI5VE9ReF9kZlJLN2dpd3NDOFdRRjhIbUcxT2FUX1JndTRoLUgyc0tqcUQwT1lOZENQbVVRVExfRE9Qc1ZmZ1FjMUEwNlBrSGVmZ1gwUXJIVUJJd29pWlBQUS3SAYoBQVVfeXFMTmtjUkl0SEhJc3pTN0JKdkdGZm5qVG9DdTlBRUVobkpVdmlGQ0xsQWhSeVVqdnAwM1oySG10bEl1RUppMDJobzE3eWdtVnVDZjZ1TUtaUlNsOC15MjJTdTNad2NLdGoyR2ttcWFKUmV4UkhEYW5jVUZQYm42TmlCQXg4T2JfMmtHOGt3?oc=5",
+          "gloss": "参议院听证会后市场预测卢特尼克离开商务部的可能性下降 - CNBC"
         },
         {
-          "title": "Live Updates: Mamdani and Hochul Attend Jacky Liang’s Funeral in Brooklyn - The New York Times",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16QnRTLXVudDdEeXdSSkpMZ0x0RlNqWE9QWkZ1X2VYSzgxcEpHNXpxclRONlpfVk4tb3FHUl85MlNHNVVPOU9vdGxIaG1mRlY5eEtaeDdPZk5iaEVsRzdrdTlBNUlqOGkwcHc3MEZBMHJSNHNiUEVv?oc=5",
-          "gloss": "实时更新：Mamdani 和 Hochul 出席布鲁克林梁学友的葬礼 - 纽约时报中文网"
+          "title": "‘We are Jacky’: Mourners pay tribute to Chinese immigrant chef fatally beaten in NYC subway attack - NBC News",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNckxXTDNkeFAyZHlkdmNpVzFjaUREaEtSSzdkdFBTLXA1YzkxZGg0NmZJVFRkYWJYNzQtOVh4SFVfZDg0V2EwWDdnTU5QLUk4QVNVUlNVbW1jMno0MW84OHRxSHFQa3B6VUhvMXJaRTlvRWN5OF8zVWw1bzFLQ19QWFZpWmRYTzZZNVk1Slg2T2toUk82QUVTQzFWTHIwNXBKWGF2OUIxcS1CVldUV3huTFNxWWZUWkdh?oc=5",
+          "gloss": "“我们是杰基”：哀悼者向在纽约地铁袭击中丧生的中国移民厨师致敬 - NBC新闻"
+        },
+        {
+          "title": "The 5 things you need to know about the holiday week storm - NBC News",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVnpZeTdLcmxVZ1FNMGFHbXRRUkxocFpmNDlwTWJvTzBZUUx2Q1pSd0g3elFqdVVURUZMdllaSFd0d3YtZUhCQ0xna1U2eUZlbUw5SGxSMVpidHJmRkc0a3JYZFFjMjR1RVRaN1h3MEZRbkM5YnV1MEdCclo3cGs3QVh5ajdyS3RYaWo2UHVWSGxmMFVNYnBrSHNxRQ?oc=5",
+          "gloss": "关于假日周风暴你需要了解的 5 件事 - NBC 新闻"
         },
         {
           "title": "Pilot's whereabouts remain a mystery as NH plane found abandoned in Canada - WMUR",
@@ -1526,9 +1533,14 @@
           "gloss": "爱泼斯坦记录了即将上任的监督委员会主席的要求 - 《华盛顿邮报》"
         },
         {
-          "title": "Arkansas Supreme Court chief justice challenges suspension amid bar exam scandal - AP News",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSUoyeTBySkJEY2ZDeHR3bENwUUhfOFdKU1EtVkJ2YlBZcWZ5UmVyekFaQTdzTFQ0RzRISFVRQ2VnTXV3VWhsQTZTcnBpTExsWXZKXzVFWGZvWklrQzNvUGx6S0ZvUXBYMzBBaExteEN6UmlJcWVoaC1TUjJrQXF5NFFaSExFd2twQm9RTWgwZllwRGxnd3UtUk0wQzc5SnhnMHRQVjhkbw?oc=5",
-          "gloss": "阿肯色州最高法院首席大法官因律师考试丑闻质疑停职 - 美联社新闻"
+          "title": "Jury reaches verdict for US soldier accused of misusing classified info to profit from Polymarket bets on Maduro capture - CNN",
+          "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBYNlBxX1FyT1EtTlVReGUyRDZlam1IejdmbHA0ZlVnSDAzVFk1bmhuN19SSURlZ0NIeC1pYWRXdmxtMWdoYXQzNWtGS0czWVpvSG1oZGV1NlNxRXZEWXloWWlSaDdnbDg?oc=5",
+          "gloss": "陪审团对美国士兵做出裁决，指控其滥用机密信息，从 Polymarket 押注马杜罗被捕中获利 - CNN"
+        },
+        {
+          "title": "Florida officials to revisit decision not to file charges in death of camper - The Washington Post",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNY1hkVkJ6ZThzQW5PVmJZdGlmUVp6RlpyZjRHUzlua29FYVY5VTZ4eUVkSzRyMWR0dnlXblJkeDFJX0dqS1JBSVlIWHZfUEZLOU5ZX0tqSWhCbExocUFMUURmUE1HWE0xWWhaV0JhUzVsejJiRlVQRXNQTUZBSDJwQ2dQNDZHRWZ4Q1hLVkt4RE1YMm5DRWlhNXUzdFU3X09XWUwxNmlSODdaU0t1LW5JMF9FSWc?oc=5",
+          "gloss": "佛罗里达州官员将重新考虑不对露营者死亡提出指控的决定 - 《华盛顿邮报》"
         },
         {
           "title": "Where did everyone go? Why Florida’s population growth has slowed - Tampa Bay Times",
@@ -1536,29 +1548,24 @@
           "gloss": "大家都去哪儿了？为什么佛罗里达州的人口增长放缓 - 坦帕湾时报"
         },
         {
-          "title": "Judge says Trump effort to hold ICE detainees at Guantanamo Bay is illegal - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBtZGdsMk8ySUhURklScDJVQ3RLS2tkUHlfVkNLcElSN1Y1eDBPdnRzWEdteXRJZk8yRkJkRm1ZTmpQQjVPaUhucXJiRms5T1c3YmtzVGtjNUxYRHczNVRPYXd4SEJTb0hsOS1ibTVXYUQ2c1psVnc?oc=5",
-          "gloss": "法官称特朗普在关塔那摩湾关押 ICE 囚犯的行为是非法的 - 哥伦比亚广播公司新闻"
-        },
-        {
-          "title": "Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido - AP News",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZUJLRUJBMGhwZjBOWmFLZTQ5dWt6aUs1alRLMWprcmw1ekJjd2pEMGZaYkZvUkNVRG5XVTE3VnZPRV8tUWRCY2pndmpoY2ZUMkVod0g2dUFycHAxYzdyNlNHSi1lMU1mWXVTYWRGcks1OHEwZ2ctbTJlNG42OWlEZUZMTTBvU2RzZTdweElrdm5GUQ?oc=5",
-          "gloss": "日本警告北海道附近可能发生7.2级地震 - 美联社新闻"
-        },
-        {
           "title": "A NATO Country's Defense Minister Says Moscow Has 'Begun Preparations For a Possible Attack Against NATO' - International Business Times",
           "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZ3ZKSHhEY1NqU3JXOHVjUVJuVHFNel92Ymk2SHl4bDY0ZFZ5OE95ak9KRF9GVjlGV2xsRlBIX3B0SjFFZXZaR091V0RzMXBaU2wzOWd3Ny1CWEdpS3NuWG50a1Rmc0tLWkZFZy0xc2NJeGc2SXdsOXFBZkpxVUFMM3cyYmRJRkFXemhaUDVn?oc=5",
           "gloss": "北约国家国防部长称莫斯科已“开始为可能针对北约的袭击做准备” - 国际商业时报"
         },
         {
-          "title": "Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says - CBS News",
-          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbHl3OW1PLUR1YnlaTXRNektEbDE5UzB2SGFPS1NrYkI1dVg5WmdTWFd5V0sxdlFLMFp0Q0FheFB4VlhLYjlJRGJvSktodzRNOXk4N3JreFBwYXhoMmNYUlFKVGVWVHNKU2stZWFRLWtqQlk5TjZraEhaMV9ZVlRNcDBGY0Q?oc=5",
-          "gloss": "莫斯科任命的州长称，乌克兰再次袭击连接俄罗斯和克里米亚的刻赤大桥 - 哥伦比亚广播公司新闻"
+          "title": "Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire - AP News",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOGZaZXM2YmlwaVQzMFdqQktneHZzM1JXVEtzMTVHd1dQNm04cHFVcExDc3NHMVlieXJXeTZibTl4RWxFWDQ0TXFMZGRYVjlINlM0d0N0UVFmaEhNZmlWYWRxaG5uZExLRjE3Nlp1SXVITVZCQW5fRHAtd20xT21ldnNDTGduT1dDb2pFWG9nWkVIaW5BV1I3VkMwVVJZeXc?oc=5",
+          "gloss": "泽伦斯基敦促延长停火，乌克兰再次袭击克里米亚刻赤大桥 - 美联社新闻"
         },
         {
-          "title": "Firefighters in Chile Started a Deadly Fire. Police Still Ask Why. - The New York Times",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRVVwendodlFwUFRiU25DY0ZibFJvRnY1VjFyb2p5VjA0RXdkc1NPQWx4bHNLTjB0eHlCRGN1N0JSQ0ZKU2d2S3k1dFNCSlNGS1BIWi1VQ2hLNU5YazNXV3NSX3pQTU8wSElHNnZ2cHpObUJTSnUxd0k1czFUdmZhdXJraHB2ck1UeGdwRnJaV3hOZw?oc=5",
-          "gloss": "智利消防队员引发了一场致命火灾。警察仍然问为什么。 - 纽约时报"
+          "title": "16 migrants dead after boat sinks off Italian island: \"Small children lying lifeless on the beach\" - CBS News",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNTzhiYXYwdVRXQUtLdU9TcE9zTzYzclFYeWZSN09FcElVVTY2MDNpTzBwbE03ZXBVU2phV2xMY0p3My11ZjJsck1QUU8wMGpJNFVPdUVNLUFLU01Qc3dEejdWeFF1dUg4NFhHVGlqMXhPdDhXZklHcjc1YUlTY2tIQlVR?oc=5",
+          "gloss": "意大利岛屿附近船只沉没 16 名移民死亡：“小孩子躺在海滩上毫无生气” - 哥伦比亚广播公司新闻"
+        },
+        {
+          "title": "Magnitude 7.2 earthquake strikes off northern Japan - Euronews",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNWllVSVp4RkNZRzE4cnozU1VNelVEZldlYkJvRkY4bnJVdTBQbUxiam8zd0w0SWFvdEozNThVbmdScnN2UmhBalN3YVFVWkJFR1Y0VG9MTnM0YXRUOWZpdXdiOTQ2MWNvblB5bjdHNXFoTXR1czc5eGNFWEJqY1hMSWpzMFMzYXVJVG1SemJ4WQ?oc=5",
+          "gloss": "日本北部发生7.2级地震 - 欧洲新闻"
         },
         {
           "title": "Nvidia’s Board Tells Congress It Had to Bring Jensen Huang Back - The New York Times",
@@ -1571,14 +1578,14 @@
           "gloss": "Theranos 创始人伊丽莎白·霍姆斯 (Elizabeth Holmes) 提出撤销定罪的动议 - 《华盛顿邮报》"
         },
         {
-          "title": "Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates - CNBC",
-          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB4SmlPYVdCTWJ5WHN3RWdPcFNlOTdUTVlCNUp4RnQzc3M3eF9LbVJSWEYwYk94Und2SlZnSHdVMFlwVXVMWkVUeDViYmx0LXdTTDgwMjNBOXctOGtOYjl1eWRXUkx2TXltRUNpVDlZT3BsbVpYRzhZ?oc=5",
-          "gloss": "道指上涨 600 点，纳斯达克指数上涨近 2%，限制三天反弹：实时更新 - CNBC"
+          "title": "Stock Market Today: Major Indexes Extend Gains Even as Micron Shares Slide — Live Updates - WSJ",
+          "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOQ3hnXzFNaDJCQ0d0bmRBQmF5LUNBdGY0MEIzVGZpNHg5SWlBcFVuSl9Fa3VzNkpwTHN2alpsUnFLMnY2TVRRbGh3TVdLbW1nUXM5aVZHeGljWFd3cWhLS3RONDNKUnlUZFJpZldJYW9IMUZFTTdnSDV2T2E5OFVjR1pwRC0tcGM?oc=5",
+          "gloss": "今日股市：尽管美光股价下滑，主要股指仍继续上涨 — 实时更新 - 华尔街日报"
         },
         {
-          "title": "Micron Stocks Slide 7.92% as a Record Quarter Meets a Thinner Guidance Beat - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYUtZQUt1NjhXTHlSUC1MT2VpeVZpMEhOLWVaZG5uMGNNbWRjRW9kMnlXeE5LT05nbkxkaGd4bURLd0d0YWVBeDVfSmRxZ0p0TDRyUGRXNTY3bVVUeE80U2VFb0FQMkJwZGtoaGM4MDg0bTNUQmdGUWJnckFmdF9TdU0zS2xFakNlVG1QNUkycS0xazQ?oc=5",
-          "gloss": "美光科技股价下跌 7.92%，季度创纪录，指引走弱 - 雅虎财经"
+          "title": "Commerce Department adds dozens of foreign companies to blacklist - Axios",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPTHlVY1NWSDFzelBjd3RtTmFJLWZkakdRUDJodXVxM2hpZlJDTi1DN0ZNaHlLRUdWZWN4dFhBUThydFJ6VmI0YTNBOUhBLVlaYnkyQk9XU2dBd2NnZ3RmT21uNmE2bnBwdmZmM0ZQN2tSeU1TWmhaVXFjd3hjaGVmaGNTRndFakRVSHJ0ajktbw?oc=5",
+          "gloss": "商务部将数十家外国公司列入黑名单 - Axios"
         },
         {
           "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen - Ars Technica",
@@ -1586,28 +1593,28 @@
           "gloss": "Gemini Helium 现已上市，取代一个月前推出的 Gemini 4 Hydrogen - Ars Technica"
         },
         {
-          "title": "Smartphones have been two-handed devices for years—wide foldables make it official - Ars Technica",
-          "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcXI0QzBueVJ6NXJJal9mc0s4WUUxME1XUzlaY3FhRlZvcnFpaHFYeUotMW1nV3QtbERrVVdfMElQbnM2a082czdCY2JzYnl0Xy0xX0Q3aVJRd2lWczlWWnFsY2FON3lGZ3JGc3paZ3NFMnFKMW4zLV9mNUExM3F3WDBvd0JwUDBDMVloQnAycGNaNGpGZGwzUkJITXoydlRXQWpodF9xQzA4Y0R5Q3pILXQzeDBMdlV1RlJLREtHZ3k?oc=5",
-          "gloss": "智能手机多年来一直是双手设备——宽折叠屏正式成为主流 - Ars Technica"
+          "title": "Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo - PCMag",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSW81WXA5WklUeDd2V3dRa0EySTJROVZIU25VYTE1NjRNMk5ETmhSeV9zY3ZkT1lSam5wcEIySUl5XzgxSWRqRHMtMERGSW1hOVhndWw4WkdOTUNwSUx6dG9XTWtDMjBmMTBHc3hmcEdEcmtncm1fTnVMdnhldlF2eGg1NTQ0RkloNlRJcWhvS21weVFkZktzX1dSUk5kTlE?oc=5",
+          "gloss": "Sam Altman 表示 Skydive 是下一代 iPhone。我试过了，它更像 iPhone Duo - PCMag"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "Google 新闻·美国",
       "region": "美国",
-      "summary": "热议：news（6 条）、times（6 条）、york times（3 条）",
+      "summary": "热议：news（5 条）、washington post（3 条）、nbc news（2 条）",
       "summary_themes": [
         {
           "term": "news",
-          "count": 6
+          "count": 5
         },
         {
-          "term": "times",
-          "count": 6
-        },
-        {
-          "term": "york times",
+          "term": "washington post",
           "count": 3
+        },
+        {
+          "term": "nbc news",
+          "count": 2
         }
       ]
     },
@@ -1617,8 +1624,8 @@
       "source": "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh",
       "items": [
         {
-          "title": "中央农村工作会议释放信号 明年“三农”工作聚焦农民“心头事” - 中国青年报",
-          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBmWVV5V3FHRHBubDlJTy0yUXF1RnVMai1iTFhaRmozTklWcndCcG1zZE1HcjZoRjM4c3Q5TU5fWWVhTkdKbjFkWmMzQXJsQVF5YlBDZTdNZDBfT0hiak0tTnFhRnNaN1IxLTB6dw?oc=5",
+          "title": "第一观察｜部署明年“三农”工作，总书记强调持续筑牢基础 - 人民网",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4VUNwYVlEQ1NRcUx2ZEtKRzlOQWtQUjBtQmREOUE3MWtDMERnZWk0OGh1LUY3XzByUDl3Rlo3enM1SWNyYlhaNkFlU3huRVVPTUxqQUpnVS01ZlBsZldqMUFSMmxxZnpoMmZUU29RcldvQQ?oc=5",
           "gloss": null
         },
         {
@@ -1627,8 +1634,8 @@
           "gloss": null
         },
         {
-          "title": "新华视点｜甘肃会宁震后：风雪严寒中的生命救援 - 中国日报网",
-          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5kUXo0NFNmUkFVLXE1bG5CMFByOS1rNkVRNDNzb0gtUkVpZnUxYmRtWVE5MkFEbE01MkNFSG9udEU5dzNxejJFNnhWN2pBTkw4NmwwbjduYmdIY2hxc0NRNjBoSUp3dDRRaDRpTk9mUFBqdmFOTUw4UmoySkU?oc=5",
+          "title": "日本民众国会前集会，反对修订“安保三文件” - 新浪财经",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNeUxjLXZneGdyQjdGZnVWN3RWSEFoWF9sZlVuRS0yblNpWldTbDVNREdBWXc1NHdqbWlob3pUVmE3eHE3T0pqbjdNNGVTR0tWSlluaDU2QkxNZkF2emNaYm12RzVBa3o1UGVtWUJqUzZQMldSTC1NTFNVU2cySDl5V3Fzd1BwT3h6ODNB?oc=5",
           "gloss": null
         },
         {
@@ -1637,13 +1644,13 @@
           "gloss": null
         },
         {
-          "title": "纽约市长在梁杰财葬礼上致辞：他心中始终充满爱，却在最后时刻遭遇残酷对待 - 凤凰网",
-          "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBLd3pvNEJOX2V5VU1HX1ZpRUVyRkdwMzY5a3ZBakdJcjIydWhlNlZ4NHl4U1g1dEtha0ZfdUNzVDc5UTV3bW1UT1VGeUY?oc=5",
+          "title": "新华视点｜甘肃会宁震后：风雪严寒中的生命救援 - 中国日报网",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5kUXo0NFNmUkFVLXE1bG5CMFByOS1rNkVRNDNzb0gtUkVpZnUxYmRtWVE5MkFEbE01MkNFSG9udEU5dzNxejJFNnhWN2pBTkw4NmwwbjduYmdIY2hxc0NRNjBoSUp3dDRRaDRpTk9mUFBqdmFOTUw4UmoySkU?oc=5",
           "gloss": null
         },
         {
-          "title": "中央军委主席习近平签署命令 发布《军队卫生条例》 - 央视网",
-          "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9LYTVJS0ttNDBaRjF0UmdvU2NGNHUtclVGWFR5bndmakJyUThtNmhraktUb01OMF9kVElOT085dTRoSHVWeDhZVThRNlFxNlQ4S29lYVM1S2otMkx5YmNxN2NQSlBJSWZ3amUtbVZWOE05SUlJbzRHRQ?oc=5",
+          "title": "中央军委主席习近平签署命令 发布《军队卫生条例》 - 求是",
+          "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBPc3RyYzZncUh4NzFRcjI4Tk1KMkQwN3hEOXQ2bkZBZVhlTkduX0dpRndUQ2tCMi1EOVNPOVp0cFluSnBqNWxnR2doSkc5aHBmbm5NTXRFcUx6MjVjcU45a3Q0NmNMWTJlRmNtQUJrMHVFWkZ0eWlTUWpqYkk?oc=5",
           "gloss": null
         },
         {
@@ -1652,53 +1659,53 @@
           "gloss": null
         },
         {
+          "title": "冰冻黄色预警！贵州东南部、湖南南部等地的部分地区有冻雨或冰粒 - 北京日报",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVU1lWDBKY3c5TDJnLS12Zy1HUnFCXzg2dktfNFlURmNBU3dTVWNEazNrNjZ1aTJKN2JLNVJBNVFabV9ESVhwcWlPTkxsd19TZkJvM0hlRUdDa1VYeUp0MDM1eUR6WWcxaWdZNEIzamk5eTFwNHJ1TWgwUkIzdWdxOQ?oc=5",
+          "gloss": null
+        },
+        {
+          "title": "暴雪橙色预警！安徽南部、浙江西北部等地部分地区有大暴雪 - 北京日报",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOVBHX1Z4M2lYdEZyZFpqWTRRWG01NFFNaHNfZkdHSkNiUTI4ckE2dVhla0RNRTFfTm15TmJMZVlDZFYtQWFMdDNzQnltWWhIT2hFSVdGWEkwOTRiUUJ3eDBlMXpiY2ZKVUM1WjMzVFROcDhrQ0EtRnhVT05JMmZyNQ?oc=5",
+          "gloss": null
+        },
+        {
           "title": "封关一年，海南国际旅游消费中心建设加速推进 - 中国日报网",
           "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBCNVd6MWE1QW1EdEtfWjFjOERfRFhncV94Rm1KZDN1THN4amQ3UzlvMk5KNmJSRE9QLW5xLTJxTDhKblJWdm1seWd1ZHdGNzU2RGlhNjVndUtnOGVxVkRtNGhKN3JzUUh4aFo3R0FWaUE2amk0RTMxOW1CMkM?oc=5",
           "gloss": null
         },
         {
-          "title": "广马嘉年华在天体连开四天，可提前感受马拉松氛围 - 经济观察网",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4yeWtyZkVOUHhnQXRRUmNTYzF2T0VITnhvZ3NzcFJqNjFQd21mSFJsSi1nSVpiVy16dWE3cTAwX2Z0UVROb2pwTTNidnpiRWVBZERUMThTaFA?oc=5",
+          "title": "菲律宾前副总统莎拉：尚未考虑2028年总统选举 - 中国新闻网",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBLWUQycmdPdklQQkZ0M184VzNJdTRVbk1vaEUxVWhpcE1OdzRMdWM1NjFHRk5QTHlYTjFGYmNIQmtZRlk2SUg2OG94QTJQNmlaTE42OUNhODBxbFo3NkhJelFTM1hpNWFF?oc=5",
           "gloss": null
         },
         {
-          "title": "【学习贯彻党的二十届五中全会精神】基层宣讲形式多样 推动全会精神深入人心 - 人民视频",
-          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40eWJXblN5UHdjXy1tSXBZcVdKVGQ0MUxNRmo3V0hsQWpGbkE4UUxXNEhyempQeGlsdG9QelhWMmY0dGhoUEFnYk56Yzg5LXdpRjlkNGU3YU4wd1k3bk5kZjZINmo1cG1o?oc=5",
+          "title": "塞尔维亚军工厂爆炸事故死亡人数升至16人 - 同花顺财经",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE15Q1lSZER5OXVoUzNGVzhnZXIzNl8yM0RVVW9pTFBwVWdjSldXQUZqeXloeThPcjQ4X3lGdE80Tkk2WHdqRGJTWjB2T3R0cFQ4TmxZSlE1OVUtbU9jSjZxTDNB?oc=5",
           "gloss": null
         },
         {
-          "title": "塞尔维亚军工厂爆炸事故死亡人数升至16人 - 新华网客户端",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPXzF4bXdsUDdGUUN1VDRDcU9JQU0xVXhLNkI1Tm1zbnVJb1RTMkhFeXB5QVZ1UHNxN0JsX01HbkRZREhESE8wWkZTWEQySThpSU5CMVJiZndUT200MG5qNzNCc3ZXcFRUTExsYWRMdzE0RVVod0R5dF9zU1BTR0JVaHR3M0dVZG0xbHU0WGZUZGJ4QjVNaHZHREFB?oc=5",
+          "title": "俄方批评日本新版安保文件 称将对其全面评估 - 新华网",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5CaGt5aGVMWVdpak9HZkRrR0Z5UDUtUV9IUkxGOTB0ZHBQcklEVTV3SjJrZVd3dGp4TS1NcGpXN3k5RW1KTUcxU2ZySzAxTzBVTW1nelBIdk5XWFlIZXhWOFlyc0ZfT0oySy1jMndkQlZPZzRnWEU4NjlnRnpaVlk?oc=5",
           "gloss": null
         },
         {
-          "title": "03:48:57【伊朗称霍尔木兹海峡以东一艘油轮起火】 - 财联社",
-          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE4xbXcyeFNSOTh5ZU9nQXdsX1lMUG5QTDhzdlFOcXd6OGJoS3FlVjRXSThuTTRCWVhWQXZXYUl0QWZ2TFQxamJCUg?oc=5",
+          "title": "美参议院通过约1.4万亿美元农业法案 - 中国新闻网",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wSjRuSVNZNmZueExXa3pqV3hMaTVoYjk1bzFpRlJjbkh6cmE2Z3l0cFFjeXpJUzd3ZXlfYVQ3ZnVwZjRvcUJnekZpUXE4aW1HRmxrZ3lPLTFVd3ZadGloeDZDblBRaTZv?oc=5",
           "gloss": null
         },
         {
-          "title": "莎拉被弹劾定罪 菲律宾政局有何变数 - 中国网新闻中心",
-          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5vRmlIMHZwSlNNX2Vlb3ZGTk00RlBPUjBRTVRkVG5zdE1WaGlSRWZueHh0RGI0YlR1Q3F6UmJZLWFoaFNFU003XzgtNTluQ0g4YXdnWmRDRnBENDJHZUNRM2pvUlZMaXV3cUNN?oc=5",
+          "title": "卢特尼克在国会接受“拷问”，为芯片被走私至中国辩解 - 纽约时报中文网",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5CMGwzNHEyZEdKdUxHZHdwU2lVQjVUdng1b2tQV3hVc3BDNEhIdlpGdUc4bXUzUV9aWTlaZUpzSU9aeGxiUjFuSlRsLUNtTWlCc3FOOHcwOHRGU182TUN6T3hLOHFFSG5kUlp2bzRzNU9rM0xmSXVKNDln?oc=5",
           "gloss": null
         },
         {
-          "title": "乌克兰袭击克里米亚大桥，导致铁路交通中断数小时 - 美国之音",
-          "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTjJUdjhYaWVfUVdnZlVCY0s3NXZGM1dSdWlMVWdOWUdmRW10MHpkdWplQklHWG5QSXQxSElEVmRMd3ItRmptSXdSbGJrem13dE84c0lRekF3TUZzU0hrdlJrckpVcXkweTBHSlFUREh5WjlvUnQxN19adm03aHgzWlhVMGV4QmFtZ01wcy1MU2lmNGdUZVJNVGxaMktZaWNOMkpvYXQzNUU2NFVaWktGSXdNd9IBtgFBVV95cUxPdkk1cEl6VEx0M1pSTTJwYUVkYU10Q3JoOHYxR1JyNUZVNHJna01ENDcyTExzTHd0WTRDMERZOW5SalpKY051TjNoS2VoZ0JIR29JaHBhbEtlY2QyMXVLbUZKS0dNdXlCaGluZTAyaVRYVGV2cFIzQjUyVnhHT1VyT2dJNmJseUVTRHJ0c21TX3g4NTBZX05RQ3hWTnJrQW81MDNGNTBsd0g1SE02V0tDS2lWS3Y3Zw?oc=5",
+          "title": "美股收盘：三大指数均涨超1% Anthropic劲升近13%市值首破2万亿 - 财联社",
+          "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1GQWhaZ1lCOURFWF92WGJWMC1LVGlDeG5HQ3JXdmtackJ4LTlickdvY2NXeG1ldDIwZTZUUm9lNWpvb2thR0wxVw?oc=5",
           "gloss": null
         },
         {
-          "title": "美国参议员就英伟达芯片涉嫌走私至中国质询商务部长 - 美国之音",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOeXVyczZ2UmtLUVhhWlhJd1F2QXNCSzY2OTdLSzljRG85ckhJdGpfX2IyQ2REQ3h2SDVKajhCb1VyaGRtUms5MmdUSnU5ZGpXSjdKbENnekRQWUJRMjgxWl9XXzNqb3hFTTloYXZwZHZFcS1TMXkzU3ItWlB0QmxNeHFHMWFSa190SXNCRU1YLVdIcEMzY1d2SXFyOWVoN2M4SmtldHA2RWhfUUZtc25IWTRVZFpjWGxoZ0dYY1hOM1ppX1pn0gHHAUFVX3lxTFBRbUpBTHRibk9SNEJkbXBpX0xKSWc5RHZTeE9iNUs0R2JNTnNtbDh1VVZKYXZQYllFTWdya2tOZEtmem8wdFFsYzhZVDVyelBoX24tOXhhcTVUTTZPOTUxN0VqTmg2Wnh4QV9GVXZxZG1XcTRmU2puak1NbE1PWmRveDJwRHFaQ0NYZEE1Z1owZ2hienZMQVFCc0VDbFlacW14eF9ad3dDYjRqbFQ4Y0xhcTV0RXhJSHZTX0JDT1JCa1JDc1BtLWM?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "纽约股市三大股指18日显著上涨 - 新华网",
-          "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNbGkwUTNjbXdNT3ZlcHo4Qlg1aHZmT2ZWdWJUcVBMdy1nMF9EODNOdjZHdFZwMVc4cFRhS1BMb3BtNWVMYmJEeE1MRWszOERubDBBYTJ4d1RvV2M5RGJXektRaDN0ZUs3NzdKR09lMlRTaWJPVnBKTWthNlBLd2w1ZVdlaTJmZUFS?oc=5",
-          "gloss": null
-        },
-        {
-          "title": "首日大涨4.73%！瓦楞原纸期货挂牌，包装纸产业链迎来新变局？ - 国际金融报",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE85YUZVc0V1TUtzdzRNek1GU0VaR2dkb25abjB0RjJmM0lCUjRtUjNjYS1weTlzUERfZWVJR0ZWRzk5LVFTbkxUUWdkSFVqb1NSYUZIa1h0bTFIU3NPTDNMUTJ3aw?oc=5",
+          "title": "瓦楞原纸期货及期权在上海挂牌上市 - 人民网财经",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE41Tjc0eTZQZXdleDJLU3M0emxRN0IwYjRnSHhmdHh5UnBDY3c2V3h3bFlMMlFISGQzLXRfUVl5emZpYmRmeklublI0bmdrU1RpeENONmZXZzJSUWo0clIwRnRuMklPZGR1aWZVTGZR?oc=5",
           "gloss": null
         },
         {
@@ -1712,27 +1719,27 @@
           "gloss": null
         },
         {
-          "title": "电影《复仇者联盟5》观影人次破1000万 - 东方财富",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE03c3RaN3Vnem5jQmg5cnNveVJsclRobnFYMWpuNW1xSDhMSEUwajNtRW54eGdYZVVPVTVwb252STdydy1uMGJic1dYclN6NF9VbGVoTGdfZE1fSzVYVXZ1d05Baw?oc=5",
+          "title": "电影《复仇者联盟5》内地票房破5亿 - 东方财富",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5DVU54eGkzX2VZYW1iQ2NrbFVWU3dRREJvYWhMLUloaDlFa3Rhb1FHYXlJYlFobFNBd1NIaDhZS2VwLS1sVnRncmFXRTRLTU5yblVac053eTBmTWRyT0UwTEpYbw?oc=5",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "Google 新闻·中国",
       "region": "中国",
-      "summary": "热议：新华（6 条）、新华网（5 条）、报网（3 条）",
+      "summary": "热议：新华（5 条）、新华网（4 条）、财经（3 条）",
       "summary_themes": [
         {
           "term": "新华",
-          "count": 6
-        },
-        {
-          "term": "新华网",
           "count": 5
         },
         {
-          "term": "报网",
+          "term": "新华网",
+          "count": 4
+        },
+        {
+          "term": "财经",
           "count": 3
         }
       ]
@@ -1743,134 +1750,134 @@
       "source": "https://api.bilibili.com/x/web-interface/popular?ps=20",
       "items": [
         {
-          "title": "《我家闹人了》",
-          "heat": 2989565,
-          "link": "https://www.bilibili.com/video/BV1XAmRz1EQy",
+          "title": "《你看我像啥》",
+          "heat": 1301484,
+          "link": "https://www.bilibili.com/video/BV1SzUaz1EgB",
           "gloss": null
         },
         {
           "title": "苏轼×辛弃疾｜两大豪放派词人，以词会友，言出即法随",
-          "heat": 1913989,
+          "heat": 1989597,
           "link": "https://www.bilibili.com/video/BV1oxmZz4EPL",
           "gloss": null
         },
         {
           "title": "【深渊的呼唤Ⅹ】宣传视频——《狱城狂欢-Chrome Rebellion》首发： —— “你，对就是你！你对周遭感到憎恶吗？”",
-          "heat": 1596475,
+          "heat": 1725107,
           "link": "https://www.bilibili.com/video/BV1D6UezXEco",
           "gloss": null
         },
         {
           "title": "【独家】《第一序列 第二季》第2集 齐天大圣【12月国创】",
-          "heat": 1429406,
+          "heat": 1433947,
           "link": "https://www.bilibili.com/video/BV1xNCdzbEz8",
           "gloss": null
         },
         {
-          "title": "《你看我像啥》",
-          "heat": 1124160,
-          "link": "https://www.bilibili.com/video/BV1SzUaz1EgB",
-          "gloss": null
-        },
-        {
-          "title": "命运让他们彼此对立，也让他们彼此靠近【2】",
-          "heat": 908515,
-          "link": "https://www.bilibili.com/video/BV1K6Utz8ECj",
-          "gloss": null
-        },
-        {
           "title": "“雨爱，但是冻雨”",
-          "heat": 561588,
+          "heat": 664324,
           "link": "https://www.bilibili.com/video/BV1kcUvzuEuW",
           "gloss": null
         },
         {
-          "title": "一口气跳完2026年热门舞蹈！",
-          "heat": 1060695,
-          "link": "https://www.bilibili.com/video/BV1sFUtzoErg",
+          "title": "《我家闹人了》",
+          "heat": 3074471,
+          "link": "https://www.bilibili.com/video/BV1XAmRz1EQy",
           "gloss": null
         },
         {
           "title": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
-          "heat": 366635,
+          "heat": 413991,
           "link": "https://www.bilibili.com/video/BV1FLU8zsEkD",
           "gloss": null
         },
         {
-          "title": "互换家乡！东边粉丝勇闯雪山秘境，西边粉丝漫游中式园林",
-          "heat": 523666,
-          "link": "https://www.bilibili.com/video/BV1m2UezUED9",
+          "title": "一口气跳完2026年热门舞蹈！",
+          "heat": 1147498,
+          "link": "https://www.bilibili.com/video/BV1sFUtzoErg",
+          "gloss": null
+        },
+        {
+          "title": "命运让他们彼此对立，也让他们彼此靠近【2】",
+          "heat": 949326,
+          "link": "https://www.bilibili.com/video/BV1K6Utz8ECj",
           "gloss": null
         },
         {
           "title": "2026年的3D打印，进化成什么样了？",
-          "heat": 730105,
+          "heat": 783862,
           "link": "https://www.bilibili.com/video/BV1Y5UYzQErF",
           "gloss": null
         },
         {
-          "title": "接下来便是众神的反攻时间!",
-          "heat": 511566,
-          "link": "https://www.bilibili.com/video/BV1QVUhzyEVs",
-          "gloss": null
-        },
-        {
           "title": "聚众银乱？荣梓杉涉嫌强奸罪被刑拘！从朱朝阳到荣某某，荣梓杉经历了什么？",
-          "heat": 1337164,
+          "heat": 1360431,
           "link": "https://www.bilibili.com/video/BV1yUmZzrEgh",
           "gloss": null
         },
         {
+          "title": "接下来便是众神的反攻时间!",
+          "heat": 545097,
+          "link": "https://www.bilibili.com/video/BV1QVUhzyEVs",
+          "gloss": null
+        },
+        {
+          "title": "博主举报货车闯红灯、遮号牌，被交警质问“你以为你这样很正义吗”，当地回应：已对货车处罚并记分，将依纪依规对当事民警进行问责（编辑：卓光）",
+          "heat": 942572,
+          "link": "https://www.bilibili.com/video/BV1SvU8z6E9g",
+          "gloss": null
+        },
+        {
           "title": "胡桃单曲《嗷》最终版【原神旅途正长 × bilibilionly】",
-          "heat": 305374,
+          "heat": 317989,
           "link": "https://www.bilibili.com/video/BV19iC2zjEKZ",
           "gloss": null
         },
         {
           "title": "兄弟，这次是真的没办法了......",
-          "heat": 547331,
+          "heat": 575283,
           "link": "https://www.bilibili.com/video/BV1FLmZzNEbC",
           "gloss": null
         },
         {
+          "title": "承太郎 vs DIO 这将是你见过最爽的开罗决战！【年度动画巡礼】",
+          "heat": 148491,
+          "link": "https://www.bilibili.com/video/BV1cfUezrEzt",
+          "gloss": null
+        },
+        {
+          "title": "【微电影】星河外卖员：智械危机",
+          "heat": 569865,
+          "link": "https://www.bilibili.com/video/BV11CU8zNEWD",
+          "gloss": null
+        },
+        {
+          "title": "《今天有神仙来视察》",
+          "heat": 396867,
+          "link": "https://www.bilibili.com/video/BV18umRzrEBX",
+          "gloss": null
+        },
+        {
           "title": "我的角色【原神旅途正长 × bilibilionly】",
-          "heat": 256748,
+          "heat": 259906,
           "link": "https://www.bilibili.com/video/BV1aDCXzcE9K",
           "gloss": null
         },
         {
           "title": "《复联5》剧透点评！漫威的绝望！哈哈！",
-          "heat": 1166821,
+          "heat": 1183245,
           "link": "https://www.bilibili.com/video/BV1SEUhz3ERy",
-          "gloss": null
-        },
-        {
-          "title": "以色列新总理何许人也",
-          "heat": 1115597,
-          "link": "https://www.bilibili.com/video/BV1bjUhzkEJ9",
-          "gloss": null
-        },
-        {
-          "title": "博主举报货车闯红灯、遮号牌，被交警质问“你以为你这样很正义吗”，当地回应：已对货车处罚并记分，将依纪依规对当事民警进行问责（编辑：卓光）",
-          "heat": 876165,
-          "link": "https://www.bilibili.com/video/BV1SvU8z6E9g",
-          "gloss": null
-        },
-        {
-          "title": "伪人能不能上电梯得看我心情",
-          "heat": 3865008,
-          "link": "https://www.bilibili.com/video/BV1dEm9z1EPZ",
           "gloss": null
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "B站热门",
       "region": "中国",
-      "summary": "热议：看我（2 条）、bilibilionly（2 条）、原神旅途正长（2 条）",
+      "summary": "热议：是你（2 条）、bilibilionly（2 条）、原神旅途正长（2 条）",
       "summary_themes": [
         {
-          "term": "看我",
+          "term": "是你",
           "count": 2
         },
         {
@@ -1894,13 +1901,13 @@
           "gloss": null
         },
         {
-          "title": "日本北海道发生7.2级地震",
-          "link": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC%E5%8C%97%E6%B5%B7%E9%81%93%E5%8F%91%E7%94%9F7.2%E7%BA%A7%E5%9C%B0%E9%9C%87&sa=fyb_news",
+          "title": "人民日报：心疼骑手不点外卖有错吗",
+          "link": "https://m.baidu.com/s?word=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%9A%E5%BF%83%E7%96%BC%E9%AA%91%E6%89%8B%E4%B8%8D%E7%82%B9%E5%A4%96%E5%8D%96%E6%9C%89%E9%94%99%E5%90%97&sa=fyb_news",
           "gloss": null
         },
         {
-          "title": "南方冷得入心入肺",
-          "link": "https://m.baidu.com/s?word=%E5%8D%97%E6%96%B9%E5%86%B7%E5%BE%97%E5%85%A5%E5%BF%83%E5%85%A5%E8%82%BA&sa=fyb_news",
+          "title": "外交部连发4个严重",
+          "link": "https://m.baidu.com/s?word=%E5%A4%96%E4%BA%A4%E9%83%A8%E8%BF%9E%E5%8F%914%E4%B8%AA%E4%B8%A5%E9%87%8D&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1909,18 +1916,23 @@
           "gloss": null
         },
         {
+          "title": "章莹颖遇害近10年连头发都找不到",
+          "link": "https://m.baidu.com/s?word=%E7%AB%A0%E8%8E%B9%E9%A2%96%E9%81%87%E5%AE%B3%E8%BF%9110%E5%B9%B4%E8%BF%9E%E5%A4%B4%E5%8F%91%E9%83%BD%E6%89%BE%E4%B8%8D%E5%88%B0&sa=fyb_news",
+          "gloss": null
+        },
+        {
           "title": "日本7.2级地震画面：监控狂晃近30秒",
           "link": "https://m.baidu.com/s?word=%E6%97%A5%E6%9C%AC7.2%E7%BA%A7%E5%9C%B0%E9%9C%87%E7%94%BB%E9%9D%A2%EF%BC%9A%E7%9B%91%E6%8E%A7%E7%8B%82%E6%99%83%E8%BF%9130%E7%A7%92&sa=fyb_news",
           "gloss": null
         },
         {
-          "title": "中纪委连打两“虎”",
-          "link": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%A4%E2%80%9C%E8%99%8E%E2%80%9D&sa=fyb_news",
+          "title": "男子订婚后因是试管婴儿被退婚",
+          "link": "https://m.baidu.com/s?word=%E7%94%B7%E5%AD%90%E8%AE%A2%E5%A9%9A%E5%90%8E%E5%9B%A0%E6%98%AF%E8%AF%95%E7%AE%A1%E5%A9%B4%E5%84%BF%E8%A2%AB%E9%80%80%E5%A9%9A&sa=fyb_news",
           "gloss": null
         },
         {
-          "title": "大多数985高校已本研倒挂",
-          "link": "https://m.baidu.com/s?word=%E5%A4%A7%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82&sa=fyb_news",
+          "title": "2027考研今天开始",
+          "link": "https://m.baidu.com/s?word=2027%E8%80%83%E7%A0%94%E4%BB%8A%E5%A4%A9%E5%BC%80%E5%A7%8B&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1929,18 +1941,13 @@
           "gloss": null
         },
         {
-          "title": "下雪之后记得及时洗车",
-          "link": "https://m.baidu.com/s?word=%E4%B8%8B%E9%9B%AA%E4%B9%8B%E5%90%8E%E8%AE%B0%E5%BE%97%E5%8F%8A%E6%97%B6%E6%B4%97%E8%BD%A6&sa=fyb_news",
+          "title": "大多数985高校已本研倒挂",
+          "link": "https://m.baidu.com/s?word=%E5%A4%A7%E5%A4%9A%E6%95%B0985%E9%AB%98%E6%A0%A1%E5%B7%B2%E6%9C%AC%E7%A0%94%E5%80%92%E6%8C%82&sa=fyb_news",
           "gloss": null
         },
         {
-          "title": "武汉暴雪之后又暴雪会再刷新纪录吗",
-          "link": "https://m.baidu.com/s?word=%E6%AD%A6%E6%B1%89%E6%9A%B4%E9%9B%AA%E4%B9%8B%E5%90%8E%E5%8F%88%E6%9A%B4%E9%9B%AA%E4%BC%9A%E5%86%8D%E5%88%B7%E6%96%B0%E7%BA%AA%E5%BD%95%E5%90%97&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "保安保洁前台都签上竞业协议了",
-          "link": "https://m.baidu.com/s?word=%E4%BF%9D%E5%AE%89%E4%BF%9D%E6%B4%81%E5%89%8D%E5%8F%B0%E9%83%BD%E7%AD%BE%E4%B8%8A%E7%AB%9E%E4%B8%9A%E5%8D%8F%E8%AE%AE%E4%BA%86&sa=fyb_news",
+          "title": "中纪委连打两“虎”",
+          "link": "https://m.baidu.com/s?word=%E4%B8%AD%E7%BA%AA%E5%A7%94%E8%BF%9E%E6%89%93%E4%B8%A4%E2%80%9C%E8%99%8E%E2%80%9D&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1954,23 +1961,8 @@
           "gloss": null
         },
         {
-          "title": "黄子韬徐艺洋儿子长这么高了",
-          "link": "https://m.baidu.com/s?word=%E9%BB%84%E5%AD%90%E9%9F%AC%E5%BE%90%E8%89%BA%E6%B4%8B%E5%84%BF%E5%AD%90%E9%95%BF%E8%BF%99%E4%B9%88%E9%AB%98%E4%BA%86&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "鸠山由纪夫再次谢罪",
-          "link": "https://m.baidu.com/s?word=%E9%B8%A0%E5%B1%B1%E7%94%B1%E7%BA%AA%E5%A4%AB%E5%86%8D%E6%AC%A1%E8%B0%A2%E7%BD%AA&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "明年5000万部新手机用二手内存",
-          "link": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B45000%E4%B8%87%E9%83%A8%E6%96%B0%E6%89%8B%E6%9C%BA%E7%94%A8%E4%BA%8C%E6%89%8B%E5%86%85%E5%AD%98&sa=fyb_news",
-          "gloss": null
-        },
-        {
-          "title": "冬天开空调 高温冲刺低温维持",
-          "link": "https://m.baidu.com/s?word=%E5%86%AC%E5%A4%A9%E5%BC%80%E7%A9%BA%E8%B0%83+%E9%AB%98%E6%B8%A9%E5%86%B2%E5%88%BA%E4%BD%8E%E6%B8%A9%E7%BB%B4%E6%8C%81&sa=fyb_news",
+          "title": "Anthropic劲升近13%市值首破2万亿",
+          "link": "https://m.baidu.com/s?word=Anthropic%E5%8A%B2%E5%8D%87%E8%BF%9113%25%E5%B8%82%E5%80%BC%E9%A6%96%E7%A0%B42%E4%B8%87%E4%BA%BF&sa=fyb_news",
           "gloss": null
         },
         {
@@ -1979,28 +1971,39 @@
           "gloss": null
         },
         {
-          "title": "网友投诉学校要求教师1天打4次卡",
-          "link": "https://m.baidu.com/s?word=%E7%BD%91%E5%8F%8B%E6%8A%95%E8%AF%89%E5%AD%A6%E6%A0%A1%E8%A6%81%E6%B1%82%E6%95%99%E5%B8%881%E5%A4%A9%E6%89%934%E6%AC%A1%E5%8D%A1&sa=fyb_news",
+          "title": "下雪之后记得及时洗车",
+          "link": "https://m.baidu.com/s?word=%E4%B8%8B%E9%9B%AA%E4%B9%8B%E5%90%8E%E8%AE%B0%E5%BE%97%E5%8F%8A%E6%97%B6%E6%B4%97%E8%BD%A6&sa=fyb_news",
           "gloss": null
         },
         {
           "title": "游乐场多名男子隔玻璃亲吻美人鱼",
           "link": "https://m.baidu.com/s?word=%E6%B8%B8%E4%B9%90%E5%9C%BA%E5%A4%9A%E5%90%8D%E7%94%B7%E5%AD%90%E9%9A%94%E7%8E%BB%E7%92%83%E4%BA%B2%E5%90%BB%E7%BE%8E%E4%BA%BA%E9%B1%BC&sa=fyb_news",
           "gloss": null
-        }
-      ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
-      "name": "百度热搜",
-      "region": "中国",
-      "summary": "热议：武汉（2 条）、雪之后（2 条）",
-      "summary_themes": [
-        {
-          "term": "武汉",
-          "count": 2
         },
         {
-          "term": "雪之后",
+          "title": "明年5000万部新手机用二手内存",
+          "link": "https://m.baidu.com/s?word=%E6%98%8E%E5%B9%B45000%E4%B8%87%E9%83%A8%E6%96%B0%E6%89%8B%E6%9C%BA%E7%94%A8%E4%BA%8C%E6%89%8B%E5%86%85%E5%AD%98&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "黄子韬徐艺洋儿子长这么高了",
+          "link": "https://m.baidu.com/s?word=%E9%BB%84%E5%AD%90%E9%9F%AC%E5%BE%90%E8%89%BA%E6%B4%8B%E5%84%BF%E5%AD%90%E9%95%BF%E8%BF%99%E4%B9%88%E9%AB%98%E4%BA%86&sa=fyb_news",
+          "gloss": null
+        },
+        {
+          "title": "网友投诉学校要求教师1天打4次卡",
+          "link": "https://m.baidu.com/s?word=%E7%BD%91%E5%8F%8B%E6%8A%95%E8%AF%89%E5%AD%A6%E6%A0%A1%E8%A6%81%E6%B1%82%E6%95%99%E5%B8%881%E5%A4%A9%E6%89%934%E6%AC%A1%E5%8D%A1&sa=fyb_news",
+          "gloss": null
+        }
+      ],
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
+      "name": "百度热搜",
+      "region": "中国",
+      "summary": "热议：男子（2 条）",
+      "summary_themes": [
+        {
+          "term": "男子",
           "count": 2
         }
       ]
@@ -2012,127 +2015,127 @@
       "items": [
         {
           "title": "Long Live Anna's Archive",
-          "heat": 1077,
+          "heat": 1095,
           "link": "https://murugappan.com/long-live-annas-archive/",
           "gloss": "安娜档案万岁"
         },
         {
           "title": "Anna's Archive Torrent Swarm Triage",
-          "heat": 725,
+          "heat": 796,
           "link": "https://project-elyx.github.io/ATor/",
           "gloss": "安娜的档案洪流群分类"
         },
         {
           "title": "Gemini Helium",
-          "heat": 532,
+          "heat": 572,
           "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
           "gloss": "双子座氦气"
         },
         {
           "title": "Anthropic's Rattle Language",
-          "heat": 495,
+          "heat": 533,
           "link": "https://github.com/anthropics/rattle",
           "gloss": "人类的拨浪鼓语言"
         },
         {
-          "title": "IP address retention by ISPs approved in Germany",
-          "heat": 445,
-          "link": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
-          "gloss": "德国批准的 ISP 保留 IP 地址"
-        },
-        {
           "title": "Lies, Damned Lies, and AI Benchmarks",
-          "heat": 445,
+          "heat": 454,
           "link": "https://hamel.dev/blog/posts/benchmarks/",
           "gloss": "谎言、该死的谎言和人工智能基准"
         },
         {
           "title": "GPT‑Live‑1.2 with full-duplex video",
-          "heat": 359,
+          "heat": 372,
           "link": "https://openai.com/index/introducing-gpt-live-1-2/",
           "gloss": "带全双工视频的 GPT‑Live‑1.2"
         },
         {
+          "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+          "heat": 313,
+          "link": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+          "gloss": "英国税务机构遭到黑客攻击却从未告诉 850 万人他们的数据被盗"
+        },
+        {
           "title": "Ask HN: Should HN have its own /meet page?",
-          "heat": 298,
+          "heat": 307,
           "link": "https://news.ycombinator.com/item?id=50950472",
           "gloss": "询问 HN：HN 应该有自己的 /meet 页面吗？"
         },
         {
           "title": "Contabo got pwned. How bad is it? They'd like to know too",
-          "heat": 298,
+          "heat": 305,
           "link": "https://chalmovsky.com/posts/contabo",
           "gloss": "康塔博被打败了。有多糟糕？他们也想知道"
         },
         {
-          "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
-          "heat": 282,
-          "link": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-          "gloss": "英国税务机构遭到黑客攻击却从未告诉 850 万人他们的数据被盗"
-        },
-        {
           "title": "The Future of Libjpeg-Turbo",
-          "heat": 225,
+          "heat": 237,
           "link": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
           "gloss": "Libjpeg-Turbo 的未来"
         },
         {
+          "title": "Muse Glimmer 1.5",
+          "heat": 202,
+          "link": "https://dev.meta.ai/models/muse-glimmer",
+          "gloss": "缪斯微光1.5"
+        },
+        {
           "title": "Swarmholler: Search Anna's Archive and other book and paper catalogs offline",
-          "heat": 162,
+          "heat": 178,
           "link": "https://github.com/emberian/swarmholler",
           "gloss": "Swarmholler：离线搜索安娜的档案以及其他书籍和纸质目录"
         },
         {
+          "title": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+          "heat": 163,
+          "link": "https://www.reuters.com/legal/government/mangione-due-sentencing-health-insurance-ceo-killing-case-2026-12-18/",
+          "gloss": "Luigi Mangione 因杀害健康保险首席执行官而被判处 35 年监禁"
+        },
+        {
+          "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+          "heat": 163,
+          "link": "https://github.com/V3sr/chonk.cpp",
+          "gloss": "显示 HN：在配备 Mistral 5 Nano (95B) 的一台 RTX 3090 上为 107.9 tok/s"
+        },
+        {
           "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
-          "heat": 145,
+          "heat": 157,
           "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
           "gloss": "使用新的 LiteRT 加速器在桌面上更快地运行 Gemma 4"
         },
         {
-          "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B) (chonk.cpp)",
-          "heat": 137,
-          "link": "https://github.com/V3sr/chonk.cpp",
-          "gloss": "显示 HN：在配备 Mistral 5 Nano (95B) 的一台 RTX 3090 上为 107.9 tok/s (chonk.cpp)"
-        },
-        {
-          "title": "M 7.1 – East of Hokkaido, Japan",
-          "heat": 136,
-          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive",
-          "gloss": "M 7.1 – 日本北海道东部"
-        },
-        {
           "title": "New versions of CockroachDB are going to be closed source",
-          "heat": 116,
+          "heat": 156,
           "link": "https://www.cockroachlabs.com/blog/source-code-protection/",
           "gloss": "新版本的 CockroachDB 将是闭源的"
         },
         {
+          "title": "M 7.1 – East of Hokkaido, Japan",
+          "heat": 144,
+          "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727/executive",
+          "gloss": "M 7.1 – 日本北海道东部"
+        },
+        {
+          "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+          "heat": 128,
+          "link": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+          "gloss": "Redis 确认 GitHub 漏洞：被劫持的帐户击中了签名密钥"
+        },
+        {
           "title": "Ask HN: What is the point of LICENCE in the AI age?",
-          "heat": 112,
+          "heat": 124,
           "link": "https://news.ycombinator.com/item?id=50954030",
           "gloss": "问 HN：人工智能时代 LICENSE 的意义是什么？"
         },
         {
-          "title": "Muse Glimmer 30B",
-          "heat": 112,
-          "link": "https://dev.meta.ai/models/muse-glimmer",
-          "gloss": "缪斯微光 30B"
-        },
-        {
-          "title": "Redis Confirms GitHub Breach: Hijacked Accounts Hit Signing Key",
-          "heat": 99,
-          "link": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
-          "gloss": "Redis 确认 GitHub 漏洞：被劫持的账户击中了签名密钥"
-        },
-        {
-          "title": "Trees Before Trees: A Natural History of Billions of Years of Plant Evolution",
-          "heat": 79,
-          "link": "https://lithub.com/trees-before-trees-a-natural-history-of-billions-of-years-of-plant-evolution/",
-          "gloss": "先树后树：数十亿年植物进化的自然史"
+          "title": "GTA VI Now Playable at 30 FPS on Linux",
+          "heat": 115,
+          "link": "https://portwatch-vi.xyz/",
+          "gloss": "GTA VI 现在可以在 Linux 上以 30 FPS 运行"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "Hacker News",
       "region": "美国",
       "summary": "热议：anna's archive（3 条）",
@@ -2149,51 +2152,66 @@
       "items": [
         {
           "title": "曝短剧演员赵早儿死因",
-          "heat": 81691,
+          "heat": 136832,
           "link": "https://s.weibo.com/weibo?q=%E6%9B%9D%E7%9F%AD%E5%89%A7%E6%BC%94%E5%91%98%E8%B5%B5%E6%97%A9%E5%84%BF%E6%AD%BB%E5%9B%A0",
           "src": "微博",
           "section": "cn",
           "gloss": null
         },
         {
-          "title": "互换家乡！东边粉丝勇闯雪山秘境，西边粉丝漫游中式园林",
-          "heat": 523666,
-          "link": "https://www.bilibili.com/video/BV1m2UezUED9",
+          "title": "博主举报货车闯红灯、遮号牌，被交警质问“你以为你这样很正义吗”，当地回应：已对货车处罚并记分，将依纪依规对当事民警进行问责（编辑：卓光）",
+          "heat": 942572,
+          "link": "https://www.bilibili.com/video/BV1SvU8z6E9g",
           "src": "B站",
           "section": "cn",
           "gloss": null
         },
         {
-          "title": "C罗回应父子同场竞技可能性",
-          "heat": 9285742,
-          "link": "https://www.douyin.com/search/C%E7%BD%97%E5%9B%9E%E5%BA%94%E7%88%B6%E5%AD%90%E5%90%8C%E5%9C%BA%E7%AB%9E%E6%8A%80%E5%8F%AF%E8%83%BD%E6%80%A7",
-          "src": "抖音",
-          "section": "cn",
-          "gloss": null
-        },
-        {
-          "title": "孔刘宋慧乔新剧半裸镜头",
-          "heat": 61669,
-          "link": "https://s.weibo.com/weibo?q=%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E6%96%B0%E5%89%A7%E5%8D%8A%E8%A3%B8%E9%95%9C%E5%A4%B4",
-          "src": "微博",
-          "section": "cn",
-          "gloss": null
-        },
-        {
           "title": "周杰伦三亚演唱会",
-          "heat": 8614269,
+          "heat": 8550706,
           "link": "https://www.douyin.com/search/%E5%91%A8%E6%9D%B0%E4%BC%A6%E4%B8%89%E4%BA%9A%E6%BC%94%E5%94%B1%E4%BC%9A",
           "src": "抖音",
           "section": "cn",
           "gloss": null
         },
         {
-          "title": "博主举报货车闯红灯、遮号牌，被交警质问“你以为你这样很正义吗”，当地回应：已对货车处罚并记分，将依纪依规对当事民警进行问责（编辑：卓光）",
-          "heat": 876165,
-          "link": "https://www.bilibili.com/video/BV1SvU8z6E9g",
+          "title": "【微电影】星河外卖员：智械危机",
+          "heat": 569865,
+          "link": "https://www.bilibili.com/video/BV11CU8zNEWD",
           "src": "B站",
           "section": "cn",
           "gloss": null
+        },
+        {
+          "title": "孔刘宋慧乔新剧半裸镜头",
+          "heat": 124355,
+          "link": "https://s.weibo.com/weibo?q=%E5%AD%94%E5%88%98%E5%AE%8B%E6%85%A7%E4%B9%94%E6%96%B0%E5%89%A7%E5%8D%8A%E8%A3%B8%E9%95%9C%E5%A4%B4",
+          "src": "微博",
+          "section": "cn",
+          "gloss": null
+        },
+        {
+          "title": "阿如那新剧喊出老实人的委屈",
+          "heat": 8245831,
+          "link": "https://www.douyin.com/search/%E9%98%BF%E5%A6%82%E9%82%A3%E6%96%B0%E5%89%A7%E5%96%8A%E5%87%BA%E8%80%81%E5%AE%9E%E4%BA%BA%E7%9A%84%E5%A7%94%E5%B1%88",
+          "src": "抖音",
+          "section": "cn",
+          "gloss": null
+        },
+        {
+          "title": "Listen to Stefon Diggs' Male Accuser Talk to Police About Drugging, Sexual Assault Claims",
+          "link": "https://www.tmz.com/2026/12/18/stefon-diggs-male-accuser-police-interview-phone-call/",
+          "src": "TMZ",
+          "section": "en",
+          "caution": true,
+          "gloss": "听史蒂芬·迪格斯的男性原告向警方讲述吸毒、性侵犯指控"
+        },
+        {
+          "title": "Lauren Boebert Gives TMZ DC Apartment Tour, Reveals Post-Congress Plans",
+          "link": "https://www.tmz.com/2026/12/18/lauren-boebert-washington-dc-home-tour/",
+          "src": "TMZ",
+          "section": "en",
+          "gloss": "劳伦·博伯特 (Lauren Boebert) 参观 TMZ DC 公寓并透露会后计划"
         },
         {
           "title": "Luigi Mangione Gets More Than 35 Years In Prison After Admitting To Killing Healthcare CEO",
@@ -2201,6 +2219,14 @@
           "src": "TMZ",
           "section": "en",
           "gloss": "Luigi Mangione 在承认杀害医疗保健首席执行官后被判入狱 35 年以上"
+        },
+        {
+          "title": "'Hawaii Five-0' Star Chi McBride's Cause of Death Revealed",
+          "link": "https://www.tmz.com/2026/12/18/chi-mcbride-cause-of-death/",
+          "src": "TMZ",
+          "section": "en",
+          "caution": true,
+          "gloss": "“夏威夷五-0”明星齐·麦克布莱德的死因揭晓"
         },
         {
           "title": "Hailey Bieber's Sister Sobs While Cops Question Her Over Tampon-Throwing Incident",
@@ -2231,25 +2257,18 @@
           "gloss": "谢罗恩摩尔被佩奇颤抖起诉，据称强迫她发生性关系"
         },
         {
-          "title": "'90 Day Fiancé' Star Sarper Güven Demands Spousal Support From Estranged Wife",
-          "link": "https://www.tmz.com/2026/12/18/sarper-guven-wants-spousal-support/",
-          "src": "TMZ",
+          "title": "Khloe Kardashian’s Good American employee has surprising plans for $9 million payout after cancer-discrimination verdict",
+          "link": "https://pagesix.com/2026/12/18/celebrity-news/good-american-employee-has-surprising-plans-for-9-million-payout-after-cancer-discrimination-case/",
+          "src": "Page Six",
           "section": "en",
-          "gloss": "《90天未婚夫》明星萨珀·古文要求分居妻子提供配偶赡养费"
+          "gloss": "科勒·卡戴珊 (Khloe Kardashian) 的“好美国”员工在癌症歧视判决后计划支付 900 万美元"
         },
         {
-          "title": "TMZ, NYP 'The Low Down:' Is AOC Missing The Mark On Jacky Liang Subway Killing?",
-          "link": "https://www.tmz.com/2026/12/18/should-jacky-liang-death-be-politicized/",
-          "src": "TMZ",
+          "title": "Justin Timberlake ‘definitely wanted some things out’ of tell-all docuseries, director says: ‘I wouldn’t say he was happy’",
+          "link": "https://pagesix.com/2026/12/18/celebrity-news/justin-timberlake-wanted-some-things-out-of-tell-all-docuseries-director/",
+          "src": "Page Six",
           "section": "en",
-          "gloss": "TMZ、纽约时报“真相”：AOC 是否在梁学友地铁杀人案上没有抓住重点？"
-        },
-        {
-          "title": "School Board Meeting Erupts Over Underground Strip Club Claims",
-          "link": "https://www.tmz.com/2026/12/18/martin-elementary-school-board-meeting-goes-off-rails-after-human-trafficking-claims/",
-          "src": "TMZ",
-          "section": "en",
-          "gloss": "学校董事会会议因地下脱衣舞俱乐部索赔而爆发"
+          "gloss": "贾斯汀·汀布莱克“绝对希望从讲述一切的纪录片中得到一些东西”，导演说：“我不会说他很高兴”"
         },
         {
           "title": "Paris Hilton is gifting Barbies and bedazzling kits this Christmas",
@@ -2282,18 +2301,34 @@
           "gloss": "贾斯汀·汀布莱克 (Justin Timberlake) 医生爆料，歌手透露他在 3 岁时曾遭受性虐待"
         },
         {
-          "title": "Ethan Klein’s mistress eviscerates disgraced ‘H3’ YouTuber after he reveals shocking turn of events in their affair",
-          "link": "https://pagesix.com/2026/12/18/celebrity-news/ethan-kleins-mistress-slams-youtuber-after-he-reveals-affair-details/",
-          "src": "Page Six",
+          "title": "Madonna's Ex Daniel Rossi Dead at 55 After Spinal Tumor Surgery",
+          "link": "https://www.usmagazine.com/celebrity-news/news/daniel-rossi-dead-at-55-madonnas-ex-dies-weeks-after-surgery/",
+          "src": "Us Weekly",
           "section": "en",
-          "gloss": "伊森·克莱因 (Ethan Klein) 的情妇在 YouTube 上的“H3”主播揭露了他们之间令人震惊的事件后，对他进行了严厉的批评"
+          "caution": true,
+          "gloss": "麦当娜前男友丹尼尔·罗西因脊柱肿瘤手术去世，享年 55 岁"
         },
         {
-          "title": "Matt Damon cheekily explains why he’s a better actor than best friend Ben Affleck",
-          "link": "https://pagesix.com/2026/12/18/celebrity-news/matt-damon-explains-why-hes-a-better-actor-than-best-friend-ben-affleck/",
-          "src": "Page Six",
+          "title": "Below Deck’s Trevor Walker’s DUI Case Takes New Turn as Team Reveals Plea Plans",
+          "link": "https://www.usmagazine.com/celebrity-news/news/below-decks-trevor-walker-plans-no-contest-plea-in-dui-case/",
+          "src": "Us Weekly",
           "section": "en",
-          "gloss": "马特·达蒙厚颜无耻地解释了为什么他是一个比最好的朋友本·阿弗莱克更好的演员"
+          "gloss": "团队透露认罪计划，Below Deck 的特雷弗·沃克 (Trevor Walker) 酒后驾车案出现新转折"
+        },
+        {
+          "title": "Wisconsin Man, 22, Stabbed Sister, 8, to Death and Stuffed Her Body in a Tote",
+          "link": "https://www.usmagazine.com/crime-news/news/man-stabbed-sister-8-to-death-stuffed-her-body-in-a-tote/",
+          "src": "Us Weekly",
+          "section": "en",
+          "caution": true,
+          "gloss": "威斯康星州 22 岁男子刺死 8 岁妹妹，并将她的尸体塞进手提包"
+        },
+        {
+          "title": "Tamara Joseph Claps Back After Ethan Klein Addresses Affair Claims",
+          "link": "https://www.usmagazine.com/celebrity-news/news/tamara-joseph-responds-as-ethan-klein-addresses-affair-claim/",
+          "src": "Us Weekly",
+          "section": "en",
+          "gloss": "伊桑·克莱因 (Ethan Klein) 发表婚外情声明后，塔玛拉·约瑟夫 (Tamara Joseph) 予以回击"
         },
         {
           "title": "Opera Coats Are Everywhere This Winter — 17 Glam Styles That Look Designer",
@@ -2308,35 +2343,6 @@
           "src": "Us Weekly",
           "section": "en",
           "gloss": "蔡斯·克里斯利的妻子称赞他“为我们的家人出现”"
-        },
-        {
-          "title": "Rihanna, Tiffany Haddish, Rebel Wilson and More!",
-          "link": "https://www.usmagazine.com/hot-pics/",
-          "src": "Us Weekly",
-          "section": "en",
-          "gloss": "蕾哈娜、蒂凡尼·哈迪斯、瑞贝尔·威尔逊等等！"
-        },
-        {
-          "title": "Megyn Kelly Debuts Dramatic Brunette Hair Transformation: 'Change Is Good'",
-          "link": "https://www.usmagazine.com/stylish/news/megyn-kelly-debuts-brunette-hair-makeover-for-the-new-year/",
-          "src": "Us Weekly",
-          "section": "en",
-          "gloss": "梅根·凯利 (Megyn Kelly) 首次亮相戏剧性的黑发发型改造：“改变是件好事”"
-        },
-        {
-          "title": "Brian Thompson's Mom Recalls Moment She Learned Luigi Mangione Killed Her Son",
-          "link": "https://www.usmagazine.com/crime-news/news/brian-thompsons-mom-recalls-his-death-last-text-message/",
-          "src": "Us Weekly",
-          "section": "en",
-          "caution": true,
-          "gloss": "布莱恩·汤普森的妈妈回忆起她得知路易吉·曼吉奥尼杀死了儿子的那一刻"
-        },
-        {
-          "title": "The Biggest 'Avengers: Doomsday' Cameos — And 1 Surprise Absence",
-          "link": "https://www.usmagazine.com/entertainment/news/biggest-avengers-doomsday-cameos-and-surprise-absence/",
-          "src": "Us Weekly",
-          "section": "en",
-          "gloss": "《复仇者联盟：世界末日》最大客串——以及 1 次意外缺席"
         }
       ],
       "sources": [
@@ -2365,23 +2371,23 @@
           "count": 6
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "source": "https://www.tmz.com/",
       "name": "八卦",
       "region": "全球",
-      "summary": "热议：killing（2 条）、wife（2 条）、actor（2 条）",
+      "summary": "热议：reveals（3 条）、death revealed（2 条）、hawaii five-（2 条）",
       "summary_themes": [
         {
-          "term": "killing",
+          "term": "reveals",
+          "count": 3
+        },
+        {
+          "term": "death revealed",
           "count": 2
         },
         {
-          "term": "wife",
-          "count": 2
-        },
-        {
-          "term": "actor",
+          "term": "hawaii five-",
           "count": 2
         }
       ]
@@ -2492,8 +2498,8 @@
           "gloss": "Full Circle 为 Pleasure Company 系列增添 13 款全新“传奇”设计"
         }
       ],
-      "updated_at": "2026-12-18T22:47:14Z",
-      "updated_at_cst": "2026-12-19 06:47:14 CST",
+      "updated_at": "2026-12-18T23:47:11Z",
+      "updated_at_cst": "2026-12-19 07:47:11 CST",
       "name": "成人",
       "region": "全球",
       "summary": "热议：launches（3 条）、website（2 条）、productions（2 条）",
