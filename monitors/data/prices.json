@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-12-19T03:47:12Z",
-  "fetched_at_cst": "2026-12-19 11:47:12 CST",
-  "checked_at": "2026-12-19T03:47:12Z",
-  "checked_at_cst": "2026-12-19 11:47:12 CST",
+  "fetched_at": "2026-12-19T04:47:14Z",
+  "fetched_at_cst": "2026-12-19 12:47:14 CST",
+  "checked_at": "2026-12-19T04:47:14Z",
+  "checked_at_cst": "2026-12-19 12:47:14 CST",
   "ok": true,
   "sources": {
     "openrouter": {
       "ok": true,
       "http": 200,
       "source": "https://openrouter.ai/api/v1/models",
-      "total_models": 475,
+      "total_models": 477,
       "flagship_ids": [
         "openai/gpt-6.1-terra",
         "openai/gpt-6.1-sol",
@@ -48,15 +48,15 @@
     {
       "id": "deepseek/deepseek-v4.1-flash-1214",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "prompt_per_m": 0.034,
+      "prompt_per_m": 0.15,
       "completion_per_m": 0.6,
       "context_length": 1048576
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1214:batch",
       "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-      "prompt_per_m": 0.048,
-      "completion_per_m": 0.19,
+      "prompt_per_m": 0.05,
+      "completion_per_m": 0.15,
       "context_length": 1048576
     },
     {
@@ -1896,8 +1896,8 @@
     {
       "id": "deepseek/deepseek-chat",
       "name": "DeepSeek: DeepSeek V3",
-      "prompt_per_m": 0.32,
-      "completion_per_m": 0.89,
+      "prompt_per_m": 0.2574,
+      "completion_per_m": 1.0287,
       "context_length": 163840
     },
     {
@@ -2000,12 +2000,26 @@
     }
   ],
   "models_dev_models": {
-    "deepseek/deepseek-v4-flash": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
+    "moonshotai/kimi-k3": {
+      "provider": "moonshotai",
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "input_per_m": 3,
+      "output_per_m": 15
+    },
+    "moonshotai/kimi-k3.1-pro-highspeed": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "input_per_m": 2,
+      "output_per_m": 10
     },
     "deepseek/deepseek-v4-flash-vision-exp": {
       "provider": "deepseek",
@@ -2021,45 +2035,52 @@
       "input_per_m": 0.66,
       "output_per_m": 1.98
     },
-    "moonshotai/kimi-k3.1-pro": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "input_per_m": 2,
-      "output_per_m": 10
+    "deepseek/deepseek-v4-flash": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
     },
-    "moonshotai/kimi-k3": {
-      "provider": "moonshotai",
-      "id": "kimi-k3",
-      "name": "Kimi K3",
+    "google/gemini-4-hydrogen": {
+      "provider": "google",
+      "id": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "input_per_m": 1.5,
+      "output_per_m": 7.5
+    },
+    "google/gemini-4-argon": {
+      "provider": "google",
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "google/gemini-4-neon": {
+      "provider": "google",
+      "id": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
       "input_per_m": 3,
       "output_per_m": 15
     },
-    "moonshotai/kimi-k3.1-pro-highspeed": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro-highspeed",
-      "name": "Kimi K3.1 Pro Highspeed",
+    "google/gemini-4-carbon": {
+      "provider": "google",
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
       "input_per_m": 4,
       "output_per_m": 20
-    },
-    "anthropic/claude-opus-5-5": {
-      "provider": "anthropic",
-      "id": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "anthropic/claude-opus-4-5-20251101": {
-      "provider": "anthropic",
-      "id": "claude-opus-4-5-20251101",
-      "name": "Claude Opus 4.5",
-      "input_per_m": 5,
-      "output_per_m": 25
     },
     "anthropic/claude-opus-5": {
       "provider": "anthropic",
       "id": "claude-opus-5",
       "name": "Claude Opus 5",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
+    "anthropic/claude-opus-4-5-20251101": {
+      "provider": "anthropic",
+      "id": "claude-opus-4-5-20251101",
+      "name": "Claude Opus 4.5",
       "input_per_m": 5,
       "output_per_m": 25
     },
@@ -2070,40 +2091,19 @@
       "input_per_m": 5,
       "output_per_m": 25
     },
-    "google/gemini-4-neon": {
-      "provider": "google",
-      "id": "gemini-4-neon",
-      "name": "Gemini 4 Neon",
-      "input_per_m": 3,
-      "output_per_m": 15
-    },
-    "google/gemini-4-argon": {
-      "provider": "google",
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
+    "anthropic/claude-opus-5-5": {
+      "provider": "anthropic",
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
       "input_per_m": 4,
       "output_per_m": 20
     },
-    "google/gemini-4-carbon": {
-      "provider": "google",
-      "id": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "google/gemini-4-hydrogen": {
-      "provider": "google",
-      "id": "gemini-4-hydrogen",
-      "name": "Gemini 4 Hydrogen",
-      "input_per_m": 1.5,
-      "output_per_m": 7.5
-    },
-    "openai/gpt-6.1-sol": {
+    "openai/gpt-6.1-terra-healthcare": {
       "provider": "openai",
-      "id": "gpt-6.1-sol",
-      "name": "GPT-6.1 Sol",
-      "input_per_m": 2,
-      "output_per_m": 10
+      "id": "gpt-6.1-terra-healthcare",
+      "name": "GPT-6.1 Terra Healthcare",
+      "input_per_m": 1,
+      "output_per_m": 5
     },
     "openai/gpt-6.1-terra": {
       "provider": "openai",
@@ -2112,12 +2112,12 @@
       "input_per_m": 1,
       "output_per_m": 5
     },
-    "openai/gpt-6.1-terra-healthcare": {
+    "openai/gpt-6.1-sol": {
       "provider": "openai",
-      "id": "gpt-6.1-terra-healthcare",
-      "name": "GPT-6.1 Terra Healthcare",
-      "input_per_m": 1,
-      "output_per_m": 5
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "input_per_m": 2,
+      "output_per_m": 10
     },
     "openai/gpt-6.1-sol-healthcare": {
       "provider": "openai",
@@ -35426,12 +35426,12 @@
         "completion_per_m": 3.75
       },
       "deepseek/deepseek-v4.1-flash-1214": {
-        "prompt_per_m": 0.034,
+        "prompt_per_m": 0.15,
         "completion_per_m": 0.6
       },
       "deepseek/deepseek-v4.1-flash-1214:batch": {
-        "prompt_per_m": 0.048,
-        "completion_per_m": 0.19
+        "prompt_per_m": 0.05,
+        "completion_per_m": 0.15
       },
       "deepseek/deepseek-v4.1-flash-1214:tee": {
         "prompt_per_m": 0.55,
@@ -36482,8 +36482,8 @@
         "completion_per_m": 0.78
       },
       "deepseek/deepseek-chat": {
-        "prompt_per_m": 0.32,
-        "completion_per_m": 0.89
+        "prompt_per_m": 0.2574,
+        "completion_per_m": 1.0287
       },
       "meta-llama/llama-3.3-70b-instruct": {
         "prompt_per_m": 0.59,
