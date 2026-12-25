@@ -1043,7 +1043,8 @@ _CAUTION_EN = re.compile(
     r"molest\w*|child\s+(abuse|porn)|underage|suicide|died|death|dead|"
     r"killed|murder\w*|overdose)\b", re.I)
 _CAUTION_ZH = ["性侵", "猥亵", "未成年", "自杀", "去世", "逝世", "身亡",
-               "死亡", "被杀", "吸毒", "嫖娼", "强奸", "偷拍", "泄露", "家暴"]
+               "死亡", "死因", "被杀", "吸毒", "嫖娼", "强奸", "偷拍",
+               "泄露", "家暴"]
 
 
 def _xt_tag_caution(items):
@@ -1060,10 +1061,22 @@ def _xt_cap_same_person(items, cap=3):
     everything else. Counts every name mentioned in a title, not just
     the first — TMZ/Page Six/Us Weekly covering one news cycle put
     Timberlake in 7 of 20 slots on 2026-12-18."""
+    # Count adjacent capitalised bigrams, not whole capitalised runs:
+    # title-case headlines ("Justin Timberlake Claims He Told Britney
+    # Spears...") made each run a unique "name", so the cap never
+    # fired and Timberlake still held 8 slots at 19:47 on 2026-12-18.
+    stop = {"he", "she", "her", "his", "when", "with", "after",
+            "before", "over", "under", "this", "that", "their",
+            "they", "them", "what", "where", "while", "about"}
     counts, out = {}, []
     for it in items:
-        names = {n.lower() for n in re.findall(
-            r"\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+\b", it.get("title") or "")}
+        names = set()
+        for run in re.findall(r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+",
+                              it.get("title") or ""):
+            words = run.split()
+            names |= {f"{a.lower()} {b.lower()}"
+                      for a, b in zip(words, words[1:])
+                      if a.lower() not in stop and b.lower() not in stop}
         if any(counts.get(n, 0) >= cap for n in names):
             continue
         for n in names:
@@ -1080,7 +1093,7 @@ _ENT_ZH = ["明星", "演员", "歌手", "综艺", "绯闻", "出轨", "离婚",
            "网红", "演唱会", "跨年", "春晚", "恋情", "分手", "结婚", "婚礼",
            "代言", "偶像", "选秀", "官宣", "阵容", "定档", "票房", "收视",
            "新剧", "电视剧", "电影", "粉丝", "直播带货", "翻车", "爆料",
-           "道歉", "回应", "热恋", "怀孕", "生子", "复出", "解约", "签约",
+           "道歉", "热恋", "怀孕", "生子", "复出", "解约", "签约",
            # Scandal / eyeball vocabulary (2026-12-18, Mao: heavy topics
            # are the exposure material; do not filter them out). A police
            # or court notice naming an entertainer is exactly the item
@@ -1091,7 +1104,8 @@ _ENT_ZH = ["明星", "演员", "歌手", "综艺", "绯闻", "出轨", "离婚",
            "爆瓜", "主播", "博主", "顶流", "男星", "女星", "艺人", "影帝",
            "影后", "抚养权", "财产分割"]
 _ENT_BLOCK_ZH = ["会议", "政策", "外交", "我国", "全国", "政府",
-                 "国务院", "人大", "政协", "事故",
+                 "国务院", "人大", "政协", "事故", "中方", "日方",
+                 "安保", "国防", "军事",
                  "地震", "火灾", "洪水", "台风", "疫情", "疫苗", "股市",
                  "房价", "油价", "天气", "高考", "考研", "公务员"]
 
@@ -1566,11 +1580,19 @@ def build_x_trends(only=None):
         usw = hot_platform("xt-usweekly", None,
                            "https://www.usmagazine.com/feed/",
                            _parse_xt_gnews, headers=BROWSER_UA)
+        # Take extra candidates per source so the same-person cap
+        # frees slots for other stories instead of shrinking the lane;
+        # slice back to 8/6/6 after capping.
         en_items = []
-        for name, res, n in (("TMZ", tmz, 8), ("Page Six", psx, 6),
-                             ("Us Weekly", usw, 6)):
+        for name, res, n in (("TMZ", tmz, 14), ("Page Six", psx, 10),
+                             ("Us Weekly", usw, 10)):
             for it in (res.get("items") or [])[:n]:
                 en_items.append(dict(it, src=name, section="en"))
+        en_items = _xt_cap_same_person(en_items, cap=3)
+        capped = []
+        for name, n in (("TMZ", 8), ("Page Six", 6), ("Us Weekly", 6)):
+            capped += [i for i in en_items if i["src"] == name][:n]
+        en_items = capped
         dex = None
         if len(en_items) < 12:  # Dexerto fills only on shortfall
             dex = hot_platform("xt-dexerto", None,
@@ -1578,7 +1600,6 @@ def build_x_trends(only=None):
                                _parse_xt_gnews, headers=BROWSER_UA)
             for it in (dex.get("items") or [])[:12 - len(en_items)]:
                 en_items.append(dict(it, src="Dexerto", section="en"))
-        en_items = _xt_cap_same_person(en_items, cap=3)
         cn_items = _xt_cn_entertainment(lanes, cap=8)
         parts = []
         if cn_items:
@@ -1672,6 +1693,198 @@ def build_x_trends(only=None):
         "avoid": avoid,
         "lanes": out_lanes})
 
+# ------------------------------------------------------- quote-sources.json
+# Mao 2026-12-25: new X account @qingye9db3 quote+interpretation lane.
+# Roster = accounts Mao follows (49 from screenshots) + Beacon additions.
+# Only public RSS/Atom feeds are fetched; X-only accounts are link cards
+# (status link_only) and NEVER get fabricated latest posts. Media/politics
+# group is marked caution in the Space, not removed or demoted.
+QUOTE_GROUPS = {
+    "ai_first": "AI 一手源",
+    "ai_creators": "AI 博主 / 工具 / 视频",
+    "industry_data_cn": "产业 / 数据 / 中文源",
+    "media_caution": "媒体时政 · 慎引",
+}
+# (group, name, handle or "", feed url or "", note)
+QUOTE_SOURCES = [
+    # --- AI first-hand: Mao's list ---
+    ("ai_first", "Greg Brockman", "gdb", "", "OpenAI 总裁"),
+    ("ai_first", "Google DeepMind", "GoogleDeepMind", "https://deepmind.google/blog/rss.xml", "官方博客"),
+    ("ai_first", "Google Antigravity", "antigravity", "", "Agent 开发平台"),
+    ("ai_first", "Anthropic", "AnthropicAI", "", "官网新闻页"),
+    ("ai_first", "Dario Amodei", "DarioAmodei", "", "Anthropic CEO"),
+    ("ai_first", "Sam Altman", "sama", "", "OpenAI CEO"),
+    ("ai_first", "OpenAI", "OpenAI", "https://openai.com/news/rss.xml", "官方新闻"),
+    ("ai_first", "Yann LeCun", "ylecun", "", "质疑派 / AMI Labs"),
+    ("ai_first", "Ethan Mollick", "emollick", "https://www.oneusefulthing.org/feed", "Wharton 教授 / Substack"),
+    ("ai_first", "Sebastian Raschka", "rasbt", "https://magazine.sebastianraschka.com/feed", "ML 研究 / 杂志"),
+    ("ai_first", "Simon Willison", "simonw", "https://simonwillison.net/atom/everything/", "Django 联合创始人 / 博客"),
+    # --- AI first-hand: Beacon additions ---
+    ("ai_first", "Andrej Karpathy", "karpathy", "https://karpathy.github.io/feed.xml", "长帖讲原理 / 博客"),
+    ("ai_first", "Demis Hassabis", "demishassabis", "", "DeepMind CEO"),
+    ("ai_first", "Jim Fan", "DrJimFan", "", "NVIDIA 机器人"),
+    ("ai_first", "François Chollet", "fchollet", "", "Keras / ARC-AGI 质疑派"),
+    ("ai_first", "Andrew Ng", "AndrewYNg", "", "AI 教育 / 落地"),
+    ("ai_first", "Fei-Fei Li", "drfeifei", "", "空间智能"),
+    ("ai_first", "Jeff Dean", "JeffDean", "", "Google 首席科学家"),
+    ("ai_first", "AK", "_akhaliq", "", "新论文快讯"),
+    ("ai_first", "Gary Marcus", "GaryMarcus", "", "AI 质疑派 / 对撞"),
+    ("ai_first", "Hugging Face", "huggingface", "https://huggingface.co/blog/feed.xml", "开源模型官方博客"),
+    # --- AI creators/tools/video: Mao's list ---
+    ("ai_creators", "AI News | TestingCatalog", "testingcatalog", "", "AI 爆料 / 泄漏"),
+    ("ai_creators", "Artificial Analysis", "ArtificialAnlys", "", "模型评测数据 / 官网"),
+    ("ai_creators", "Rowan Cheung", "rowancheung", "https://www.therundown.ai/feed", "The Rundown AI 通讯"),
+    ("ai_creators", "meng shao", "shao__meng", "", "AI 前沿解读 / Agent"),
+    ("ai_creators", "ahhhhfs", "abskoop", "", "AI 工具 / TG 频道 t.me/abskoop"),
+    ("ai_creators", "向阳乔木", "vista8", "", "PM / AI 产品"),
+    ("ai_creators", "Min Choi", "minchoi", "", "AI 工具演示"),
+    ("ai_creators", "Riley Brown", "rileybrown", "", "YouTuber / AI 应用"),
+    ("ai_creators", "歸藏 guizang.ai", "op7418", "", "AIGC 周刊 / 设计"),
+    ("ai_creators", "karminski-牙医", "karminski3", "", "KCORES / 硬件服务器"),
+    ("ai_creators", "小互", "xiaohu", "", "xiaohu.ai / 前沿科技"),
+    ("ai_creators", "Heather Cooper", "HBCoop_", "", "生成式 AI 影视"),
+    ("ai_creators", "Umesh", "umesh_ai", "", "AI 影视创作"),
+    ("ai_creators", "TechHalla", "techhalla", "", "科技工作流教程"),
+    ("ai_creators", "INK", "0xInk_", "", "AI 设计策展"),
+    ("ai_creators", "el.cine", "EHuanglu", "", "AI 影视导演"),
+    ("ai_creators", "宝玉", "dotey", "", "海外 AI 信息翻译"),
+    ("ai_creators", "Binkg", "dummerspast39", "", "反 AI 视角 / 对撞"),
+    ("ai_creators", "Polymarket", "Polymarket", "", "预测市场 / 政治盘慎引"),
+    # --- AI creators/video: Beacon additions ---
+    ("ai_creators", "Runway", "runwayml", "", "AI 视频官方"),
+    ("ai_creators", "Pika", "pika_labs", "", "AI 视频官方"),
+    ("ai_creators", "Luma AI", "LumaLabsAI", "", "AI 视频官方"),
+    ("ai_creators", "Midjourney", "midjourney", "", "AI 图像官方"),
+    ("ai_creators", "Civitai", "Civitai", "", "开源模型社区"),
+    # --- Industry / data / Chinese sources ---
+    ("industry_data_cn", "Benedict Evans", "benedictevans", "https://www.ben-evans.com/benedictevans?format=rss", "年度科技报告 / 数据"),
+    ("industry_data_cn", "Casey Newton", "CaseyNewton", "https://www.platformer.news/feed", "Platformer / 平台政策"),
+    ("industry_data_cn", "Lenny Rachitsky", "lennysan", "https://www.lennysnewsletter.com/feed", "产品 / 增长"),
+    ("industry_data_cn", "Ben Thompson", "benthompson", "", "Stratechery / 产业分析"),
+    ("industry_data_cn", "Mark Gurman", "MarkGurman", "", "Apple 爆料一手"),
+    ("industry_data_cn", "Paul Graham", "paulg", "", "创业观点 / 短句对撞"),
+    ("industry_data_cn", "Our World in Data", "OurWorldInData", "https://ourworldindata.org/atom.xml", "数据图表"),
+    ("industry_data_cn", "Pew Research", "pewresearch", "https://www.pewresearch.org/feed/", "民调数据"),
+    ("industry_data_cn", "NASA", "NASA", "https://www.nasa.gov/rss/dyn/breaking_news.rss", "航天官方"),
+    ("industry_data_cn", "SpaceX", "SpaceX", "", "航天官方"),
+    ("industry_data_cn", "量子位", "", "https://www.qbitai.com/feed", "中文 AI 媒体 / 速度叙事"),
+    ("industry_data_cn", "新智元", "", "https://aiera.com.cn/feed", "中文 AI 媒体 / 巨头动态"),
+    ("industry_data_cn", "InfoQ 中文", "", "https://www.infoq.cn/feed", "工程 / 架构"),
+    ("industry_data_cn", "机器之心", "", "", "jiqizhixin.com / 论文技术"),
+    ("industry_data_cn", "晚点 LatePost", "", "", "latepost.com / 深度独家"),
+    ("industry_data_cn", "36氪", "", "", "36kr.com / 融资快讯"),
+    ("industry_data_cn", "虎嗅", "", "", "huxiu.com / 商业锋利"),
+    ("industry_data_cn", "极客公园", "", "", "geekpark.net / 科技创新"),
+    # --- Media / politics: monitor only, caution quoting ---
+    ("media_caution", "Andrew Torba", "BasedTorba", "", "Gab CEO / 强政治立场"),
+    ("media_caution", "New York Post", "nypost", "https://nypost.com/feed/", "纽约邮报"),
+    ("media_caution", "The Kyiv Independent", "KyivIndependent", "", "乌克兰英文媒体"),
+    ("media_caution", "South China Morning Post", "SCMPNews", "https://www.scmp.com/rss/91/feed", "南华早报"),
+    ("media_caution", "Hu Xijin 胡锡进", "HuXijin_GT", "", "媒体人"),
+    ("media_caution", "多伦多方脸", "torontobigface", "", "YouTube 评论"),
+    ("media_caution", "王局志安", "wangzhian8848", "", "调查记者 / YouTube"),
+    ("media_caution", "美国之音中文网", "VOAChinese", "", "VOA 中文"),
+    ("media_caution", "RFI 华语", "RFI_Cn", "", "法国国际广播电台"),
+    ("media_caution", "BBC News 中文", "bbcchinese", "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml", "BBC 中文"),
+    ("media_caution", "The Spectator Index", "spectatorindex", "", "数据快讯"),
+    ("media_caution", "AFP", "AFP", "", "法新社"),
+    ("media_caution", "Bloomberg", "business", "https://feeds.bloomberg.com/markets/news.rss", "彭博市场"),
+    ("media_caution", "Financial Times", "FT", "https://www.ft.com/rss/home", "金融时报"),
+    ("media_caution", "Al Jazeera English", "AJEnglish", "https://www.aljazeera.com/xml/rss/all.xml", "半岛电视台"),
+    ("media_caution", "BBC News (World)", "BBCWorld", "https://feeds.bbci.co.uk/news/world/rss.xml", "BBC 世界"),
+    ("media_caution", "The Associated Press", "AP", "", "美联社"),
+    ("media_caution", "Reuters", "Reuters", "", "路透社"),
+    ("media_caution", "李老师不是你老师", "whyyoutouzhele", "", "Telegram 投稿源"),
+    ("media_caution", "WSJ", "WSJ", "https://feeds.a.dj.com/rss/RSSWorldNews.xml", "华尔街日报世界"),
+    ("media_caution", "NYT", "nytimes", "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml", "纽约时报"),
+    ("media_caution", "The Guardian", "guardian", "https://www.theguardian.com/world/rss", "卫报世界"),
+    ("media_caution", "Nikkei Asia", "NikkeiAsia", "https://asia.nikkei.com/rss/feed/nar", "日经亚洲"),
+    ("media_caution", "DW 中文", "dw_chinese", "https://rss.dw.com/rdf/rss-chi-all", "德国之声中文"),
+    ("media_caution", "MIT Technology Review", "techreview", "https://www.technologyreview.com/feed/", "科技评论"),
+    ("media_caution", "WIRED", "WIRED", "https://www.wired.com/feed/rss", "连线"),
+    ("media_caution", "The Verge", "verge", "https://www.theverge.com/rss/index.xml", "科技媒体"),
+    ("media_caution", "Ars Technica", "arstechnica", "https://feeds.arstechnica.com/arstechnica/index", "硬核科技"),
+    ("media_caution", "Rest of World", "restofworld", "https://restofworld.org/feed/latest/", "全球科技"),
+    ("media_caution", "Axios", "axios", "https://api.axios.com/feed/", "快讯体新闻"),
+    ("media_caution", "Semafor", "semafor", "https://www.semafor.com/rss.xml", "全球新闻"),
+    ("media_caution", "The Economist", "TheEconomist", "", "经济学人"),
+]
+
+
+def _qs_parse_feed(body, limit=2):
+    """Parse RSS 2.0 or Atom into [{title,url,published}]."""
+    try:
+        root = ET.fromstring(body)
+    except Exception:
+        # Some feeds (e.g. aiera.com.cn) ship malformed XML; regex fallback.
+        text = body.decode("utf-8", "ignore")
+        out = []
+        for block in re.findall(r"<item[ >].*?</item>", text, re.S)[:limit]:
+            tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", block, re.S)
+            lm = re.search(r"<link>(.*?)</link>", block, re.S)
+            pm = re.search(r"<pubDate>(.*?)</pubDate>", block, re.S)
+            if tm and lm:
+                out.append({"title": html.unescape(tm.group(1)).strip()[:220],
+                            "url": html.unescape(lm.group(1)).strip(),
+                            "published": pm.group(1).strip() if pm else ""})
+        return out
+    def local(tag):
+        return tag.rsplit("}", 1)[-1]
+    items = []
+    for node in root.iter():
+        if local(node.tag) not in ("item", "entry"):
+            continue
+        title = url = published = ""
+        for child in node:
+            t = local(child.tag)
+            if t == "title" and child.text:
+                title = html.unescape(child.text).strip()
+            elif t == "link":
+                url = (child.get("href") or (child.text or "")).strip()
+            elif t in ("pubDate", "published", "updated", "date") and child.text and not published:
+                published = child.text.strip()
+        if title and url:
+            items.append({"title": title[:220], "url": url, "published": published})
+        if len(items) >= limit:
+            break
+    return items
+
+
+def build_quote_sources():
+    import concurrent.futures
+    old = load_old("quote-sources.json") or {}
+    old_by_key = {(s.get("group"), s.get("name")): s for s in old.get("sources", [])}
+
+    def one(entry):
+        group, name, handle, feed, note = entry
+        base = {"group": group, "name": name, "handle": handle,
+                "x_url": f"https://x.com/{handle}" if handle else "",
+                "feed": feed, "note": note}
+        if not feed:
+            return dict(base, status="link_only", items=[])
+        st, body = fetch(feed, timeout=15)
+        items = _qs_parse_feed(body) if st == 200 and body else []
+        if items:
+            return dict(base, status="ok", items=items)
+        prev = old_by_key.get((group, name)) or {}
+        if prev.get("items"):
+            return dict(base, status="stale", items=prev["items"])
+        return dict(base, status="unavailable", items=[])
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        sources = list(ex.map(one, QUOTE_SOURCES))
+    any_fresh = any(s["status"] == "ok" for s in sources)
+    t = time_fields(old, any_fresh)
+    save("quote-sources.json", {
+        "fetched_at": t["fetched_at"], "fetched_at_cst": t["fetched_at_cst"],
+        "checked_at": t["checked_at"], "checked_at_cst": t["checked_at_cst"],
+        "ok": any_fresh,
+        "groups": QUOTE_GROUPS,
+        "note": "引用源栏：Mao 新号关注名单 + Beacon 补充。只抓公开 RSS/Atom；"
+                "X-only 账号为 link_only 跳转卡，不编造最新帖；抓取失败保留旧条目并标 stale，"
+                "无旧条目标 unavailable。媒体时政组只监测、引用慎引，不删不降权。",
+        "sources": sources})
+
 
 if __name__ == "__main__":
     import sys
@@ -1687,7 +1900,7 @@ if __name__ == "__main__":
         import traceback
         errors = 0
         for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu,
-                    build_x_trends):
+                    build_x_trends, build_quote_sources):
             try:
                 job()
             except Exception:
