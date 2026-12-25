@@ -1,51 +1,59 @@
 {
-  "fetched_at": "2026-12-25T10:47:12Z",
-  "fetched_at_cst": "2026-12-25 18:47:12 CST",
-  "checked_at": "2026-12-25T10:47:12Z",
-  "checked_at_cst": "2026-12-25 18:47:12 CST",
+  "fetched_at": "2026-12-25T11:47:15Z",
+  "fetched_at_cst": "2026-12-25 19:47:15 CST",
+  "checked_at": "2026-12-25T11:47:15Z",
+  "checked_at_cst": "2026-12-25 19:47:15 CST",
   "ok": true,
   "ok_count": 24,
   "count": 24,
   "failed": [],
   "failed_http": {},
   "source": "GitHub Core API https://api.github.com/repos/{full} (24 whitelist repos, GITHUB_TOKEN in Actions)",
-  "note": "周增 Δ Star 需连续快照 ≥7 天：delta_7d 由 history 中 ≥6 天前的基线算出，第 1 周为 null，之后全站统一 Δ；页面同时保留本机 localStorage 差分作补充。",
+  "note": "周增 Δ Star：delta_7d 对比 observations 中最接近 7 天前同一时刻的观测（容差 ±36h，超出为 null，不拿更早的数据冒充周增）；delta_7d_baseline_at/interval_hours 给出真实基线与区间。history 为旧的按日记录，仅作过渡回退。",
   "repos": [
     {
       "name": "ollama/ollama",
       "cat": "LLM",
-      "stars": 191346,
-      "forks": 19879,
+      "stars": 191350,
+      "forks": 19880,
       "language": "Go",
       "pushed_at": "2026-12-25T07:29:04Z",
-      "delta_7d": 3253
+      "delta_7d": 731,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "huggingface/transformers",
       "cat": "LLM",
-      "stars": 170271,
-      "forks": 35603,
+      "stars": 170273,
+      "forks": 35602,
       "language": "Python",
       "pushed_at": "2026-12-25T00:53:58Z",
-      "delta_7d": 967
+      "delta_7d": 270,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "ggml-org/llama.cpp",
       "cat": "LLM",
-      "stars": 140645,
-      "forks": 27820,
+      "stars": 140648,
+      "forks": 27824,
       "language": "C++",
-      "pushed_at": "2026-12-25T07:35:13Z",
-      "delta_7d": 4416
+      "pushed_at": "2026-12-25T11:23:34Z",
+      "delta_7d": 927,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "vllm-project/vllm",
       "cat": "LLM",
-      "stars": 99560,
-      "forks": 26801,
+      "stars": 99563,
+      "forks": 26802,
       "language": "Python",
-      "pushed_at": "2026-12-25T10:38:12Z",
-      "delta_7d": 2008
+      "pushed_at": "2026-12-25T11:22:36Z",
+      "delta_7d": 466,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "mlc-ai/mlc-llm",
@@ -54,7 +62,9 @@
       "forks": 2219,
       "language": "Python",
       "pushed_at": "2026-12-12T07:58:03Z",
-      "delta_7d": 168
+      "delta_7d": 124,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "oobabooga/textgen",
@@ -63,25 +73,31 @@
       "forks": 5985,
       "language": "Python",
       "pushed_at": "2026-08-17T17:38:16Z",
-      "delta_7d": 20
+      "delta_7d": -4,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "langchain-ai/langchain",
       "cat": "Agent",
-      "stars": 151174,
-      "forks": 25386,
+      "stars": 151175,
+      "forks": 25387,
       "language": "Python",
       "pushed_at": "2026-12-25T08:09:30Z",
-      "delta_7d": 1194
+      "delta_7d": 231,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "langchain-ai/langgraph",
       "cat": "Agent",
-      "stars": 46780,
-      "forks": 8162,
+      "stars": 46783,
+      "forks": 8163,
       "language": "Python",
       "pushed_at": "2026-12-22T18:54:43Z",
-      "delta_7d": 1373
+      "delta_7d": 297,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "microsoft/autogen",
@@ -90,25 +106,31 @@
       "forks": 9476,
       "language": "Python",
       "pushed_at": "2026-11-12T10:19:36Z",
-      "delta_7d": 68
+      "delta_7d": 28,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "crewAIInc/crewAI",
       "cat": "Agent",
-      "stars": 62240,
-      "forks": 9648,
+      "stars": 62245,
+      "forks": 9649,
       "language": "Python",
       "pushed_at": "2026-12-25T01:01:43Z",
-      "delta_7d": 986
+      "delta_7d": 227,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "Significant-Gravitas/AutoGPT",
       "cat": "Agent",
-      "stars": 188726,
+      "stars": 188725,
       "forks": 45757,
       "language": "Python",
-      "pushed_at": "2026-12-25T10:45:34Z",
-      "delta_7d": 544
+      "pushed_at": "2026-12-25T11:45:03Z",
+      "delta_7d": 120,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "modelcontextprotocol/servers",
@@ -117,7 +139,9 @@
       "forks": 12090,
       "language": "TypeScript",
       "pushed_at": "2026-12-21T03:41:25Z",
-      "delta_7d": 927
+      "delta_7d": 173,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "modelcontextprotocol/typescript-sdk",
@@ -126,16 +150,20 @@
       "forks": 2559,
       "language": "TypeScript",
       "pushed_at": "2026-12-24T16:11:01Z",
-      "delta_7d": 170
+      "delta_7d": 50,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "openai/codex",
       "cat": "编码",
-      "stars": 139999,
+      "stars": 140009,
       "forks": 22176,
       "language": "Rust",
       "pushed_at": "2026-12-25T04:44:10Z",
-      "delta_7d": 3581
+      "delta_7d": 960,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "continuedev/continue",
@@ -144,16 +172,20 @@
       "forks": 5652,
       "language": "TypeScript",
       "pushed_at": "2026-12-24T07:39:23Z",
-      "delta_7d": 170
+      "delta_7d": 30,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "Aider-AI/aider",
       "cat": "编码",
-      "stars": 50601,
-      "forks": 5204,
+      "stars": 50603,
+      "forks": 5205,
       "language": "Python",
       "pushed_at": "2026-05-22T14:02:20Z",
-      "delta_7d": 346
+      "delta_7d": 87,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "opencode-ai/opencode",
@@ -162,16 +194,20 @@
       "forks": 1809,
       "language": "Go",
       "pushed_at": "2025-09-18T02:54:28Z",
-      "delta_7d": 41
+      "delta_7d": 9,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "Comfy-Org/ComfyUI",
       "cat": "视觉",
-      "stars": 152959,
+      "stars": 152963,
       "forks": 18464,
       "language": "Python",
       "pushed_at": "2026-12-25T09:27:53Z",
-      "delta_7d": 4385
+      "delta_7d": 1058,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "AUTOMATIC1111/stable-diffusion-webui",
@@ -180,7 +216,9 @@
       "forks": 30343,
       "language": "Python",
       "pushed_at": "2026-03-02T07:00:53Z",
-      "delta_7d": 130
+      "delta_7d": 77,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "huggingface/diffusers",
@@ -189,25 +227,31 @@
       "forks": 7620,
       "language": "Python",
       "pushed_at": "2026-12-24T22:45:40Z",
-      "delta_7d": 214
+      "delta_7d": 52,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "openai/whisper",
       "cat": "音频",
-      "stars": 115539,
-      "forks": 14018,
+      "stars": 115542,
+      "forks": 14019,
       "language": "Python",
       "pushed_at": "2026-08-31T17:19:19Z",
-      "delta_7d": 2050
+      "delta_7d": 484,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "SYSTRAN/faster-whisper",
       "cat": "音频",
       "stars": 27793,
-      "forks": 2458,
+      "forks": 2457,
       "language": "Python",
       "pushed_at": "2026-12-21T12:13:34Z",
-      "delta_7d": 786
+      "delta_7d": 191,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "coqui-ai/TTS",
@@ -216,7 +260,9 @@
       "forks": 6173,
       "language": "Python",
       "pushed_at": "2024-08-16T12:07:14Z",
-      "delta_7d": 82
+      "delta_7d": 16,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     },
     {
       "name": "RVC-Boss/GPT-SoVITS",
@@ -225,7 +271,9 @@
       "forks": 34,
       "language": null,
       "pushed_at": "2026-11-11T16:26:18Z",
-      "delta_7d": 311
+      "delta_7d": 76,
+      "delta_7d_baseline_at": "2026-12-18",
+      "delta_7d_interval_hours": null
     }
   ],
   "history": {
@@ -1010,30 +1058,61 @@
       "RVC-Boss/GPT-SoVITS": 328
     },
     "2026-12-25": {
-      "ollama/ollama": 191346,
-      "huggingface/transformers": 170271,
-      "ggml-org/llama.cpp": 140645,
-      "vllm-project/vllm": 99560,
+      "ollama/ollama": 191350,
+      "huggingface/transformers": 170273,
+      "ggml-org/llama.cpp": 140648,
+      "vllm-project/vllm": 99563,
       "mlc-ai/mlc-llm": 23633,
       "oobabooga/textgen": 47769,
-      "langchain-ai/langchain": 151174,
-      "langchain-ai/langgraph": 46780,
+      "langchain-ai/langchain": 151175,
+      "langchain-ai/langgraph": 46783,
       "microsoft/autogen": 62036,
-      "crewAIInc/crewAI": 62240,
-      "Significant-Gravitas/AutoGPT": 188726,
+      "crewAIInc/crewAI": 62245,
+      "Significant-Gravitas/AutoGPT": 188725,
       "modelcontextprotocol/servers": 93168,
       "modelcontextprotocol/typescript-sdk": 13990,
-      "openai/codex": 139999,
+      "openai/codex": 140009,
       "continuedev/continue": 36729,
-      "Aider-AI/aider": 50601,
+      "Aider-AI/aider": 50603,
       "opencode-ai/opencode": 13968,
-      "Comfy-Org/ComfyUI": 152959,
+      "Comfy-Org/ComfyUI": 152963,
       "AUTOMATIC1111/stable-diffusion-webui": 165508,
       "huggingface/diffusers": 35189,
-      "openai/whisper": 115539,
+      "openai/whisper": 115542,
       "SYSTRAN/faster-whisper": 27793,
       "coqui-ai/TTS": 46361,
       "RVC-Boss/GPT-SoVITS": 333
     }
-  }
+  },
+  "observations": [
+    {
+      "at": "2026-12-25T11:47:15Z",
+      "stars": {
+        "ollama/ollama": 191350,
+        "huggingface/transformers": 170273,
+        "ggml-org/llama.cpp": 140648,
+        "vllm-project/vllm": 99563,
+        "mlc-ai/mlc-llm": 23633,
+        "oobabooga/textgen": 47769,
+        "langchain-ai/langchain": 151175,
+        "langchain-ai/langgraph": 46783,
+        "microsoft/autogen": 62036,
+        "crewAIInc/crewAI": 62245,
+        "Significant-Gravitas/AutoGPT": 188725,
+        "modelcontextprotocol/servers": 93168,
+        "modelcontextprotocol/typescript-sdk": 13990,
+        "openai/codex": 140009,
+        "continuedev/continue": 36729,
+        "Aider-AI/aider": 50603,
+        "opencode-ai/opencode": 13968,
+        "Comfy-Org/ComfyUI": 152963,
+        "AUTOMATIC1111/stable-diffusion-webui": 165508,
+        "huggingface/diffusers": 35189,
+        "openai/whisper": 115542,
+        "SYSTRAN/faster-whisper": 27793,
+        "coqui-ai/TTS": 46361,
+        "RVC-Boss/GPT-SoVITS": 333
+      }
+    }
+  ]
 }
