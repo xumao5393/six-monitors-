@@ -117,23 +117,102 @@ def prune_history(hist, days=30):
     return {k: v for k, v in sorted(hist.items()) if k >= cutoff}
 
 
-def delta_7d(hist, name, current):
-    """Unified 7-day delta from snapshot history: earliest entry >=6 days
-    before today; None until such a baseline exists (first week)."""
-    if not isinstance(hist, dict):
-        return None
-    today = NOW_UTC.astimezone(CST).date()
-    for date_str in sorted(hist):
-        try:
-            d = datetime.strptime(date_str, "%Y-%m-%d").date()
-        except ValueError:
-            continue
-        if (today - d).days >= 6:
+DELTA_7D_TOLERANCE = timedelta(hours=36)
+
+
+def _obs_points(hist, name):
+    """Normalise history into [(datetime|None, label, value)] points.
+
+    Preferred shape (new): a list of timestamped observations
+    [{"at": "2026-12-18T11:07:00Z", "stars": {name: value}}, ...]
+    (a flat {name: value} observation is also accepted).
+    Legacy shape: {YYYY-MM-DD: {name: value}} — date only, no time of
+    day was recorded, so the point carries label=date and dt=None and
+    is matched by calendar distance, never presented as an exact time.
+    """
+    points = []
+    if isinstance(hist, dict) and isinstance(hist.get("observations"), list):
+        hist = hist["observations"]
+    if isinstance(hist, list):
+        for obs in hist:
+            if not isinstance(obs, dict):
+                continue
+            at = obs.get("at") or obs.get("fetched_at") or ""
+            dt = _parse_ts(at) if isinstance(at, str) else None
+            if dt is None and isinstance(at, str):
+                try:
+                    dt = datetime.fromisoformat(at.replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                except ValueError:
+                    dt = None
+            values = obs.get("stars") or obs.get("values") or obs
+            if dt is not None and isinstance(values, dict) and name in values:
+                points.append((dt, at, values[name]))
+    elif isinstance(hist, dict):
+        for date_str in sorted(hist):
             base = hist[date_str]
             if isinstance(base, dict) and name in base:
-                return current - base[name]
-            return None
-    return None
+                try:
+                    datetime.strptime(date_str, "%Y-%m-%d")
+                except ValueError:
+                    continue
+                points.append((None, date_str, base[name]))
+    return points
+
+
+def delta_7d_info(hist, name, current, now=None):
+    """True 7-day delta: baseline = observation closest to now-7d.
+
+    The old code took the EARLIEST entry >=6 days old, so as history
+    accumulated the 'weekly' delta silently stretched to 2-4 weeks.
+    Now: pick the point nearest to exactly 7 days ago; if the nearest
+    point is more than +/-36h from that target there is no honest
+    weekly baseline and we return None instead of a pseudo-weekly
+    number. Returns {delta, baseline_at, interval_hours} where
+    interval_hours is the real elapsed interval (None for legacy
+    date-only baselines, whose time of day was never recorded)."""
+    now = now or NOW_UTC
+    target = now - timedelta(days=7)
+    best = None  # (distance, dt, label, value)
+    for dt, label, value in _obs_points(hist, name):
+        if dt is not None:
+            dist = abs(dt - target)
+        else:
+            # Legacy date-only: distance from target's CST calendar date.
+            d = datetime.strptime(label, "%Y-%m-%d").date()
+            dist = timedelta(days=abs((target.astimezone(CST).date() - d).days))
+        if best is None or dist < best[0]:
+            best = (dist, dt, label, value)
+    if best is None or best[0] > DELTA_7D_TOLERANCE:
+        return None
+    _, dt, label, value = best
+    return {"delta": current - value,
+            "baseline_at": label,
+            "interval_hours": round((now - dt).total_seconds() / 3600, 1) if dt else None}
+
+
+def delta_7d(hist, name, current, now=None):
+    """7-day delta as a plain number (existing callers/Space field), or
+    None when no baseline exists within +/-36h of 7 days ago.
+    See delta_7d_info for the baseline time and real interval."""
+    info = delta_7d_info(hist, name, current, now=now)
+    return info["delta"] if info else None
+
+
+def prune_observations(obs, days=35):
+    """Keep timestamped observations from the last `days` days."""
+    if not isinstance(obs, list):
+        return []
+    cutoff = NOW_UTC - timedelta(days=days)
+    kept = []
+    for o in obs:
+        if not isinstance(o, dict):
+            continue
+        dt = _parse_ts(o.get("at") or "")
+        if dt is not None and dt >= cutoff:
+            kept.append(o)
+    return kept[-24 * (days + 1):]
 
 
 # ---------------------------------------------------------------- hot.json
@@ -556,20 +635,37 @@ def build_oss():
         if name in old_repos:  # keep last successful repo row on failure
             repos.append(old_repos[name])
     hist = prune_history(old.get("history", {}))
-    # Same rule as prices.json: only record today when every repo row is
-    # fresh. Kept (old) rows must not become today's baseline.
+    # Timestamped observations (with time of day) are the primary
+    # baseline source for the weekly delta: delta_7d compares against
+    # the observation closest to now-7d (+/-36h), not the earliest old
+    # row. The legacy date-keyed history is kept for compatibility and
+    # only used as a fallback while observations accumulate.
+    observations = prune_observations(old.get("observations", []))
+    # Same rule as prices.json: only record now when every repo row is
+    # fresh. Kept (old) rows must not become a baseline.
     if repos and not failed:
         hist[TODAY] = {r["name"]: r["stars"] for r in repos}
+        point = {"at": FETCHED_AT, "stars": {r["name"]: r["stars"] for r in repos}}
+        last_dt = _parse_ts(observations[-1].get("at") or "") if observations else None
+        if last_dt is not None and (NOW_UTC - last_dt) < timedelta(minutes=30):
+            observations[-1] = point  # rerun within the half hour: replace, don't pile up
+        else:
+            observations.append(point)
     for r in repos:
-        r["delta_7d"] = delta_7d(hist, r["name"], r["stars"])
+        info = delta_7d_info(observations, r["name"], r["stars"])
+        if info is None:
+            info = delta_7d_info(hist, r["name"], r["stars"])  # legacy date-only fallback
+        r["delta_7d"] = info["delta"] if info else None
+        r["delta_7d_baseline_at"] = info["baseline_at"] if info else None
+        r["delta_7d_interval_hours"] = info["interval_hours"] if info else None
     t = time_fields(old, fetched_ok > 0)
     save("oss.json", {"fetched_at": t["fetched_at"], "fetched_at_cst": t["fetched_at_cst"],
                       "checked_at": t["checked_at"], "checked_at_cst": t["checked_at_cst"],
                       "ok": len(failed) == 0, "ok_count": fetched_ok,
                       "count": len(WHITELIST), "failed": failed, "failed_http": failed_http,
                       "source": "GitHub Core API https://api.github.com/repos/{full} (24 whitelist repos, GITHUB_TOKEN in Actions)",
-                      "note": "周增 Δ Star 需连续快照 ≥7 天：delta_7d 由 history 中 ≥6 天前的基线算出，第 1 周为 null，之后全站统一 Δ；页面同时保留本机 localStorage 差分作补充。",
-                      "repos": repos, "history": hist})
+                      "note": "周增 Δ Star：delta_7d 对比 observations 中最接近 7 天前同一时刻的观测（容差 ±36h，超出为 null，不拿更早的数据冒充周增）；delta_7d_baseline_at/interval_hours 给出真实基线与区间。history 为旧的按日记录，仅作过渡回退。",
+                      "repos": repos, "history": hist, "observations": observations})
 
 
 # ------------------------------------------------------- yiwu-hotwords.json
@@ -1811,7 +1907,127 @@ QUOTE_SOURCES = [
 ]
 
 
-def _qs_parse_feed(body, limit=2):
+_QS_TRACKING_PARAMS = {"fbclid", "gclid", "dclid", "msclkid", "mc_cid", "mc_eid",
+                       "igshid", "spm", "ref_src", "ref_url", "_hsenc", "_hsmi"}
+
+
+def _qs_normalize_url(url):
+    """Canonical form for dedupe: lowercase scheme/host, drop tracking
+    params (utm_* etc.) and fragment, strip a trailing slash. The
+    item's stored url is left untouched; this is only the dedupe key."""
+    import urllib.parse
+    try:
+        p = urllib.parse.urlsplit((url or "").strip())
+    except Exception:
+        return (url or "").strip()
+    if not p.netloc:
+        return (url or "").strip()
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True)
+             if not k.lower().startswith("utm_") and k.lower() not in _QS_TRACKING_PARAMS]
+    path = p.path.rstrip("/") or "/"
+    return urllib.parse.urlunsplit(
+        (p.scheme.lower(), p.netloc.lower(), path,
+         urllib.parse.urlencode(query), ""))
+
+
+def _qs_parse_published(s):
+    """Best-effort parse of RSS/Atom date strings -> aware datetime|None."""
+    if not s or not isinstance(s, str):
+        return None
+    s = s.strip()
+    try:
+        from email.utils import parsedate_to_datetime
+        dt = parsedate_to_datetime(s)
+        if dt is not None:
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
+def _qs_merge_items(new_items, old_items, fetched_at, limit=5, legacy_seen_at=None):
+    """Merge a fresh feed pull with the previous snapshot's items.
+
+    - dedupe by normalised URL (tracking params ignored), feed order kept
+    - an item already in the old snapshot keeps its first_seen_at;
+      a genuinely new item gets first_seen_at = this fetch
+    - last_seen_at moves only for items present in this pull; old items
+      filling the remaining slots (up to `limit`) keep their old stamps
+    - published > fetch time + 1h is flagged time_anomaly (kept, not
+      dropped: some feeds mislabel timezones, e.g. InfoQ)
+    Legacy items without stamps get legacy_seen_at (the old snapshot's
+    fetched_at) as both stamps rather than pretending they are new."""
+    fetch_dt = _parse_ts(fetched_at) or NOW_UTC
+    old_by_key = {}
+    for it in old_items or []:
+        if isinstance(it, dict) and it.get("url"):
+            old_by_key.setdefault(_qs_normalize_url(it["url"]), it)
+
+    def stamp(item, first_seen, last_seen):
+        out = dict(item)
+        out["first_seen_at"] = first_seen
+        out["last_seen_at"] = last_seen
+        pub = _qs_parse_published(out.get("published"))
+        out["time_anomaly"] = bool(pub and pub > fetch_dt + timedelta(hours=1))
+        return out
+
+    merged, seen = [], set()
+    for it in new_items or []:
+        if not isinstance(it, dict) or not it.get("url"):
+            continue
+        key = _qs_normalize_url(it["url"])
+        if key in seen:
+            continue
+        seen.add(key)
+        prev = old_by_key.get(key)
+        if prev is None:
+            first = fetched_at  # genuinely new this pull
+        else:
+            first = prev.get("first_seen_at") or legacy_seen_at or fetched_at
+        merged.append(stamp(it, first, fetched_at))
+        if len(merged) >= limit:
+            return merged
+    for it in old_items or []:
+        if len(merged) >= limit:
+            break
+        if not isinstance(it, dict) or not it.get("url"):
+            continue
+        key = _qs_normalize_url(it["url"])
+        if key in seen:
+            continue
+        seen.add(key)
+        first = it.get("first_seen_at") or legacy_seen_at or fetched_at
+        last = it.get("last_seen_at") or legacy_seen_at or first
+        merged.append(stamp(it, first, last))
+    return merged
+
+
+def _qs_stats(sources):
+    """Top-level summary so partial failure is visible at a glance."""
+    status_counts = {}
+    total_items = sources_with_items = x_direct = 0
+    for s in sources:
+        status_counts[s.get("status", "unknown")] = status_counts.get(s.get("status", "unknown"), 0) + 1
+        items = s.get("items") or []
+        total_items += len(items)
+        if items:
+            sources_with_items += 1
+        for it in items:
+            if re.match(r"https?://(www\.)?(x|twitter)\.com/[^/]+/status/\d+",
+                        (it.get("url") or "").strip()):
+                x_direct += 1
+    return {"total_sources": len(sources),
+            "status_counts": status_counts,
+            "sources_with_items": sources_with_items,
+            "total_items": total_items,
+            "x_direct_link_count": x_direct}
+
+
+def _qs_parse_feed(body, limit=5):
     """Parse RSS 2.0 or Atom into [{title,url,published}]."""
     try:
         root = ET.fromstring(body)
@@ -1855,32 +2071,52 @@ def build_quote_sources():
     old = load_old("quote-sources.json") or {}
     old_by_key = {(s.get("group"), s.get("name")): s for s in old.get("sources", [])}
 
+    legacy_seen_at = old.get("fetched_at")  # stamp for pre-first_seen items
+
+    def prev_success(prev):
+        if prev.get("last_success_at"):
+            return prev["last_success_at"]
+        # Legacy snapshot: an ok source was fresh at the old fetched_at.
+        return legacy_seen_at if prev.get("status") == "ok" else None
+
     def one(entry):
         group, name, handle, feed, note = entry
         base = {"group": group, "name": name, "handle": handle,
                 "x_url": f"https://x.com/{handle}" if handle else "",
                 "feed": feed, "note": note}
-        if not feed:
-            return dict(base, status="link_only", items=[])
-        st, body = fetch(feed, timeout=15)
-        items = _qs_parse_feed(body) if st == 200 and body else []
-        if items:
-            return dict(base, status="ok", items=items)
         prev = old_by_key.get((group, name)) or {}
+        if not feed:
+            return dict(base, status="link_only", items=[],
+                        last_success_at=prev_success(prev), item_count=0)
+        st, body = fetch(feed, timeout=15)
+        items = _qs_parse_feed(body, limit=5) if st == 200 and body else []
+        if items:
+            merged = _qs_merge_items(items, prev.get("items"), FETCHED_AT,
+                                     limit=5, legacy_seen_at=legacy_seen_at)
+            return dict(base, status="ok", items=merged,
+                        last_success_at=FETCHED_AT, item_count=len(merged))
         if prev.get("items"):
-            return dict(base, status="stale", items=prev["items"])
-        return dict(base, status="unavailable", items=[])
+            kept = _qs_merge_items([], prev["items"], FETCHED_AT,
+                                   limit=5, legacy_seen_at=legacy_seen_at)
+            return dict(base, status="stale", items=kept,
+                        last_success_at=prev_success(prev), item_count=len(kept))
+        return dict(base, status="unavailable", items=[],
+                    last_success_at=prev_success(prev), item_count=0)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         sources = list(ex.map(one, QUOTE_SOURCES))
     any_fresh = any(s["status"] == "ok" for s in sources)
+    stats = _qs_stats(sources)
+    print("quote-sources stats:", json.dumps(stats, ensure_ascii=False))
     t = time_fields(old, any_fresh)
     save("quote-sources.json", {
         "fetched_at": t["fetched_at"], "fetched_at_cst": t["fetched_at_cst"],
         "checked_at": t["checked_at"], "checked_at_cst": t["checked_at_cst"],
         "ok": any_fresh,
         "groups": QUOTE_GROUPS,
-        "note": "引用源栏：Mao 新号关注名单 + Beacon 补充。只抓公开 RSS/Atom；"
+        "stats": stats,
+        "note": "引用源栏：Mao 新号关注名单 + Beacon 补充。只抓公开 RSS/Atom，每源最多 5 条"
+                "（规范化 URL 去重，保留 first_seen_at）；"
                 "X-only 账号为 link_only 跳转卡，不编造最新帖；抓取失败保留旧条目并标 stale，"
                 "无旧条目标 unavailable。媒体时政组只监测、引用慎引，不删不降权。",
         "sources": sources})
@@ -1888,23 +2124,45 @@ def build_quote_sources():
 
 if __name__ == "__main__":
     import sys
+    ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
+                    build_yiwu, build_x_trends, build_quote_sources)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
         # to the GitHub Actions run at :47).
+        # IMPORTANT: this path refreshes ONLY x-trends lanes. Every other
+        # builder — including build_quote_sources — is skipped, so
+        # quote-sources.json keeps its previous checked_at/stats until
+        # the next full run. Log that explicitly so a stale quote file
+        # is never mistaken for a fresh one.
         i = sys.argv.index("--only")
         only = sys.argv[i + 1].split(",") if i + 1 < len(sys.argv) else []
-        build_x_trends(only=[x.strip() for x in only if x.strip()])
+        only = [x.strip() for x in only if x.strip()]
+        skipped = [j.__name__ for j in ALL_BUILDERS if j is not build_x_trends]
+        print(f"[selective] running build_x_trends only={only}; "
+              f"SKIPPED builders: {', '.join(skipped)} "
+              f"(quote-sources.json NOT refreshed this run)")
+        try:
+            build_x_trends(only=only)
+            print("[selective] build_x_trends OK; skipped:", ", ".join(skipped))
+        except Exception:
+            print("[selective] build_x_trends FAILED; skipped:", ", ".join(skipped))
+            raise
     else:
         # 每个文件单独 try：一个源抛异常不能让后面几个文件都不更新。
+        # 每个 builder 的成功/失败逐行打印并在末尾汇总，局部失败可见
+        # （build_quote_sources 成功时还会打印 quote-sources stats 摘要）。
         import traceback
-        errors = 0
-        for job in (build_hot, build_ph, build_trends, build_prices, build_oss, build_yiwu,
-                    build_x_trends, build_quote_sources):
+        results = {}
+        for job in ALL_BUILDERS:
             try:
                 job()
+                results[job.__name__] = "ok"
+                print("builder OK", job.__name__)
             except Exception:
-                errors += 1
+                results[job.__name__] = "FAILED"
                 print("FAILED", job.__name__)
                 traceback.print_exc()
+        errors = sum(1 for v in results.values() if v == "FAILED")
+        print("builder summary:", json.dumps(results, ensure_ascii=False))
         print("snapshot done", FETCHED_AT, FETCHED_CST, "errors:", errors)
