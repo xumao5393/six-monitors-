@@ -2121,11 +2121,444 @@ def build_quote_sources():
                 "无旧条目标 unavailable。媒体时政组只监测、引用慎引，不删不降权。",
         "sources": sources})
 
+# ------------------------------------------------------- editorial-feed.json
+# 2026-12-25: unified public material feed for the new X account's editors
+# (Beacon + Dot read the same file at the top of the hour). Public-source
+# facts only: no angles, no unpublished drafts, no preferences. Selection
+# is independent of the old hot-list logic -- it reads raw lanes/items
+# directly and NEVER consults recommendations/avoid or _xt_fit, so an AI
+# topic is neither auto-included nor penalised here.
+_EF_INPUTS = ("x-trends.json", "hot.json", "trends.json", "quote-sources.json",
+              "ph.json", "oss.json", "prices.json")
+_EF_SKIP_LANES = {"adult", "gossip"}  # new account carries no gossip/adult
+_EF_TRAFFIC_LANES = {"weibo", "douyin", "baidu", "bili", "youtube", "tiktok",
+                     "human", "weird", "gnews_us", "gnews_cn", "xiaohongshu",
+                     "instagram", "facebook", "x", "toutiao", "zhihu"}
+_EF_PLATFORM = {"weibo": "微博", "douyin": "抖音", "bili": "Bilibili",
+                "baidu": "百度", "toutiao": "今日头条", "zhihu": "知乎",
+                "x": "X", "x_us": "X", "youtube": "YouTube", "tiktok": "TikTok",
+                "xiaohongshu": "小红书", "instagram": "Instagram",
+                "facebook": "Facebook", "hn": "Hacker News",
+                "gnews_us": "Google News", "gnews_cn": "Google News",
+                "human": "微博", "weird": "Oddity Central"}
+# ai_first grade split: official orgs = vendor, individual researchers =
+# independent, anything unlisted = unknown (never dressed up as first-hand).
+_EF_VENDOR_NAMES = {"Google DeepMind", "Google Antigravity", "Anthropic",
+                    "OpenAI", "Hugging Face"}
+_EF_INDEPENDENT_NAMES = {"Greg Brockman", "Dario Amodei", "Sam Altman",
+                         "Yann LeCun", "Ethan Mollick", "Sebastian Raschka",
+                         "Simon Willison", "Andrej Karpathy", "Demis Hassabis",
+                         "Jim Fan", "François Chollet", "Andrew Ng",
+                         "Fei-Fei Li", "Jeff Dean", "AK", "Gary Marcus"}
+
+
+def _ef_load(name):
+    """(obj|None, status) -- a missing/corrupt input is reported, not fatal."""
+    try:
+        with open(os.path.join(DATA, name)) as f:
+            obj = json.load(f)
+    except Exception as e:
+        return None, {"fetched_at_cst": None, "ok": False,
+                      "error": f"{type(e).__name__}: {e}"[:160]}
+    if not isinstance(obj, dict):
+        return None, {"fetched_at_cst": None, "ok": False,
+                      "error": "top level is not an object"}
+    return obj, {"fetched_at_cst": obj.get("fetched_at_cst"),
+                 "ok": bool(obj.get("ok", True))}
+
+
+def _ef_norm_title(t):
+    # Exact-ish normalisation only: case/space/punctuation. No fuzzy match,
+    # so two different stories about the same person never merge.
+    return re.sub(r"[\s\W_]+", "", (t or "").lower(), flags=re.UNICODE)
+
+
+def _ef_is_search_link(url):
+    """Search/trending pages are clues, not originals."""
+    u = (url or "").lower()
+    return ("x.com/search" in u or "twitter.com/search" in u
+            or "s.weibo.com/weibo?q=" in u or "search_result" in u
+            or "trends.google.com/trending" in u)
+
+
+def _ef_x_status(url):
+    return bool(re.match(r"https?://(www\.)?(x|twitter)\.com/[^/]+/status/\d+",
+                         (url or "").strip()))
+
+
+def _ef_heat(v):
+    if isinstance(v, (int, float)):
+        return v
+    if isinstance(v, str):
+        m = re.match(r"\s*([\d,]+)", v)
+        if m:
+            return int(m.group(1).replace(",", ""))
+    return None
+
+
+def _ef_clue(kind, title, extra=""):
+    t = (title or "").lower()
+    if kind == "prices":
+        base = "查厂商官网价与适用档位，渠道价与官价分开，算同一用量差多少"
+    elif kind == "oss":
+        base = "查周增基线日期与最近推送时间，star 不证明使用人数或迁移"
+    elif kind == "ph":
+        base = "查谁今天实际能用、是否候补，演示与开放分开"
+    elif any(k in t for k in ("faster", "speed", "提速", "加速", "tokens/s",
+                              "latency", "延迟", "benchmark", "跑分")):
+        base = "查测试口径（硬件/版本/对照组）与普通人实际等待时间的变化"
+    elif any(k in t for k in ("launch", "release", "发布", "上线", "开放",
+                              "introducing", "announce", "推出")):
+        base = "查谁今天实际能用、可用地区与平台，官宣与开放分开"
+    elif kind == "quote":
+        base = "打开原文读上下文与脚注，找能改变判断的条件或反例"
+    else:
+        base = "查原发帖/原文与发布时间，转载与原发分开计"
+    return base + (f"；{extra}" if extra else "")
+
+
+def build_editorial_feed():
+    import hashlib
+    gen_at, gen_cst = FETCHED_AT, FETCHED_CST
+    gen_dt = _parse_ts(gen_at) or NOW_UTC
+    prev = load_old("editorial-feed.json") or {}
+    prev_by_id = {e.get("event_id"): e for e in prev.get("events", [])
+                  if isinstance(e, dict) and e.get("event_id")}
+    source_status, events, merged = {}, {}, 0
+
+    def add(title, lane_path, platform, paths, link=None, gloss=None,
+            rank=None, heat=None, published=None, grade="unknown",
+            clue_kind="hot", clue_extra="", stale=False):
+        nonlocal merged
+        title = (title or "").strip()
+        if not title:
+            return
+        link = (link or "").strip() or None
+        search_link = bool(link and _ef_is_search_link(link))
+        canon = _qs_normalize_url(link) if link and not search_link else None
+        key = canon or f"{platform}|{_ef_norm_title(title)}"
+        ev = events.get(key)
+        if ev is None:
+            ev = events[key] = {
+                "event_id": hashlib.sha1(key.encode("utf-8")).hexdigest()[:16],
+                "title": title, "gloss": gloss or None,
+                "_paths": set(), "_lanes": [], "_platforms": set(),
+                "_links": set(), "rank": rank, "heat": _ef_heat(heat),
+                "published_at": None, "_stale": False,
+                "_evidence": None, "_clue_kind": clue_kind,
+                "_clue_extra": clue_extra}
+        else:
+            merged += 1
+        ev["_paths"].update(paths)
+        if lane_path not in ev["_lanes"]:
+            ev["_lanes"].append(lane_path)
+        if platform:
+            ev["_platforms"].add(platform)
+        if canon:
+            ev["_links"].add(canon)
+        if rank is not None and (ev["rank"] is None or rank < ev["rank"]):
+            ev["rank"] = rank
+        h = _ef_heat(heat)
+        if h is not None and (ev["heat"] is None or h > ev["heat"]):
+            ev["heat"] = h
+        if gloss and not ev["gloss"]:
+            ev["gloss"] = gloss
+        if stale:
+            ev["_stale"] = True
+        pub_dt = _qs_parse_published(published) if published else None
+        if pub_dt and ev["published_at"] is None:
+            ev["published_at"] = pub_dt.astimezone(timezone.utc).strftime(
+                "%Y-%m-%dT%H:%M:%SZ")
+        # Evidence: keep the strongest seen (x_status > web_original >
+        # missing_original); a search page never counts as an original.
+        if link and _ef_x_status(link):
+            cand = {"type": "x_status", "url": link, "repost_url": None,
+                    "grade": grade, "read_status": "title_only"}
+        elif link and not search_link:
+            cand = {"type": "web_original", "url": link, "repost_url": None,
+                    "grade": grade, "read_status": "title_only"}
+        else:
+            cand = {"type": "missing_original", "url": None,
+                    "repost_url": None, "grade": grade,
+                    "read_status": "title_only"}
+        strength = {"x_status": 3, "web_original": 2, "screenshot": 1,
+                    "missing_original": 0}
+        cur = ev["_evidence"]
+        if cur is None or strength[cand["type"]] > strength[cur["type"]]:
+            if cur and cur.get("url") and cand["type"] != "missing_original" \
+                    and cur["url"] != cand["url"]:
+                cand["repost_url"] = cur["url"]
+            ev["_evidence"] = cand
+        elif cand.get("url") and cur.get("url") != cand["url"] \
+                and not cur.get("repost_url"):
+            cur["repost_url"] = cand["url"]
+
+    # ---- x-trends lanes (raw items only; recommendations/avoid unread) ----
+    obj, st = _ef_load("x-trends.json")
+    count = 0
+    if obj:
+        for lane_key, lane in (obj.get("lanes") or {}).items():
+            if lane_key in _EF_SKIP_LANES or not isinstance(lane, dict):
+                continue
+            paths = ["vertical"] if lane_key == "hn" else ["traffic"]
+            for i, it in enumerate(lane.get("items") or []):
+                if not isinstance(it, dict):
+                    continue
+                count += 1
+                src = it.get("src")
+                platform = _EF_PLATFORM.get(src) or _EF_PLATFORM.get(
+                    lane_key, lane_key)
+                add(it.get("title"), f"x-trends:{lane_key}", platform, paths,
+                    link=it.get("link"), gloss=it.get("gloss"), rank=i + 1,
+                    heat=it.get("heat"),
+                    grade="repost" if lane_key.startswith("gnews") else "unknown")
+    source_status["x-trends.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- hot.json platforms ----
+    obj, st = _ef_load("hot.json")
+    count = 0
+    if obj:
+        for plat_key, plat in (obj.get("platforms") or {}).items():
+            if not isinstance(plat, dict):
+                continue
+            for i, it in enumerate(plat.get("items") or []):
+                if not isinstance(it, dict):
+                    continue
+                count += 1
+                add(it.get("title"), f"hot:{plat_key}",
+                    _EF_PLATFORM.get(plat_key, plat_key), ["traffic"],
+                    link=it.get("link"), rank=i + 1, heat=it.get("heat"))
+    source_status["hot.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- trends.json geos (RSS link is the feed itself, not an original) ----
+    obj, st = _ef_load("trends.json")
+    count = 0
+    if obj:
+        for geo, g in (obj.get("geos") or {}).items():
+            if not isinstance(g, dict):
+                continue
+            for i, it in enumerate(g.get("items") or []):
+                if not isinstance(it, dict):
+                    continue
+                count += 1
+                add(it.get("title"), f"trends:{geo}", "Google Trends",
+                    ["traffic"], link=it.get("link"), rank=i + 1,
+                    heat=it.get("traffic"))
+    source_status["trends.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- quote-sources (media_caution counted, never fed) ----
+    obj, st = _ef_load("quote-sources.json")
+    count = media_items = 0
+    if obj:
+        for src in obj.get("sources", []):
+            if not isinstance(src, dict):
+                continue
+            items = src.get("items") or []
+            if src.get("group") == "media_caution":
+                media_items += len(items)
+                continue
+            if src.get("status") == "link_only" or not items:
+                continue
+            name = src.get("name") or "unknown"
+            if src.get("group") == "ai_first":
+                grade = ("vendor" if name in _EF_VENDOR_NAMES else
+                         "independent" if name in _EF_INDEPENDENT_NAMES
+                         else "unknown")
+            elif src.get("group") == "ai_creators":
+                grade = "repost"
+            else:
+                grade = "unknown"
+            for i, it in enumerate(items):
+                if not isinstance(it, dict):
+                    continue
+                count += 1
+                add(it.get("title"), f"quote:{src.get('group')}", name,
+                    ["vertical"], link=it.get("url"), rank=i + 1,
+                    published=it.get("published"), grade=grade,
+                    clue_kind="quote", stale=src.get("status") == "stale")
+    if obj:
+        st = dict(st, item_count=count,
+                  excluded_media_caution_items=media_items)
+    source_status["quote-sources.json"] = st
+
+    # ---- ph.json ----
+    obj, st = _ef_load("ph.json")
+    count = 0
+    if obj:
+        for i, it in enumerate(obj.get("items") or []):
+            if not isinstance(it, dict):
+                continue
+            count += 1
+            votes = it.get("votes")
+            add(it.get("title"), "ph", "Product Hunt",
+                ["vertical", "original"], link=it.get("link"), rank=i + 1,
+                heat=votes, published=it.get("published"), grade="repost",
+                clue_kind="ph",
+                clue_extra="" if votes is not None else "票数未获取（RSS 不含票数）")
+    source_status["ph.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- oss.json: top 15 by |delta_7d|, rank by stars ----
+    obj, st = _ef_load("oss.json")
+    count = 0
+    if obj:
+        repos = [r for r in obj.get("repos", []) if isinstance(r, dict)]
+        by_stars = sorted(repos, key=lambda r: -(r.get("stars") or 0))
+        star_rank = {r.get("name"): i + 1 for i, r in enumerate(by_stars)}
+        top = sorted(repos, key=lambda r: -abs(r.get("delta_7d") or 0))[:15]
+        for r in top:
+            count += 1
+            base = r.get("delta_7d_baseline_at")
+            extra = (f"周增 {r.get('delta_7d')}，基线 {base}" if base
+                     else f"周增 {r.get('delta_7d')}，基线日期未获取")
+            if r.get("pushed_at"):
+                extra += f"，最近推送 {str(r['pushed_at'])[:10]}"
+            add(r.get("name"), "oss", "GitHub", ["original"],
+                link=f"https://github.com/{r.get('name')}",
+                rank=star_rank.get(r.get("name")), heat=r.get("stars"),
+                grade="independent",
+                clue_kind="oss", clue_extra=extra)
+    source_status["oss.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- prices.json: only models with a real history price move, <=10 ----
+    obj, st = _ef_load("prices.json")
+    count = 0
+    if obj:
+        hist = obj.get("history") or {}
+        dates = sorted(hist)
+        moves = []
+        for m in obj.get("openrouter_models", []):
+            if not isinstance(m, dict) or ":" in (m.get("id") or ""):
+                continue  # skip :batch/:tee variants, they double-count
+            seen = [(d, hist[d][m["id"]]) for d in dates
+                    if isinstance(hist.get(d), dict) and m.get("id") in hist[d]]
+            if len(seen) < 2:
+                continue
+            (d0, p0), (d1, p1) = seen[0], seen[-1]
+            a = (p0.get("prompt_per_m"), p0.get("completion_per_m"))
+            b = (p1.get("prompt_per_m"), p1.get("completion_per_m"))
+            if a == b or not a[0] or not b[0]:
+                continue
+            pct = (b[0] - a[0]) / a[0] * 100
+            moves.append((abs(pct), pct, m, d0, a, d1, b))
+        for _, pct, m, d0, a, d1, b in sorted(moves, key=lambda x: -x[0])[:10]:
+            count += 1
+            add(f"{m.get('name') or m.get('id')} 价格变动 {pct:+.0f}%"
+                f"（输入 ${a[0]}→${b[0]}/M，{d0}→{d1}）",
+                "prices", "OpenRouter", ["original"],
+                link=f"https://openrouter.ai/{m.get('id')}",
+                heat=round(pct, 1), grade="vendor", clue_kind="prices",
+                clue_extra=f"输出 ${a[1]}→${b[1]}/M，渠道价口径")
+    source_status["prices.json"] = dict(st, item_count=count) if obj else st
+
+    # ---- finalise: flags, observation vs previous edition, sort, cap ----
+    out = []
+    for ev in events.values():
+        pub_dt = _parse_ts(ev["published_at"]) if ev["published_at"] else None
+        flags = []
+        if pub_dt and pub_dt > gen_dt + timedelta(hours=1):
+            flags.append("future")
+        if not ev["published_at"]:
+            flags.append("missing_time")
+        if ev["_stale"]:
+            flags.append("stale")
+        old = prev_by_id.get(ev["event_id"]) or {}
+        first_seen = old.get("first_seen_at") or gen_at
+        changed = (old.get("title") != ev["title"]
+                   or old.get("heat") != ev["heat"]
+                   or old.get("rank") != ev["rank"])
+        last_changed = gen_at if (not old or changed) \
+            else old.get("last_changed_at") or gen_at
+        prev_obs = (old.get("observation") or {}).get("current") or {}
+        change = None
+        if old and prev_obs.get("at") and prev_obs.get("at") != gen_at:
+            change = {
+                "rank_delta": (ev["rank"] - prev_obs["rank"])
+                if ev["rank"] is not None and prev_obs.get("rank") is not None
+                else None,
+                "heat_delta": (ev["heat"] - prev_obs["heat"])
+                if ev["heat"] is not None and prev_obs.get("heat") is not None
+                else None,
+                "from_at": prev_obs["at"], "to_at": gen_at}
+            if change["rank_delta"] is None and change["heat_delta"] is None:
+                change = None
+        out.append({
+            "event_id": ev["event_id"], "title": ev["title"],
+            "gloss": ev["gloss"],
+            "paths": [p for p in ("traffic", "vertical", "original")
+                      if p in ev["_paths"]],
+            "lanes": ev["_lanes"], "platforms": sorted(ev["_platforms"]),
+            "platform_count": len(ev["_platforms"]),
+            "independent_sources": len(ev["_links"]),
+            "rank": ev["rank"], "heat": ev["heat"],
+            "published_at": ev["published_at"],
+            "first_seen_at": first_seen, "last_checked_at": gen_at,
+            "last_changed_at": last_changed, "time_flags": flags,
+            "evidence": ev["_evidence"],
+            "observation": {
+                "current": {"at": gen_at, "rank": ev["rank"],
+                            "heat": ev["heat"]},
+                "previous": prev_obs or None, "change": change},
+            "clue": _ef_clue(ev["_clue_kind"], ev["title"], ev["_clue_extra"]),
+            "history_refs": []})
+
+    def sort_key(e):
+        demoted = ("future" in e["time_flags"]
+                   or e["evidence"]["type"] == "missing_original")
+        return (1 if demoted else 0, -e["platform_count"],
+                e["rank"] if e["rank"] is not None else 10 ** 6,
+                -(e["heat"] or 0))
+    out.sort(key=sort_key)
+    total_before_cap = len(out)
+    if total_before_cap > 300:
+        # Cap without silently deleting whole classes: keep every
+        # vertical/original event, fill with traffic, and reserve room
+        # for demoted (future/missing_original) events at the tail.
+        demoted = [e for e in out if sort_key(e)[0] == 1]
+        normal = [e for e in out if sort_key(e)[0] == 0]
+        keep = [e for e in normal
+                if "vertical" in e["paths"] or "original" in e["paths"]]
+        keep_ids = {e["event_id"] for e in keep}
+        for e in normal:
+            if len(keep) >= 240:
+                break
+            if e["event_id"] not in keep_ids:
+                keep.append(e); keep_ids.add(e["event_id"])
+        for e in demoted:
+            if len(keep) >= 300:
+                break
+            keep.append(e); keep_ids.add(e["event_id"])
+        for e in normal:
+            if len(keep) >= 300:
+                break
+            if e["event_id"] not in keep_ids:
+                keep.append(e); keep_ids.add(e["event_id"])
+        out = sorted(keep, key=sort_key)
+    stats = {
+        "events": len(out),
+        "x_status_links": sum(1 for e in out
+                              if e["evidence"]["type"] == "x_status"),
+        "web_originals": sum(1 for e in out
+                             if e["evidence"]["type"] == "web_original"),
+        "missing_original": sum(1 for e in out
+                                if e["evidence"]["type"] == "missing_original"),
+        "duplicates_merged": merged,
+        "truncated": total_before_cap - len(out)}
+    print("editorial-feed stats:", json.dumps(stats, ensure_ascii=False))
+    save("editorial-feed.json", {
+        "schema_version": 1, "generated_at": gen_at,
+        "generated_at_cst": gen_cst,
+        "note": "公开来源事实的统一素材文件：无私有角度、未发稿或偏好。"
+                "整点出题读最近完成版；evidence.read_status=title_only "
+                "表示只读到标题，出稿前须打开原文核实。搜索页链接不算原帖，"
+                "标 missing_original。媒体时政组与 gossip/adult 栏不进本文件。",
+        "source_status": source_status, "stats": stats, "events": out})
+
 
 if __name__ == "__main__":
     import sys
     ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
-                    build_yiwu, build_x_trends, build_quote_sources)
+                    build_yiwu, build_x_trends, build_quote_sources,
+                    build_editorial_feed)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
@@ -2141,7 +2574,7 @@ if __name__ == "__main__":
         skipped = [j.__name__ for j in ALL_BUILDERS if j is not build_x_trends]
         print(f"[selective] running build_x_trends only={only}; "
               f"SKIPPED builders: {', '.join(skipped)} "
-              f"(quote-sources.json NOT refreshed this run)")
+              f"(quote-sources.json/editorial-feed.json NOT refreshed this run)")
         try:
             build_x_trends(only=only)
             print("[selective] build_x_trends OK; skipped:", ", ".join(skipped))
