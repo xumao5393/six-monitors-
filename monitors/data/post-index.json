@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T20:06:17Z",
+  "checked_at": "2026-12-26T20:10:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -13,28 +13,28 @@
     "2136825876293517327": "2026-12-26T22:18:17Z",
     "2136851826456555759": "2026-12-26T22:18:17Z"
   },
-  "hour_requests": 2,
+  "hour_requests": 4,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T20:06:17Z",
+  "fetched_at": "2026-12-26T20:10:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T20:06:17Z",
+    "checked_at": "2026-12-26T20:10:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T19:55:00Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 13,
         "received": 300,
-        "matched": 75,
+        "matched": 79,
         "latest_at": "2026-12-26T19:13:52Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T20:03:19Z",
-        "raw_within_1h": 24,
+        "raw_within_1h": 19,
         "received": 300,
         "matched": 83,
         "latest_at": "2026-12-26T20:03:19Z"
@@ -42,7 +42,7 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 91,
+    "matched": 93,
     "latest_at": "2026-12-26T20:03:19Z"
   },
   "authors": {
@@ -313,17 +313,10 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T20:06:17Z",
-    "batch": {
-      "nasa": {
-        "at": 1798315577,
-        "http": 0,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-26T20:10:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -382,13 +375,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T20:06:17Z",
+      "checked_at": "2026-12-26T20:10:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T20:06:17Z",
+      "checked_at": "2026-12-26T20:10:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -459,7 +452,7 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 92,
+    "discovered": 94,
     "requested": 2,
     "confirmed": 2,
     "reused": 57,
@@ -469,16 +462,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 3,
     "within_15m": 2,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T20:03:19Z",
-    "latest_post_age_seconds": 178,
-    "within_1h": 4,
+    "latest_post_age_seconds": 418,
+    "within_1h": 6,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T20:03:19Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 178,
+    "live_latest_age_seconds": 418,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -509,12 +502,36 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136902682879422581",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136902682879422581",
+      "published_at": "2026-12-26T19:11:15Z",
+      "verified_at": "2026-12-26T20:10:17Z",
+      "excerpt": "Test conditions: one original take per model/prompt, no rerolls. Via @ElevenLabs , @runwayml and @krea_ai . Mo",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136913907721892284",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2136913907721892284",
       "published_at": "2026-12-26T19:55:52Z",
       "verified_at": "2026-12-26T20:06:17Z",
       "excerpt": "What do Mongolians wear outside to stay warm? This (via YouTube MongolianNomadFamily):",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136902670980104408",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136902670980104408",
+      "published_at": "2026-12-26T19:11:13Z",
+      "verified_at": "2026-12-26T20:10:17Z",
+      "excerpt": "02 · Hits in the right places. In the nine-second prompt, 2.4–5.8s should be quiet. Neither ElevenLabs SFX",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -786,18 +803,6 @@
       "published_at": "2026-12-26T15:56:05Z",
       "verified_at": "2026-12-26T16:02:17Z",
       "excerpt": "Happy New Year, OpenClaw community! 🦞🎉 Thank you for 2026! ❤️",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136847037744468082",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136847037744468082",
-      "published_at": "2026-12-26T15:30:09Z",
-      "verified_at": "2026-12-26T15:42:17Z",
-      "excerpt": "Use this to help burn those tokens.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1211,18 +1216,6 @@
       "published_at": "2026-12-26T15:49:10Z",
       "verified_at": "2026-12-26T15:58:17Z",
       "excerpt": "Building little apps for ourselves is a blast, but keeping them maintained and secure for their useful life",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136847025425776901",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136847025425776901",
-      "published_at": "2026-12-26T15:30:06Z",
-      "verified_at": "2026-12-26T15:42:17Z",
-      "excerpt": "More global Codex resets are coming. Tibo, how about turning off the 5 hour limits though?",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
