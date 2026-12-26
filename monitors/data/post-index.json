@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T10:18:17Z",
+  "checked_at": "2026-12-26T10:22:17Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2136716259178012854": "2026-12-26T10:42:17Z",
     "2136714939167576495": "2026-12-26T10:42:17Z",
@@ -17,38 +17,26 @@
   },
   "hour_requests": 7,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T10:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-26",
-      "http": 503,
-      "parsed": true,
-      "contents_http": 200
-    },
-    {
-      "date": "2026-12-25",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-26T10:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T10:18:17Z",
+    "checked_at": "2026-12-26T10:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T09:43:54Z",
-        "raw_within_1h": 4,
+        "latest_raw_at": "2026-12-26T10:20:00Z",
+        "raw_within_1h": 9,
         "received": 300,
-        "matched": 129,
+        "matched": 125,
         "latest_at": "2026-12-26T09:21:14Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T10:06:00Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 120,
         "latest_at": "2026-12-26T09:29:26Z"
@@ -56,7 +44,7 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 145,
+    "matched": 141,
     "latest_at": "2026-12-26T09:29:26Z"
   },
   "authors": {
@@ -258,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T10:18:17Z",
+    "checked_at": "2026-12-26T10:22:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -290,6 +278,7 @@
       "darioamodei",
       "demishassabis",
       "dummerspast39",
+      "fchollet",
       "garymarcus",
       "gdb",
       "hbcoop_",
@@ -316,40 +305,25 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T10:18:17Z",
+      "checked_at": "2026-12-26T10:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T10:18:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 9
+      "checked_at": "2026-12-26T10:22:17Z",
+      "ok": false,
+      "http": 503
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 503,
-      "ok": false
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T06:29:29Z",
-      "matched": 10,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 13,
-    "roster_discovered": 14,
-    "roster_unverified": [
-      "fchollet"
-    ],
+    "roster_discovered": 13,
+    "roster_unverified": [],
     "project_verified": 44,
     "handles": [
       "alibaba_cloud",
@@ -414,34 +388,29 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 298,
-    "requested": 6,
-    "confirmed": 5,
-    "reused": 55,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "archives": 0,
+    "discovered": 141,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 2,
     "within_15m": 0,
     "live_verified": 38,
     "latest_verified_post_at": "2026-12-26T09:29:26Z",
-    "latest_post_age_seconds": 2931,
-    "within_1h": 3,
+    "latest_post_age_seconds": 3171,
+    "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T09:29:26Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 2931,
+    "live_latest_age_seconds": 3171,
     "newest_checked_lag_seconds": 0,
-    "supplement_failures": [
-      "signal"
-    ],
+    "supplement_failures": [],
     "supplement_verified": 2
   },
   "items": [
@@ -464,18 +433,6 @@
       "published_at": "2026-12-26T09:24:00Z",
       "verified_at": "2026-12-26T10:14:17Z",
       "excerpt": "Nikola Tesla describing a cell phone in an interview conducted by journalist John B. Kennedy and published in",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136754199035625669",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136754199035625669",
-      "published_at": "2026-12-26T09:21:14Z",
-      "verified_at": "2026-12-26T09:30:17Z",
-      "excerpt": "You can now talk to your Tesla as if you had a professional chauffeur",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -659,6 +616,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2136754199035625669",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136754199035625669",
+      "published_at": "2026-12-26T09:21:14Z",
+      "verified_at": "2026-12-26T09:30:17Z",
+      "excerpt": "You can now talk to your Tesla as if you had a professional chauffeur",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136749610341413059",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2136749610341413059",
@@ -669,6 +638,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136749025026326593",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136749025026326593",
+      "published_at": "2026-12-26T09:00:41Z",
+      "verified_at": "2026-12-26T09:22:17Z",
+      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
     },
     {
       "id": "2136746174522478775",
@@ -751,18 +732,6 @@
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136749025026326593",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136749025026326593",
-      "published_at": "2026-12-26T09:00:41Z",
-      "verified_at": "2026-12-26T09:22:17Z",
-      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2136677382769799423",
@@ -1379,18 +1348,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136737080147587202",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2136737080147587202",
-      "published_at": "2026-12-26T08:13:13Z",
-      "verified_at": "2026-12-26T08:54:17Z",
-      "excerpt": "Capwise 下个版本增加 AI 配音功能。 如果觉得自己音色不好听，可一键换成 AI 配音。 每个音色都会新增音轨，保留旧音轨（静音即可）。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136727996165763160",
       "handle": "levelsio",
       "url": "https://x.com/levelsio/status/2136727996165763160",
@@ -1401,6 +1358,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
+    },
+    {
+      "id": "2136737080147587202",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2136737080147587202",
+      "published_at": "2026-12-26T08:13:13Z",
+      "verified_at": "2026-12-26T08:54:17Z",
+      "excerpt": "Capwise 下个版本增加 AI 配音功能。 如果觉得自己音色不好听，可一键换成 AI 配音。 每个音色都会新增音轨，保留旧音轨（静音即可）。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
