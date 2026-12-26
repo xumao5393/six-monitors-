@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:46:17Z",
+  "checked_at": "2026-12-26T22:50:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -15,36 +15,36 @@
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z"
   },
-  "hour_requests": 17,
+  "hour_requests": 18,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:46:17Z",
+  "fetched_at": "2026-12-26T22:50:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:46:17Z",
+    "checked_at": "2026-12-26T22:50:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:36:15Z",
-        "raw_within_1h": 5,
+        "latest_raw_at": "2026-12-26T22:43:00Z",
+        "raw_within_1h": 9,
         "received": 300,
-        "matched": 92,
+        "matched": 93,
         "latest_at": "2026-12-26T22:36:15Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:06:12Z",
-        "raw_within_1h": 2,
+        "latest_raw_at": "2026-12-26T22:43:00Z",
+        "raw_within_1h": 6,
         "received": 300,
-        "matched": 86,
-        "latest_at": "2026-12-26T21:28:30Z"
+        "matched": 87,
+        "latest_at": "2026-12-26T22:30:08Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 98,
+    "matched": 99,
     "latest_at": "2026-12-26T22:36:15Z"
   },
   "authors": {
@@ -373,19 +373,10 @@
         "latest_at": "2026-12-26T22:20:12Z"
       }
     },
-    "checked_at": "2026-12-26T22:46:17Z",
-    "batch": {
-      "sama": {
-        "at": 1798325177,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
-      }
-    },
+    "checked_at": "2026-12-26T22:50:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -442,15 +433,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:46:17Z",
-      "ok": false,
-      "http": 0
-    },
-    "watch": {
-      "checked_at": "2026-12-26T22:46:17Z",
+      "checked_at": "2026-12-26T22:50:17Z",
       "ok": true,
       "http": 200,
-      "rows": 21
+      "rows": 5
+    },
+    "watch": {
+      "checked_at": "2026-12-26T22:50:17Z",
+      "ok": true,
+      "http": 200,
+      "rows": 19
     }
   },
   "supplements": {},
@@ -520,27 +512,27 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 101,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "discovered": 103,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 39,
-    "latest_verified_post_at": "2026-12-26T22:20:12Z",
-    "latest_post_age_seconds": 1565,
-    "within_1h": 2,
+    "latest_verified_post_at": "2026-12-26T22:30:08Z",
+    "latest_post_age_seconds": 1209,
+    "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T22:36:15Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 602,
-    "newest_checked_lag_seconds": 963,
+    "live_latest_age_seconds": 842,
+    "newest_checked_lag_seconds": 367,
     "supplement_failures": [],
     "supplement_verified": 2
   },
@@ -556,6 +548,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136952730593948051",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136952730593948051",
+      "published_at": "2026-12-26T22:30:08Z",
+      "verified_at": "2026-12-26T22:50:17Z",
+      "excerpt": "Give Grok @Bot your hardest tasks",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136945406139375850",
@@ -888,18 +892,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136883838664200474",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136883838664200474",
-      "published_at": "2026-12-26T17:56:23Z",
-      "verified_at": "2026-12-26T18:30:17Z",
-      "excerpt": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136857352766710097",
       "handle": "databricks",
       "url": "https://x.com/databricks/status/2136857352766710097",
@@ -1082,17 +1074,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136595292728484104",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136595292728484104",
-      "published_at": "2026-12-25T22:49:48Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136856433631051781",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2136856433631051781",
@@ -1103,6 +1084,17 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136595292728484104",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136595292728484104",
+      "published_at": "2026-12-25T22:49:48Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136586590122070356",
@@ -1316,24 +1308,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136876930284859850",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136876930284859850",
-      "published_at": "2026-12-26T17:28:56Z",
-      "verified_at": "2026-12-26T17:50:17Z",
-      "excerpt": "Would love to hear @karpathy position on this.",
+      "id": "2136883838664200474",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136883838664200474",
+      "published_at": "2026-12-26T17:56:23Z",
+      "verified_at": "2026-12-26T18:30:17Z",
+      "excerpt": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2136876696582361388",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2136876696582361388",
-      "published_at": "2026-12-26T17:28:00Z",
-      "verified_at": "2026-12-26T17:34:17Z",
-      "excerpt": "Why can the same reasoning model and robot policy succeed or fail depending on the code connecting them?",
+      "id": "2136876930284859850",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136876930284859850",
+      "published_at": "2026-12-26T17:28:56Z",
+      "verified_at": "2026-12-26T17:50:17Z",
+      "excerpt": "Would love to hear @karpathy position on this.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
