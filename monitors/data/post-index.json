@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T07:26:17Z",
+  "checked_at": "2026-12-26T07:30:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -15,17 +15,17 @@
   },
   "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T07:26:17Z",
+  "fetched_at": "2026-12-26T07:30:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T07:26:17Z",
+    "checked_at": "2026-12-26T07:30:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T07:05:00Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 128,
         "latest_at": "2026-12-26T06:41:22Z"
@@ -34,7 +34,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T06:41:22Z",
-        "raw_within_1h": 4,
+        "raw_within_1h": 3,
         "received": 300,
         "matched": 122,
         "latest_at": "2026-12-26T06:41:22Z"
@@ -47,7 +47,7 @@
   },
   "authors": {
     "hour": 499519,
-    "used": 12,
+    "used": 14,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -71,11 +71,9 @@
         "latest_at": "2026-11-26T02:31:52Z"
       },
       "sama": {
-        "at": 1798263974,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+        "at": 1798270217,
+        "http": 429,
+        "state": "unavailable"
       },
       "op7418": {
         "at": 1798265182,
@@ -239,37 +237,35 @@
         "state": "ok",
         "count": 5,
         "latest_at": "2026-12-26T05:57:42Z"
-      }
-    },
-    "checked_at": "2026-12-26T07:26:17Z",
-    "batch": {
-      "benthompson": {
-        "at": 1798269977,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-22T23:31:08Z"
       },
-      "emollick": {
-        "at": 1798269977,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-26T05:57:42Z"
+      "caseynewton": {
+        "at": 1798270217,
+        "http": 429,
+        "state": "unavailable"
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {
-      "106e277e5dc9111db5fe3c63": 1798198743,
-      "f87964506ee41de15a0af7f0": 1798221543,
-      "f855e0541df0bcc07f703ae1": 1798264662
+    "checked_at": "2026-12-26T07:30:17Z",
+    "batch": {
+      "caseynewton": {
+        "at": 1798270217,
+        "http": 429,
+        "state": "unavailable"
+      },
+      "sama": {
+        "at": 1798270217,
+        "http": 429,
+        "state": "unavailable"
+      }
     },
-    "matched": 4,
-    "added": 3,
-    "latest_at": "2026-12-26T05:57:42Z",
+    "resume_at": 1798291817,
+    "success": 0,
+    "state": "unavailable",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 19,
+    "reviewed_6h": 18,
     "older_only": [
       "_akhaliq",
       "andrewyng",
@@ -281,7 +277,6 @@
       "karpathy",
       "openai",
       "rasbt",
-      "sama",
       "ylecun"
     ],
     "no_current_evidence": [
@@ -309,6 +304,7 @@
       "rileybrown",
       "rowancheung",
       "runwayml",
+      "sama",
       "shao__meng",
       "spacex",
       "techhalla",
@@ -318,15 +314,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T07:26:17Z",
+      "checked_at": "2026-12-26T07:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T07:26:17Z",
-      "ok": false,
-      "http": 503
+      "checked_at": "2026-12-26T07:30:17Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     }
   },
   "supplements": {},
@@ -403,7 +400,7 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 145,
+    "discovered": 144,
     "requested": 0,
     "confirmed": 0,
     "reused": 60,
@@ -417,12 +414,12 @@
     "within_15m": 0,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-26T07:02:56Z",
-    "latest_post_age_seconds": 1401,
+    "latest_post_age_seconds": 1641,
     "within_1h": 4,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-26T06:41:22Z",
+    "latest_live_candidate_at": "2026-12-26T07:02:56Z",
     "author_rss_verified": 4,
-    "live_latest_age_seconds": 2695,
+    "live_latest_age_seconds": 1641,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
