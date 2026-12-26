@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T20:58:17Z",
+  "checked_at": "2026-12-26T21:02:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -14,28 +14,28 @@
     "2136643116362801388": "2026-12-26T23:18:17Z",
     "2136928068878897264": "2026-12-26T23:58:17Z"
   },
-  "hour_requests": 17,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T20:58:17Z",
+  "fetched_at": "2026-12-26T21:02:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T20:58:17Z",
+    "checked_at": "2026-12-26T21:02:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T20:50:01Z",
-        "raw_within_1h": 26,
+        "latest_raw_at": "2026-12-26T20:52:08Z",
+        "raw_within_1h": 27,
         "received": 300,
-        "matched": 80,
-        "latest_at": "2026-12-26T20:50:01Z"
+        "matched": 82,
+        "latest_at": "2026-12-26T20:52:08Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T20:52:08Z",
-        "raw_within_1h": 18,
+        "raw_within_1h": 17,
         "received": 300,
         "matched": 83,
         "latest_at": "2026-12-26T20:52:08Z"
@@ -47,8 +47,8 @@
     "latest_at": "2026-12-26T20:52:08Z"
   },
   "authors": {
-    "hour": 499532,
-    "used": 7,
+    "hour": 499533,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -328,12 +328,24 @@
         "at": 1798318457,
         "http": 0,
         "state": "unavailable"
+      },
+      "pika_labs": {
+        "at": 1798318937,
+        "http": 0,
+        "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T20:58:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T21:02:17Z",
+    "batch": {
+      "pika_labs": {
+        "at": 1798318937,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -392,12 +404,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T20:58:17Z",
+      "checked_at": "2026-12-26T21:02:17Z",
       "ok": false,
       "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T20:58:17Z",
+      "checked_at": "2026-12-26T21:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -469,28 +481,25 @@
   "stats": {
     "archives": 0,
     "discovered": 95,
-    "requested": 2,
-    "confirmed": 1,
-    "reused": 58,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 59,
+    "rejected": 0,
     "items": 60,
     "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 7,
-    "within_15m": 3,
+    "within_15m": 2,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T20:52:08Z",
-    "latest_post_age_seconds": 369,
+    "latest_post_age_seconds": 609,
     "within_1h": 8,
     "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-26T20:52:08Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 369,
+    "live_latest_age_seconds": 609,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -863,24 +872,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136839207503212637",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2136839207503212637",
-      "published_at": "2026-12-26T14:59:02Z",
-      "verified_at": "2026-12-26T15:18:17Z",
-      "excerpt": "You don't really want a half assed cleanup of a complicated technology running free in your digital life",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136856433631051781",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2136856433631051781",
       "published_at": "2026-12-26T16:07:29Z",
       "verified_at": "2026-12-26T20:18:17Z",
       "excerpt": "LLLab releases LLScenes: 2,000 editable 3D scenes built by coding agents From real-world scans, agents write B",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136839207503212637",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2136839207503212637",
+      "published_at": "2026-12-26T14:59:02Z",
+      "verified_at": "2026-12-26T15:18:17Z",
+      "excerpt": "You don't really want a half assed cleanup of a complicated technology running free in your digital life",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
