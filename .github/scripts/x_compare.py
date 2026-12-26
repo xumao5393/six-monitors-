@@ -2,7 +2,7 @@
 
 Public HTML: standalone XProfilesPage from shcheglovnd/FreshRSS-xExtension-XProfiles
 commit 9e30ce1a1ec37a7c18c94e91ee176337720dadf0, MIT, see xprofiles/LICENSE.
-No XProfilesApi, cookies, account tokens, mirrors, redirects or network retries.
+No XProfilesApi, cookies, account tokens, mirrors, redirects or network retries. Only same-host HTTPS feed canonicalization allowed.
 The RSSHub public demo can cache data. Repeated IDs do not prove freshness.
 """
 import html
@@ -28,6 +28,7 @@ AGENT = "SixMonitors/1.0 (+https://github.com/xumao5393/six-monitors-)"
 MAX_ROUNDS = 3
 MIN_GAP = 240
 WINDOW = 3 * 3600
+SUNSET = int(datetime(2026,12,26,4,tzinfo=timezone.utc).timestamp())
 POST = re.compile(r"https://(?:www\.)?(?:x|twitter)\.com/([a-z0-9_]{1,15})/status/([1-9][0-9]{14,19})/?(?:\?[^# ]*)?", re.I | re.ASCII)
 PROFILE = re.compile(r"https://(?:www\.)?(?:x|twitter)\.com/([a-z0-9_]{1,15})/?", re.I | re.ASCII)
 
@@ -36,8 +37,15 @@ def stamp(seconds):
     return datetime.fromtimestamp(seconds, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def allowed_redirect(original, new):
+    return (original in {"https://rsshub.app/twitter/user/"+h for h in ACCOUNTS}
+            and new == original+"/")
+
+
 class Direct(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if allowed_redirect(req.full_url, newurl):
+            return super().redirect_request(req,fp,code,msg,headers,newurl)
         return None
 
 
@@ -51,6 +59,16 @@ def request(url):
             data = resp.read(4_000_001)
             return (200, data) if len(data) <= 4_000_000 else (200, b"")
     except urllib.error.HTTPError as exc:
+        if 300 <= exc.code < 400:
+            try:
+                loc = urllib.parse.urlsplit(urllib.parse.urljoin(url,exc.headers.get("Location","")))
+            except ValueError:
+                return exc.code,b"unknown"
+            if loc.hostname == "docs.rsshub.app":
+                return exc.code, b"docs"
+            if loc.hostname == "rsshub.app":
+                return exc.code, b"same_site"
+            return exc.code, b"other_site"
         return exc.code, b""
     except Exception:
         return 0, b""
@@ -58,7 +76,9 @@ def request(url):
 
 def identity(url, name, profile=False):
     m = (PROFILE if profile else POST).fullmatch(str(url or "").strip())
-    return m.group(1).lower() == name.lower() and (True if profile else m.group(2)) if m else False
+    if not m or m.group(1).lower() != name.lower():
+        return False
+    return True if profile else m.group(2)
 
 
 def plain(s):
@@ -115,13 +135,39 @@ def profile_rows(body, name):
 
 def profile_fixture():
     # A synthetic page with a matching account and a duplicate pinned entry.
-    tweet = {"rest_id": "1800000000000000000", "details": {"created_at_ms": 1717988417039, "full_text": "ok"},
+    tweet = {"__typename": "Tweet", "rest_id": "1800000000000000000", "details": {"created_at_ms": 1717988417039, "full_text": "ok"},
              "core": {"user_results": {"result": {"core": {"screen_name": ACCOUNTS[0]}}}}}
     entry = {"content": {"content": {"tweet_results": {"result": tweet}}}}
     obj = {"timeline": {"instructions": [{"entries": [entry]}, {"entry": entry}]}}
     sample = '<script>($R=>$R[1].next({result:{kind:0,value:' + json.dumps(obj) + '}}))($R["tsr"])</script>'
     rows = profile_rows(sample.encode(), ACCOUNTS[0])
     return bool(rows and len(rows) == 1 and rows[0][0].endswith(tweet["rest_id"]) and rows[0][2] == "ok")
+
+
+def embedded_rows(body, name):
+    """Public embedded timeline. Never infer original authorship from the requested name."""
+    raw = re.search(rb'<script[^>]*\bid=["\']__NEXT_DATA__["\'][^>]*>(.*?)</script>',body,re.S)
+    if not raw:
+        return None
+    entries = json.loads(raw.group(1))["props"]["pageProps"]["timeline"]["entries"]
+    rows = []
+    for entry in entries[:100]:
+        t = (entry.get("content") or {}).get("tweet") or {}
+        if not t or t.get("retweeted_status") or t.get("in_reply_to_status_id_str"):
+            continue
+        author = (t.get("user") or {}).get("screen_name")
+        sid = t.get("id_str")
+        link = f"https://twitter.com/{author}/status/{sid}"
+        relative = t.get("permalink")
+        if relative and identity("https://twitter.com"+relative,name) != sid:
+            link = ""
+        try:
+            dt = parsedate_to_datetime(t.get("created_at") or "")
+            when = int(dt.timestamp()) if dt.tzinfo else None
+        except (ValueError,TypeError,OverflowError,OSError):
+            when = None
+        rows.append((link,when,plain(t.get("full_text") or t.get("text"))))
+    return rows
 
 
 def archive_rows(body, name):
@@ -135,6 +181,9 @@ def examine(code, data, name, parser, now):
     """Records stay in memory. Only aggregate counts and times are returned to the caller for publication."""
     out = {"http": code}
     valid = {}
+    if 300 <= code < 400:
+        kind = data.decode("ascii") if data in (b"docs",b"same_site",b"other_site") else "unknown"
+        return dict(out,state="redirect",destination=kind), {}
     if code != 200:
         return dict(out, state="http_error" if code else "network_error"), valid
     try:
@@ -197,20 +246,24 @@ def observe(now, stopped, get=request, parser=profile_rows, health=profile_fixtu
             stopped.add(method)
         return code, data
 
+    why = "fixture_mismatch"
     try:
         ready = bool(health())
-    except Exception:
+    except Exception as exc:
         ready = False
+        # Bounded enums only, no external error text in reports or logs.
+        why = str(exc) if str(exc) in ("php_unavailable","parser_unavailable") else "fixture_error"
     archive = read("github_archive", ARCHIVE)
     for name, summary in checks.items():
         sampled = {}
         for source, url, decoder in (
             ("xprofiles_html", "https://x.com/"+name, parser),
             ("rsshub", "https://rsshub.app/twitter/user/"+name, rss_rows),
+            ("x_embedded", "https://syndication.twitter.com/srv/timeline-profile/screen-name/"+name+"?showReplies=false", embedded_rows),
             ("github_archive", ARCHIVE, archive_rows),
         ):
             if source == "xprofiles_html" and not ready:
-                summary[source] = {"state": "parser_unavailable"}
+                summary[source] = {"state": "parser_unavailable", "reason": why}
                 continue
             code, data = archive if source == "github_archive" else read(source, url)
             if code is None:
@@ -219,11 +272,12 @@ def observe(now, stopped, get=request, parser=profile_rows, health=profile_fixtu
             summary[source], sampled[source] = examine(code,data,name,decoder,now)
         direct = sampled.get("xprofiles_html", {})
         rss = sampled.get("rsshub", {})
+        embedded = sampled.get("x_embedded", {})
         prior = sampled.get("github_archive", {})
         summary["shared_ids"] = len(direct.keys() & rss.keys())
-        summary["also_archived"] = len((direct.keys() | rss.keys()) & prior.keys())
+        summary["also_archived"] = len((direct.keys() | rss.keys() | embedded.keys()) & prior.keys())
         # Check one post. Never follow any links supplied by a remote body.
-        options = {**prior, **rss, **direct}
+        options = {**prior, **embedded, **rss, **direct}
         if not options:
             summary["oembed"] = {"state":"no_id"}
             continue
@@ -250,6 +304,8 @@ def run(data_dir, now=None, sample=observe):
     doc = json.loads(path.read_bytes()) if path.exists() else {
         "mode":"diagnostic_only", "included_in_feed":False, "rounds":[]}
     now = int(time.time() if now is None else now)
+    if now >= SUNSET:
+        return False
     history = doc["rounds"]
     if history:
         parse = lambda t: int(datetime.fromisoformat(t.replace("Z","+00:00")).timestamp())
@@ -258,8 +314,10 @@ def run(data_dir, now=None, sample=observe):
                 now-parse(history[0]["checked_at"]) > WINDOW):
             return False
     stopped = set(history[-1]["stopped"] if history else [])
-    history.append(sample(now, stopped))
-    doc["complete"] = len(history)>=MAX_ROUNDS or {"rsshub","xprofiles_html"} <= set(history[-1]["stopped"])
+    current = sample(now, stopped)
+    current["revision"] = 2
+    history.append(current)
+    doc["complete"] = len(history)>=MAX_ROUNDS or {"rsshub","xprofiles_html","x_embedded"} <= set(history[-1]["stopped"])
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc,indent=2)+"\n",encoding="utf-8")
     tmp.replace(path)

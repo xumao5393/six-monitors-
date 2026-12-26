@@ -39,6 +39,8 @@ def fixture(url):
     if url == c.ARCHIVE:
         return 200, json.dumps({"items":[dict(source="X @"+a,url=post(a)[0],ts=NOW-60,desc=MESSAGE)
                                         for a in (*c.ACCOUNTS,"noother")]}).encode()
+    if url.startswith("https://syndication.twitter.com/"):
+        return 200,b"<html>empty</html>"
     if url.startswith("https://rsshub.app/"):
         return 200,rss(owner)
     if url.startswith("https://publish.x.com/"):
@@ -89,7 +91,7 @@ class SourceComparison(unittest.TestCase):
             calls.append(url)
             return fixture(url)
         result=simulated(NOW,set(),get)
-        self.assertEqual(len(calls),7)
+        self.assertEqual(len(calls),9)
         self.assertEqual(set(result["checks"]),{"OpenAI","AnthropicAI"})
         for x in result["checks"].values():
             self.assertEqual((x["shared_ids"],x["also_archived"]),(1,1))
@@ -98,6 +100,33 @@ class SourceComparison(unittest.TestCase):
         saved=json.dumps(result)
         for word in (MESSAGE,"https://","another",post()[0].split("/")[-1]):
             self.assertNotIn(word,saved)
+
+    def test_canonical_feed_redirect_only(self):
+        src = "https://rsshub.app/twitter/user/OpenAI"
+        self.assertTrue(c.allowed_redirect(src,src+"/"))
+        for dest in ["https://others.test","https://rsshub.app/login",src+"?id=5",src+"@unauthorized"]:
+            self.assertFalse(c.allowed_redirect(src,dest))
+        self.assertEqual(c.examine(302,b"docs","OpenAI",c.rss_rows,NOW)[0]["destination"],"docs")
+
+    def test_parser_fixture(self):
+        def check(body,name):
+            self.assertIn(b'"__typename": "Tweet"',body)
+            return [("https://x.com/OpenAI/status/1800000000000000000",1717988417,"ok")]
+        with patch.object(c,"profile_rows",check):
+            self.assertTrue(c.profile_fixture())
+        if c.shutil.which("php"):
+            self.assertTrue(c.profile_fixture())
+
+    def test_public_embed_filters(self):
+        def entry(name, **extra):
+            return {"content":{"tweet":{"user":{"screen_name":name},"id_str":post()[0].split("/")[-1],
+                                "created_at":formatdate(NOW-60,usegmt=True),"text":MESSAGE,**extra}}}
+        entries=[entry("OpenAI"),entry("Else"),entry("OpenAI",retweeted_status=True),
+                 entry("OpenAI",permalink="/OpenAI/status/123")]
+        obj={"props":{"pageProps":{"timeline":{"entries":entries}}}}
+        raw=('<script id="__NEXT_DATA__">'+json.dumps(obj)+'</script>').encode()
+        summary,_=c.examine(200,raw,"OpenAI",c.embedded_rows,NOW)
+        self.assertEqual((summary["matched"],summary["rejected"]),(1,2))
 
     def test_reject_wrong_id_or_author(self):
         sid=post()[0].split("/")[-1]
@@ -114,9 +143,9 @@ class SourceComparison(unittest.TestCase):
             stopped=set()
             rep=simulated(NOW,stopped,get)
             self.assertEqual(rep["checks"]["AnthropicAI"]["rsshub"]["state"],"stopped")
-            self.assertEqual(len(calls),3)
+            self.assertEqual(len(calls),4)
             simulated(NOW+300,stopped,get)
-            self.assertEqual(len(calls),3)
+            self.assertEqual(len(calls),4)
 
     def test_limit_isolation_and_time_gate(self):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,ENV):
@@ -129,6 +158,11 @@ class SourceComparison(unittest.TestCase):
             self.assertFalse(doc["included_in_feed"])
             self.assertEqual(len(doc["rounds"]),3)
             self.assertEqual(feed.read_bytes(),b"unchanged")
+
+    def test_no_automatic_restart_after_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,ENV):
+            self.assertFalse(c.run(tmp,c.SUNSET,simulated))
+            self.assertFalse(Path(tmp,c.FILE).exists())
 
     def test_other_refs_and_expiration(self):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,ENV):
