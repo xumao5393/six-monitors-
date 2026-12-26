@@ -165,3 +165,32 @@ class PageSignals(unittest.TestCase):
         self.assertEqual([m['url'] for m in data['media']], ['https://openai.com/chart.png?size=600&v=a%2Bb&v=2'])
         self.assertEqual(pages._combine(None, data)['media'], pages._combine(data, None)['media'])
         self.assertEqual(pages._combine({'excerpt': 'Page content'}, data)['media_origin'], 'rss')
+
+    def test_page_chrome(self):
+        for fragment in ('25th December 2026', 'December 25, 2026 · Ian Clarke',
+                         'There was an error while loading. Please reload this page.',
+                         '新智元深度报道出口——大模型、芯片、具身智能、智能体,每日更新。',
+                         '<h2>Repository navigation</h2><h3>Sorry, something went wrong.</h3>'):
+            self.assertFalse(pages.extract(fragment, URL), fragment)
+        bad = ('qrcode_QbitAI_1.jpg', 'pc-search.png', 'triangle_down.png', 'menu.png', 'search.png')
+        doc = ''.join('<img src="/' + asset + '">' for asset in bad)
+        doc += '<img alt="二维码" src="/hidden.jpg"><img src="/real.png">'
+        self.assertEqual([m['url'] for m in pages.extract(doc, URL)['media']], ['https://openai.com/real.png'])
+
+    def test_related_articles(self):
+        article = '<article><p>The actual article body.</p>'
+        for marker in ('</article><article>', '<h2>相关阅读</h2>', '<h3>Recent articles</h3>'):
+            doc = article + marker + '<p>Another article about 50%.</p><img src="/other.jpg"></article>'
+            self.assertEqual(pages.extract(doc, URL), {'excerpt': 'The actual article body.'})
+
+    def test_cache_upgrade_and_duplicate_ad(self):
+        prior = {'foo': dict(source_url=URL, page_checked_at=NOW, page_status='ok', excerpt='Old copy.')}
+        with patch.object(pages, '_fetch', return_value={'excerpt': 'Uh oh!'}):
+            data = pages.enrich([row(rss_signals={'excerpt': 'Feed text from this item.'})], prior, NOW)
+            self.assertEqual(data['foo']['excerpt_origin'], 'rss')
+        rss = pages.extract('<img src="/ad-common.jpg"><img src="/repeated.jpg">', URL)
+        data = pages.enrich([row(rss_signals=rss), row('two', URL+'2', rss_signals=rss),
+                             row('three', 'https://github.com/demo/release', rss_signals=rss)], {}, NOW, False)
+        self.assertNotIn('media', data['foo'])
+        self.assertEqual(data['two']['status'], 'empty')
+        self.assertEqual(len(data['three']['media']), 1)

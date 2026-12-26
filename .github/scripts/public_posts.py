@@ -12,6 +12,7 @@ PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch
                       "sourcegraph openclaw nebiusai hume_ai qualcomm amd databricks "
                       "huggingpapers natolambert").split())
 LIMIT = 10
+INDEX_LIMIT = 30
 LIFE = 36 * 3600
 
 
@@ -71,6 +72,10 @@ def collect(sources, prior, now_iso, get=request):
     pages, pool, conflicts = [], {}, set()
     resume = {k: v for k, v in (prior.get("retry_after") or {}).items()
               if k in ("archive", "embed") and _epoch(v) > now}
+    # Manual reruns in the same hour must not multiply the request budget.
+    last = _epoch(prior.get("checked_at"))
+    previous = prior.get("hour_requests", (prior.get("stats") or {}).get("requested", 0))
+    used = previous if last // 3600 == now // 3600 and type(previous) is int else 0
     deadline = time.monotonic() + 40
 
     def read(service, url):
@@ -130,7 +135,7 @@ def collect(sources, prior, now_iso, get=request):
     counts, kept = {}, []
     for sid in selected + backlog:
         name, body, day = pool[sid]
-        if len(kept) >= LIMIT:
+        if len(kept) >= INDEX_LIMIT:
             break
         if counts.get(name, 0) >= 2:
             continue
@@ -143,7 +148,7 @@ def collect(sources, prior, now_iso, get=request):
             item = {k: v for k, v in item.items() if k != "stale"}
             stats["reused"] += 1
         else:
-            if (sid in deferred or "embed" in resume or stats["requested"] >= LIMIT
+            if (sid in deferred or "embed" in resume or stats["requested"] + used >= LIMIT
                     or time.monotonic() >= deadline):
                 continue
             query = urlencode({"url": "https://twitter.com/" + name + "/status/" + sid,
@@ -181,7 +186,7 @@ def collect(sources, prior, now_iso, get=request):
     failed = {p["date"] for p in pages if not p["parsed"]}
     seen = {item["id"] for item in kept}
     for sid, item in old.items():
-        if len(kept) >= LIMIT:
+        if len(kept) >= INDEX_LIMIT:
             break
         if sid in invalid or sid in seen:
             continue
@@ -193,7 +198,7 @@ def collect(sources, prior, now_iso, get=request):
     fresh = stats["archives"] > 0
     partial = stats["archives"] != 2 or bool(resume) or bool(stats["stale"])
     return dict(schema_version=1, checked_at=now_iso, ok=fresh, partial=partial,
-                deferred=deferred,
+                deferred=deferred, hour_requests=used + stats["requested"],
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),
                 archives=pages, retry_after=resume, stats=stats, items=kept,
                 note="公开索引只提供线索。逐帖核对 X 嵌入页作者、帖号和开头。摘录不代表已核实帖内事实。")

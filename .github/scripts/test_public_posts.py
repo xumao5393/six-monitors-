@@ -103,3 +103,23 @@ class Cases(unittest.TestCase):
         c = self.run_case(rows, b, now=NOW+10800)
         self.assertEqual(c["deferred"], {})
         self.assertEqual(c["items"][0]["id"], rows[0]["id"])
+
+    def test_cached_results_do_not_starve_more_authors(self):
+        names = [f"user{i}" for i in range(14)]
+        sources = [dict(handle=name,group="ai_first") for name in names]
+        rows = [row(i,name=name) for i,name in enumerate(names)]
+        def get(link):
+            if link.startswith(p.ARCHIVE):
+                return 200,json.dumps(dict(date=link[-15:-5],items=rows)).encode()
+            url=parse_qs(urlsplit(link).query)["url"][0]
+            return 200,json.dumps(dict(url=url,author_url=url.split("/status/")[0],
+                                       html="<p>"+TXT+"</p>")).encode()
+        one=p.collect(sources,{},p.stamp(NOW),get)
+        self.assertEqual(one["stats"]["confirmed"],10)
+        again=p.collect(sources,one,p.stamp(NOW+90),get)
+        self.assertEqual(again["stats"]["requested"],0)
+        self.assertEqual(again["items"],one["items"])
+        two=p.collect(sources,again,p.stamp(NOW+3600),get)
+        self.assertEqual(two["stats"]["requested"],4)
+        self.assertEqual(two["stats"]["reused"],10)
+        self.assertEqual(len(two["items"]),14)

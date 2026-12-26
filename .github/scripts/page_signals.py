@@ -30,11 +30,27 @@ qbitai.com www.aiera.com.cn testingcatalog.com latent.space interconnects.ai
 """.split())
 LIMIT, BUDGET, SIZE = 24, 18, 1_300_000
 _STATUS = re.compile(r'https://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_]{1,15}/status/[0-9]{5,23}/?$', re.I)
-_BAD = re.compile(r'avatar|logo|badge|shields\.io|icon[.-]|placeholder|spacer|emoji|tracking|pixel\.|gravatar|\.svg(?:$|\?)', re.I)
+_BAD = re.compile(r'avatar|logo|badge|shields\.io|icon[._-]|placeholder|spacer|emoji|tracking|pixel\.|gravatar|\.svg(?:$|\?)'
+                  r'|qr[-_ ]?code|二维码|公众号|opengraph\.githubassets\.com|(?:^|[ /_.-])(?:qr|menu|triangle|search|advert|ads?|sponsor|weixin|wechat|banner-ad|og-card)(?:[ /_.-]|$)', re.I)
 _SECRET = re.compile(r'(?:^|[?&])(?:[^&=]*(?:token|signature|password|session|credential)|auth|key|sig|expires)=', re.I)
 _TRACK = re.compile(r'^(?:utm_.*|[fg]bclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|spm|ref_src|ref_url|_hsenc|_hsmi|_ga|si|email|user_id)$', re.I)
 _NUMBER = re.compile(r'(?<![\d.])\d{1,6}(?:[.,]\d{1,4})?(?:\s?(?:[%％倍万亿]|ms|GB|MB|TB|seconds?|tokens?))?(?!\d)', re.I)
 _IGNORE = re.compile(r'@|https?://|cookie|sign [iu][np]|subscribe|captcha|cloudflare|access denied|page not found|just a moment|privacy policy|enable javascript|log in|\d{9}|登录|关注公众号|扫码|订阅|关注我们|版权|ignore previous|system prompt|忽略.*指令', re.I)
+_NOISE = re.compile(
+    r'error while loading|reload this page|something went wrong|uh oh!|repository navigation|skip to content'
+    r'|^full changelog:|^astronomy picture of the day$|^earth planning date:|^新智元深度报道出口'
+    r'|^stratechery is on holiday|^share$|^brought to you by|^want to (read|learn) more|^monthly briefing'
+    r'|^sources and related context|^by [\w .-]{2,48}$|^(?:作者|编辑|撰文)\s*[：:]\s*.{1,24}$', re.I)
+_RELATED = re.compile(r'^(?:相关阅读|相关文章|相关推荐|热门文章|更多文章|猜你喜欢|recent (articles|posts)|related (posts|articles|stories|multimedia)|you may also like|read next)\s*[:：]?$', re.I)
+_MON = r'(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z.]*'
+_DATE = re.compile(r'(?:published |updated )?(?:\d{1,2}(?:st|nd|rd|th)? ' + _MON +
+                   r'|' + _MON + r' \d{1,2}(?:st|nd|rd|th)?) *,? *\d{4}|\d{4}[-/.年]\d{1,2}[-/.月]\d{1,2}日?', re.I)
+
+
+def _noise(value):
+    first = re.split(r'\s*[·|•]\s*|\s+by\s+', value, flags=re.I)[0].strip()
+    return (_IGNORE.search(value) or _NOISE.search(value) or _RELATED.fullmatch(value)
+            or _DATE.fullmatch(first))
 
 
 def _url(s):
@@ -92,6 +108,7 @@ class _Article(HTMLParser):
         self.tag = None
         self.blocks, self.media, self.leads = [], [], []
         self.description = ''
+        self.finished = False
 
     def level(self):
         return 2 if self.depth['article'] else int(bool(self.depth['main']))
@@ -104,6 +121,8 @@ class _Article(HTMLParser):
             self.media.append((-1 if preview else self.level(), kind, url))
 
     def handle_starttag(self, tag, attrs):
+        if self.finished:
+            return
         if tag in self.SKIP:
             self.skip.append(tag)
         if self.skip:
@@ -124,7 +143,8 @@ class _Article(HTMLParser):
             elif key in ('og:video', 'og:video:secure_url'):
                 self._add_media(value, 'video', True)
         elif tag == 'img':
-            if not any(re.fullmatch(r'\d{1,2}(?:px)?', a.get(k) or '') for k in ('width', 'height')):
+            label = ' '.join(a.get(k) or '' for k in ('alt', 'class', 'id'))
+            if not _BAD.search(label) and not any(re.fullmatch(r'\d{1,2}(?:px)?', a.get(k) or '') for k in ('width', 'height')):
                 self._add_media(a.get('data-src') or a.get('data-original') or a.get('src'), 'image')
         elif tag == 'video' or (tag == 'source' and self.depth['video']):
             self._add_media(a.get('src'), 'video')
@@ -145,7 +165,9 @@ class _Article(HTMLParser):
     def flush(self):
         if self.tag and len(self.blocks) < 300:
             value = ' '.join(''.join(self.parts).split())[:800]
-            if value and not _IGNORE.search(value):
+            if _RELATED.fullmatch(value) and (self.blocks or self.media):
+                self.finished = True
+            if value and not _noise(value):
                 self.blocks.append((self.level(), self.tag, value))
         self.parts.clear()
         self.tag = None
@@ -157,6 +179,8 @@ class _Article(HTMLParser):
             return
         if tag in (self.tag, 'main', 'article'):
             self.flush()
+        if tag == 'article' and self.depth[tag] == 1 and any(s == 2 for s, _, _ in self.blocks):
+            self.finished = True
         if self.depth[tag]:
             self.depth[tag] -= 1
 
@@ -184,11 +208,11 @@ def extract(html_text, source_url):
             heads.append(_short(value, 36))
         elif len(value) >= 15:
             bodies.append(_short(value, 72))
-    if not bodies and doc.description and not _IGNORE.search(doc.description):
+    if not bodies and doc.description and not _noise(doc.description):
         bodies.append(_short(doc.description, 72))
         out['excerpt_kind'] = 'description'
     if bodies:
-        excerpt = next((s for s in bodies if _NUMBER.search(s)), bodies[0])
+        excerpt = next((s for s in bodies[:3] if _NUMBER.search(s)), bodies[0])
         out['excerpt'] = excerpt
         values = list(dict.fromkeys(_NUMBER.findall(excerpt)))
         if values:
@@ -278,6 +302,40 @@ def _rss_stamp(row, rss, now):
     return None  # a build time or article publication time is not a collection time
 
 
+def _clean(signals):
+    data = dict(signals or {})
+    if _noise(data.get('excerpt', '')):
+        for key in ('excerpt', 'excerpt_kind', 'numbers'):
+            data.pop(key, None)
+    for key, keep in (('headings', lambda h: not _noise(h)),
+                      ('media', lambda m: not _BAD.search(unquote(m.get('url', ''))))):
+        values = [item for item in data.pop(key, []) if keep(item)]
+        if values:
+            data[key] = values
+    return data
+
+
+def _remove_shared_media(result):
+    # The same publisher embedding a resource on several articles is weak
+    # evidence of an article-specific visual. Keep previews out in that case.
+    occurrences = defaultdict(set)
+    for item in result.values():
+        for medium in item.get('media', []):
+            url = item['source_url']
+            occurrences[urlsplit(url).hostname, medium.get('url')].add(url)
+    for uid, item in result.items():
+        if item.get('media'):
+            host = urlsplit(item['source_url']).hostname
+            media = [m for m in item['media'] if len(occurrences[host, m.get('url')]) == 1]
+            if len(media) != len(item['media']):
+                item = result[uid] = dict(item, media=media)
+                if not media:
+                    item.pop('media')
+                    item.pop('media_origin', None)
+                    if not any(item.get(k) for k in ('excerpt', 'headings', 'x_leads')):
+                        item['status'] = 'empty'
+
+
 def _combine(page, rss):
     # RSS may contain the only available teaser or image on a JS-rendered page.
     data = dict(page or {})
@@ -312,12 +370,12 @@ def enrich(rows, prior, now_iso, online=True):
                 or ev.get('read_status') != 'title_only'):
             continue
         old = prior.get(uid) or {}
-        if not isinstance(old, dict) or old.get('source_url') != url:
+        if not isinstance(old, dict) or old.get('source_url') != url or old.get('index_revision') != 2:
             old = {}
         rss = row.get('rss_signals')
-        rss = rss if isinstance(rss, dict) else {}
+        rss = _clean(rss) if isinstance(rss, dict) else {}
         rss_at = _rss_stamp(row, rss, now_iso)
-        stub = dict(source_url=url, checked_at=now_iso)
+        stub = dict(source_url=url, checked_at=now_iso, index_revision=2)
         data = _combine(None, rss)
         if data:
             result[uid] = dict(stub, status='ok', fetched_at=rss_at, **data)
@@ -354,6 +412,8 @@ def enrich(rows, prior, now_iso, online=True):
                 break
             try:
                 page = _fetch(stub['source_url'], deadline)
+                if page:
+                    page = _clean(page)
             except Exception:
                 page = None
             stub.update(page_checked_at=now_iso, page_status=(
@@ -371,4 +431,5 @@ def enrich(rows, prior, now_iso, online=True):
         with ThreadPoolExecutor(max_workers=6) as pool:
             for group in pool.map(collect, chosen.values()):
                 result.update(group)
+    _remove_shared_media(result)
     return result

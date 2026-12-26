@@ -2481,7 +2481,12 @@ def build_reading_index(rows, gen_at):
     now = _parse_ts(gen_at) or NOW_UTC
     items = {}
     by_author = {}
-    for row in rows:
+    def index_order(row):
+        # Use real publication time before the rank assigned by a feed.
+        when = _parse_ts(row.get("published_at"))
+        return (not bool(when), -when.timestamp() if when else 0,
+                not bool(row.get("trend_signals")), row.get("rank") or 999)
+    for row in sorted(rows, key=index_order):
         if row["use"] != "read_source":
             continue
         ev, eid = row["evidence"], row["event_id"]
@@ -2493,7 +2498,9 @@ def build_reading_index(rows, gen_at):
             continue
         vertical = "vertical" in row["paths"]
         tech = bool({"ai", "tech", "science"} & set(_xt_fit_buckets(row["title"])[0]))
-        if row["publication_age"] in ("within_1h", "within_24h") and (vertical or tech):
+        if (row["publication_age"] in ("within_1h", "within_24h") and (vertical or tech)
+                and (tech or ev.get("verification") or ev.get("grade") == "vendor"
+                     or not set(row["platforms"]) & {"NASA", "NASA Science", "Our World in Data"})):
             group = "recent"
         elif ("traffic" in row["paths"] and tech and
               (row.get("trend_signals") or 0 < (row["rank"] or 0) <= 10)):
@@ -2517,6 +2524,8 @@ def build_reading_index(rows, gen_at):
                           has_context=any(row.get(k) for k in ("history_refs", "source_refs", "topic_hints")))
         if ev.get("source_excerpt") and ev["source_excerpt"] not in row["title"]:
             items[eid]["excerpt"] = ev["source_excerpt"]
+        if ev.get("verification"):
+            items[eid]["verified_at"] = ev["verified_at"]
         if group == "changes":
             items[eid]["metrics"] = row["metric_history"]
         if group == "trending_tech":
@@ -2902,10 +2911,17 @@ def build_editorial_feed():
                 break
             if e["event_id"] not in keep_ids:
                 keep.append(e); keep_ids.add(e["event_id"])
-        demoted.sort(key=lambda e: (
-            "traffic" in e["paths"] and not e.get("trend_signals"),
-            e["use"] == "reference_only",
-            sort_key(e)))
+        # Keep notable leads visible even when many newly added feeds carry
+        # old articles. Keep a small background sample in the main file.
+        def lead_key(row):
+            topical = set(_xt_fit_buckets(row["title"])[0]) & {"ai", "tech", "science"}
+            return (not bool(row.get("trend_signals")), not bool(topical),
+                    "vertical" not in row["paths"], sort_key(row))
+        leads = sorted((e for e in demoted if e["use"] == "find_original"), key=lead_key)
+        refs = sorted((e for e in demoted if e["use"] == "reference_only"), key=lead_key)
+        slots = max(0, 300 - len(keep))
+        cut = max(0, slots - min(len(refs), 15))
+        demoted = leads[:cut] + refs[:15] + leads[cut:] + refs[15:]
         for e in demoted:
             if len(keep) >= 300:
                 break

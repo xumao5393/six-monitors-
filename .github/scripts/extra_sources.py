@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
 from html.parser import HTMLParser
+import json
 import re
 from time import monotonic
 from urllib.parse import urljoin, urlsplit
@@ -45,7 +46,7 @@ PUBLISHERS = (
     Publisher("Anthropic Research", "https://www.anthropic.com/research", FIRST,
               VENDOR, r"/research/[a-z0-9-]+/?"),
     Publisher("Anthropic Engineering", "https://www.anthropic.com/engineering",
-              FIRST, VENDOR, r"/engineering/[a-z0-9-]+/?"),
+              FIRST, VENDOR, r"/(?:engineering|research)/[a-z0-9-]+/?"),
     Publisher("晚点 LatePost", "https://www.latepost.com/", CN, MEDIA,
               r"/news/dj_detail\?id=[0-9]+"),
     Publisher("机器之心", "https://www.jiqizhixin.com/articles", CN, MEDIA,
@@ -71,6 +72,7 @@ PUBLISHERS = (
     Publisher("Nathan Lambert", "https://www.interconnects.ai/feed", TOOLS, AUTHOR),
 )
 
+CODEX_LATEST = "https://api.github.com/repos/openai/codex/releases/latest"
 TIME_BUDGET = 24
 MAX_ARTICLES = 3
 MAX_BYTES = 4 * 1024 * 1024
@@ -161,8 +163,31 @@ def _check_article(spec, url, body):
                 discovery="publisher_article")
 
 
+def _codex_release(request):
+    # A busy alpha channel can fill the entire Atom page. Query GitHub's
+    # stable release endpoint only after a successful Atom response.
+    data = json.loads(request(CODEX_LATEST))
+    if not isinstance(data, dict) or data.get("draft") is not False or data.get("prerelease") is not False:
+        return []
+    tag, url, date = data.get("tag_name"), data.get("html_url"), data.get("published_at")
+    if (not isinstance(tag, str) or not re.fullmatch(r"(?:rust-)?v?[0-9]+(?:\.[0-9]+){1,3}", tag)
+            or url != "https://github.com/openai/codex/releases/tag/" + tag
+            or not isinstance(date, str)):
+        return []
+    try:
+        if not datetime.fromisoformat(date.replace("Z", "+00:00")).tzinfo:
+            return []
+    except ValueError:
+        return []
+    return [dict(title="OpenAI Codex " + tag, url=url, published=date,
+                 discovery="github_latest_release", release_api=CODEX_LATEST)]
+
+
 def _read(spec, request, parse_feed):
     body = request(spec.url)
+    if (spec.name == "36氪" and not re.search(rb"<(?:rss|feed)\b", body[:2048], re.I)
+            and ("安全检测".encode() in body or b"captcha" in body[:2048].lower())):
+        raise OSError("access_challenge")
     if spec.kind != "verified_index":
         entries = parse_feed(body, limit=24)
         result = []
@@ -177,6 +202,8 @@ def _read(spec, request, parse_feed):
                 item = dict(item, title=(spec.name + " " + item["title"])[:220],
                             published="")  # Atom updated is not release time.
             result.append(item)
+        if not result and spec.name == "OpenAI Codex" and re.search(rb"<feed\b", body):
+            return _codex_release(request)
         return result
     links = []
     for href in _Page(body).links:
@@ -244,7 +271,7 @@ def extend(sources, now_iso, fetch, parse_feed, prior, merge_items=None):
                 problem = "no_verified_articles"
         except OSError as exc:
             entries = []
-            problem = str(exc) if re.fullmatch("http_[0-9]{3}|budget|network|empty_or_large", str(exc)) else "network"
+            problem = str(exc) if re.fullmatch("http_[0-9]{3}|budget|network|empty_or_large|access_challenge", str(exc)) else "network"
         except Exception:
             entries, problem = [], "parse_failed"
         old_items = [x for x in old.get("items", []) if isinstance(x, dict)

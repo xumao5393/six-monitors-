@@ -58,7 +58,7 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 完整采集保留原四组 95 个源，另接 13 个发布源，并为 11 个原有源尝试补全公开入口。接入数量与本轮可用数量分开统计。补充来源包括公司官网、作者博客、中文版科技媒体和项目稳定发布记录。Atom 仅有 updated 时不当作发布日期。推荐按主题过滤 AI、科技、科学，去掉预设互动问题，排除搜索页和过期排名。
 
 - [source-evidence.json](monitors/data/source-evidence.json) 以事件编号索引原文片段、标题、数字与配图地址。最多取 24 个白名单页面，每域最多 3 个。片段也可来自 RSS，媒体仅为线索，使用前核对图意和授权。未经核对的帖子链接只留在 `x_leads`。
-- [post-index.json](monitors/data/post-index.json) 从[公开日报](https://github.com/siweimidu/ai-daily-xmon/tree/main/report/out)最近两个北京日期查已公开的具体链接，限指定科技来源、36 小时内。每轮至多核对 10 条，通过 X 嵌入返回的作者、帖号、文本前缀三项比对后才收录。短文本比对全文，缓存核对结果最多 6 小时。访问受限暂停该服务。未核验的索引内容不进入素材。其他榜单提供的 X 直链单独计数，`stats.x_embed_checked` 只计核对过的记录。
+- [post-index.json](monitors/data/post-index.json) 从[公开日报](https://github.com/siweimidu/ai-daily-xmon/tree/main/report/out)最近两个北京日期查已公开的具体链接，限指定科技来源、36 小时内。每个自然小时至多新核对 10 条，含缓存最多保留 30 条，通过 X 嵌入返回的作者、帖号、文本前缀三项比对后才收录。短文本比对全文，缓存核对结果最多 6 小时。访问受限暂停该服务。未核验的索引内容不进入素材。其他榜单提供的 X 直链单独计数，`stats.x_embed_checked` 只计核对过的记录。
 - [story-history.json](monitors/data/story-history.json) 保存近 30 天内最多 1200 个事件的公开记录。`metric_history` 只比较同一来源同一网址的变化。价格同时列出每百万 token 的输入和输出美元数。两次变化之间可能跨过多个小时。
 - [pipeline-health.json](monitors/data/pipeline-health.json) 记录活跃来源、摘录与图片数量、上游故障及明显下降。核心产出失败会使 Actions 失败并保留上次成功快照，使用时也应检查文件时间。其他来源失败时允许正常来源继续更新。
 

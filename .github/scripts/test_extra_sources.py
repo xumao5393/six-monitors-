@@ -1,4 +1,5 @@
 """Offline fixtures for additional publishers."""
+import json
 import unittest
 from unittest.mock import patch
 
@@ -80,6 +81,41 @@ class SourceTest(unittest.TestCase):
         rows, _ = self.case([spec.name], {spec.url:(200,feed)})
         self.assertEqual(rows[0]["item_count"], 1)
         self.assertEqual(rows[0]["items"][0]["published"], "")
+
+    def test_engineering_research_paths(self):
+        spec = SPECS["Anthropic Engineering"]
+        page = b'<a href="/research/real-post">Article</a><a href="/research">Index</a><a href="/research/topics/all">Topic</a>'
+        url = "https://www.anthropic.com/research/real-post"
+        rows, calls = self.case([spec.name], {spec.url: (200, page), url: (200, ARTICLE)})
+        self.assertEqual(calls, [spec.url, url])
+        self.assertEqual(rows[0]["items"][0]["url"], url)
+
+    def test_codex_alpha_fallback(self):
+        spec = SPECS["OpenAI Codex"]
+        feed = b'<feed><entry><title>alpha</title><link href="https://github.com/openai/codex/releases/tag/rust-v1.1.0-alpha.3"/></entry></feed>'
+        stable = dict(draft=False, prerelease=False, tag_name="rust-v1.0.0", published_at=NOW,
+                      html_url="https://github.com/openai/codex/releases/tag/rust-v1.0.0")
+        def run(**changes):
+            return self.case([spec.name], {spec.url:(200, feed), e.CODEX_LATEST:
+                             (200, json.dumps(dict(stable, **changes)).encode())})
+        rows, calls = run()
+        self.assertEqual(calls, [spec.url, e.CODEX_LATEST])
+        item = rows[0]["items"][0]
+        self.assertEqual(item["url"], stable["html_url"])
+        self.assertEqual(item["published"], NOW)
+        for changes in (dict(html_url="https://other.test/x"), dict(prerelease=True),
+                        dict(draft=True), dict(tag_name="rust-v0.2"), dict(published_at=None)):
+            self.assertFalse(run(**changes)[0][0]["items"])
+        for code in (401, 403, 429):
+            rows, calls = self.case([spec.name], {spec.url: (code, b"")})
+            self.assertEqual(calls, [spec.url])
+            self.assertEqual(rows[0]["fetch_error"], "http_" + str(code))
+
+    def test_access_challenge_stops(self):
+        spec = SPECS["36氪"]
+        rows, calls = self.case([spec.name], {spec.url: (200, "正在进行安全检测".encode())})
+        self.assertEqual(calls, [spec.url])
+        self.assertEqual(rows[0]["fetch_error"], "access_challenge")
 
     def test_budget(self):
         with patch.object(e, "TIME_BUDGET", 0):
