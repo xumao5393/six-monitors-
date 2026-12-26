@@ -1774,7 +1774,7 @@ def build_x_trends(only=None):
         "checked_at": t["checked_at"], "checked_at_cst": t["checked_at_cst"],
         "ok": any(v.get("ok") for v in lanes.values()),
         "source": "GitHub Actions snapshot (server-side) — see .github/workflows/snapshot.yml; "
-                  "cadence is every 6 hours (cron '0 */6 * * *'). Browser direct fetch is "
+                  "scheduled hourly at minute 17 (actual start varies). Browser direct fetch is "
                   "CORS-blocked for most of these sources.",
         "note": "Instagram / Facebook 无公开热榜接口（需登录），本栏不编造内容；小红书走第三方镜像，"
                 "镜像被限流时该栏为空。英文标题附机器翻译中文对照（Google 免费接口），翻译失败时只显示原文。"
@@ -1960,7 +1960,7 @@ def _qs_merge_items(new_items, old_items, fetched_at, limit=5, legacy_seen_at=No
       a genuinely new item gets first_seen_at = this fetch
     - last_seen_at moves only for items present in this pull; old items
       filling the remaining slots (up to `limit`) keep their old stamps
-    - published > fetch time + 1h is flagged time_anomaly (kept, not
+    - published > first observation + 1h is flagged time_anomaly (kept, not
       dropped: some feeds mislabel timezones, e.g. InfoQ)
     Legacy items without stamps get legacy_seen_at (the old snapshot's
     fetched_at) as both stamps rather than pretending they are new."""
@@ -1975,7 +1975,8 @@ def _qs_merge_items(new_items, old_items, fetched_at, limit=5, legacy_seen_at=No
         out["first_seen_at"] = first_seen
         out["last_seen_at"] = last_seen
         pub = _qs_parse_published(out.get("published"))
-        out["time_anomaly"] = bool(pub and pub > fetch_dt + timedelta(hours=1))
+        first_dt = _parse_ts(first_seen) or fetch_dt
+        out["time_anomaly"] = bool(pub and pub > min(first_dt, fetch_dt) + timedelta(hours=1))
         return out
 
     merged, seen = [], set()
@@ -2020,8 +2021,7 @@ def _qs_stats(sources):
         if items:
             sources_with_items += 1
         for it in items:
-            if re.match(r"https?://(www\.)?(x|twitter)\.com/[^/]+/status/\d+",
-                        (it.get("url") or "").strip()):
+            if _ef_x_status(it.get("url")):
                 x_direct += 1
     return {"total_sources": len(sources),
             "status_counts": status_counts,
@@ -2178,17 +2178,163 @@ def _ef_norm_title(t):
     return re.sub(r"[\s\W_]+", "", (t or "").lower(), flags=re.UNICODE)
 
 
-def _ef_is_search_link(url):
-    """Search/trending pages are clues, not originals."""
-    u = (url or "").lower()
-    return ("x.com/search" in u or "twitter.com/search" in u
-            or "s.weibo.com/weibo?q=" in u or "search_result" in u
-            or "trends.google.com/trending" in u)
+# Supplemental editorial evidence. No user history, screenshots or drafts in public data.
+from urllib.parse import urlsplit as _split
+
+
+def _ef_x_id(url):
+    match = re.fullmatch(
+        r"https?://(?:www\.|mobile\.)?(?:twitter|x)\.com/(?:[A-Za-z0-9_]{1,15}|i/web)/status/([1-9][0-9]{0,19})/?(?:[?#][^\s]*)?",
+        str(url or "").strip(), re.I | re.ASCII)
+    return match.group(1) if match else None
 
 
 def _ef_x_status(url):
-    return bool(re.match(r"https?://(www\.)?(x|twitter)\.com/[^/]+/status/\d+",
-                         (url or "").strip()))
+    return bool(_ef_x_id(url))
+
+
+def _ef_discovery_url(url):
+    """Only HTTP(S) leads. A lead is never treated as verified evidence."""
+    if not isinstance(url, str) or len(url) > 4096 or re.search(r"[\s\\\x00-\x1f]", url):
+        return None
+    try:
+        u = _split(url)
+        if (u.scheme in ("https", "http") and u.hostname and u.username is None
+                and u.password is None and u.port in (None, 80, 443)):
+            return url
+    except ValueError:
+        pass
+    return None
+
+
+def _ef_is_search_link(url):
+    if not _ef_discovery_url(url):
+        return True
+    u = _split(url)
+    host = u.hostname.lower().rstrip(".")
+    path = u.path.lower().rstrip("/")
+    if not path:
+        return True
+    def under(site):
+        return host == site or host.endswith("." + site)
+    if under("x.com") or under("twitter.com"):
+        return not _ef_x_status(url)
+    if host in ("news.google.com", "trends.google.com", "s.weibo.com", "search.bilibili.com",
+                "t.co", "bit.ly", "tinyurl.com", "t.cn", "lnkd.in", "xhslink.com"):
+        return True
+    if under("baidu.com") and path in ("/s", "/from", "/baidu", "/link"):
+        return True
+    if under("google.com") and path == "/url":
+        return True
+    return bool(re.search(r"/(?:search|search_result|search-results|results|trending)(?:/|$)", path))
+
+
+def _ef_key(platform, title, link):
+    # Collapse the same X ID even across www/mobile, tracking parameters and aliases.
+    if not link or _ef_is_search_link(link):
+        return f"{platform}|{_ef_norm_title(title)}"
+    sid = _ef_x_id(link)
+    return "x-status:" + sid if sid else _qs_normalize_url(link)
+
+
+# These links were checked against the cited articles. A new article from
+# the same author does NOT inherit them just because its title is similar.
+_EF_EARLIER = {
+    "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep": (
+        "2023-09-16", "Centaurs and Cyborgs on the Jagged Frontier",
+        "https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged"),
+    "https://openai.com/index/surprising-agent-behavior-in-eim1": (
+        "2026-12-20", "EIM-1 初报（12 月 23 日追加了复查结果）",
+        "https://openai.com/safety-alignment/misalignment-reports/"
+        "unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"),
+    "https://huggingface.co/blog/LiquidAI/lfm3-dflash2": (
+        "2026-02-05", "DFlash: Block Diffusion for Flash Speculative Decoding",
+        "https://huggingface.co/papers/2602.06036"),
+    "https://simonwillison.net/2026/Dec/23/boris-cherny": (
+        "2026-12-21", "We are entering the software singularity",
+        "https://borischerny.com/ai/2026/12/21/software-singularity.html"),
+}
+
+
+def _ef_refs(row, old):
+    refs = []
+    url = row["evidence"].get("url")
+    if not url:
+        return refs
+    entry = _EF_EARLIER.get(_qs_normalize_url(url))
+    if (entry and not (set(row.get("time_flags", [])) - {"older_than_7d"}) and row.get("published_at")
+            and row["published_at"][:10] > entry[0]):
+        refs.append(dict(kind="prior_source", date=entry[0], title=entry[1], url=entry[2]))
+    prev = (old.get("observation") or {}).get("current") or {}
+    previous = old.get("evidence") or {}
+    # Save at most two earlier newspaper headline versions, never claim
+    # a change in wording proves a change in the underlying facts.
+    if (any(k.startswith("quote:") for k in row.get("lanes", [])) and previous.get("url")
+            and _qs_normalize_url(url) == _qs_normalize_url(previous["url"])):
+        if (old.get("title") and old["title"] != row["title"] and prev.get("valid") and
+                row["observation"].get("previous") == prev and not row["time_flags"]
+                and not old.get("time_flags")):
+            refs.append(dict(kind="earlier_title", date=prev["at"], title=old["title"], url=url))
+        for item in old.get("history_refs") or []:
+            if isinstance(item, dict) and item.get("kind") == "earlier_title" and item.get("url") == url:
+                refs.append({k: item.get(k) for k in ("kind","date","title","url")})
+    return [r for r in refs if r["kind"] == "prior_source"] + [
+        r for r in refs if r["kind"] == "earlier_title"][:2]
+
+
+def _ef_group_reprints(rows):
+    """Merge long exact headlines only across different publishers on the
+    same rolling 24-hour window. Preserve every link. One headline is not independent
+    confirmation. Rank, timestamp and heat remain tied to one source."""
+    seen, out = {}, []
+    # Where one publisher has a bad clock, keep the trusted primary and
+    # group on first discovery only if *both* discovery stamps are available.
+    for row in sorted(rows, key=lambda v: bool(v["time_flags"])):
+        e = row["evidence"]
+        stamp = row.get("published_at")
+        clock_bad = row["time_flags"] == ["clock_conflict"]
+        if (e["type"] != "web_original" or not stamp or (row["time_flags"] and not clock_bad)
+                or not any(k.startswith("quote:") for k in row["lanes"])):
+            out.append(row)
+            continue
+        title = " ".join(row["title"].split())
+        if len(title) < 24:
+            out.append(row)
+            continue
+        dt = _parse_ts(stamp)
+        if not dt:
+            out.append(row)
+            continue
+        # Each group spans less than 24 hours, even if a reprint crosses
+        # local midnight. Never chain a third day onto an intermediate copy.
+        host = _split(e["url"]).hostname
+        groups = seen.setdefault(title, [])
+        seen_at = _parse_ts(row.get("source_first_seen_at"))
+        group = next((g for g in groups
+                      if host not in g["hosts"]
+                      and (not clock_bad or (seen_at and g["seen_at"] and
+                           abs(g["seen_at"] - seen_at) < timedelta(hours=24)))
+                      and not set(row["platforms"]).intersection(g["row"]["platforms"])
+                      and max(g["last"],dt)-min(g["first"],dt) < timedelta(hours=24)), None)
+        if group is None:
+            if not clock_bad:
+                groups.append(dict(row=row, hosts={host}, first=dt, last=dt, seen_at=seen_at))
+            out.append(row)
+            continue
+        other = group["row"]
+        group["hosts"].add(host)
+        group["first"] = min(group["first"],dt)
+        group["last"] = max(group["last"],dt)
+        for name in ("platforms","paths","lanes"):
+            other[name] = list(dict.fromkeys(other[name]+row[name]))
+        other["platform_count"] = len(other["platforms"])
+        other["independent_sources"] = 1
+        other.setdefault("related_reports", []).append({
+            "url": e["url"],"platforms": row["platforms"],"published_at": stamp,
+            "time_flags": row["time_flags"], "event_id": row.get("event_id"),
+            "relation": "exact_headline_clock_conflict" if clock_bad else "exact_headline_within_24h"})
+        other["evidence"]["repost_url"] = other["evidence"].get("repost_url") or e["url"]
+    return out
 
 
 def _ef_heat(v):
@@ -2267,11 +2413,20 @@ def build_editorial_feed():
     prev = load_old("editorial-feed.json") or {}
     prev_by_id = {e.get("event_id"): e for e in prev.get("events", [])
                   if isinstance(e, dict) and e.get("event_id")}
+    # Preserve identity when a former "original" becomes a discovery URL.
+    # If two historical rows collapse, keep the oldest ID and record aliases.
+    prior_keys = {}
+    for prior in sorted(prev_by_id.values(), key=lambda v: v.get("first_seen_at") or gen_at):
+        evd = prior.get("evidence") or {}
+        for platform in prior.get("platforms", []):
+            key = _ef_key(platform, prior.get("title"), evd.get("url") or evd.get("discovery_url"))
+            prior_keys.setdefault(key, []).append(prior["event_id"])
+            prior_keys[key].extend(prior.get("previous_ids") or [])
     source_status, events, merged = {}, {}, 0
 
     def add(title, lane_path, platform, paths, link=None, gloss=None,
             rank=None, heat=None, published=None, grade="unknown",
-            clue_kind="hot", clue_extra="", *, sample):
+            clue_kind="hot", clue_extra="", *, sample, discovered=None):
         nonlocal merged
         title = (title or "").strip()
         if not title:
@@ -2283,12 +2438,13 @@ def build_editorial_feed():
             stale, stamp = True, None
         source_key = lane_path + "|" + platform
         search_link = bool(link and _ef_is_search_link(link))
-        canon = _qs_normalize_url(link) if link and not search_link else None
-        key = canon or f"{platform}|{_ef_norm_title(title)}"
+        key = _ef_key(platform, title, link)
         ev = events.get(key)
         if ev is None:
             ev = events[key] = {
-                "event_id": hashlib.sha1(key.encode("utf-8")).hexdigest()[:16],
+                "event_id": (prior_keys.get(key) or [hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]])[0],
+                "_previous_ids": list(dict.fromkeys(prior_keys.get(key, [])))[1:9],
+                "_discovered": discovered,
                 "title": title, "gloss": gloss or None,
                 "_paths": set(), "_lanes": [], "_platforms": set(),
                 "_links": set(), "rank": rank, "heat": _ef_heat(heat),
@@ -2303,8 +2459,8 @@ def build_editorial_feed():
             ev["_lanes"].append(lane_path)
         if platform:
             ev["_platforms"].add(platform)
-        if canon:
-            ev["_links"].add(canon)
+        if link and not search_link:
+            ev["_links"].add(key)
         # Choose one intact measurement; never mix two platforms' rank & heat.
         if (ev["_stale"] and not stale) or (
                 ev["_stale"] == stale and (stamp or "") > (ev["_sample_at"] or "")):
@@ -2314,11 +2470,12 @@ def build_editorial_feed():
             ev["gloss"] = gloss
         pub_dt = _qs_parse_published(published) if published else None
         if pub_dt and ev["published_at"] is None:
+            ev["_discovered"] = discovered
             ev["published_at"] = pub_dt.astimezone(timezone.utc).strftime(
                 "%Y-%m-%dT%H:%M:%SZ")
         # Evidence: keep the strongest seen (x_status > web_original >
         # missing_original); a search page never counts as an original.
-        if link and _ef_x_status(link):
+        if link and not search_link and _ef_x_status(link):
             cand = {"type": "x_status", "url": link, "repost_url": None,
                     "grade": grade, "read_status": "title_only"}
         elif link and not search_link:
@@ -2326,17 +2483,21 @@ def build_editorial_feed():
                     "grade": grade, "read_status": "title_only"}
         else:
             cand = {"type": "missing_original", "url": None,
+                    "discovery_url": _ef_discovery_url(link),
                     "repost_url": None, "grade": grade,
                     "read_status": "title_only"}
         strength = {"x_status": 3, "web_original": 2, "screenshot": 1,
                     "missing_original": 0}
         cur = ev["_evidence"]
+        if (cur and cur["type"] == cand["type"] == "missing_original"
+                and not cur.get("discovery_url") and cand.get("discovery_url")):
+            cur["discovery_url"] = cand["discovery_url"]
         if cur is None or strength[cand["type"]] > strength[cur["type"]]:
             if cur and cur.get("url") and cand["type"] != "missing_original" \
                     and cur["url"] != cand["url"]:
                 cand["repost_url"] = cur["url"]
             ev["_evidence"] = cand
-        elif cand.get("url") and cur.get("url") != cand["url"] \
+        elif cand["type"] != "x_status" and cand.get("url") and cur.get("url") != cand["url"] \
                 and not cur.get("repost_url"):
             cur["repost_url"] = cand["url"]
 
@@ -2398,7 +2559,7 @@ def build_editorial_feed():
 
     # ---- quote-sources (media_caution counted, never fed) ----
     obj, st = _ef_load("quote-sources.json")
-    count = media_items = 0
+    count = media_items = pending_indexes = 0
     if obj:
         for src in obj.get("sources", []):
             if not isinstance(src, dict):
@@ -2421,10 +2582,15 @@ def build_editorial_feed():
             for i, it in enumerate(items):
                 if not isinstance(it, dict):
                     continue
+                # Unverified index links must remain outside the editorial feed.
+                # They never qualify as evidence or take a slot in the feed.
+                if it.get("article_verified") is False or it.get("discovery") == "publisher_index":
+                    pending_indexes += 1
+                    continue
                 count += 1
                 add(it.get("title"), f"quote:{src.get('group')}", name,
                     ["vertical"], link=it.get("url"), rank=i + 1,
-                    published=it.get("published"), grade=grade,
+                    published=it.get("published"), grade=grade, discovered=it.get("first_seen_at"),
                     clue_kind="quote", sample=_ef_sample(
                         obj, observed=it.get("last_seen_at") or src.get("last_success_at"),
                         failed=(src.get("status") != "ok" or bool(
@@ -2432,7 +2598,10 @@ def build_editorial_feed():
                             and it["last_seen_at"] != src["last_success_at"]))))
     if obj:
         st = dict(st, item_count=count,
-                  excluded_media_caution_items=media_items)
+                  excluded_media_caution_items=media_items,
+                  unverified_index_links=pending_indexes,
+                  x_handles_only=sum(bool(s.get("handle")) and s.get("status")=="link_only"
+                                     for s in obj.get("sources", []) if isinstance(s, dict)))
     source_status["quote-sources.json"] = st
 
     # ---- ph.json ----
@@ -2512,8 +2681,13 @@ def build_editorial_feed():
     for ev in events.values():
         pub_dt = _parse_ts(ev["published_at"]) if ev["published_at"] else None
         flags = []
-        if pub_dt and pub_dt > gen_dt + timedelta(hours=1):
+        discovered = _parse_ts(ev["_discovered"])
+        if pub_dt and pub_dt > gen_dt:
             flags.append("future")
+        if pub_dt and discovered and pub_dt > discovered + timedelta(hours=1):
+            flags.append("clock_conflict")
+        if pub_dt and gen_dt - pub_dt > timedelta(days=7):
+            flags.append("older_than_7d")
         if not ev["published_at"]:
             flags.append("missing_time")
         old = prev_by_id.get(ev["event_id"]) or {}
@@ -2543,11 +2717,24 @@ def build_editorial_feed():
             "observation": observation,
             "clue": _ef_clue(ev["_clue_kind"], ev["title"], ev["_clue_extra"]),
             "history_refs": []})
+        if discovered:
+            out[-1]["source_first_seen_at"] = ev["_discovered"]
+        if ev["_previous_ids"]:
+            out[-1]["previous_ids"] = ev["_previous_ids"]
+        out[-1]["history_refs"] = _ef_refs(out[-1], old)
+
+    grouped = _ef_group_reprints(out)
+    merged += len(out) - len(grouped)
+    out = grouped
+    from editorial_context import annotate
+    annotate(out, gen_dt)
 
     def sort_key(e):
-        demoted = ("stale" in e["time_flags"] or "future" in e["time_flags"]
-                   or e["evidence"]["type"] == "missing_original")
-        return (1 if demoted else 0, -e["platform_count"],
+        level = {"read_source": 0, "find_original": 1, "reference_only": 2}[e["use"]]
+        age = {"within_1h": 0, "within_24h": 1, "undated": 2, "within_7d": 3}
+        # Count platforms only for separately observed, timely trend signals.
+        # A second print of a press release adds no ranking weight.
+        return (level, -len(e.get("trend_signals", [])), age.get(e["publication_age"], 4),
                 e["rank"] if e["rank"] is not None else 10 ** 6,
                 -(e["heat"] or 0))
     out.sort(key=sort_key)
@@ -2556,7 +2743,7 @@ def build_editorial_feed():
         # Cap without silently deleting whole classes: keep every
         # vertical/original event, fill with traffic, and reserve room
         # for demoted (future/missing_original) events at the tail.
-        demoted = [e for e in out if sort_key(e)[0] == 1]
+        demoted = [e for e in out if sort_key(e)[0] > 0]
         normal = [e for e in out if sort_key(e)[0] == 0]
         keep = [e for e in normal
                 if "vertical" in e["paths"] or "original" in e["paths"]]
@@ -2566,6 +2753,10 @@ def build_editorial_feed():
                 break
             if e["event_id"] not in keep_ids:
                 keep.append(e); keep_ids.add(e["event_id"])
+        demoted.sort(key=lambda e: (
+            "traffic" in e["paths"] and not e.get("trend_signals"),
+            e["use"] == "reference_only",
+            sort_key(e)))
         for e in demoted:
             if len(keep) >= 300:
                 break
@@ -2575,7 +2766,7 @@ def build_editorial_feed():
                 break
             if e["event_id"] not in keep_ids:
                 keep.append(e); keep_ids.add(e["event_id"])
-        out = sorted(keep, key=sort_key)
+        out = sorted(keep, key=sort_key)[:300]
     stats = {
         "events": len(out),
         "x_status_links": sum(1 for e in out
@@ -2585,6 +2776,13 @@ def build_editorial_feed():
         "missing_original": sum(1 for e in out
                                 if e["evidence"]["type"] == "missing_original"),
         "duplicates_merged": merged,
+        "with_history": sum(bool(e.get("history_refs")) for e in out),
+        "cross_platform": sum(e["platform_count"] > 1 for e in out),
+        "shared_trends": len({e["trend_group"] for e in out if e.get("trend_group")}),
+        "with_source_refs": sum(bool(e.get("source_refs")) for e in out),
+        "with_topic_hints": sum(bool(e.get("topic_hints")) for e in out),
+        "by_use": {use: sum(e["use"] == use for e in out)
+                   for use in ("read_source", "find_original", "reference_only")},
         "truncated": total_before_cap - len(out)}
     print("editorial-feed stats:", json.dumps(stats, ensure_ascii=False))
     save("editorial-feed.json", {
@@ -2594,7 +2792,9 @@ def build_editorial_feed():
                 "observation 仅比较同一来源两次成功采样。重复生成不产生变化。"
                 "整点出题读最近完成版；evidence.read_status=title_only "
                 "表示只读到标题，出稿前须打开原文核实。搜索页链接不算原帖，"
-                "标 missing_original。媒体时政组与 gossip/adult 栏不进本文件。",
+                "标 missing_original。use=reference_only 供查背景，find_original 待找原文，"
+                "read_source 需读原文。跨榜热度、同题线索不代表独立核实。"
+                "媒体时政组与 gossip/adult 栏不进本文件。",
         "source_status": source_status, "stats": stats, "events": out})
 
 
@@ -2628,7 +2828,7 @@ if __name__ == "__main__":
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
-        # to the GitHub Actions run at :47).
+        # to the hourly GitHub Actions run).
         # IMPORTANT: this path refreshes ONLY x-trends lanes. Every other
         # builder — including build_quote_sources — is skipped, so
         # quote-sources.json keeps its previous checked_at/stats until
