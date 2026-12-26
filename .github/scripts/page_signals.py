@@ -26,6 +26,7 @@ freenet.org blog.samaltman.com garymarcus.substack.com www.testingcatalog.com
 s.baoyu.io baoyu.io www.geekpark.net www.huxiu.com 36kr.com stratechery.com
 www.latent.space www.interconnects.ai blog.comfy.org www.deeplearning.ai
 www.latepost.com www.jiqizhixin.com www.36kr.com geekpark.net huxiu.com
+antigravity.google lumalabs.ai artificialanalysis.ai darioamodei.com www.ithome.com
 qbitai.com www.aiera.com.cn testingcatalog.com latent.space interconnects.ai
 """.split())
 LIMIT, BUDGET, SIZE = 24, 18, 1_300_000
@@ -363,7 +364,7 @@ def _combine(page, rss):
         for key in ('excerpt', 'excerpt_kind', 'numbers'):
             if key in rss:
                 data[key] = rss[key]
-        data['excerpt_origin'] = 'rss'
+        data['excerpt_origin'] = 'publisher' if rss.get('index_origin') == 'publisher' else 'rss'
     elif data.get('excerpt'):
         data['excerpt_origin'] = 'page'
     for key in ('headings', 'media', 'x_leads'):
@@ -411,7 +412,7 @@ def enrich(rows, prior, now_iso, online=True):
             continue
         if not data and old.get('origin') == 'page' and _age(now_iso, old.get('fetched_at')) <= 86400:
             result[uid] = dict(old, status='stale')
-        if online:
+        if online and p.hostname != 'antigravity.google':
             queues[p.hostname].append((uid, stub, rss, rss_at))
 
     # Breadth first: no more than three pages per host; never parallelize one host.

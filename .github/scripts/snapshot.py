@@ -493,7 +493,9 @@ def parse_trends_rss(body):
         for ch in it:
             if ch.tag.endswith("approx_traffic"):
                 traffic = ch.text
-        out.append({"title": it.findtext("title"), "traffic": traffic, "link": it.findtext("link")})
+        from current_sources import related_news
+        out.append({"title": it.findtext("title"), "traffic": traffic, "link": it.findtext("link"),
+                    "related_news": related_news(it)})
     return out
 
 
@@ -1075,7 +1077,10 @@ def _parse_xt_gnews(body):
         link = (it.findtext("link") or "").strip()
         if not title or not link:
             continue
-        out.append({"title": title, "link": link})
+        source = it.find("source")
+        out.append({"title": title, "link": link,
+                    "publisher_url": (source.get("url") or "") if source is not None else "",
+                    "publisher": (source.text or "")[:90] if source is not None else ""})
         if len(out) >= 20:
             break
     return out
@@ -1135,7 +1140,8 @@ def _parse_xt_hn(body):
             f"https://news.ycombinator.com/item?id={oid}" if oid else "")
         if not link:
             continue
-        out.append({"title": title, "heat": h.get("points"), "link": link})
+        from current_sources import discussion
+        out.append({"title": title, "heat": h.get("points"), "link": link, "discussion": discussion(h)})
     return out
 
 
@@ -2424,12 +2430,71 @@ def _ef_observe(ev, old):
     return {"current": current, "previous": baseline, "change": change}
 
 
+def build_current_sources():
+    from current_sources import collect
+    obj = collect(FETCHED_AT, lambda url: _fetch_once(url, 7, UA))
+    save("current-sources.json", obj)
+
+
 def build_public_posts():
-    from public_posts import collect
+    from public_posts import collect, valid
     quotes = load_old("quote-sources.json") or {}
-    data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT)
+    leads = []
+    for name in ("current-sources.json", "x-trends.json"):
+        obj = load_old(name) or {}
+        groups = [obj] if name == "current-sources.json" else [
+            v for k, v in obj.get("lanes", {}).items() if k not in _EF_SKIP_LANES and v.get("ok")]
+        for group in groups:
+            leads.extend(r.get("url") or r.get("link") for r in group.get("items", []))
+    for src in quotes.get("sources", []):
+        if src.get("group") == "media_caution" or src.get("status") != "ok":
+            continue
+        for article in src.get("items", []):
+            leads.extend((article.get("rss_signals") or {}).get("x_leads", []))
+    for item in (load_old("source-evidence.json") or {}).get("items", {}).values():
+        if item.get("status") == "ok":
+            leads.extend(item.get("x_leads", []))
+    links = list(dict.fromkeys(v for v in leads if _ef_x_status(v)))
+    data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT,
+                   leads=links, live=True)
     print("post-index stats:", data["stats"])
     save("post-index.json", data)
+    # RSS/article status and X coverage are independent dimensions.
+    if quotes.get("checked_at") == FETCHED_AT:
+        active = [r for r in data.get("items", []) if valid(r, int(_parse_ts(FETCHED_AT).timestamp()))]
+        n = linked = 0
+        for src in quotes.get("sources", []):
+            src.pop("verified_posts", None)
+            handle = str(src.get("handle") or "").lower()
+            if not handle or src.get("group") == "media_caution":
+                continue
+            urls = [{key: r[key] for key in ("url", "published_at", "verified_at")}
+                    for r in active if r["handle"].lower() == handle]
+            if urls:
+                src["verified_posts"] = urls
+                n += len(urls)
+                linked += int(src.get("status") == "link_only")
+        quotes.setdefault("stats", {}).update(verified_x_posts=n, link_only_with_verified_posts=linked)
+        save("quote-sources.json", quotes)
+
+
+def _calendar_flag(display_date, now):
+    # Month or day on the source page. Never turn it into a fictitious hour.
+    import calendar
+    try:
+        fields = [int(x) for x in display_date.split("-")]
+        if len(fields) not in (2, 3):
+            return None
+        first = datetime(*fields[:2], fields[2] if len(fields) == 3 else 1).date()
+        last = first if len(fields) == 3 else first.replace(day=calendar.monthrange(*fields)[1])
+        today = now.astimezone(CST).date()
+        if first > today + timedelta(days=1):
+            return "future"
+        if last < today - timedelta(days=7):
+            return "older_than_7d"
+    except (AttributeError, ValueError, OverflowError):
+        pass
+    return None
 
 
 def enrich_materials(rows, prev, gen_at, rss, prices, posts):
@@ -2458,6 +2523,8 @@ def enrich_materials(rows, prev, gen_at, rss, prices, posts):
                 e["media"] = item["media"][:2]
         post = posts.get(_ef_x_id(e.get("url")))
         if post:
+            if post.get("media"):
+                e["media"] = post["media"]
             e.update(url=post["url"], read_status="excerpt_only",
                      source_excerpt=post["excerpt"], excerpt_origin="x_oembed",
                      verification=post["verification"], verified_at=post["verified_at"],
@@ -2472,12 +2539,14 @@ def enrich_materials(rows, prev, gen_at, rss, prices, posts):
     if not prior and prev.get("generated_at"):
         prior = update(prev.get("events", []), {}, prev["generated_at"])
     archive = update(rows, prior, gen_at)
+    from material_context import annotate as attach_context
+    attach_context(rows, archive, items, gen_at)
     save("story-history.json", archive)
 
 
 def build_reading_index(rows, gen_at):
     """Bounded public pointers. Keep unknown dates and measured changes separate."""
-    sections = {"recent": [], "trending_tech": [], "changes": [], "undated": []}
+    sections = {"recent": [], "new_discussions": [], "trending_tech": [], "changes": [], "undated": []}
     now = _parse_ts(gen_at) or NOW_UTC
     items = {}
     by_author = {}
@@ -2502,6 +2571,9 @@ def build_reading_index(rows, gen_at):
                 and (tech or ev.get("verification") or ev.get("grade") == "vendor"
                      or not set(row["platforms"]) & {"NASA", "NASA Science", "Our World in Data"})):
             group = "recent"
+        elif (row.get("listed_at") and _parse_ts(row["listed_at"]) and
+              timedelta(0) <= now - _parse_ts(row["listed_at"]) <= timedelta(hours=8)):
+            group = "new_discussions"
         elif ("traffic" in row["paths"] and tech and
               (row.get("trend_signals") or 0 < (row["rank"] or 0) <= 10)):
             group = "trending_tech"
@@ -2522,6 +2594,18 @@ def build_reading_index(rows, gen_at):
                           platforms=row["platforms"], published_at=row.get("published_at"),
                           observed_at=obs["at"], has_media=bool(ev.get("media")),
                           has_context=any(row.get(k) for k in ("history_refs", "source_refs", "topic_hints")))
+        context = row.get("context") or {}
+        if context.get("related") or context.get("price_move"):
+            items[eid]["has_context"] = True
+        if context.get("related"):
+            items[eid]["related"] = context["related"][0]
+        if context.get("price_move", {}).get("opposite_directions"):
+            items[eid]["price_move"] = context["price_move"]
+        if row.get("discussion"):
+            items[eid]["discussion_url"] = row["discussion"]["url"]
+        for key in ("listed_at", "display_date", "incident"):
+            if row.get(key):
+                items[eid][key] = row[key]
         if ev.get("source_excerpt") and ev["source_excerpt"] not in row["title"]:
             items[eid]["excerpt"] = ev["source_excerpt"]
         if ev.get("verification"):
@@ -2531,7 +2615,7 @@ def build_reading_index(rows, gen_at):
         if group == "trending_tech":
             items[eid].update(rank=row.get("rank"), heat=row.get("heat"))
     return dict(schema_version=1, generated_at=gen_at, sections=sections, items=items,
-                note="按 event_id 回查同版本 editorial-feed.json。近一天发布、科技热榜、同源指标变化和日期未知分开看。取用前核对时效和原文。")
+                note="按 event_id 回查同版本 editorial-feed.json。new_discussions 是最近进入索引或发起讨论，listed_at 不代表原文发布。取用前核对时效和原文。")
 
 
 def build_editorial_feed():
@@ -2551,7 +2635,10 @@ def build_editorial_feed():
             prior_keys.setdefault(key, []).append(prior["event_id"])
             prior_keys[key].extend(prior.get("previous_ids") or [])
     source_status, events, merged = {}, {}, 0
-    rss, prices, posts = {}, {}, {}
+    rss, prices, posts, details = {}, {}, {}, {}
+    from current_sources import match_reports
+    report_map = match_reports(load_old("quote-sources.json") or {},
+                               load_old("current-sources.json") or {}, gen_at)
 
     def add(title, lane_path, platform, paths, link=None, gloss=None,
             rank=None, heat=None, published=None, grade="unknown",
@@ -2645,10 +2732,23 @@ def build_editorial_feed():
                 src = it.get("src")
                 platform = _EF_PLATFORM.get(src) or _EF_PLATFORM.get(
                     lane_key, lane_key)
+                link = it.get("link")
+                metadata = {}
+                if lane_key == "hn" and it.get("discussion"):
+                    metadata["discussion"] = it["discussion"]
+                    if _ef_is_search_link(link):
+                        link = it["discussion"]["url"]
+                    if it["discussion"].get("submitted_at"):
+                        metadata["listed_at"] = it["discussion"]["submitted_at"]
+                if lane_key.startswith("gnews") and (ref := report_map(it)):
+                    metadata["matched_report"] = ref
+                    link = ref["url"]
+                if metadata:
+                    details.setdefault(_ef_key(platform, it.get("title"), link), {}).update(metadata)
                 add(it.get("title"), f"x-trends:{lane_key}", platform, paths,
-                    link=it.get("link"), gloss=it.get("gloss"), rank=i + 1,
+                    link=link, gloss=it.get("gloss"), rank=i + 1,
                     heat=it.get("heat"),
-                    grade="repost" if lane_key.startswith("gnews") else "unknown",
+                    grade="repost" if lane_key.startswith("gnews") or lane_key == "hn" else "unknown",
                     sample=_ef_sample(obj, lane, observed=it.get("carried_at"),
                                       failed="carried_at" in it))
     source_status["x-trends.json"] = dict(st, item_count=count) if obj else st
@@ -2681,6 +2781,10 @@ def build_editorial_feed():
                 if not isinstance(it, dict):
                     continue
                 count += 1
+                if it.get("related_news") and g.get("ok"):
+                    refs = [r for r in it["related_news"] if not _ef_is_search_link(r.get("url"))]
+                    if refs:
+                        details.setdefault(_ef_key("Google Trends", it.get("title"), it.get("link")), {})["coverage_refs"] = refs
                 add(it.get("title"), f"trends:{geo}", "Google Trends",
                     ["traffic"], link=it.get("link"), rank=i + 1,
                     heat=it.get("traffic"), sample=_ef_sample(obj, g))
@@ -2718,6 +2822,8 @@ def build_editorial_feed():
                 if it.get("article_verified") is False or it.get("discovery") == "publisher_index":
                     pending_indexes += 1
                     continue
+                if it.get("url") and it.get("display_date"):
+                    details.setdefault(_ef_key(name, it.get("title"), it["url"]), {})["display_date"] = it["display_date"]
                 if it.get("url") and it.get("rss_signals"):
                     rss[it["url"]] = (it["rss_signals"], it.get("last_seen_at") or src.get("last_success_at"))
                 count += 1
@@ -2737,10 +2843,33 @@ def build_editorial_feed():
                                      for s in obj.get("sources", []) if isinstance(s, dict)))
     source_status["quote-sources.json"] = st
 
+    # New discussions are dated separately from publication.
+    obj, st = _ef_load("current-sources.json")
+    count = 0
+    if obj and obj.get("ok") and obj.get("checked_at") == gen_at:
+        for entry in obj.get("items", []):
+            url, platform = entry.get("url"), entry.get("publisher")
+            if _ef_is_search_link(url) or _ef_x_status(url) or not platform:
+                continue
+            k = _ef_key(platform, entry.get("title"), url)
+            meta = details.setdefault(k, {})
+            for key in ("listed_at", "index_url", "discussion", "incident"):
+                if entry.get(key):
+                    meta[key] = entry[key]
+            if entry.get("rss_signals"):
+                rss[url] = (entry["rss_signals"], gen_at)
+            count += 1
+            add(entry.get("title"), "current:" + entry["kind"], platform, ["vertical"],
+                link=url, published=entry.get("published"), grade=entry.get("grade", "unknown"),
+                clue_kind="quote", sample=_ef_sample(obj))
+    source_status["current-sources.json"] = dict(st, item_count=count)
+
     # Confirmed permalinks only. Never read probe outputs or unconfirmed leads.
     obj, st = _ef_load("post-index.json")
     if obj:
-        st.update(partial=bool(obj.get("partial")), backoff=bool(obj.get("retry_after")))
+        st.update(partial=bool(obj.get("partial")), backoff=bool(obj.get("retry_after")),
+                  live=obj.get("live", {}).get("state"), latest_post_at=(obj.get("stats") or {}).get("latest_verified_post_at"),
+                  within_1h=(obj.get("stats") or {}).get("within_1h", 0))
         from public_posts import valid
         for post in obj.get("items", []):
             if obj.get("_old_run") or not valid(post, int(gen_dt.timestamp())):
@@ -2828,7 +2957,8 @@ def build_editorial_feed():
 
     # ---- finalise: flags, observation vs previous edition, sort, cap ----
     out = []
-    for ev in events.values():
+    for key, ev in events.items():
+        more = details.get(key, {})
         pub_dt = _parse_ts(ev["published_at"]) if ev["published_at"] else None
         flags = []
         discovered = _parse_ts(ev["_discovered"])
@@ -2840,6 +2970,8 @@ def build_editorial_feed():
             flags.append("older_than_7d")
         if not ev["published_at"]:
             flags.append("missing_time")
+            if more.get("display_date") and (flag := _calendar_flag(more["display_date"], gen_dt)):
+                flags.append(flag)
         old = prev_by_id.get(ev["event_id"]) or {}
         observation = _ef_observe(ev, old)
         if ev["_stale"]:
@@ -2875,6 +3007,7 @@ def build_editorial_feed():
             "observation": observation,
             "clue": _ef_clue(ev["_clue_kind"], ev["title"], ev["_clue_extra"]),
             "history_refs": []})
+        out[-1].update(more)
         if discovered:
             out[-1]["source_first_seen_at"] = ev["_discovered"]
         if ev["_previous_ids"]:
@@ -2915,7 +3048,7 @@ def build_editorial_feed():
         # old articles. Keep a small background sample in the main file.
         def lead_key(row):
             topical = set(_xt_fit_buckets(row["title"])[0]) & {"ai", "tech", "science"}
-            return (not bool(row.get("trend_signals")), not bool(topical),
+            return (not bool(row.get("trend_signals")), not bool(topical), not bool(row.get("coverage_refs")),
                     "vertical" not in row["paths"], sort_key(row))
         leads = sorted((e for e in demoted if e["use"] == "find_original"), key=lead_key)
         refs = sorted((e for e in demoted if e["use"] == "reference_only"), key=lead_key)
@@ -2938,6 +3071,12 @@ def build_editorial_feed():
     stats = {
         "events": len(out),
         "with_excerpt": sum(e["evidence"]["read_status"] == "excerpt_only" for e in out),
+        "with_discussion": sum(bool(r.get("discussion")) for r in out),
+        "with_coverage_refs": sum(bool(r.get("coverage_refs")) for r in out),
+        "with_matched_report": sum(bool(r.get("matched_report")) for r in out),
+        "with_related": sum(bool(r.get("context", {}).get("related")) for r in out),
+        "with_price_move": sum(bool(r.get("context", {}).get("price_move")) for r in out),
+        "with_locator": sum(bool(r.get("context", {}).get("locator")) for r in out),
         "with_media": sum(bool(e["evidence"].get("media")) for e in out),
         "x_embed_checked": sum(bool(e["evidence"].get("verification")) for e in out),
         "with_metric_history": sum(bool(e.get("metric_history")) for e in out),
@@ -2961,6 +3100,8 @@ def build_editorial_feed():
     # Short first pass for clients with small context limits. It uses event IDs
     # shared with the full material file and does not assign editorial numbers.
     brief = build_reading_index(out, gen_at)
+    brief["x_status"] = {k: source_status["post-index.json"].get(k)
+                         for k in ("latest_post_at","within_1h","live","item_count","partial")}
     save("editorial-brief.json", brief)
     print("editorial-feed stats:", json.dumps(stats, ensure_ascii=False))
     save("editorial-feed.json", {
@@ -2972,6 +3113,7 @@ def build_editorial_feed():
                 "表示只有标题，excerpt_only 只有原文片段。出稿前打开原文核实。搜索页链接不算原帖，"
                 "标 missing_original。use=reference_only 供查背景，find_original 待找原文，"
                 "read_source 需读原文。跨榜热度、同题线索不代表独立核实。"
+                "coverage_refs 是关联报道。listed_at 是收录或讨论时间。配图线索需与原文核对。"
                 "媒体时政组与 gossip/adult 栏不进本文件。",
         "source_status": source_status, "stats": stats,
         "reading_index": brief["sections"], "events": out})
@@ -3003,7 +3145,8 @@ if __name__ == "__main__":
     LIVE_ENRICHMENT = True
     ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
                     build_yiwu, build_x_trends, build_quote_sources,
-                    build_public_posts, build_editorial_feed, build_fx_probe, build_source_comparison,
+                    build_current_sources, build_public_posts, build_editorial_feed,
+                    build_fx_probe, build_source_comparison,
                     build_reverse_check)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...

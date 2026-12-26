@@ -6,10 +6,13 @@ import re
 import time
 from urllib.parse import urlencode
 
-from x_compare import identity, normalized, oembed, plain, request, stamp
+from x_compare import POST, identity, normalized, oembed, plain, request, stamp
 
 ARCHIVE = "https://raw.githubusercontent.com/siweimidu/ai-daily-xmon/main/report/out/wall-"
 CONTENTS = "https://api.github.com/repos/siweimidu/ai-daily-xmon/contents/"
+# Public JSON used by siweimidu/ai-daily-xmon's GitHub Pages live.html.
+# Never send the roster to this service. Match links locally.
+LIVE_URL = "https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=200&f=all"
 PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch "
                       "sourcegraph openclaw nebiusai hume_ai qualcomm amd databricks "
                       "huggingpapers natolambert").split())
@@ -58,7 +61,69 @@ def _matches(body, excerpt):
     return 8 <= len(key) and " ".join(body.split()) == excerpt
 
 
-def collect(sources, prior, now_iso, get=request):
+def _ordered(pool, roster, now):
+    """One turn per author in each age band. Alternate publishers and projects."""
+    first = set()
+    buckets = {}
+    for sid in sorted(pool, key=int, reverse=True):
+        name = pool[sid][0]
+        age = now - _posted(sid)
+        band = 0 if age <= 3600 else 1 if age <= 21600 else 2 if age <= 86400 else 3
+        only_link = pool[sid][1] is None
+        pair = buckets.setdefault((band, only_link, name in first), ([], []))
+        pair[int(name not in roster)].append(sid)
+        if not only_link:
+            first.add(name)
+    for key in sorted(buckets):
+        groups = buckets[key]
+        # Start with the freshest record in the band, then alternate origins.
+        groups = sorted(groups, key=lambda rows: -int(rows[0]) if rows else 0)
+        for i in range(max(map(len, groups))):
+            for group in groups:
+                if i < len(group):
+                    yield group[i]
+
+
+def _media(row, sid):
+    """Only pass through known public previews alongside verified permalinks."""
+    images = row.get("images")
+    if not isinstance(images, list):
+        return []
+    allowed = (r"https://pub-0708f297139a4d9a96070f16eb21ca4f\.r2\.dev/media/"
+               r"\d{4}/\d{2}/\d{2}/" + sid + r"/(?:image|thumb)_\d+\.(?:jpg|png|webp)")
+    result = []
+    for url in images[:4]:
+        if not isinstance(url, str):
+            continue
+        if (re.fullmatch(allowed, url) or
+                re.fullmatch(r"https://pbs\.twimg\.com/media/[a-zA-Z0-9_-]{5,48}\.(?:jpg|jpeg|png|webp)", url)):
+            result.append(dict(type="image", kind="post_preview", url=url, rights="unverified",
+                               origin="public_index", check_with_original=True))
+    return result[:2]
+
+
+def _eligible(rows, allowed, now, previews=None):
+    for r in rows:
+        if not isinstance(r, dict):
+            continue
+        name = str(r.get("handle") or "").lower()
+        if name not in allowed or str(r.get("monitored") or name).lower() != name:
+            continue
+        sid = identity(r.get("url"), name)
+        body = r.get("text")
+        if (not sid or sid != r.get("id") or _posted(sid) != r.get("created_at")
+                or not 0 <= now - _posted(sid) <= LIFE or not isinstance(body, str)
+                or len(body) > 50000 or re.match(r"\s*RT\s+@", body, re.I)
+                or any(r.get(k) for k in ("in_reply_to_status_id", "in_reply_to_status_id_str",
+                                           "is_reply", "is_retweet", "retweeted_status"))
+                or len(normalized(body)) < 8):
+            continue
+        if previews is not None and (assets := _media(r, sid)):
+            previews.setdefault(sid, assets)
+        yield sid, name, body
+
+
+def collect(sources, prior, now_iso, get=request, leads=None, live=False):
     """Only confirm individual discovered posts. Stop on explicit access denial."""
     now = _epoch(now_iso)
     base = datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date()
@@ -73,11 +138,13 @@ def collect(sources, prior, now_iso, get=request):
     stats = dict(archives=0, discovered=0, requested=0, confirmed=0, reused=0, rejected=0)
     pages, pool, conflicts = [], {}, set()
     resume = {k: v for k, v in (prior.get("retry_after") or {}).items()
-              if k in ("archive", "embed") and _epoch(v) > now}
+              if k in ("archive", "embed", "live") and _epoch(v) > now}
     # Manual reruns in the same hour must not multiply the request budget.
     last = _epoch(prior.get("checked_at"))
     previous = prior.get("hour_requests", (prior.get("stats") or {}).get("requested", 0))
-    used = previous if last // 3600 == now // 3600 and type(previous) is int else 0
+    used = max(0, previous) if last // 3600 == now // 3600 and type(previous) is int else 0
+    link_used = prior.get("hour_link_requests")
+    link_used = max(0, link_used) if used and type(link_used) is int else 0
     deadline = time.monotonic() + 40
 
     def read(service, url):
@@ -87,6 +154,34 @@ def collect(sources, prior, now_iso, get=request):
         if code in (401, 403, 429):
             resume[service] = stamp(now + (6 if code == 429 else 24) * 3600)
         return code, data
+
+    live_info = dict(state="disabled")
+    live_ids = set()
+    previews = {}
+    if live:
+        previous_live = prior.get("live") or {}
+        if "live" in resume:
+            live_info = dict(state="backoff")
+        elif _epoch(previous_live.get("checked_at")) // 3600 == now // 3600:
+            live_info = dict(previous_live, reused=True)
+        else:
+            code, data = read("live", LIVE_URL)
+            live_info = dict(state="unavailable", http=code, checked_at=now_iso)
+            if code == 200:
+                try:
+                    doc = json.loads(data)
+                    if (not isinstance(doc, dict) or doc.get("ok") is not True
+                            or not isinstance(doc.get("items"), list) or len(doc["items"]) > 200):
+                        raise ValueError
+                    for sid, name, body in _eligible(doc["items"], allowed, now, previews):
+                        if sid in pool and pool[sid][:2] != (name, body):
+                            conflicts.add(sid)
+                        pool[sid] = (name, body, None)
+                        live_ids.add(sid)
+                    live_info.update(state="ok" if pool else "empty", received=len(doc["items"]),
+                                     matched=len(pool), latest_at=stamp(_posted(max(pool, key=int))) if pool else None)
+                except (ValueError, RecursionError):
+                    live_info["state"] = "parse_error"
 
     for day in (base, base - timedelta(days=1)):
         if "archive" in resume:
@@ -125,37 +220,57 @@ def collect(sources, prior, now_iso, get=request):
             continue
         receipt["parsed"] = True
         stats["archives"] += 1
-        for r in doc["items"][:5000]:
-            if not isinstance(r, dict):
-                continue
-            name = str(r.get("handle") or "").lower()
-            if name not in allowed:
-                continue
-            sid = identity(r.get("url"), name)
-            body = r.get("text")
-            if (not sid or sid != r.get("id") or _posted(sid) != r.get("created_at")
-                    or not 0 <= now - _posted(sid) <= LIFE or not isinstance(body, str)
-                    or len(body) > 50000 or re.match(r"\s*RT\s+@", body, re.I)
-                    or any(r.get(k) for k in ("in_reply_to_status_id", "in_reply_to_status_id_str",
-                                               "is_reply", "is_retweet", "retweeted_status"))
-                    or len(normalized(body)) < 8):
-                continue
+        for sid, name, body in _eligible(doc["items"][:5000], allowed, now, previews):
             if sid in pool and pool[sid][:2] != (name, body):
                 conflicts.add(sid)
-            pool.setdefault(sid, (name, body, day))
+            pool[sid] = (name, body, day)
     for sid in conflicts:
         pool.pop(sid, None)
         old.pop(sid, None)
     stats["discovered"] = len(pool)
-    # First one recent post per author, then a second if there is capacity.
-    selected, authors, backlog = [], set(), []
-    for sid in sorted(pool, key=lambda k: (_posted(k) < now - 86400, pool[k][0] not in roster, -int(k))):
-        name = pool[sid][0]
-        (backlog if name in authors else selected).append(sid)
-        authors.add(name)
+    latest_discovered = stamp(_posted(max(pool, key=int))) if pool else None
+    # A live window can slide forward within six hours. Preserve already
+    # checked items in normal chronological order without renewing their TTL.
+    for sid, item in old.items():
+        if (sid not in pool and not item.get("archive_date") and item.get("discovery") == "public_live"
+                and valid(item, now) and sid not in deferred):
+            pool[sid] = (item["handle"], item["excerpt"], None)
+    # Origin-only links have no independent body. They can never enter items.
+    # Cap their share of the same ten requests, and skip all out-of-scope handles.
+    owner_only, checks = {}, []
+    for url in (leads or [])[:500]:
+        match = POST.fullmatch(str(url).strip())
+        if not match:
+            continue
+        name, sid = match.group(1).lower(), match.group(2)
+        if (name not in allowed or sid in pool or sid in conflicts or sid in old
+                or not 0 <= now - _posted(sid) <= LIFE):
+            continue
+        if sid in owner_only and owner_only[sid][0] != name:
+            conflicts.add(sid)
+            owner_only.pop(sid)
+        else:
+            owner_only[sid] = (name, None, None)
+    past_checks = {}
+    for item in prior.get("link_checks", []):
+        if not isinstance(item, dict):
+            continue
+        sid = item.get("id")
+        if (isinstance(sid, str) and sid in owner_only and owner_only[sid][0] == item.get("handle")
+                and identity(item.get("url"), item["handle"]) == sid
+                and item.get("verification") == "x_oembed_author_id"
+                and 0 <= now - _epoch(item.get("verified_at")) < 21600):
+            past_checks[sid] = item
     counts, kept = {}, []
-    for sid in selected + backlog:
-        name, body, day = pool[sid]
+    link_requests = 0
+    for sid in _ordered({**pool, **owner_only}, roster, now):
+        name, body, day = pool.get(sid) or owner_only[sid]
+        if body is None:
+            if sid in past_checks:
+                checks.append(past_checks[sid])
+                continue
+            if link_requests + link_used >= 2:
+                continue
         if len(kept) >= INDEX_LIMIT:
             break
         if counts.get(name, 0) >= 2:
@@ -176,13 +291,20 @@ def collect(sources, prior, now_iso, get=request):
                                "omit_script": "true", "dnt": "true"})
             code, data = read("embed", "https://publish.x.com/oembed?" + query)
             stats["requested"] += 1
-            check = oembed(code, data, name, sid, body)
+            check = oembed(code, data, name, sid, body or "")
+            if body is None:
+                link_requests += 1
             if not check["identity_match"]:
                 if "embed" not in resume:
                     deferred[sid] = stamp(now + 10800)
                 if code in (200, 404, 410):
                     invalid.add(sid)
                 stats["rejected"] += 1
+                continue
+            if body is None:
+                checks.append(dict(id=sid, handle=name, url=f"https://x.com/{name}/status/{sid}",
+                                   published_at=stamp(_posted(sid)), verified_at=now_iso,
+                                   verification="x_oembed_author_id"))
                 continue
             raw = json.loads(data)["html"]
             snippet = plain(re.search(r"<p\b[^>]*>(.*?)</p>", raw, re.S | re.I).group(1))
@@ -199,7 +321,13 @@ def collect(sources, prior, now_iso, get=request):
             item = dict(id=sid, handle=name, url=f"https://x.com/{name}/status/{sid}",
                         published_at=stamp(_posted(sid)), verified_at=now_iso, excerpt=excerpt,
                         verification="x_oembed_author_id_prefix", archive_date=day, prefix_chars=n)
+            if sid in live_ids:
+                item["discovery"] = "public_live"
             stats["confirmed"] += 1
+        if day:
+            item = dict(item, archive_date=day)
+        if previews.get(sid):
+            item = dict(item, media=previews[sid])
         kept.append(item)
         counts[name] = counts.get(name, 0) + 1
     # Never renew verification from a cache hit. Keep stale rows for inspection
@@ -216,10 +344,25 @@ def collect(sources, prior, now_iso, get=request):
             kept.append(dict(item, stale=True))
     stats["items"] = len(kept)
     stats["stale"] = sum(bool(i.get("stale")) for i in kept)
-    fresh = stats["archives"] > 0
-    partial = stats["archives"] != 2 or bool(resume) or bool(stats["stale"])
+    fresh = stats["archives"] > 0 or (bool(live_ids - conflicts) and not live_info.get("reused"))
+    partial = (stats["archives"] != 2 or bool(resume) or bool(stats["stale"])
+               or live_info["state"] not in ("disabled", "ok", "empty"))
+    active = [r for r in kept if valid(r, now)]
+    latest = max((_posted(r["id"]) for r in active), default=None)
+    stats.update(link_requested=link_requests, link_only=len(checks),
+                 live_verified=sum(r.get("discovery") == "public_live" for r in active),
+                 latest_verified_post_at=stamp(latest) if latest else None,
+                 latest_post_age_seconds=now - latest if latest else None,
+                 within_1h=sum(now - _posted(r["id"]) <= 3600 for r in active))
+    covered = {r["handle"] for r in active}
+    coverage = dict(status="empty" if not latest else "within_1h" if stats["within_1h"] else "older_only",
+                    roster_total=len(roster), roster_verified=len(covered & roster),
+                    project_verified=len(covered - roster), handles=sorted(covered),
+                    latest_discovered_at=latest_discovered)
     return dict(schema_version=1, checked_at=now_iso, ok=fresh, partial=partial,
                 deferred=deferred, hour_requests=used + stats["requested"],
+                hour_link_requests=link_used + link_requests,
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),
-                archives=pages, retry_after=resume, stats=stats, items=kept,
-                note="公开索引只提供线索。逐帖核对 X 嵌入页作者、帖号和开头。摘录不代表已核实帖内事实。")
+                archives=pages, live=live_info, link_checks=checks, coverage=coverage,
+                retry_after=resume, stats=stats, items=kept,
+                note="items 逐帖核对 X 嵌入页作者、帖号和文本。link_checks 只核对作者和帖号，供查证。帖内事实另行核实。")

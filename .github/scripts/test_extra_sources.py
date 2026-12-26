@@ -3,6 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 
+import page_signals
 import extra_sources as e
 from snapshot import _qs_parse_feed, _qs_merge_items
 
@@ -116,6 +117,70 @@ class SourceTest(unittest.TestCase):
         rows, calls = self.case([spec.name], {spec.url: (200, "正在进行安全检测".encode())})
         self.assertEqual(calls, [spec.url])
         self.assertEqual(rows[0]["fetch_error"], "access_challenge")
+
+    def test_research_sources_identity_and_dates(self):
+        for name, path, shown, expected in [
+            ("Dario Amodei", "/post/analysis", "November 2026", "2026-11"),
+            ("Artificial Analysis", "/articles/evaluation", "December 24, 2026", "2026-12-24"),
+        ]:
+            spec = SPECS[name]
+            target = e.urljoin(spec.url, path)
+            fake = f'<a href="https://example.org{path}">Wrong host</a>'
+            links = (fake + f'<a href="{path}">Actual</a>').encode()
+            page = (f'<title>Published analysis</title><time>{shown}</time><h1>Headline</h1>'
+                    + '<p>In this test the evaluation took 48 hours to complete.</p>' * 4
+                    + '<img src="/fig1.jpg">').encode()
+            seed = [dict(name=name, group=spec.group, handle="author", status="link_only")]
+            with patch.object(page_signals, "HOSTS", {e.urlsplit(target).hostname}):
+                rows, calls = self.case([name], {spec.url: (200, links), target: (200, page)}, seed)
+            self.assertEqual(calls, [spec.url, target])
+            self.assertEqual(rows[0]["handle"], "author")
+            self.assertEqual(rows[0]["grade"], e.AUTHOR)
+            item = rows[0]["items"][0]
+            self.assertEqual(item["display_date"], expected)
+            self.assertEqual(item["published"], "")
+            self.assertEqual(item["rss_signals"]["media"][0]["url"], e.urljoin(target, "/fig1.jpg"))
+
+    def test_luma_markdown(self):
+        spec = SPECS["Luma AI"]
+        url = spec.url + "/demo"
+        index = f"---\ntitle: News\n---\n### [New product (launch)]({url})".encode()
+        article = (f'---\ncanonical: "{url}"\n---\n# New product\n_By Luma team · December 22, 2026_\n'
+                   + "This is a concrete explanation of the new product. " * 5).encode()
+        rows, calls = self.case([spec.name], {spec.url:(200,index),url:(200,article)})
+        self.assertEqual(calls, [spec.url,url])
+        self.assertEqual(rows[0]["grade"], e.VENDOR)
+        self.assertEqual(rows[0]["items"][0]["display_date"], "2026-12-22")
+        self.assertIsNone(e._check_article(spec, url, article.replace(url.encode(),b"https://other.example")))
+
+    def test_rolling_app_page_and_outage(self):
+        spec = SPECS["Google Antigravity"]
+        html = (b'<nav><h3>v9.9.9</h3></nav><h2>Antigravity App</h2>'
+                b'<h3>v2.43.1</h3><span>Latest</span><time>December 24, 2026</time>'
+                b'<h3>Change the menu</h3><p>A detailed explanation of the latest change in the settings panel.</p>'
+                b'<h2>Antigravity CLI</h2><h3>v5.1.2</h3><time>December 25, 2026</time><h3>CLI update</h3>')
+        with patch.object(page_signals, "HOSTS", {"antigravity.google"}):
+            rows,calls = self.case([spec.name],{spec.url:(200,html)})
+        self.assertEqual(calls,[spec.url])
+        item = rows[0]["items"][0]
+        self.assertEqual(item["release_version"], "v2.43.1")
+        self.assertEqual(item["display_date"], "2026-12-24")
+        self.assertIn("explanation", item["rss_signals"]["excerpt"])
+        self.assertNotIn("CLI", str(item))
+        stale,_ = self.case([spec.name], {spec.url:(200,html.replace(b"App", b"Mobile"))},
+                            prior={"sources":rows}, stamp=NEXT)
+        self.assertEqual(stale[0]["status"],"stale")
+        self.assertEqual(stale[0]["items"][0]["last_seen_at"], NOW)
+
+    def test_publisher_metadata_precision(self):
+        spec = SPECS["Dario Amodei"]
+        base = b'<title>Article title</title><h1>Article title</h1><p>On December 20, 2026 this took place.</p>'
+        page = base + b"<p>More text</p>" * 20
+        url = spec.url + "post/demo"
+        item = e._check_article(spec, url, page)
+        self.assertNotIn("display_date", item)
+        stamp = b'<script type="application/ld+json">{"@type":"Article","datePublished":"2026-11-01T16:00:00+08:00"}</script>'
+        self.assertEqual(e._check_article(spec, url, stamp+page)["published"], "2026-11-01T16:00:00+08:00")
 
     def test_budget(self):
         with patch.object(e, "TIME_BUDGET", 0):

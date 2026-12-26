@@ -146,6 +146,20 @@ def report(data_dir, now_iso, builder_results):
             warnings.append("no_checked_x_links")
         if counts["x_embed_checked"] and "no_quote_x_status" in warnings:
             warnings.remove("no_quote_x_status")
+    currents = _load(root, "current-sources")
+    if currents:
+        states = _dict(currents.get("sources"))
+        counts["current_sources_ok"] = sum(_dict(st).get("ok") is True for st in states.values())
+        counts["current_source_items"] = len(_list(currents.get("items")))
+        if not fresh(currents.get("checked_at")) or counts["current_sources_ok"] < len(states):
+            warnings.append("current_sources_partial")
+    counts["x_within_1h"] = sum(e.get("type") == "x_status" and bool(e.get("verification"))
+                                and fresh(r.get("published_at"), 3600) for r, e in zip(events, evidence))
+    if posts and posts.get("live"):
+        if _dict(posts["live"]).get("state") not in ("ok", "empty"):
+            warnings.append("x_live_feed_unavailable")
+        if not counts["x_within_1h"]:
+            warnings.append("no_x_verified_within_1h")
     previous = _dict(_load(root, "pipeline-health").get("counts"))
     drops = {}
     for key in ("events", "read_source", "vertical", "x_status", "excerpts", "with_media",

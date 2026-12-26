@@ -13,6 +13,8 @@ import re
 from time import monotonic
 from urllib.parse import urljoin, urlsplit
 
+import publisher_readers as readers
+
 
 @dataclass(frozen=True)
 class Publisher:
@@ -24,6 +26,8 @@ class Publisher:
 
     @property
     def kind(self):
+        if self.name == readers.CHANGELOG:
+            return "publisher_changelog"
         if self.article_path:
             return "verified_index"
         if self.url.endswith("/releases.atom"):
@@ -41,6 +45,12 @@ MEDIA = "repost"
 # Preserve exact names when upgrading a link-only source. A company product
 # blog must never be presented as the personal feed of its CEO.
 PUBLISHERS = (
+    Publisher("Artificial Analysis", "https://artificialanalysis.ai/articles", TOOLS, AUTHOR,
+              r"/articles/[A-Za-z0-9_-]+/?"),
+    Publisher("Google Antigravity", "https://antigravity.google/docs/changelog/", FIRST, VENDOR),
+    Publisher("Dario Amodei", "https://darioamodei.com/", FIRST, AUTHOR,
+              r"/(?:post|essay)/[A-Za-z0-9_-]+/?"),
+    Publisher("Luma AI", "https://lumalabs.ai/news", TOOLS, VENDOR, r"/news/[A-Za-z0-9_-]+/?"),
     Publisher("Anthropic", "https://www.anthropic.com/news", FIRST, VENDOR,
               r"/(?:news/[a-z0-9-]+|claude-[a-z0-9-]+)/?"),
     Publisher("Anthropic Research", "https://www.anthropic.com/research", FIRST,
@@ -117,6 +127,8 @@ def _valid(spec, url):
     """Reject accidental syndication links, index pages and cross-host URLs."""
     if not isinstance(url, str) or len(url) > 1600 or re.search(r"[\x00-\x20<>\\]", url):
         return False
+    if spec.name == readers.CHANGELOG:
+        return url == spec.url
     source = urlsplit(spec.url)
     try:
         target = urlsplit(url)
@@ -144,6 +156,8 @@ def _valid(spec, url):
 
 
 def _check_article(spec, url, body):
+    if spec.name == "Luma AI" and body.lstrip().startswith(b"---"):
+        return readers.markdown_article(url, body.decode("utf-8", "replace"))
     page = _Page(body)
     canonical = page.canonical or page.meta.get("og:url")
     if canonical and urljoin(url, canonical).rstrip("/") != url.rstrip("/"):
@@ -154,6 +168,10 @@ def _check_article(spec, url, body):
     if re.search(r"not found|captcha|just a moment|access denied|安全检测|页面不存在|验证访问", title, re.I):
         return None
     date = page.meta.get("article:published_time") or page.meta.get("datePublished") or page.dated or ""
+    if spec.name in readers.SPECIAL:
+        result = dict(url=url, title=title[:220], published="", article_verified=True,
+                      discovery="publisher_article")
+        return readers.annotate_article(result, body.decode("utf-8", "replace"), date)
     try:
         if not datetime.fromisoformat(date.replace("Z", "+00:00")).tzinfo:
             date = ""
@@ -185,6 +203,8 @@ def _codex_release(request):
 
 def _read(spec, request, parse_feed):
     body = request(spec.url)
+    if spec.name == readers.CHANGELOG:
+        return readers.app_update(spec.url, body.decode("utf-8", "replace"))
     if (spec.name == "36氪" and not re.search(rb"<(?:rss|feed)\b", body[:2048], re.I)
             and ("安全检测".encode() in body or b"captcha" in body[:2048].lower())):
         raise OSError("access_challenge")
@@ -206,7 +226,13 @@ def _read(spec, request, parse_feed):
             return _codex_release(request)
         return result
     links = []
-    for href in _Page(body).links:
+    if spec.name == "Luma AI" and body.lstrip().startswith(b"---"):
+        hrefs = readers.markdown_links(body.decode("utf-8", "replace"))
+    else:
+        hrefs = _Page(body).links
+    if spec.name == "Dario Amodei":
+        hrefs.sort(key=lambda h: "/post/" not in h)
+    for href in hrefs:
         try:
             url = urljoin(spec.url, href).split("#", 1)[0]
         except ValueError:
@@ -276,7 +302,7 @@ def extend(sources, now_iso, fetch, parse_feed, prior, merge_items=None):
             entries, problem = [], "parse_failed"
         old_items = [x for x in old.get("items", []) if isinstance(x, dict)
                      and _valid(spec, x.get("url", ""))
-                     and (not spec.article_path or x.get("article_verified") is True)]
+                     and (spec.kind not in ("publisher_changelog", "verified_index") or x.get("article_verified") is True)]
         values = merge_items(entries, old_items, now_iso, limit=5,
                              legacy_seen_at=prior.get("fetched_at"))
         status = "ok" if entries else "stale" if values else "unavailable"

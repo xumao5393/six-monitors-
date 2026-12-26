@@ -149,3 +149,101 @@ class Cases(unittest.TestCase):
             return 403,b""
         self.assertFalse(p.collect(SRC,{},p.stamp(NOW),denied)["ok"])
         self.assertEqual(len(hits),1)
+
+    def test_post_preview(self):
+        item = row()
+        base = "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/"
+        real = base + item["id"] + "/image_0.jpg"
+        item["images"] = [base+"123/image_0.jpg",real+"?token=secret",real]
+        out = self.run_case([item])
+        self.assertEqual([m["url"] for m in out["items"][0]["media"]], [real])
+        self.assertTrue(out["items"][0]["media"][0]["check_with_original"])
+        self.assertNotIn(real, str(self.run_case([item],author="wrong")))
+
+
+class LiveCases(unittest.TestCase):
+    def setUp(self):
+        self.live = []
+        self.archive = []
+        self.lookups = []
+        self.live_calls = 0
+        self.code = 200
+
+    def get(self, url):
+        if url == p.LIVE_URL:
+            self.live_calls += 1
+            return self.code, json.dumps(dict(ok=True, items=self.live)).encode()
+        if url.startswith(p.ARCHIVE):
+            return 200, json.dumps(dict(date=url[-15:-5], items=self.archive)).encode()
+        self.assertEqual(urlsplit(url).netloc, "publish.x.com")
+        status = parse_qs(urlsplit(url).query)["url"][0]
+        self.lookups.append(status.rsplit("/",1)[-1])
+        return 200, json.dumps(dict(url=status, author_url=status.split("/status/")[0],
+                                   html="<p>" + TXT + "</p>")).encode()
+
+    def collect(self, prior=None, now=NOW, leads=None, sources=SRC):
+        return p.collect(sources, prior or {}, p.stamp(now), self.get, leads=leads, live=True)
+
+    def test_live_priority_and_reuse(self):
+        self.live = [row(name="vllm_project"), row(5), dict(row(8), monitored="other")]
+        self.archive = [row(3800), row(4000)]
+        first = self.collect()
+        self.assertEqual(first["stats"]["within_1h"], 2)
+        self.assertEqual(first["stats"]["latest_post_age_seconds"], 120)
+        self.assertEqual(first["coverage"]["status"], "within_1h")
+        self.assertEqual(first["coverage"]["project_verified"], 1)
+        self.assertEqual(first["stats"]["live_verified"],2)
+        self.assertEqual(first["stats"]["discovered"], 4)
+        self.assertEqual(self.lookups, [row(name="vllm_project")["id"], row(5)["id"], row(3800)["id"]])
+        again = self.collect(first, NOW + 90)
+        self.assertEqual(self.live_calls, 1)
+        self.assertEqual(first["items"], again["items"])
+        self.assertEqual(again["stats"]["requested"], 0)
+        self.assertEqual(again["stats"]["latest_post_age_seconds"], 210)
+        self.live = []
+        later = self.collect(again, NOW + 7*3600)
+        self.assertEqual(later["stats"]["live_verified"],0)
+        self.assertEqual(later["coverage"]["status"],"older_only")
+
+    def test_author_id_only(self):
+        leads = [row(i)["url"] for i in range(5)] + [row(120,name="other")["url"]]
+        first = self.collect(leads=leads)
+        self.assertEqual(first["stats"]["requested"],2)
+        self.assertEqual(first["stats"]["link_only"],2)
+        self.assertEqual(first["items"],[])
+        self.assertNotIn(TXT, str(first))
+        self.assertTrue(all(not p.valid(item, NOW) for item in first["link_checks"]))
+        again = self.collect(first, NOW + 10, leads)
+        self.assertEqual(again["stats"]["requested"],0)
+        self.assertEqual(again["link_checks"], first["link_checks"])
+        self.archive = [row()]
+        later = self.collect(again, NOW+3600, leads)
+        self.assertTrue(p.valid(later["items"][0], NOW+3600))
+        self.assertNotIn(row()["id"], [r["id"] for r in later["link_checks"]])
+
+    def test_live_failure_limited_to_live(self):
+        self.code = 429
+        self.archive=[row()]
+        first = self.collect()
+        self.assertTrue(first["ok"] and first["partial"])
+        self.assertEqual(first["stats"]["confirmed"],1)
+        again = self.collect(first, NOW+3600)
+        self.assertEqual(again["live"]["state"],"backoff")
+        self.assertEqual(self.live_calls,1)
+        self.assertEqual(first["items"],again["items"])
+
+    def test_handle_and_text_disagreement_excluded(self):
+        self.live=[row(), row(1,name="other"), row(2,name="excluded")]
+        self.archive=[row(text=TXT+"conflict")]
+        first=self.collect(leads=[row()["url"]], sources=SRC+[dict(handle="excluded",group="media_caution")])
+        self.assertFalse(first["items"])
+        self.assertEqual(self.lookups,[])
+
+    def test_no_project_starvation(self):
+        names = [f"first{i}" for i in range(16)]
+        self.archive = [row(i, name=name) for i, name in enumerate(names)]
+        self.live = [row(i+1000, name=name) for i,name in enumerate(sorted(p.PROJECTS))]
+        first=self.collect(sources=[dict(group="ai_first",handle=n) for n in names])
+        self.assertEqual(first["coverage"]["project_verified"],5)
+        self.assertEqual(first["coverage"]["roster_verified"],5)
+        self.assertEqual(first["stats"]["requested"],10)
