@@ -61,6 +61,24 @@ class AuthorCases(unittest.TestCase):
         history["vista8"]["retried"]=True
         self.assertEqual(feeds.plan(roster,set(),history,NOW)[0],"dotey")
 
+    def test_recheck_missed_author_after_budget_resets(self):
+        t = NOW + 3200
+        raw = row(4000)
+        def get(url):
+            return 200,xml(item=raw)
+        batch = feeds.collect({"example"},set(),{},t,get)
+        out=self.run_check(lambda:batch,prior=dict(checked_at=posts.stamp(t),hour_requests=24),t=t)
+        self.assertEqual(out["authors"]["waiting"],["example"])
+        self.assertEqual(out["items"],[])
+        def query(at,covered=frozenset()):
+            return feeds.collect({"example"},covered,out["authors"],at,get)
+        self.assertFalse(query(t+310)[0])
+        self.assertFalse(query(NOW+3610,{"example"})[0])
+        again=self.run_check(lambda:query(NOW+3610),prior=out,t=NOW+3610)
+        self.assertEqual(again["coverage"]["roster_verified"],1)
+        self.assertEqual(again["authors"]["waiting"],[])
+        self.assertEqual(again["stats"]["within_1h"],0)
+
     def test_old_timeline_is_not_coverage(self):
         info=dict(at=NOW,state="ok",latest_at=posts.stamp(NOW-posts.LIFE-100))
         out=self.run_check(lambda:([],dict(history={"example":info})))

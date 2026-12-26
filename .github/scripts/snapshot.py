@@ -2465,7 +2465,11 @@ def build_public_posts(fast=False):
     roster -= {str(s.get("handle")).lower() for s in sources if s.get("group")=="media_caution"}
     covered = {r["handle"] for r in previous.get("items",[]) if valid(r,now)}
     with ThreadPoolExecutor(max_workers=1) as bg:
-        job = bg.submit(author_feeds.collect,roster,covered,previous.get("authors",{}),now)
+        prior_feeds = dict(previous.get("authors") or {})
+        # Older snapshots already recorded the missing handles in coverage.
+        if "waiting" not in prior_feeds and previous.get("hour_requests",0) >= 24:
+            prior_feeds["waiting"] = (previous.get("coverage") or {}).get("roster_unverified",[])
+        job = bg.submit(author_feeds.collect,roster,covered,prior_feeds,now)
         data = collect(sources,previous,FETCHED_AT,leads=links,live=True,fast=fast,
                        supplements=True,author_result=job.result)
     print("post-index stats:", data["stats"])

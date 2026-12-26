@@ -98,7 +98,7 @@ class Cases(unittest.TestCase):
 
     def test_rotation(self):
         rows = [row(i) for i in range(p.LIMIT+1)]
-        a = self.run_case(rows, code=503)
+        a = self.run_case(rows, code=404)
         self.assertEqual(a["deferred"], {r["id"]:p.stamp(NOW+10800) for r in rows[:-1]})
         self.assertNotIn(TXT, json.dumps(a))
         b = self.run_case(rows, a, now=NOW+3600)
@@ -310,6 +310,32 @@ class LiveCases(unittest.TestCase):
         self.primary = []
         self.assertEqual(run(0)["stats"]["requested"],0)
         self.assertEqual(self.collect(dict(checked_at=p.stamp(NOW),hour_requests=24))["stats"]["requested"],0)
+
+    def test_fast_missing_roster_uses_only_spare_capacity(self):
+        src = SRC+[dict(handle=n,group="ai_first") for n in ("alice","bob","chris")]
+        self.live = [row(4000), row(4100), row(4300,"alice"), row(4400,"bob"),
+                     row(4500,"chris"), row(3600,"goodside"), row(name="alice")]
+        def run(used):
+            return p.collect(src,dict(checked_at=p.stamp(NOW),hour_requests=used),
+                             p.stamp(NOW), self.get, live=True, fast=True)
+        a = run(0)
+        self.assertEqual([x["handle"] for x in a["items"]],["alice","example","bob"])
+        self.assertEqual(a["stats"]["roster_backfill_requests"],2)
+        self.assertEqual(a["stats"]["within_1h"],1)
+        self.assertEqual(run(22)["hour_requests"],24)
+        self.assertEqual(run(24)["stats"]["requested"],1)
+
+    def test_temporary_embed_outage_does_not_lose_whole_first_hour(self):
+        self.live = [row(),row(5000)]
+        def get(url):
+            if url.startswith("https://publish.x.com/"):
+                return 503,b""
+            return self.get(url)
+        a=p.collect(SRC,{},p.stamp(NOW),get,live=True)
+        self.assertEqual(a["deferred"][row()["id"]],p.stamp(NOW+1200))
+        self.assertEqual(a["deferred"][row(5000)["id"]],p.stamp(NOW+10800))
+        self.assertEqual(self.collect(a,NOW+900)["stats"]["requested"],0)
+        self.assertEqual(self.collect(a,NOW+1200)["stats"]["confirmed"],1)
 
     def test_supplement_evidence_and_cache(self):
         first = row(4000)

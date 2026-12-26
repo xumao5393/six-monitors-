@@ -17,7 +17,7 @@ PER_HOUR = 24
 PER_RUN = 6
 
 
-def plan(roster, covered, history, now):
+def plan(roster, covered, history, now, waiting=()):
     popular = [n.lower() for n in HOT if n.lower() in roster]
     rank = {name.lower(): i for i, name in enumerate(FIRST)}
     def last(n):
@@ -31,9 +31,15 @@ def plan(roster, covered, history, now):
     retry = sorted((n for n in popular if history.get(n,{}).get("http")==0
                     and not history[n].get("retried") and now-last(n)>=300),key=last)[:1]
     front = (retry + sorted((n for n in popular if ready(n) and n not in retry),key=last))[:2]
-    rest = sorted((n for n in roster if ready(n) and n not in front),
+    # Keep at least two slots for rotation. Re-read the public feed once in
+    # the following hour, never promote an old indication to a verified post.
+    revisit = sorted((n for n in (set(waiting) & roster) - covered - set(front)
+                      if history.get(n,{}).get("state")=="ok"
+                      and last(n)//3600 == now//3600-1 and now-last(n)>=300),
+                     key=lambda n:(last(n),n))[:2]
+    rest = sorted((n for n in roster if ready(n) and n not in front and n not in revisit),
                   key=lambda n:(last(n), n in covered, rank.get(n,100), n))
-    return front + rest
+    return front + revisit + rest
 
 
 def parse(body, name, now):
@@ -62,7 +68,7 @@ def collect(roster, covered, prior, now, get=None):
     report = dict(hour=hour,used=used,history=history,checked_at=stamp(now),batch={})
     if until > now:
         return [], dict(report,resume_at=until,state="backoff")
-    names = plan(roster,covered,history,now)[:max(0,min(PER_RUN,PER_HOUR-used))]
+    names = plan(roster,covered,history,now,prior.get("waiting",()))[:max(0,min(PER_RUN,PER_HOUR-used))]
     if not names:
         return [],dict(report,state="cooldown")
     def one(name):

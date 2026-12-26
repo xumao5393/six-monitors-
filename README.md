@@ -46,6 +46,8 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 `post-index.json` 的 `authors.batch` 是本轮逐账号订阅结果，`authors.history` 是各账号最后一次尝试。`live.streams` 的 `latest_raw_at` 是聚合源中未筛选的最新时间，`latest_at` 是筛选后的最新时间。快讯中的 `latest_live_candidate_at` 合并两类来源，仍需与 `latest_post_at` 对照。只有通过 X 嵌入页逐条比对的内容才进入 `x_updates.items`。
 
+快讯先核对近一小时的原帖，有余量再为尚未覆盖的重点账号补查，每轮最多两位。因核验额度不足而错过的订阅账号记入 `authors.waiting`，下个自然小时优先重新读取，每轮最多两位。只记录账号名，复查时重新获取正文。近一小时原帖遇到网络超时或临时服务器错误，20 分钟后可再核验。限流、拒绝访问和正文不符仍按原规则处理。
+
 另查两份公开信息。[Tibo 公告监测](https://github.com/GGBOggbo/tibo-reset-sentinel) 使用的 TIBO 接口只取有原帖的记录，排除预测和失效快照。[英文作者监测](https://github.com/aehyok/x-en-viral-monitor) 仅取最近 90 分钟内的同批原文和状态，引用贴正文、中文译文和热度不作为原帖证据。入口状态见 `wires`。为减少定时任务相互取消，快讯和小时版共用串行写入队列，间隔太短的快讯跳过。平台可能延迟调度。
 
 `authors.older_only` 记录最近六小时订阅读取成功、返回的最后一条早于 36 小时且没有本期匹配帖的名单账号。这些不计入已核验账号数。`authors.no_current_evidence` 列出其余未匹配账号，可能未轮到、请求超时或缺少内容。两者均不能解读为作者没有发帖。

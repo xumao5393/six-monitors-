@@ -428,6 +428,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     # Give each currently unrepresented roster account a chance before
     # older project backfill. Keep the first hour in chronological bands.
     covered_before = {r["handle"] for r in old.values() if valid(r,now)}
+    backfilled = set()
+    waiting = set((prior.get("authors") or {}).get("waiting", ())) & roster
+    waiting.difference_update(authors.get("batch",{}))
     def priority(sid):
         if now - _posted(sid) <= 3600:
             return 0
@@ -460,14 +463,28 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
         else:
             # Keep eight slots available for breaking posts, even after backfill.
             recent = now - _posted(sid) <= 3600
-            if (sid in deferred or "embed" in resume or (fast and not recent)
-                    or stats["requested"] >= (6 if fast else LIMIT)
-                    or stats["requested"] + used >= HOURLY_LIMIT - (0 if recent else 8)
-                    or time.monotonic() >= deadline):
+            # A rotating subscription may not be seen again for several hours.
+            # After breaking posts, use at most two spare lookups for distinct
+            # missing roster authors, never for an owner-only link.
+            fill = fast and not recent
+            exhausted = (stats["requested"] + used >= HOURLY_LIMIT - (0 if recent else 8)
+                         or stats["requested"] >= (6 if fast else LIMIT)
+                         or (fill and len(backfilled) >= 2))
+            if exhausted:
+                if name in roster and body and sid not in deferred:
+                    waiting.add(name)
+                continue
+            if fill and (name not in roster or name in covered_before or counts.get(name)
+                         or body is None or name in backfilled):
+                continue
+            if sid in deferred or "embed" in resume or time.monotonic() >= deadline:
                 continue
             query = urlencode({"url": "https://twitter.com/" + name + "/status/" + sid,
                                "omit_script": "true", "dnt": "true"})
             code, data = read("embed", "https://publish.x.com/oembed?" + query)
+            if fill:
+                backfilled.add(name)
+                stats["roster_backfill_requests"] = len(backfilled)
             stats["requested"] += 1
             check = oembed(code, data, name, sid, body or "")
             if body is None:
@@ -477,7 +494,8 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                 failures=stats.setdefault("failure_counts",{})
                 failures[reason]=failures.get(reason,0)+1
                 if "embed" not in resume:
-                    deferred[sid] = stamp(now + 10800)
+                    transient = recent and code in (0, 500, 502, 503, 504)
+                    deferred[sid] = stamp(now + (1200 if transient else 10800))
                 if code in (200, 404, 410):
                     invalid.add(sid)
                 stats["rejected"] += 1
@@ -550,6 +568,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     # Keep out-of-window activity separate. A successfully read timeline
     # is not a verified post, and silence in the index is not inactivity.
     history=authors.get("history",{})
+    authors["waiting"] = sorted(n for n in waiting-covered
+                                if history.get(n,{}).get("state")=="ok"
+                                and 0 <= now//3600-history[n]["at"]//3600 <= 1)
     reviewed={n for n in roster if history.get(n,{}).get("state")=="ok"
               and 0<=now-history[n]["at"]<=21600}
     old_only={n for n in reviewed-discovered if 0<_epoch(history[n].get("latest_at"))<now-LIFE}
