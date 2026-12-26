@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T07:22:17Z",
+  "checked_at": "2026-12-26T07:26:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -15,17 +15,17 @@
   },
   "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T07:22:17Z",
+  "fetched_at": "2026-12-26T07:26:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T07:22:17Z",
+    "checked_at": "2026-12-26T07:26:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T07:05:00Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 128,
         "latest_at": "2026-12-26T06:41:22Z"
@@ -34,7 +34,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T06:41:22Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 122,
         "latest_at": "2026-12-26T06:41:22Z"
@@ -47,7 +47,7 @@
   },
   "authors": {
     "hour": 499519,
-    "used": 10,
+    "used": 12,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -225,30 +225,56 @@
         "at": 1798269497,
         "http": 0,
         "state": "unavailable"
-      }
-    },
-    "checked_at": "2026-12-26T07:22:17Z",
-    "batch": {
-      "karpathy": {
-        "at": 1798269737,
+      },
+      "benthompson": {
+        "at": 1798269977,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-11-26T02:31:52Z"
+        "latest_at": "2026-12-22T23:31:08Z"
+      },
+      "emollick": {
+        "at": 1798269977,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T05:57:42Z"
       }
     },
-    "success": 1,
+    "checked_at": "2026-12-26T07:26:17Z",
+    "batch": {
+      "benthompson": {
+        "at": 1798269977,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-22T23:31:08Z"
+      },
+      "emollick": {
+        "at": 1798269977,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T05:57:42Z"
+      }
+    },
+    "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "reference": {
+      "106e277e5dc9111db5fe3c63": 1798198743,
+      "f87964506ee41de15a0af7f0": 1798221543,
+      "f855e0541df0bcc07f703ae1": 1798264662
+    },
+    "matched": 4,
+    "added": 3,
+    "latest_at": "2026-12-26T05:57:42Z",
     "waiting": [],
-    "reviewed_6h": 17,
+    "reviewed_6h": 19,
     "older_only": [
       "_akhaliq",
       "andrewyng",
       "anthropicai",
+      "benthompson",
       "drjimfan",
       "googledeepmind",
       "huggingface",
@@ -262,7 +288,6 @@
       "0xink_",
       "abskoop",
       "benedictevans",
-      "benthompson",
       "caseynewton",
       "civitai",
       "darioamodei",
@@ -293,16 +318,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T07:22:17Z",
+      "checked_at": "2026-12-26T07:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T07:22:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 4
+      "checked_at": "2026-12-26T07:26:17Z",
+      "ok": false,
+      "http": 503
     }
   },
   "supplements": {},
@@ -379,26 +403,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 144,
-    "requested": 1,
-    "confirmed": 1,
-    "reused": 59,
+    "discovered": 145,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-26T07:02:56Z",
-    "latest_post_age_seconds": 1161,
-    "within_1h": 6,
+    "latest_post_age_seconds": 1401,
+    "within_1h": 4,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-26T07:02:56Z",
+    "latest_live_candidate_at": "2026-12-26T06:41:22Z",
     "author_rss_verified": 4,
-    "live_latest_age_seconds": 1161,
+    "live_latest_age_seconds": 2695,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -441,18 +465,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136710061565370657",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136710061565370657",
-      "published_at": "2026-12-26T06:25:51Z",
-      "verified_at": "2026-12-26T06:47:15Z",
-      "excerpt": "They made MSG in 1909 and now they make 95% of the global market for high-performance semiconductor substrates",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136712703377072328",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136712703377072328",
@@ -463,18 +475,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2136709870061748645",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136709870061748645",
-      "published_at": "2026-12-26T06:25:05Z",
-      "verified_at": "2026-12-26T06:47:15Z",
-      "excerpt": "My family would be excited about robots if this is all they did.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136702976282567041",
@@ -663,6 +663,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-25",
       "prefix_chars": 24
+    },
+    {
+      "id": "2136710061565370657",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136710061565370657",
+      "published_at": "2026-12-26T06:25:51Z",
+      "verified_at": "2026-12-26T06:47:15Z",
+      "excerpt": "They made MSG in 1909 and now they make 95% of the global market for high-performance semiconductor substrates",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136700672422650068",
@@ -1289,6 +1301,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136709870061748645",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2136709870061748645",
+      "published_at": "2026-12-26T06:25:05Z",
+      "verified_at": "2026-12-26T06:47:15Z",
+      "excerpt": "My family would be excited about robots if this is all they did.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
