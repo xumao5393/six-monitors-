@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T20:10:17Z",
+  "checked_at": "2026-12-26T20:14:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -15,17 +15,17 @@
   },
   "hour_requests": 4,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T20:10:17Z",
+  "fetched_at": "2026-12-26T20:14:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T20:10:17Z",
+    "checked_at": "2026-12-26T20:14:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T19:55:00Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 79,
         "latest_at": "2026-12-26T19:13:52Z"
@@ -34,7 +34,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T20:03:19Z",
-        "raw_within_1h": 19,
+        "raw_within_1h": 16,
         "received": 300,
         "matched": 83,
         "latest_at": "2026-12-26T20:03:19Z"
@@ -47,7 +47,7 @@
   },
   "authors": {
     "hour": 499532,
-    "used": 1,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -182,9 +182,10 @@
         "latest_at": "2026-12-10T23:09:12Z"
       },
       "darioamodei": {
-        "at": 1798268547,
+        "at": 1798316057,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "demishassabis": {
         "at": 1798268777,
@@ -313,10 +314,18 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T20:10:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T20:14:17Z",
+    "batch": {
+      "darioamodei": {
+        "at": 1798316057,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -375,13 +384,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T20:10:17Z",
+      "checked_at": "2026-12-26T20:14:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T20:10:17Z",
+      "checked_at": "2026-12-26T20:14:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -395,7 +404,7 @@
     "roster_verified": 10,
     "roster_discovered": 10,
     "roster_unverified": [],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
@@ -419,7 +428,6 @@
       "kimmonismus",
       "koltregaskes",
       "langchain",
-      "levelsio",
       "lumalabsai",
       "markgurman",
       "mattshumer_",
@@ -453,25 +461,25 @@
   "stats": {
     "archives": 0,
     "discovered": 94,
-    "requested": 2,
-    "confirmed": 2,
-    "reused": 57,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 58,
     "rejected": 0,
     "items": 60,
-    "stale": 1,
+    "stale": 2,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
-    "within_15m": 2,
+    "authors_within_1h": 1,
+    "within_15m": 1,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T20:03:19Z",
-    "latest_post_age_seconds": 418,
-    "within_1h": 6,
-    "wire_verified": 2,
+    "latest_post_age_seconds": 658,
+    "within_1h": 2,
+    "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-26T20:03:19Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 418,
+    "live_latest_age_seconds": 658,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -490,60 +498,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136903338398761403",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136903338398761403",
-      "published_at": "2026-12-26T19:13:52Z",
-      "verified_at": "2026-12-26T19:34:17Z",
-      "excerpt": "Definitional example of American Doctrine: if China Angry, Thing Right. Ragebait civilization.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136902682879422581",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136902682879422581",
-      "published_at": "2026-12-26T19:11:15Z",
-      "verified_at": "2026-12-26T20:10:17Z",
-      "excerpt": "Test conditions: one original take per model/prompt, no rerolls. Via @ElevenLabs , @runwayml and @krea_ai . Mo",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136913907721892284",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2136913907721892284",
       "published_at": "2026-12-26T19:55:52Z",
       "verified_at": "2026-12-26T20:06:17Z",
       "excerpt": "What do Mongolians wear outside to stay warm? This (via YouTube MongolianNomadFamily):",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136902670980104408",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136902670980104408",
-      "published_at": "2026-12-26T19:11:13Z",
-      "verified_at": "2026-12-26T20:10:17Z",
-      "excerpt": "02 · Hits in the right places. In the nine-second prompt, 2.4–5.8s should be quiet. Neither ElevenLabs SFX",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136902516725907498",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136902516725907498",
-      "published_at": "2026-12-26T19:10:36Z",
-      "verified_at": "2026-12-26T19:34:17Z",
-      "excerpt": "Fascinating, the State Gov's position on why Cuba is the worst shit ever. I can't say it's asinine.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -675,6 +635,30 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136903338398761403",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136903338398761403",
+      "published_at": "2026-12-26T19:13:52Z",
+      "verified_at": "2026-12-26T19:34:17Z",
+      "excerpt": "Definitional example of American Doctrine: if China Angry, Thing Right. Ragebait civilization.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136902682879422581",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136902682879422581",
+      "published_at": "2026-12-26T19:11:15Z",
+      "verified_at": "2026-12-26T20:10:17Z",
+      "excerpt": "Test conditions: one original take per model/prompt, no rerolls. Via @ElevenLabs , @runwayml and @krea_ai . Mo",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136895150207226246",
@@ -855,18 +839,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136822752866607414",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136822752866607414",
-      "published_at": "2026-12-26T13:53:39Z",
-      "verified_at": "2026-12-26T14:14:17Z",
-      "excerpt": "Here's an interesting interaction @albn asks me \"would you wanna share the models you made for your 2.0",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2136772170483482774",
@@ -1174,6 +1146,30 @@
       "discovery": "relay"
     },
     {
+      "id": "2136902670980104408",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136902670980104408",
+      "published_at": "2026-12-26T19:11:13Z",
+      "verified_at": "2026-12-26T20:10:17Z",
+      "excerpt": "02 · Hits in the right places. In the nine-second prompt, 2.4–5.8s should be quiet. Neither ElevenLabs SFX",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136902516725907498",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136902516725907498",
+      "published_at": "2026-12-26T19:10:36Z",
+      "verified_at": "2026-12-26T19:34:17Z",
+      "excerpt": "Fascinating, the State Gov's position on why Cuba is the worst shit ever. I can't say it's asinine.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136888113490461025",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2136888113490461025",
@@ -1268,6 +1264,19 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136822752866607414",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136822752866607414",
+      "published_at": "2026-12-26T13:53:39Z",
+      "verified_at": "2026-12-26T14:14:17Z",
+      "excerpt": "Here's an interesting interaction @albn asks me \"would you wanna share the models you made for your 2.0",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch",
+      "stale": true
     },
     {
       "id": "2136818232816173139",
