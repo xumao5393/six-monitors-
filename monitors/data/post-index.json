@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T12:34:17Z",
+  "checked_at": "2026-12-26T12:38:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -12,39 +12,40 @@
     "2136736034339610707": "2026-12-26T14:18:17Z",
     "2136643116362801388": "2026-12-26T14:18:17Z",
     "2136714939167576495": "2026-12-26T15:18:17Z",
-    "2136639190104408285": "2026-12-26T15:18:17Z"
+    "2136639190104408285": "2026-12-26T15:18:17Z",
+    "2136799396352364769": "2026-12-26T15:38:17Z"
   },
-  "hour_requests": 14,
+  "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T12:34:17Z",
+  "fetched_at": "2026-12-26T12:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T12:34:17Z",
+    "checked_at": "2026-12-26T12:38:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T11:50:31Z",
-        "raw_within_1h": 4,
+        "latest_raw_at": "2026-12-26T12:35:00Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 124,
+        "matched": 122,
         "latest_at": "2026-12-26T11:30:00Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T11:36:00Z",
-        "raw_within_1h": 1,
+        "latest_raw_at": "2026-12-26T12:22:38Z",
+        "raw_within_1h": 2,
         "received": 300,
         "matched": 114,
-        "latest_at": "2026-12-26T11:30:00Z"
+        "latest_at": "2026-12-26T12:22:38Z"
       }
     },
     "partial": false,
     "received": 600,
     "matched": 128,
-    "latest_at": "2026-12-26T11:30:00Z"
+    "latest_at": "2026-12-26T12:22:38Z"
   },
   "authors": {
     "hour": 499524,
@@ -245,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T12:34:17Z",
+    "checked_at": "2026-12-26T12:38:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -304,13 +305,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T12:34:17Z",
+      "checked_at": "2026-12-26T12:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T12:34:17Z",
+      "checked_at": "2026-12-26T12:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 12
@@ -319,7 +320,7 @@
   "supplements": {},
   "link_checks": [],
   "coverage": {
-    "status": "older_only",
+    "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 13,
     "roster_discovered": 13,
@@ -374,36 +375,51 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-26T11:30:00Z"
+    "latest_discovered_at": "2026-12-26T12:22:38Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
     "discovered": 134,
-    "requested": 0,
-    "confirmed": 0,
+    "requested": 2,
+    "confirmed": 1,
     "reused": 53,
-    "rejected": 0,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
-    "stale": 7,
+    "stale": 6,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 0,
+    "authors_within_1h": 1,
     "within_15m": 0,
-    "live_verified": 37,
-    "latest_verified_post_at": "2026-12-26T11:26:00Z",
-    "latest_post_age_seconds": 4097,
-    "within_1h": 0,
+    "live_verified": 38,
+    "latest_verified_post_at": "2026-12-26T12:22:38Z",
+    "latest_post_age_seconds": 939,
+    "within_1h": 1,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-26T11:30:00Z",
+    "latest_live_candidate_at": "2026-12-26T12:22:38Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 3857,
-    "newest_checked_lag_seconds": 240,
+    "live_latest_age_seconds": 939,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136799848082857995",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2136799848082857995",
+      "published_at": "2026-12-26T12:22:38Z",
+      "verified_at": "2026-12-26T12:38:17Z",
+      "excerpt": "Many of my most AGI pilled friends just don’t want to work at Anthropic because you all say",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136756260292972848",
       "handle": "ehuanglu",
@@ -1042,17 +1058,6 @@
       ]
     },
     {
-      "id": "2136511994127937612",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2136511994127937612",
-      "published_at": "2026-12-25T17:18:48Z",
-      "verified_at": "2026-12-26T12:18:17Z",
-      "excerpt": "I get a chuckle out of how some Anthropic employees using off the shelf models may end up",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136506302792663389",
       "handle": "databricks",
       "url": "https://x.com/databricks/status/2136506302792663389",
@@ -1222,6 +1227,17 @@
       ]
     },
     {
+      "id": "2136511994127937612",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2136511994127937612",
+      "published_at": "2026-12-25T17:18:48Z",
+      "verified_at": "2026-12-26T12:18:17Z",
+      "excerpt": "I get a chuckle out of how some Anthropic employees using off the shelf models may end up",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
       "id": "2136408393942511667",
       "handle": "tencenthunyuan",
       "url": "https://x.com/tencenthunyuan/status/2136408393942511667",
@@ -1331,19 +1347,6 @@
           "check_with_original": true
         }
       ],
-      "stale": true
-    },
-    {
-      "id": "2136421727844651488",
-      "handle": "baidu_inc",
-      "url": "https://x.com/baidu_inc/status/2136421727844651488",
-      "published_at": "2026-12-25T11:20:07Z",
-      "verified_at": "2026-12-26T06:00:34Z",
-      "excerpt": "Congrats to our PaddleOCR team on having their BlackHoleMerge paper accepted to AAAI 2027! Their research show",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay",
       "stale": true
     }
   ],
