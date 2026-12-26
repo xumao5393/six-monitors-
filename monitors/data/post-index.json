@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:02:17Z",
+  "checked_at": "2026-12-26T23:06:17Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "fast",
   "deferred": {
     "2136856443743547623": "2026-12-26T23:18:17Z",
@@ -15,36 +15,36 @@
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 2,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:02:17Z",
+  "fetched_at": "2026-12-26T23:06:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:02:17Z",
+    "checked_at": "2026-12-26T23:06:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:43:00Z",
-        "raw_within_1h": 7,
+        "latest_raw_at": "2026-12-26T22:49:50Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 94,
+        "matched": 96,
         "latest_at": "2026-12-26T22:36:15Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:43:00Z",
-        "raw_within_1h": 5,
+        "latest_raw_at": "2026-12-26T22:49:50Z",
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 88,
+        "matched": 90,
         "latest_at": "2026-12-26T22:30:08Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 100,
+    "matched": 102,
     "latest_at": "2026-12-26T22:36:15Z"
   },
   "authors": {
@@ -385,17 +385,10 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T23:02:17Z",
-    "batch": {
-      "umesh_ai": {
-        "at": 1798326137,
-        "http": 0,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-26T23:06:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -451,13 +444,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:02:17Z",
+      "checked_at": "2026-12-26T23:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:02:17Z",
+      "checked_at": "2026-12-26T23:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 19
@@ -530,26 +523,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 104,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 59,
+    "discovered": 106,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
     "rejected": 0,
     "items": 60,
-    "stale": 1,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 37,
+    "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T22:30:08Z",
-    "latest_post_age_seconds": 1929,
-    "within_1h": 2,
+    "latest_post_age_seconds": 2169,
+    "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T22:36:15Z",
     "author_rss_verified": 4,
-    "live_latest_age_seconds": 1562,
+    "live_latest_age_seconds": 1802,
     "newest_checked_lag_seconds": 367,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -577,6 +570,30 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136950577896870018",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950577896870018",
+      "published_at": "2026-12-26T22:21:35Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "Give it 15 mins, should be all set",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136950463580999714",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950463580999714",
+      "published_at": "2026-12-26T22:21:07Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "It is time",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 8,
       "discovery": "public_live"
     },
     {
@@ -1081,17 +1098,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136599372678795350",
-      "handle": "nousresearch",
-      "url": "https://x.com/nousresearch/status/2136599372678795350",
-      "published_at": "2026-12-25T23:06:01Z",
-      "verified_at": "2026-12-26T22:18:17Z",
-      "excerpt": "Don’t forget to tell your family about Hermes Agent",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136856433631051781",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2136856433631051781",
@@ -1104,12 +1110,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136595292728484104",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136595292728484104",
-      "published_at": "2026-12-25T22:49:48Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
+      "id": "2136599372678795350",
+      "handle": "nousresearch",
+      "url": "https://x.com/nousresearch/status/2136599372678795350",
+      "published_at": "2026-12-25T23:06:01Z",
+      "verified_at": "2026-12-26T22:18:17Z",
+      "excerpt": "Don’t forget to tell your family about Hermes Agent",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
@@ -1336,19 +1342,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136869402855571461",
-      "handle": "fireworksai_hq",
-      "url": "https://x.com/fireworksai_hq/status/2136869402855571461",
-      "published_at": "2026-12-26T16:59:01Z",
-      "verified_at": "2026-12-26T17:02:17Z",
-      "excerpt": "Friends don't let friends reason at <1,200 TPS.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
