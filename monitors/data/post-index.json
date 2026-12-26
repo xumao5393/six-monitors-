@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:10:17Z",
+  "checked_at": "2026-12-26T22:14:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -16,17 +16,17 @@
   },
   "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:10:17Z",
+  "fetched_at": "2026-12-26T22:14:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:10:17Z",
+    "checked_at": "2026-12-26T22:14:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T21:45:45Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 80,
         "latest_at": "2026-12-26T21:15:03Z"
@@ -35,7 +35,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:00:38Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 87,
         "latest_at": "2026-12-26T21:28:30Z"
@@ -48,7 +48,7 @@
   },
   "authors": {
     "hour": 499534,
-    "used": 1,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -65,7 +65,7 @@
         "latest_at": "2026-12-26T06:50:29Z"
       },
       "karpathy": {
-        "at": 1798269737,
+        "at": 1798323257,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -354,19 +354,29 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T22:10:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T22:14:17Z",
+    "batch": {
+      "karpathy": {
+        "at": 1798323257,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-11-26T02:31:52Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 7,
+    "reviewed_6h": 8,
     "older_only": [
       "demishassabis",
       "huggingface",
+      "karpathy",
       "midjourney",
       "openai"
     ],
@@ -391,7 +401,6 @@
       "hbcoop_",
       "jeffdean",
       "karminski3",
-      "karpathy",
       "lennysan",
       "minchoi",
       "nasa",
@@ -416,15 +425,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:10:17Z",
+      "checked_at": "2026-12-26T22:14:17Z",
       "ok": false,
       "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T22:10:17Z",
+      "checked_at": "2026-12-26T22:14:17Z",
       "ok": true,
       "http": 200,
-      "rows": 0
+      "rows": 21
     }
   },
   "supplements": {},
@@ -490,7 +499,7 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 98,
+    "discovered": 101,
     "requested": 0,
     "confirmed": 0,
     "reused": 58,
@@ -504,12 +513,12 @@
     "within_15m": 0,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T21:28:30Z",
-    "latest_post_age_seconds": 2507,
+    "latest_post_age_seconds": 2747,
     "within_1h": 2,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-26T21:28:30Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 2507,
+    "live_latest_age_seconds": 2747,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -810,24 +819,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136857352766710097",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2136857352766710097",
-      "published_at": "2026-12-26T16:11:08Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Your next Databricks architecture can start with a photo of your whiteboard. We built interactive reference ar",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136928067071176771",
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2136928067071176771",
       "published_at": "2026-12-26T20:52:08Z",
       "verified_at": "2026-12-26T20:58:17Z",
       "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136857352766710097",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2136857352766710097",
+      "published_at": "2026-12-26T16:11:08Z",
+      "verified_at": "2026-12-26T16:18:17Z",
+      "excerpt": "Your next Databricks architecture can start with a photo of your whiteboard. We built interactive reference ar",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
