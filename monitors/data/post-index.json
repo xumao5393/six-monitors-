@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T19:34:17Z",
+  "checked_at": "2026-12-26T19:38:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -15,11 +15,11 @@
   },
   "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T19:34:17Z",
+  "fetched_at": "2026-12-26T19:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T19:34:17Z",
+    "checked_at": "2026-12-26T19:38:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -34,7 +34,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T19:27:38Z",
-        "raw_within_1h": 21,
+        "raw_within_1h": 20,
         "received": 300,
         "matched": 77,
         "latest_at": "2026-12-26T19:13:52Z"
@@ -301,30 +301,17 @@
         "latest_at": "2026-12-25T14:30:00Z"
       }
     },
-    "checked_at": "2026-12-26T19:34:17Z",
-    "batch": {
-      "lumalabsai": {
-        "at": 1798313657,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T14:30:00Z"
-      }
-    },
+    "checked_at": "2026-12-26T19:38:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
-    "matched": 1,
-    "added": 1,
-    "latest_at": "2026-12-25T14:30:00Z",
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 5,
-    "older_only": [
-      "googledeepmind",
-      "jeffdean",
-      "karminski3"
-    ],
+    "reviewed_6h": 1,
+    "older_only": [],
     "no_current_evidence": [
       "0xink_",
       "_akhaliq",
@@ -343,8 +330,11 @@
       "dummerspast39",
       "fchollet",
       "garymarcus",
+      "googledeepmind",
       "hbcoop_",
       "huggingface",
+      "jeffdean",
+      "karminski3",
       "karpathy",
       "lennysan",
       "midjourney",
@@ -372,13 +362,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T19:34:17Z",
+      "checked_at": "2026-12-26T19:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T19:34:17Z",
+      "checked_at": "2026-12-26T19:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -449,12 +439,11 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 89,
-    "requested": 3,
-    "confirmed": 3,
-    "reused": 57,
+    "discovered": 88,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -464,12 +453,12 @@
     "within_15m": 0,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T19:13:52Z",
-    "latest_post_age_seconds": 1225,
+    "latest_post_age_seconds": 1465,
     "within_1h": 4,
     "wire_verified": 3,
     "latest_live_candidate_at": "2026-12-26T19:13:52Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1225,
+    "live_latest_age_seconds": 1465,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -522,18 +511,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136469514711949464",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2136469514711949464",
-      "published_at": "2026-12-25T14:30:00Z",
-      "verified_at": "2026-12-26T19:34:17Z",
-      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2136866820111933564",
@@ -637,6 +614,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
+    },
+    {
+      "id": "2136469514711949464",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2136469514711949464",
+      "published_at": "2026-12-25T14:30:00Z",
+      "verified_at": "2026-12-26T19:34:17Z",
+      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2136892633637408954",
