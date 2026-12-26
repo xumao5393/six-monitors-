@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:22:17Z",
+  "checked_at": "2026-12-26T23:26:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -14,19 +14,19 @@
     "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z"
   },
-  "hour_requests": 13,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:22:17Z",
+  "fetched_at": "2026-12-26T23:26:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:22:17Z",
+    "checked_at": "2026-12-26T23:26:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T23:19:24Z",
-        "raw_within_1h": 10,
+        "raw_within_1h": 9,
         "received": 300,
         "matched": 97,
         "latest_at": "2026-12-26T23:15:23Z"
@@ -35,7 +35,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:49:50Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 93,
         "latest_at": "2026-12-26T22:30:08Z"
@@ -48,7 +48,7 @@
   },
   "authors": {
     "hour": 499535,
-    "used": 3,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -143,10 +143,11 @@
         "state": "unavailable"
       },
       "fchollet": {
-        "at": 1798265182,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798327577,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T16:24:53Z"
       },
       "minchoi": {
         "at": 1798322297,
@@ -391,16 +392,25 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-26T23:22:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T23:26:17Z",
+    "batch": {
+      "fchollet": {
+        "at": 1798327577,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T16:24:53Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "matched": 1,
+    "added": 1,
+    "latest_at": "2026-12-25T16:24:53Z",
     "waiting": [],
-    "reviewed_6h": 15,
+    "reviewed_6h": 16,
     "older_only": [
       "anthropicai",
       "artificialanlys",
@@ -424,7 +434,6 @@
       "darioamodei",
       "drjimfan",
       "dummerspast39",
-      "fchollet",
       "garymarcus",
       "googledeepmind",
       "hbcoop_",
@@ -449,13 +458,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:22:17Z",
+      "checked_at": "2026-12-26T23:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:22:17Z",
+      "checked_at": "2026-12-26T23:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -466,8 +475,8 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 14,
-    "roster_discovered": 14,
+    "roster_verified": 15,
+    "roster_discovered": 15,
     "roster_unverified": [],
     "project_verified": 38,
     "handles": [
@@ -482,6 +491,7 @@
       "ehuanglu",
       "elonmusk",
       "emollick",
+      "fchollet",
       "fireworksai_hq",
       "gdb",
       "github",
@@ -529,12 +539,13 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 108,
-    "requested": 0,
-    "confirmed": 0,
+    "discovered": 109,
+    "requested": 1,
+    "confirmed": 1,
     "reused": 59,
     "rejected": 0,
-    "items": 59,
+    "roster_backfill_requests": 1,
+    "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
@@ -543,12 +554,12 @@
     "within_15m": 1,
     "live_verified": 35,
     "latest_verified_post_at": "2026-12-26T23:15:23Z",
-    "latest_post_age_seconds": 414,
+    "latest_post_age_seconds": 654,
     "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:15:23Z",
-    "author_rss_verified": 5,
-    "live_latest_age_seconds": 414,
+    "author_rss_verified": 6,
+    "live_latest_age_seconds": 654,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -577,6 +588,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136498425479024912",
+      "handle": "fchollet",
+      "url": "https://x.com/fchollet/status/2136498425479024912",
+      "published_at": "2026-12-25T16:24:53Z",
+      "verified_at": "2026-12-26T23:26:17Z",
+      "excerpt": "Merry Christmas! 🎁🎄",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 14,
+      "discovery": "author_rss"
     },
     {
       "id": "2136950232176906556",
@@ -1251,18 +1274,6 @@
       ]
     },
     {
-      "id": "2136950463580999714",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950463580999714",
-      "published_at": "2026-12-26T22:21:07Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "It is time",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 8,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136899505484443773",
       "handle": "gdb",
       "url": "https://x.com/gdb/status/2136899505484443773",
@@ -1272,6 +1283,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 23,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136950463580999714",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950463580999714",
+      "published_at": "2026-12-26T22:21:07Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "It is time",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 8,
       "discovery": "public_live"
     },
     {
