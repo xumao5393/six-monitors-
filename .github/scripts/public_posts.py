@@ -1,5 +1,6 @@
 """Resolve published status permalinks. No profile calls, probe data or search."""
 from datetime import datetime, timedelta, timezone
+import base64
 import json
 import re
 import time
@@ -8,6 +9,7 @@ from urllib.parse import urlencode
 from x_compare import identity, normalized, oembed, plain, request, stamp
 
 ARCHIVE = "https://raw.githubusercontent.com/siweimidu/ai-daily-xmon/main/report/out/wall-"
+CONTENTS = "https://api.github.com/repos/siweimidu/ai-daily-xmon/contents/"
 PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch "
                       "sourcegraph openclaw nebiusai hume_ai qualcomm amd databricks "
                       "huggingpapers natolambert").split())
@@ -93,6 +95,25 @@ def collect(sources, prior, now_iso, get=request):
         code, data = read("archive", ARCHIVE + day + ".json")
         receipt = dict(date=day, http=code, parsed=False)
         pages.append(receipt)
+        # A raw-file CDN failure need not take the entire date out of service.
+        # Read exactly the same public file once through GitHub Contents.
+        # Never retry a denial, a rate limit or a missing day on another endpoint.
+        if code in (0, 500, 502, 503, 504) and time.monotonic() < deadline:
+            path = f"report/out/wall-{day}.json"
+            code, data = read("archive", CONTENTS + path + "?ref=main")
+            receipt["contents_http"] = code
+            if code == 200:
+                try:
+                    blob = json.loads(data)
+                    if (not isinstance(blob, dict) or blob.get("path") != path
+                            or blob.get("type") != "file" or blob.get("encoding") != "base64"
+                            or not isinstance(blob.get("content"), str)):
+                        continue
+                    data = base64.b64decode("".join(blob["content"].split()), validate=True)
+                    if len(data) != blob.get("size") or len(data) > 1_048_576:
+                        continue
+                except (ValueError, RecursionError):
+                    continue
         if code != 200:
             continue
         try:

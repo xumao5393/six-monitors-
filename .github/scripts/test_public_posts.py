@@ -123,3 +123,29 @@ class Cases(unittest.TestCase):
         self.assertEqual(two["stats"]["requested"],4)
         self.assertEqual(two["stats"]["reused"],10)
         self.assertEqual(len(two["items"]),14)
+
+    def test_raw_outage_same_file_only(self):
+        import base64
+        hits = []
+        wrong = False
+        def get(url):
+            hits.append(url)
+            if url.startswith(p.ARCHIVE):
+                return 503, b""
+            self.assertTrue(url.startswith(p.CONTENTS))
+            path = url[len(p.CONTENTS):].split("?")[0]
+            raw = json.dumps(dict(date=path[-15:-5],items=[])).encode()
+            return 200, json.dumps(dict(type="file",encoding="base64",size=len(raw),
+                path=path if not wrong else "unrelated.json",
+                content=base64.encodebytes(raw).decode())).encode()
+        a=p.collect(SRC,{},p.stamp(NOW),get)
+        self.assertEqual(a["stats"]["archives"],2)
+        self.assertEqual(len(hits),4)
+        wrong=True
+        self.assertFalse(p.collect(SRC,{},p.stamp(NOW),get)["ok"])
+        hits.clear()
+        def denied(url):
+            hits.append(url)
+            return 403,b""
+        self.assertFalse(p.collect(SRC,{},p.stamp(NOW),denied)["ok"])
+        self.assertEqual(len(hits),1)
