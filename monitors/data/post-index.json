@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:30:17Z",
+  "checked_at": "2026-12-26T23:34:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -14,19 +14,19 @@
     "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z"
   },
-  "hour_requests": 14,
+  "hour_requests": 17,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:30:17Z",
+  "fetched_at": "2026-12-26T23:34:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:30:17Z",
+    "checked_at": "2026-12-26T23:34:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T23:19:24Z",
-        "raw_within_1h": 8,
+        "latest_raw_at": "2026-12-26T23:20:13Z",
+        "raw_within_1h": 9,
         "received": 300,
         "matched": 97,
         "latest_at": "2026-12-26T23:15:23Z"
@@ -34,10 +34,10 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:49:50Z",
-        "raw_within_1h": 4,
+        "latest_raw_at": "2026-12-26T23:26:37Z",
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 93,
+        "matched": 92,
         "latest_at": "2026-12-26T22:30:08Z"
       }
     },
@@ -48,7 +48,7 @@
   },
   "authors": {
     "hour": 499535,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -132,10 +132,11 @@
         "latest_at": "2026-12-04T15:49:29Z"
       },
       "garymarcus": {
-        "at": 1798265182,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798328057,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T23:16:07Z"
       },
       "rasbt": {
         "at": 1798317017,
@@ -392,16 +393,30 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-26T23:30:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T23:34:17Z",
+    "batch": {
+      "garymarcus": {
+        "at": 1798328057,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T23:16:07Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "1f74a9b7aa2040802babbb13": 1798322534,
+      "261e5fd4b23a9121bb2dbd9f": 1798323127,
+      "84c34e2b110f27ff27d1b28f": 1798325355,
+      "9572ba22661deb146b94518a": 1798326967
+    },
+    "matched": 4,
+    "added": 4,
+    "latest_at": "2026-12-26T23:16:07Z",
     "waiting": [],
-    "reviewed_6h": 16,
+    "reviewed_6h": 17,
     "older_only": [
       "anthropicai",
       "artificialanlys",
@@ -425,7 +440,6 @@
       "darioamodei",
       "drjimfan",
       "dummerspast39",
-      "garymarcus",
       "googledeepmind",
       "hbcoop_",
       "jeffdean",
@@ -449,13 +463,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:30:17Z",
+      "checked_at": "2026-12-26T23:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:30:17Z",
+      "checked_at": "2026-12-26T23:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -466,10 +480,10 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 16,
+    "roster_discovered": 16,
     "roster_unverified": [],
-    "project_verified": 38,
+    "project_verified": 37,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
@@ -484,6 +498,7 @@
       "emollick",
       "fchollet",
       "fireworksai_hq",
+      "garymarcus",
       "gdb",
       "github",
       "goodside",
@@ -493,7 +508,6 @@
       "jiqizhixin",
       "kimmonismus",
       "koltregaskes",
-      "langchain",
       "levelsio",
       "lumalabsai",
       "markgurman",
@@ -525,36 +539,49 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-26T23:15:23Z"
+    "latest_discovered_at": "2026-12-26T23:16:07Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 108,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "discovered": 112,
+    "requested": 3,
+    "confirmed": 3,
+    "reused": 57,
     "rejected": 0,
+    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
-    "within_15m": 1,
-    "live_verified": 35,
-    "latest_verified_post_at": "2026-12-26T23:15:23Z",
-    "latest_post_age_seconds": 894,
-    "within_1h": 1,
+    "authors_within_1h": 2,
+    "within_15m": 0,
+    "live_verified": 33,
+    "latest_verified_post_at": "2026-12-26T23:16:07Z",
+    "latest_post_age_seconds": 1090,
+    "within_1h": 3,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T23:15:23Z",
-    "author_rss_verified": 6,
-    "live_latest_age_seconds": 894,
+    "latest_live_candidate_at": "2026-12-26T23:16:07Z",
+    "author_rss_verified": 8,
+    "live_latest_age_seconds": 1090,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136964301722427531",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2136964301722427531",
+      "published_at": "2026-12-26T23:16:07Z",
+      "verified_at": "2026-12-26T23:34:17Z",
+      "excerpt": "One more reason the data center buildout is a mistake.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
     {
       "id": "2136964118783672681",
       "handle": "gdb",
@@ -562,6 +589,30 @@
       "published_at": "2026-12-26T23:15:23Z",
       "verified_at": "2026-12-26T23:18:17Z",
       "excerpt": "there is a joy in translating a vision in your head into a working system in the real",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136957540890202229",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2136957540890202229",
+      "published_at": "2026-12-26T22:49:15Z",
+      "verified_at": "2026-12-26T23:34:17Z",
+      "excerpt": "Anyone who says I am always wrong (and a lot of people do say that) is just plain",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2136866820111933564",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2136866820111933564",
+      "published_at": "2026-12-26T16:48:45Z",
+      "verified_at": "2026-12-26T23:34:17Z",
+      "excerpt": "Not sure why I would spend any time responding to this ridiculous post, but its Saturday and I",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -602,18 +653,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2136866820111933564",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2136866820111933564",
-      "published_at": "2026-12-26T16:48:45Z",
-      "verified_at": "2026-12-26T17:34:17Z",
-      "excerpt": "Not sure why I would spend any time responding to this ridiculous post, but its Saturday and I",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136843641737859467",
@@ -916,18 +955,6 @@
       "published_at": "2026-12-26T18:00:02Z",
       "verified_at": "2026-12-26T18:02:17Z",
       "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136877325283180639",
-      "handle": "langchain",
-      "url": "https://x.com/langchain/status/2136877325283180639",
-      "published_at": "2026-12-26T17:30:30Z",
-      "verified_at": "2026-12-26T17:34:17Z",
-      "excerpt": "Some 2027 predictions from @sydneyrunkle 🔮",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1264,18 +1291,6 @@
       ]
     },
     {
-      "id": "2136899505484443773",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2136899505484443773",
-      "published_at": "2026-12-26T18:58:38Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "even more behind the scenes:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 23,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136950463580999714",
       "handle": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2136950463580999714",
@@ -1297,6 +1312,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136899505484443773",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2136899505484443773",
+      "published_at": "2026-12-26T18:58:38Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "even more behind the scenes:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 23,
       "discovery": "public_live"
     },
     {
@@ -1330,18 +1357,6 @@
       "published_at": "2026-12-26T19:11:13Z",
       "verified_at": "2026-12-26T20:10:17Z",
       "excerpt": "02 · Hits in the right places. In the nine-second prompt, 2.4–5.8s should be quiet. Neither ElevenLabs SFX",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136899100582781155",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2136899100582781155",
-      "published_at": "2026-12-26T18:57:01Z",
-      "verified_at": "2026-12-26T22:18:17Z",
-      "excerpt": "(I’ve deleted all posts in my previous thread prior to the one quoted above, as I was continuing",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
