@@ -1,24 +1,38 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T08:22:17Z",
+  "checked_at": "2026-12-26T08:26:17Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2136696005244641411": "2026-12-26T08:46:14Z",
     "2136547262516117781": "2026-12-26T09:00:34Z",
     "2136546222362317286": "2026-12-26T10:02:27Z",
     "2136608474586919384": "2026-12-26T10:02:27Z",
     "2136716259178012854": "2026-12-26T10:42:17Z",
-    "2136714939167576495": "2026-12-26T10:42:17Z"
+    "2136714939167576495": "2026-12-26T10:42:17Z",
+    "2136242092485771327": "2026-12-26T11:26:17Z",
+    "2136676553677246550": "2026-12-26T11:26:17Z",
+    "2136639190104408285": "2026-12-26T11:26:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 4,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T08:22:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-26T08:26:17Z",
+  "archives": [
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-25",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T08:22:17Z",
+    "checked_at": "2026-12-26T08:26:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -243,7 +257,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T08:22:17Z",
+    "checked_at": "2026-12-26T08:26:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -275,7 +289,6 @@
       "darioamodei",
       "demishassabis",
       "dummerspast39",
-      "fchollet",
       "garymarcus",
       "hbcoop_",
       "jeffdean",
@@ -301,31 +314,43 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T08:22:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-26T08:26:17Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-26T08:22:17Z",
+      "checked_at": "2026-12-26T08:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 6
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 503,
+      "ok": false
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T06:29:29Z",
+      "matched": 11,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 14,
-    "roster_discovered": 14,
-    "roster_unverified": [],
-    "project_verified": 44,
+    "roster_discovered": 15,
+    "roster_unverified": [
+      "fchollet"
+    ],
+    "project_verified": 43,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
-      "andrewcurran_",
       "antigravity",
       "aravsrinivas",
       "arena",
@@ -386,12 +411,16 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 148,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 0,
+    "archives": 2,
+    "discovered": 305,
+    "requested": 4,
+    "confirmed": 1,
+    "reused": 59,
+    "rejected": 3,
+    "failure_counts": {
+      "http_404": 1,
+      "text": 2
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -399,16 +428,18 @@
     "conflicts": 0,
     "authors_within_1h": 2,
     "within_15m": 0,
-    "live_verified": 33,
+    "live_verified": 34,
     "latest_verified_post_at": "2026-12-26T07:37:07Z",
-    "latest_post_age_seconds": 2710,
+    "latest_post_age_seconds": 2950,
     "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T07:37:07Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 2710,
+    "live_latest_age_seconds": 2950,
     "newest_checked_lag_seconds": 0,
-    "supplement_failures": [],
+    "supplement_failures": [
+      "signal"
+    ],
     "supplement_verified": 2
   },
   "items": [
@@ -468,9 +499,27 @@
       "verified_at": "2026-12-26T06:47:15Z",
       "excerpt": "Thoughts from economist Josh Gans on writing many papers using AI, including the incompatibility between how A",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136702976282567041/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136702976282567041/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136658233972457855",
@@ -480,7 +529,7 @@
       "verified_at": "2026-12-26T03:30:05Z",
       "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -516,7 +565,7 @@
       "verified_at": "2026-12-26T06:00:34Z",
       "excerpt": "I initially recommended this app yesterday - I had been enjoying it with no issues on my Duo",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -656,9 +705,19 @@
       "verified_at": "2026-12-26T06:47:15Z",
       "excerpt": "They made MSG in 1909 and now they make 95% of the global market for high-performance semiconductor substrates",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136710061565370657/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136700672422650068",
@@ -680,7 +739,7 @@
       "verified_at": "2026-12-26T06:00:34Z",
       "excerpt": "Passed 1T tokens (just Mac App and CLI) within a week of launch. Good start on a new",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -692,9 +751,19 @@
       "verified_at": "2026-12-26T07:02:27Z",
       "excerpt": "Why credit shared weights for an MoE's gains before testing an equally deep model with independent layers? Sha",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136694496729690388/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136677382769799423",
@@ -704,7 +773,7 @@
       "verified_at": "2026-12-26T05:12:55Z",
       "excerpt": "给 AI 更新一条指令，为什么更新的位置不同，效果可能天差地别？ 推荐读读 Pydantic 的这篇博客。 假设系统要求 AI 用中文回答，五轮之后改用英文。正常情况下，模型看到的是： 要求说中文 → 五次中文回答 → ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -716,7 +785,7 @@
       "verified_at": "2026-12-26T05:12:55Z",
       "excerpt": "I wish opus 5.6 was just opus 5.5 with enhanced capabilities. Currently using Opus 5.5 with opus 5.6",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -728,9 +797,27 @@
       "verified_at": "2026-12-26T05:12:55Z",
       "excerpt": "A swarm of autonomous agents descended upon the Moore household tonight and one-shotted this dinner. Merry Chr",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136688457280098414",
@@ -740,9 +827,19 @@
       "verified_at": "2026-12-26T06:00:34Z",
       "excerpt": "In December 1965, an IBM 1620 computer at Arlington State College (now the University of Texas at Arlington)",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136688457280098414/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136643116362801388",
@@ -764,9 +861,19 @@
       "verified_at": "2026-12-26T05:12:55Z",
       "excerpt": "Oh cool, Tesla FSD V15.2 lets you ask Grok to \"Start Self-Driving\" or adjust your speed profile using",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136641930968941027/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136622628010148257",
@@ -845,9 +952,19 @@
       "verified_at": "2026-12-26T03:30:05Z",
       "excerpt": "Treg might be the OpenClaw plugin you didn’t know you needed. Jason Zhou (AI Jason) joins @hrudolph and",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136611927199826312/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136608236107419854",
@@ -1288,20 +1405,21 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136602166706184668",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2136602166706184668",
-      "published_at": "2026-12-25T23:17:07Z",
-      "verified_at": "2026-12-26T06:06:22Z",
-      "excerpt": "At exactly 50% AI-written, the AI and human are perfectly in sync without either dominating, and I think",
+      "id": "2136712703377072328",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2136712703377072328",
+      "published_at": "2026-12-26T06:36:21Z",
+      "verified_at": "2026-12-26T08:26:17Z",
+      "excerpt": "哇，有点意思，这么游戏化无用的 Harness 第一次见。 安装指令，在终端输入： npx worst-harness",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
+      "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136602166706184668/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136712703377072328/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
