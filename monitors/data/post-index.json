@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T21:54:17Z",
+  "checked_at": "2026-12-26T21:58:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -16,11 +16,11 @@
   },
   "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T21:54:17Z",
+  "fetched_at": "2026-12-26T21:58:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T21:54:17Z",
+    "checked_at": "2026-12-26T21:58:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -35,7 +35,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T21:45:45Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 89,
         "latest_at": "2026-12-26T21:28:30Z"
@@ -48,7 +48,7 @@
   },
   "authors": {
     "hour": 499533,
-    "used": 7,
+    "used": 8,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -147,9 +147,10 @@
         "retried": true
       },
       "minchoi": {
-        "at": 1798264834,
+        "at": 1798322297,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "artificialanlys": {
         "at": 1798265182,
@@ -348,10 +349,18 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T21:54:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T21:58:17Z",
+    "batch": {
+      "minchoi": {
+        "at": 1798322297,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -410,12 +419,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T21:54:17Z",
+      "checked_at": "2026-12-26T21:58:17Z",
       "ok": false,
-      "http": 502
+      "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T21:54:17Z",
+      "checked_at": "2026-12-26T21:58:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -495,16 +504,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 2,
     "within_15m": 0,
     "live_verified": 40,
     "latest_verified_post_at": "2026-12-26T21:28:30Z",
-    "latest_post_age_seconds": 1547,
-    "within_1h": 4,
+    "latest_post_age_seconds": 1787,
+    "within_1h": 3,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-26T21:28:30Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1547,
+    "live_latest_age_seconds": 1787,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -529,18 +538,6 @@
       "published_at": "2026-12-26T21:15:03Z",
       "verified_at": "2026-12-26T21:46:17Z",
       "excerpt": "What is also extremely comical is that it's a *Taiwanese* meme. The Mainland Chinese here are swarthy bug-like",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136928805348606009",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136928805348606009",
-      "published_at": "2026-12-26T20:55:04Z",
-      "verified_at": "2026-12-26T21:34:17Z",
-      "excerpt": "Grace Hopper on the 8K COBOL Compiler.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -671,6 +668,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136928805348606009",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136928805348606009",
+      "published_at": "2026-12-26T20:55:04Z",
+      "verified_at": "2026-12-26T21:34:17Z",
+      "excerpt": "Grace Hopper on the 8K COBOL Compiler.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136927535631900793",
@@ -841,18 +850,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136853567575400906",
-      "handle": "openclaw",
-      "url": "https://x.com/openclaw/status/2136853567575400906",
-      "published_at": "2026-12-26T15:56:05Z",
-      "verified_at": "2026-12-26T16:02:17Z",
-      "excerpt": "Happy New Year, OpenClaw community! 🦞🎉 Thank you for 2026! ❤️",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136928067071176771",
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2136928067071176771",
@@ -871,6 +868,18 @@
       "published_at": "2026-12-26T16:07:29Z",
       "verified_at": "2026-12-26T20:18:17Z",
       "excerpt": "LLLab releases LLScenes: 2,000 editable 3D scenes built by coding agents From real-world scans, agents write B",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136853567575400906",
+      "handle": "openclaw",
+      "url": "https://x.com/openclaw/status/2136853567575400906",
+      "published_at": "2026-12-26T15:56:05Z",
+      "verified_at": "2026-12-26T16:02:17Z",
+      "excerpt": "Happy New Year, OpenClaw community! 🦞🎉 Thank you for 2026! ❤️",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
