@@ -1,0 +1,72 @@
+{
+  "mode": "diagnostic_only",
+  "included_in_feed": false,
+  "rounds": [
+    {
+      "checked_at": "2026-12-26T00:39:39Z",
+      "page_parser_fixture": false,
+      "checks": {
+        "OpenAI": {
+          "xprofiles_html": {
+            "state": "parser_unavailable"
+          },
+          "rsshub": {
+            "http": 302,
+            "state": "http_error"
+          },
+          "github_archive": {
+            "http": 200,
+            "matched": 1,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-22T19:22:33Z",
+            "state": "older_only"
+          },
+          "shared_ids": 0,
+          "also_archived": 0,
+          "oembed": {
+            "http": 200,
+            "identity_match": true,
+            "text_prefix_match": true,
+            "from": [
+              "github_archive"
+            ]
+          }
+        },
+        "AnthropicAI": {
+          "xprofiles_html": {
+            "state": "parser_unavailable"
+          },
+          "rsshub": {
+            "http": 302,
+            "state": "http_error"
+          },
+          "github_archive": {
+            "http": 200,
+            "matched": 5,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-23T21:17:06Z",
+            "state": "older_only"
+          },
+          "shared_ids": 0,
+          "also_archived": 0,
+          "oembed": {
+            "http": 200,
+            "identity_match": true,
+            "text_prefix_match": true,
+            "from": [
+              "github_archive"
+            ]
+          }
+        }
+      },
+      "stopped": []
+    }
+  ],
+  "complete": false
+}
