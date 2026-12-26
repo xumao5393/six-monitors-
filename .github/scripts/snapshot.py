@@ -2605,11 +2605,18 @@ def build_fx_probe():
         run_once(DATA)
 
 
+def build_source_comparison():
+    # Independent status report. The feed has already been built.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        from x_compare import run
+        run(DATA)
+
+
 if __name__ == "__main__":
     import sys
     ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
                     build_yiwu, build_x_trends, build_quote_sources,
-                    build_editorial_feed, build_fx_probe)
+                    build_editorial_feed, build_fx_probe, build_source_comparison)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
