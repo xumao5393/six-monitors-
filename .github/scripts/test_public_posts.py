@@ -61,6 +61,10 @@ class Cases(unittest.TestCase):
         self.assertEqual(a["fetched_at"],b["fetched_at"])
 
     def test_short_and_mention(self):
+        short="Small AI lab"
+        self.assertEqual(self.run_case([row(text=short)],text=short+" pic.twitter.com/Abc123")["stats"]["confirmed"],1)
+        for suffix in (" https://unrelated.org", " pic.twitter.com/ABC?x=1", " edited pic.twitter.com/123"):
+            self.assertFalse(self.run_case([row(text=short)],text=short+suffix)["items"])
         for txt in ("今天模型全面开源", "@partner 今天模型开源了！"):
             r = row(text=txt)
             result = self.run_case([r], text=txt)

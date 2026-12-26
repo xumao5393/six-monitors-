@@ -52,8 +52,26 @@ class AuthorCases(unittest.TestCase):
         self.assertEqual(bad["used"],4)
         self.assertEqual(bad["state"],"unavailable")
 
+    def test_single_timeout_slot(self):
+        roster=set(feeds.HOT)
+        history={"dotey":dict(at=NOW-320,http=0),"vista8":dict(at=NOW-400,http=0)}
+        first=feeds.plan(roster,set(),history,NOW)
+        self.assertEqual(first[0],"vista8")
+        self.assertNotIn("dotey",first)
+        history["vista8"]["retried"]=True
+        self.assertEqual(feeds.plan(roster,set(),history,NOW)[0],"dotey")
+
+    def test_old_timeline_is_not_coverage(self):
+        info=dict(at=NOW,state="ok",latest_at=posts.stamp(NOW-posts.LIFE-100))
+        out=self.run_check(lambda:([],dict(history={"example":info})))
+        self.assertEqual(out["authors"]["older_only"],["example"])
+        self.assertEqual(out["coverage"]["roster_verified"],0)
+        self.assertFalse(out["items"])
+
     def run_check(self,raw,author="example",prior=None,t=NOW):
         def get(link):
+            if link.startswith(("https://tibo.cc/","https://raw.githubusercontent.com/aehyok/")):
+                return 503,b""
             if link in (posts.LIVE_URL,posts.PRIMARY_URL):
                 return 200,json.dumps(dict(ok=True,items=[])).encode()
             self.assertEqual(urlsplit(link).hostname,"publish.x.com")

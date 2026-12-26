@@ -26,7 +26,11 @@ def plan(roster, covered, history, now):
         return now - last(n) >= (1200 if n in popular else 3600)
     # Two slots for frequent posters, remainder rotate through the *whole*
     # list. Last attempt (including failures) takes precedence over rank.
-    front = sorted(filter(ready, popular), key=last)[:2]
+    # Give at most one of these slots to a timeout from a previous run.
+    # Never retry denials or repeat a failed retry on the short interval.
+    retry = sorted((n for n in popular if history.get(n,{}).get("http")==0
+                    and not history[n].get("retried") and now-last(n)>=300),key=last)[:1]
+    front = (retry + sorted((n for n in popular if ready(n) and n not in retry),key=last))[:2]
     rest = sorted((n for n in roster if ready(n) and n not in front),
                   key=lambda n:(last(n), n in covered, rank.get(n,100), n))
     return front + rest
@@ -64,7 +68,7 @@ def collect(roster, covered, prior, now, get=None):
     def one(name):
         try:
             url = BASE + name
-            code, body = get(url) if get else request(url,timeout=13)
+            code, body = get(url) if get else request(url,timeout=26)
             if code!=200:
                 return [],dict(at=now,http=code,state="unavailable")
             rows, newest = parse(body,name,now)
@@ -73,7 +77,7 @@ def collect(roster, covered, prior, now, get=None):
         except (TypeError, ValueError, ParseError, OSError, RecursionError, OverflowError):
             return [],dict(at=now,state="parse_error")
     rows = []
-    stop = time.monotonic()+23
+    stop = time.monotonic()+38
     with ThreadPoolExecutor(max_workers=2) as workers:
         for i in range(0,len(names),2):
             if time.monotonic()>=stop or "resume_at" in report:
@@ -81,6 +85,8 @@ def collect(roster, covered, prior, now, get=None):
             pair = names[i:i+2]
             for n,(items,info) in zip(pair,workers.map(one,pair)):
                 report["used"] += 1
+                if info.get("http")==0 and history.get(n,{}).get("http")==0:
+                    info["retried"]=True
                 history[n]=info
                 report["batch"][n]=info
                 rows.extend(items)

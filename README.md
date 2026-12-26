@@ -46,6 +46,10 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 `post-index.json` 的 `authors.batch` 是本轮逐账号订阅结果，`authors.history` 是各账号最后一次尝试。`live.streams` 的 `latest_raw_at` 是聚合源中未筛选的最新时间，`latest_at` 是筛选后的最新时间。快讯中的 `latest_live_candidate_at` 合并两类来源，仍需与 `latest_post_at` 对照。只有通过 X 嵌入页逐条比对的内容才进入 `x_updates.items`。
 
+另查两份公开信息。[Tibo 公告监测](https://github.com/GGBOggbo/tibo-reset-sentinel) 使用的 TIBO 接口只取有原帖的记录，排除预测和失效快照。[英文作者监测](https://github.com/aehyok/x-en-viral-monitor) 仅取最近 90 分钟内的同批原文和状态，引用贴正文、中文译文和热度不作为原帖证据。入口状态见 `wires`。为减少定时任务相互取消，快讯和小时版共用串行写入队列，间隔太短的快讯跳过。平台可能延迟调度。
+
+`authors.older_only` 记录最近六小时订阅读取成功、返回的最后一条早于 36 小时且没有本期匹配帖的名单账号。这些不计入已核验账号数。`authors.no_current_evidence` 列出其余未匹配账号，可能未轮到、请求超时或缺少内容。两者均不能解读为作者没有发帖。
+
 GitHub Actions 计划每小时第 17 分钟更新全部数据，第 03、33、48 分钟仅刷新 X。排队可能延迟，以上次实际检查时间为准。快讯轮只核验近一小时的新帖，跳过归档和补充文件，复用仍在六小时核验有效期内的条目。小时版另读 [AI Signal](https://github.com/Benboerba620/ai-signal/blob/main/feeds/feed-x.json) 和 [AI News Relay](https://github.com/kekekeainie-pixel/ai-news-relay/blob/main/data/latest.json) 补漏。补充文件仅提供发现线索，不能以文件抓取时间代替发帖时间。先处理近一小时的帖子，再优先补核尚未覆盖的名单账号。
 
 `post-index.json` 的 `coverage.roster_verified` 是有有效原帖的名单账号数，`project_verified` 是名单外的补充账号数。`stats.live_latest_age_seconds` 表示快讯中最新匹配帖距本轮的秒数，`newest_checked_lag_seconds` 表示最新已核验帖比最新快讯线索落后多少秒。二者均按原帖时间计算。小时版健康报告只反映生成时的情况，轮间请查看 `x_updates`。

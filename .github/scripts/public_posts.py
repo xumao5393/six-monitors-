@@ -41,7 +41,9 @@ INDEX_LIMIT = 60
 LIFE = 36 * 3600
 TOPICAL = {"elonmusk", "scobleizer", "sawyermerritt", "rainmaker1973"}
 TECH = re.compile(r"\b(?:ai|agi|grok\w*|xai|llms?|openai|claude|codex|chatgpt|gemini|"
-                  r"robot\w*|spacex|starship|optimus|fsd|gpu\w*|nvidia|tesla|inference|agents?)\b", re.I)
+                  r"robot\w*|spacex|starship|optimus|fsd|gpu\w*|nvidia|tesla|inference|agents?|"
+                  r"computer[s]?|speech recognition|voice (?:mode|model|assistant)|"
+                  r"software|open source|machine learning|autonomous|humanoid\w*)\b", re.I)
 
 
 def _epoch(value):
@@ -196,7 +198,8 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     roster = {str(s.get("handle")).lower() for s in sources if s.get("handle")
               and s.get("group") in ("ai_first", "ai_creators", "industry_data_cn")}
     excluded = {str(s.get("handle")).lower() for s in sources if s.get("group") == "media_caution"}
-    allowed = (roster | PROJECTS | TOPICAL) - excluded
+    from news_wires import WATCH_HANDLES
+    allowed = (roster | PROJECTS | TOPICAL | WATCH_HANDLES) - excluded
     old = {r["id"]: r for r in prior.get("items", [])
            if _cacheable(r, now) and r["handle"].lower() in allowed}
     deferred = {sid: until for sid, until in (prior.get("deferred") or {}).items()
@@ -205,7 +208,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     stats = dict(archives=0, discovered=0, requested=0, confirmed=0, reused=0, rejected=0)
     pages, pool, conflicts = [], {}, set()
     resume = {k: v for k, v in (prior.get("retry_after") or {}).items()
-              if k in ("archive", "embed", "live", "supplement") and _epoch(v) > now}
+              if k in ("archive", "embed", "live", "supplement", "resets", "watch") and _epoch(v) > now}
     # Manual reruns in the same hour must not multiply the request budget.
     last = _epoch(prior.get("checked_at"))
     previous = prior.get("hour_requests", (prior.get("stats") or {}).get("requested", 0))
@@ -335,6 +338,27 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                 pool[sid] = (name,body,None)
                 origins[sid] = key
                 info["added"] += 1
+    wires = {}
+    wire_ids = set()
+    if author_result is not None:
+        from news_wires import collect as read_wires
+        def wire_get(key,url):
+            if key=="watch" and ("archive" in resume or "supplement" in resume):
+                return 0,b""
+            return read(key,url)
+        wire_rows,wires=read_wires(wire_get,now,_epoch)
+        for key, candidate in wire_rows:
+            for sid,name,body in _eligible([candidate],allowed,now):
+                if key=="watch" and name not in roster and not TECH.search(re.sub(r"https?://\S+", "", body)):
+                    continue
+                wire_ids.add(sid)
+                if sid in pool:
+                    other,original,_=pool[sid]
+                    if other!=name or not _matches(original,body):
+                        conflicts.add(sid)
+                    continue
+                pool[sid]=(name,body,None)
+                origins[sid]=key
     # Independent subscriptions run alongside the aggregate requests. Never
     # persist unverified text. Truncated copies often have different suffixes.
     authors = {}
@@ -366,7 +390,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     # A live window can slide forward within six hours. Preserve already
     # checked items in normal chronological order without renewing their TTL.
     for sid, item in old.items():
-        if (sid not in pool and (fast or item.get("discovery") in SUPPLEMENTS or item.get("discovery")=="author_rss"
+        if (sid not in pool and (fast or item.get("discovery") in SUPPLEMENTS or item.get("discovery") in ("author_rss","resets","watch")
                                 or (not item.get("archive_date") and item.get("discovery")=="public_live"))
                 and valid(item, now) and sid not in deferred):
             pool[sid] = (item["handle"], item["excerpt"], item.get("archive_date"))
@@ -449,6 +473,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             if body is None:
                 link_requests += 1
             if not check["identity_match"]:
+                reason = "identity" if code==200 else "http_"+str(code)
+                failures=stats.setdefault("failure_counts",{})
+                failures[reason]=failures.get(reason,0)+1
                 if "embed" not in resume:
                     deferred[sid] = stamp(now + 10800)
                 if code in (200, 404, 410):
@@ -466,8 +493,13 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             snippet = re.sub(r"https?://\S+|pic\.twitter\.com/\S+", "", snippet).strip()
             n = min(24, len(normalized(body)))
             excerpt = snippet if n < 24 else " ".join(snippet.split()[:18])[:110]
-            if (len(excerpt) > 110 or (n < 24 and original != snippet) or not _matches(body, excerpt)
+            # A terminal X photo link is not part of the short caption. Other
+            # URLs, altered words, case or punctuation still fail closed.
+            caption = re.sub(r"\s+pic\.twitter\.com/[a-zA-Z0-9]+$", "",original)
+            if (len(excerpt) > 110 or (n < 24 and caption != snippet) or not _matches(body, excerpt)
                     or (n == 24 and not check["text_prefix_match"])):
+                failures=stats.setdefault("failure_counts",{})
+                failures["text"]=failures.get("text",0)+1
                 deferred[sid] = stamp(now + 10800)
                 invalid.add(sid)
                 stats["rejected"] += 1
@@ -500,7 +532,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             kept.append(dict(item, stale=True))
     stats["items"] = len(kept)
     stats["stale"] = sum(bool(i.get("stale")) for i in kept)
-    fresh = (stats["archives"] > 0 or bool(authors.get("matched"))
+    fresh = (stats["archives"] > 0 or bool(authors.get("matched")) or bool(wire_ids-conflicts)
              or (live_info["state"] in ("ok","empty") and not live_info.get("reused")))
     partial = ((not fast and stats["archives"] != 2) or bool(resume) or bool(stats["stale"]) or bool(live_info.get("partial"))
                or live_info["state"] not in ("disabled", "ok", "empty"))
@@ -515,7 +547,18 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                  within_1h=sum(now - _posted(r["id"]) <= 3600 for r in active))
     covered = {r["handle"] for r in active}
     discovered = {value[0] for value in pool.values()}
-    newest_live = max(_epoch(live_info.get("latest_at")),_epoch(authors.get("latest_at")))
+    # Keep out-of-window activity separate. A successfully read timeline
+    # is not a verified post, and silence in the index is not inactivity.
+    history=authors.get("history",{})
+    reviewed={n for n in roster if history.get(n,{}).get("state")=="ok"
+              and 0<=now-history[n]["at"]<=21600}
+    old_only={n for n in reviewed-discovered if 0<_epoch(history[n].get("latest_at"))<now-LIFE}
+    authors["reviewed_6h"]=len(reviewed)
+    authors["older_only"]=sorted(old_only)
+    authors["no_current_evidence"]=sorted(roster-discovered-old_only)
+    newest_wire=max(map(_posted,wire_ids-conflicts),default=0)
+    newest_live = max(_epoch(live_info.get("latest_at")),_epoch(authors.get("latest_at")),newest_wire)
+    stats["wire_verified"]=sum(r.get("discovery") in ("resets","watch") for r in active)
     stats["latest_live_candidate_at"] = stamp(newest_live) if newest_live else None
     stats["author_rss_verified"] = sum(r.get("discovery")=="author_rss" for r in active)
     stats["live_latest_age_seconds"] = now - newest_live if newest_live else None
@@ -531,6 +574,6 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                 deferred=deferred, hour_requests=used + stats["requested"],
                 hour_link_requests=link_used + link_requests,
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),
-                archives=pages, live=live_info, authors=authors, supplements=extra, link_checks=checks, coverage=coverage,
+                archives=pages, live=live_info, authors=authors, wires=wires, supplements=extra, link_checks=checks, coverage=coverage,
                 retry_after=resume, stats=stats, items=kept,
                 note="items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。")
