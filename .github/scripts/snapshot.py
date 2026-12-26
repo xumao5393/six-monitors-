@@ -2694,7 +2694,15 @@ def build_editorial_feed():
         observation = _ef_observe(ev, old)
         if ev["_stale"]:
             flags.append("stale")
-        first_seen = old.get("first_seen_at") or gen_at
+        # An undated observation expires even if a partial rebuild did not
+        # mark its source as failed. Never give an old measurement a new clock.
+        observed = _parse_ts(observation["current"].get("at"))
+        if not pub_dt and observed and gen_dt - observed > timedelta(hours=2):
+            flags.append("observation_expired")
+        # When the primary reprint drops out for a cycle, keep the first
+        # source observation on re-entry. Do not manufacture a new discovery.
+        first_seen = old.get("first_seen_at") or (
+            ev["_discovered"] if discovered and discovered <= gen_dt else gen_at)
         changed = (old.get("title") != ev["title"]
                    or old.get("heat") != ev["heat"]
                    or old.get("rank") != ev["rank"])

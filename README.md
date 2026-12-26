@@ -46,7 +46,7 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 | `use=find_original` | 仅作线索。搜索页、热榜、常见短链与聚合跳转放在 `evidence.discovery_url`，原文地址留空。 |
 | `use=reference_only` | 旧闻、采集失败或时间异常，只供查背景。 |
 | `publication_age` | 按文件生成时刻划分 1 小时内、其余 24 小时内、其余七天内、旧闻、时间异常、时间未知。取用时要按当前时刻重算，不能把首次发现当发布时间。 |
-| `time_flags` | `clock_conflict` 指发布时间比首次观察晚一小时以上，`older_than_7d` 为超过七天，`missing_time` 无发布时间。 |
+| `time_flags` | `clock_conflict` 指发布时间比首次观察晚一小时以上，`older_than_7d` 为超过七天，`missing_time` 无发布时间。无发布时间的记录在上次观测超过两小时后标 `observation_expired`，仅供查背景。 |
 | `trend_group` 和 `trend_signals` | 近两小时内多个平台观察到相同长标题。按组去重，热度与排名按平台分别看。 |
 | `related_reports` | 跨站同一长标题合并后保留各自网址和时间。不按转载数量抬高排名。 |
 | `topic_hints` | 不同媒体较早的报道，至少两个主题词重合。只供找线索，不合并，不计独立佐证。 |

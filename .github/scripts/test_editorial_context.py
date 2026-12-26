@@ -138,6 +138,33 @@ class ContextTest(unittest.TestCase):
         pending=source("Other","B",URL,article_verified=False)
         self.assertEqual(self.build(media,pending),[])
 
+    def test_undated_trend_expires_even_without_failed_fetch(self):
+        def rebuild(at):
+            self.put("x-trends", fetched_at=T, lanes={"bili":dict(ok=True, updated_at=at,
+                     items=[dict(title="Video with no date", link=URL)])})
+            return self.build()[0]
+        self.assertEqual(rebuild("2026-12-25T23:00:00Z")["use"], "read_source")
+        with patch.object(s, "FETCHED_AT", "2026-12-26T01:00:01Z"):
+            expired = rebuild("2026-12-25T23:00:00Z")
+            self.assertIn("observation_expired", expired["time_flags"])
+            self.assertEqual(expired["use"], "reference_only")
+            self.assertIsNone(expired["observation"]["change"])
+            self.assertEqual(rebuild(T)["use"], "read_source")
+
+    def test_reappearing_report_keeps_source_discovery(self):
+        title = "Long identical title about reappearing content"
+        first = source("A", title, URL, pub=EARLIER, first=EARLIER)
+        other = source("B", title, "https://b.test/news", pub=EARLIER, first=EARLIER)
+        original = self.build(first,other)[0]
+        self.assertEqual(self.build(other)[0]["first_seen_at"], EARLIER)
+        returned = self.build(first,other)[0]
+        self.assertEqual(returned["event_id"],original["event_id"])
+        self.assertEqual(returned["first_seen_at"], EARLIER)
+
+    def test_invalid_discovery_cannot_move_clock(self):
+        result = self.build(source("A", "Example", URL, first="2026-12-27T01:00:00Z"))[0]
+        self.assertEqual(result["first_seen_at"],T)
+
     def test_hard_cap(self):
         rows=self.build(*(source("test",str(i),URL+str(i)) for i in range(312)))
         self.assertEqual(len(rows),300)
