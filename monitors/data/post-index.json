@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T08:50:17Z",
+  "checked_at": "2026-12-26T08:54:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -12,38 +12,39 @@
     "2136714939167576495": "2026-12-26T10:42:17Z",
     "2136242092485771327": "2026-12-26T11:26:17Z",
     "2136676553677246550": "2026-12-26T11:26:17Z",
-    "2136639190104408285": "2026-12-26T11:26:17Z"
+    "2136639190104408285": "2026-12-26T11:26:17Z",
+    "2136738283250168309": "2026-12-26T11:54:17Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T08:50:17Z",
+  "fetched_at": "2026-12-26T08:54:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T08:50:17Z",
+    "checked_at": "2026-12-26T08:54:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T08:30:10Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 129,
-        "latest_at": "2026-12-26T08:15:49Z"
+        "latest_at": "2026-12-26T08:25:00Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T08:49:21Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 123,
+        "matched": 125,
         "latest_at": "2026-12-26T08:49:21Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 146,
+    "matched": 149,
     "latest_at": "2026-12-26T08:49:21Z"
   },
   "authors": {
@@ -245,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T08:50:17Z",
+    "checked_at": "2026-12-26T08:54:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -307,16 +308,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T08:50:17Z",
+      "checked_at": "2026-12-26T08:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T08:50:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 6
+      "checked_at": "2026-12-26T08:54:17Z",
+      "ok": false,
+      "http": 503
     }
   },
   "supplements": {},
@@ -387,31 +387,46 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 150,
-    "requested": 1,
-    "confirmed": 1,
-    "reused": 55,
-    "rejected": 0,
+    "discovered": 149,
+    "requested": 4,
+    "confirmed": 3,
+    "reused": 54,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
-    "stale": 4,
+    "stale": 3,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
-    "within_15m": 1,
-    "live_verified": 36,
+    "authors_within_1h": 4,
+    "within_15m": 2,
+    "live_verified": 38,
     "latest_verified_post_at": "2026-12-26T08:49:21Z",
-    "latest_post_age_seconds": 56,
-    "within_1h": 2,
+    "latest_post_age_seconds": 296,
+    "within_1h": 5,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T08:49:21Z",
-    "author_rss_verified": 3,
-    "live_latest_age_seconds": 56,
+    "author_rss_verified": 2,
+    "live_latest_age_seconds": 296,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
   },
   "items": [
+    {
+      "id": "2136744196543549901",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2136744196543549901",
+      "published_at": "2026-12-26T08:41:29Z",
+      "verified_at": "2026-12-26T08:54:17Z",
+      "excerpt": "重新让 codex 设计了 Sip 的 Logo，官网也重新设计了。 Chrome 插件也已经提交谷歌审核，预计下周就 OK。 明天开始启动 iOS 和安卓版开发。 下载安装： 开源地址：",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136737736908587030",
       "handle": "testingcatalog",
@@ -437,16 +452,28 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136713113017909366",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2136713113017909366",
-      "published_at": "2026-12-26T06:37:59Z",
-      "verified_at": "2026-12-26T06:47:15Z",
-      "excerpt": "每月月底最后一个周六都会和老姚 @yaojingang 开 GEO 公开课。 今晚上 8 点讲 GEO 商业模式，扫码进群等直播。",
+      "id": "2136740046040604863",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2136740046040604863",
+      "published_at": "2026-12-26T08:25:00Z",
+      "verified_at": "2026-12-26T08:54:17Z",
+      "excerpt": "Speech tokens have geometry, and a discrete generator can use it instead of starting from masks. Dong Yang,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss"
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136737080147587202",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2136737080147587202",
+      "published_at": "2026-12-26T08:13:13Z",
+      "verified_at": "2026-12-26T08:54:17Z",
+      "excerpt": "Capwise 下个版本增加 AI 配音功能。 如果觉得自己音色不好听，可一键换成 AI 配音。 每个音色都会新增音轨，保留旧音轨（静音即可）。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136702976282567041",
@@ -630,28 +657,6 @@
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136694496729690388",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2136694496729690388",
-      "published_at": "2026-12-26T05:24:00Z",
-      "verified_at": "2026-12-26T07:02:27Z",
-      "excerpt": "Why credit shared weights for an MoE's gains before testing an equally deep model with independent layers? Sha",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136694496729690388/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2136677382769799423",
@@ -1248,28 +1253,6 @@
       "discovery": "watch"
     },
     {
-      "id": "2136712703377072328",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2136712703377072328",
-      "published_at": "2026-12-26T06:36:21Z",
-      "verified_at": "2026-12-26T08:26:17Z",
-      "excerpt": "哇，有点意思，这么游戏化无用的 Harness 第一次见。 安装指令，在终端输入： npx worst-harness",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136712703377072328/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2136717718481236369",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2136717718481236369",
@@ -1280,6 +1263,28 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136694496729690388",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2136694496729690388",
+      "published_at": "2026-12-26T05:24:00Z",
+      "verified_at": "2026-12-26T07:02:27Z",
+      "excerpt": "Why credit shared weights for an MoE's gains before testing an equally deep model with independent layers? Sha",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136694496729690388/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136688457280098414",
@@ -1372,28 +1377,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136490269990396083/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2136469514711949464",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2136469514711949464",
-      "published_at": "2026-12-25T14:30:00Z",
-      "verified_at": "2026-12-26T02:41:48Z",
-      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-25",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136469514711949464/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
