@@ -7,7 +7,8 @@ on:
       - '.github/scripts/**'
       - '.github/workflows/snapshot.yml'
   schedule:
-    - cron: '17 * * * *'  # 每小时跑一次（UTC）；对应北京时间每小时 17 分
+    - cron: '17 * * * *'  # Full edition
+    - cron: '3,33,48 * * * *'  # Only the verified X updates
   workflow_dispatch: {}
 
 permissions:
@@ -20,6 +21,8 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
+    env:
+      SNAPSHOT_MODE: ${{ github.event.schedule == '3,33,48 * * * *' && '--x-only' || '--full' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,7 +43,7 @@ jobs:
       - name: Run snapshot
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python .github/scripts/snapshot.py
+        run: python .github/scripts/snapshot.py "$SNAPSHOT_MODE"
 
       - name: Commit updated data
         run: |
@@ -52,7 +55,7 @@ jobs:
               echo "No data changes."
               exit 0
             fi
-            git commit -m "chore(data): refresh snapshot [skip ci]" || true
+            git commit -m "chore(data): refresh snapshot $SNAPSHOT_MODE [skip ci]"
             if git push; then
               echo "pushed on attempt $attempt"
               exit 0
@@ -60,7 +63,7 @@ jobs:
             echo "push rejected (attempt $attempt); discarding our commit and regenerating from latest main..."
             git fetch origin main
             git reset --hard origin/main
-            python .github/scripts/snapshot.py
+            python .github/scripts/snapshot.py "$SNAPSHOT_MODE"
           done
           echo "push failed after 3 attempts"
           exit 1

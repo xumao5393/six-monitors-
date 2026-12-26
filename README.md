@@ -38,6 +38,8 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 ## 选题素材与来源核对
 
+先看简报和完整文件里的 `x_updates`。该字段单独记录最近三小时已核验的帖子，按 `id` 与小时版去重，检查自身的 `checked_at`、`live_checked_at`、`partial` 和每条帖子的 `published_at`。快讯模式 `--x-only` 不改变小时版的生成时间、榜单、事件编号、热度或历史档案。快讯与小时版的抓取时间可以不同。
+
 快速浏览用 [editorial-brief.json](monitors/data/editorial-brief.json)，按近一天发布、新收录的讨论、科技热榜、可比较的同源指标变化、发布日期未知分组。按 `event_id` 回查完整文件。先核对两份文件的 `generated_at`，时间不一致时以完整文件为准。短索引不含私人选题编号，也不保证每组有内容。
 
 每轮完整采集更新 [editorial-feed.json](monitors/data/editorial-feed.json)。`--only` 局部运行不更新该文件。先看 `generated_at_cst`，再看各条的来源时间。该文件最多保留 300 条公开素材，不含未发文案。
@@ -65,11 +67,11 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 - [current-sources.json](monitors/data/current-sources.json) 分别检查 IT之家、Techmeme、Hacker News 新讨论、OpenAI 与 Claude 服务状态。状态页公告标出更新时间和解决状态。成功但没有符合条件的内容与来源访问失败分开记录。
 - [source-evidence.json](monitors/data/source-evidence.json) 以事件编号索引原文片段、标题、数字与配图地址。最多取 24 个白名单页面，每域最多 3 个。片段也可来自 RSS，媒体仅为线索，使用前核对图意和授权。未经核对的帖子链接只留在 `x_leads`。
-- [post-index.json](monitors/data/post-index.json) 先查[公开快讯项目](https://github.com/siweimidu/ai-daily-xmon)的实时接口，同时从[公开日报](https://github.com/siweimidu/ai-daily-xmon/tree/main/report/out)最近两个北京日期查已公开的具体链接，限指定科技来源、36 小时内。每个自然小时至多新核对 10 条，含缓存最多保留 30 条，通过 X 嵌入返回的作者、帖号、文本前缀三项比对后才收录。短文本比对全文，缓存核对结果最多 6 小时。访问受限暂停该服务。未核验的索引内容不进入素材。其他榜单提供的 X 直链单独计数，`stats.x_embed_checked` 只计核对过的记录。
+- [post-index.json](monitors/data/post-index.json) 先查[公开快讯项目](https://github.com/siweimidu/ai-daily-xmon)的实时接口，同时从[公开日报](https://github.com/siweimidu/ai-daily-xmon/tree/main/report/out)最近两个北京日期查已公开的具体链接，限指定科技来源、36 小时内。每个自然小时最多向 X 发出 32 次核验请求，最后 8 个名额仅供近一小时的帖子。全量单轮最多 16 次，快讯单轮最多 6 次，含缓存最多保留 60 条，通过 X 嵌入返回的作者、帖号、文本前缀三项比对后才收录。短文本比对全文，缓存核对结果最多 6 小时。访问受限暂停该服务。未核验的索引内容不进入素材。其他榜单提供的 X 直链单独计数，`stats.x_embed_checked` 只计核对过的记录。
 - [story-history.json](monitors/data/story-history.json) 保存近 30 天内最多 1200 个事件的公开记录。`metric_history` 只比较同一来源同一网址的变化。价格同时列出每百万 token 的输入和输出美元数。两次变化之间可能跨过多个小时。
 - [pipeline-health.json](monitors/data/pipeline-health.json) 记录活跃来源、摘录与图片数量、上游故障及明显下降。核心产出失败会使 Actions 失败并保留上次成功快照，使用时也应检查文件时间。其他来源失败时允许正常来源继续更新。
 
-公开快讯每个自然小时最多查询一次。`editorial-brief.json` 的 `x_status` 提供已核验最新帖的时间、近一小时数量和入口状态。`verified_posts` 在引用源中单独列出，不会改变该源的 RSS 状态。`link_checks` 只核对作者和帖号，不会单独生成素材。`post_preview` 来自公开索引，仅供定位，需在 X 原帖确认图片、视频和使用权。
+合并同一公开项目的 A、B 两路快讯，每路最多 300 条，间隔至少 10 分钟。两路可能重叠，按帖号去重，作者或正文冲突时剔除。`editorial-brief.json` 的 `x_status` 提供已核验最新帖的时间、近一小时数量和入口状态。`verified_posts` 在引用源中单独列出，不会改变该源的 RSS 状态。`link_checks` 只核对作者和帖号，不会单独生成素材。`post_preview` 来自公开索引，仅供定位，需在 X 原帖确认图片、视频和使用权。
 
 `x_status.within_1h` 按发布时间统计有效索引里最近一小时的帖子，`authors_within_1h` 统计这些帖子的不同作者数。`verified_this_run` 统计本轮核验并保留的帖子，可能包含旧帖。`live_reused` 表示复用了同一自然小时的快讯结果，上次实际请求时间见 `live_checked_at`。同一作者仅保留两条，因轮换被替换的记录不触发过期告警。
 

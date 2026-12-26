@@ -2436,7 +2436,7 @@ def build_current_sources():
     save("current-sources.json", obj)
 
 
-def build_public_posts():
+def build_public_posts(fast=False):
     from public_posts import collect, valid
     quotes = load_old("quote-sources.json") or {}
     leads = []
@@ -2456,11 +2456,11 @@ def build_public_posts():
             leads.extend(item.get("x_leads", []))
     links = list(dict.fromkeys(v for v in leads if _ef_x_status(v)))
     data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT,
-                   leads=links, live=True)
+                   leads=links, live=True, fast=fast)
     print("post-index stats:", data["stats"])
     save("post-index.json", data)
     # RSS/article status and X coverage are independent dimensions.
-    if quotes.get("checked_at") == FETCHED_AT:
+    if not fast and quotes.get("checked_at") == FETCHED_AT:
         active = [r for r in data.get("items", []) if valid(r, int(_parse_ts(FETCHED_AT).timestamp()))]
         n = linked = 0
         for src in quotes.get("sources", []):
@@ -2476,6 +2476,50 @@ def build_public_posts():
                 linked += int(src.get("status") == "link_only")
         quotes.setdefault("stats", {}).update(verified_x_posts=n, link_only_with_verified_posts=linked)
         save("quote-sources.json", quotes)
+    return data
+
+
+def x_updates(index, now_iso):
+    """Latest verified links on their own clock. No new editorial numbering."""
+    from public_posts import valid, _epoch
+    now = _epoch(now_iso)
+    current = index.get("checked_at") == now_iso
+    rows = [p for p in index.get("items", []) if current and valid(p, now)
+            and now - _epoch(p["published_at"]) <= 10800]
+    rows.sort(key=lambda r: int(r["id"]), reverse=True)
+    recent = [p for p in rows if now - _epoch(p["published_at"]) <= 3600]
+    live = index.get("live") or {}
+    return dict(checked_at=index.get("checked_at"), live_checked_at=live.get("checked_at"),
+                live_reused=bool(live.get("reused")), live=live.get("state"),
+                ok=bool(current and index.get("ok")), partial=bool(not current or index.get("partial")),
+                within_1h=len(recent), authors_within_1h=len({r["handle"].lower() for r in recent}),
+                latest_post_at=rows[0]["published_at"] if rows else None,
+                items=[{k:p[k] for k in ("id","handle","published_at","verified_at","url",
+                                         "excerpt","verification","prefix_chars","media") if k in p}
+                       for p in rows],
+                note="近3小时的X原帖，按帖号与主列表去重。核对作者、帖号和正文前缀，不代表事实核实。按发布时间判断时效。")
+
+
+def refresh_x_only():
+    # Never advance the hourly edition, observations, trend history or source clocks.
+    files = {name:load_old(name) for name in ("editorial-feed.json","editorial-brief.json")}
+    editions = {(doc or {}).get("generated_at") for doc in files.values()}
+    if len(editions) != 1 or None in editions:
+        raise RuntimeError("No matching hourly feed and brief")
+    from public_posts import _epoch, LIVE_INTERVAL
+    last = load_old("post-index.json") or {}
+    if 0 <= _epoch(FETCHED_AT) - _epoch((last.get("live") or {}).get("checked_at")) < LIVE_INTERVAL:
+        print("Recent X check already present")
+        return
+    data = build_public_posts(fast=True)
+    updates = x_updates(data, FETCHED_AT)
+    for name, doc in files.items():
+        doc["x_updates"] = updates
+        save(name, doc)
+    if not updates["ok"] or updates["partial"] or updates["live"] not in ("ok","empty"):
+        print("::warning::X update is incomplete, inspect post-index.json")
+    print("X update", FETCHED_AT, "posts within 1h", updates["within_1h"],
+          "authors", updates["authors_within_1h"])
 
 
 def _calendar_flag(display_date, now):
@@ -2866,6 +2910,7 @@ def build_editorial_feed():
 
     # Confirmed permalinks only. Never read probe outputs or unconfirmed leads.
     obj, st = _ef_load("post-index.json")
+    updates = x_updates(obj or {}, gen_at)
     if obj:
         live = obj.get("live") or {}
         st.update(partial=bool(obj.get("partial") or obj.get("_old_run")), backoff=bool(obj.get("retry_after")),
@@ -3107,6 +3152,7 @@ def build_editorial_feed():
     # Short first pass for clients with small context limits. It uses event IDs
     # shared with the full material file and does not assign editorial numbers.
     brief = build_reading_index(out, gen_at)
+    brief["x_updates"] = updates
     brief["x_status"] = {k: source_status["post-index.json"].get(k)
                          for k in ("latest_post_at", "within_1h", "authors_within_1h", "live",
                                    "live_checked_at", "live_reused", "verified_this_run", "item_count", "partial")}
@@ -3123,7 +3169,7 @@ def build_editorial_feed():
                 "read_source 需读原文。跨榜热度、同题线索不代表独立核实。"
                 "coverage_refs 是关联报道。listed_at 是收录或讨论时间。配图线索需与原文核对。"
                 "媒体时政组与 gossip/adult 栏不进本文件。",
-        "source_status": source_status, "stats": stats,
+        "source_status": source_status, "stats": stats, "x_updates": updates,
         "reading_index": brief["sections"], "events": out})
 
 
@@ -3156,7 +3202,9 @@ if __name__ == "__main__":
                     build_current_sources, build_public_posts, build_editorial_feed,
                     build_fx_probe, build_source_comparison,
                     build_reverse_check)
-    if "--only" in sys.argv:
+    if "--x-only" in sys.argv:
+        refresh_x_only()
+    elif "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
         # to the hourly GitHub Actions run).

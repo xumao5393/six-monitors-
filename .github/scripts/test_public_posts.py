@@ -105,7 +105,7 @@ class Cases(unittest.TestCase):
         self.assertEqual(c["items"][0]["id"], rows[0]["id"])
 
     def test_cached_results_do_not_starve_more_authors(self):
-        names = [f"user{i}" for i in range(14)]
+        names = [f"user{i}" for i in range(p.LIMIT+4)]
         sources = [dict(handle=name,group="ai_first") for name in names]
         rows = [row(i,name=name) for i,name in enumerate(names)]
         def get(link):
@@ -115,14 +115,16 @@ class Cases(unittest.TestCase):
             return 200,json.dumps(dict(url=url,author_url=url.split("/status/")[0],
                                        html="<p>"+TXT+"</p>")).encode()
         one=p.collect(sources,{},p.stamp(NOW),get)
-        self.assertEqual(one["stats"]["confirmed"],10)
+        self.assertEqual(one["stats"]["confirmed"],p.LIMIT)
+        # Simulate an hour whose remaining slots were consumed by fast updates.
+        one["hour_requests"] = p.HOURLY_LIMIT
         again=p.collect(sources,one,p.stamp(NOW+90),get)
         self.assertEqual(again["stats"]["requested"],0)
         self.assertEqual(again["items"],one["items"])
         two=p.collect(sources,again,p.stamp(NOW+3600),get)
         self.assertEqual(two["stats"]["requested"],4)
-        self.assertEqual(two["stats"]["reused"],10)
-        self.assertEqual(len(two["items"]),14)
+        self.assertEqual(two["stats"]["reused"],p.LIMIT)
+        self.assertEqual(len(two["items"]),p.LIMIT+4)
 
     def test_raw_outage_same_file_only(self):
         import base64
@@ -164,12 +166,17 @@ class Cases(unittest.TestCase):
 class LiveCases(unittest.TestCase):
     def setUp(self):
         self.live = []
+        self.primary = []
+        self.primary_calls = 0
         self.archive = []
         self.lookups = []
         self.live_calls = 0
         self.code = 200
 
     def get(self, url):
+        if url == p.PRIMARY_URL:
+            self.primary_calls += 1
+            return 200, json.dumps(dict(ok=True, items=self.primary)).encode()
         if url == p.LIVE_URL:
             self.live_calls += 1
             return self.code, json.dumps(dict(ok=True, items=self.live)).encode()
@@ -255,6 +262,47 @@ class LiveCases(unittest.TestCase):
         self.archive = [row(i, name=name) for i, name in enumerate(names)]
         self.live = [row(i+1000, name=name) for i,name in enumerate(sorted(p.PROJECTS))]
         first=self.collect(sources=[dict(group="ai_first",handle=n) for n in names])
-        self.assertEqual(first["coverage"]["project_verified"],5)
-        self.assertEqual(first["coverage"]["roster_verified"],5)
-        self.assertEqual(first["stats"]["requested"],10)
+        self.assertEqual(first["coverage"]["project_verified"],8)
+        self.assertEqual(first["coverage"]["roster_verified"],8)
+        self.assertEqual(first["stats"]["requested"],16)
+
+    def test_primary_dedup_conflict_and_refresh(self):
+        self.live = [row(),row(1)]
+        self.primary = [row(),row(1,text="different text with enough letters"),row(2,name="goodside")]
+        first = self.collect()
+        self.assertEqual(first["stats"]["conflicts"],1)
+        self.assertEqual(first["stats"]["authors_within_1h"],2)
+        self.assertEqual(len(self.lookups),2)
+        again = self.collect(first,NOW+300)
+        self.assertTrue(again["live"]["reused"])
+        self.primary.append(row(3,name="sundarpichai"))
+        later = self.collect(again,NOW+900)
+        self.assertEqual(later["stats"]["confirmed"],1)
+        self.assertEqual(later["stats"]["within_15m"],0)
+        self.assertEqual(self.primary_calls,2)
+
+    def test_topical_and_exclusions(self):
+        self.primary = [row(name="elonmusk",text="Meet the family https://ai.example"),
+                        row(1,name="scobleizer",text="OpenAI and an interesting AI story here"),
+                        row(2,name="goodside")]
+        self.collect(sources=[dict(handle="goodside",group="media_caution")])
+        self.assertEqual(self.lookups,[row(1)["id"]])
+        self.code = 429
+        self.collect()
+        self.assertEqual(self.primary_calls,1)
+
+    def test_reserve_and_fast_budget(self):
+        self.primary = [row(i,name=f"user{i}") for i in range(12)]
+        self.archive = [row(5000)]
+        src = SRC+[dict(handle=f"user{i}",group="ai_first") for i in range(12)]
+        def run(used):
+            return p.collect(src,dict(checked_at=p.stamp(NOW),hour_requests=used),
+                             p.stamp(NOW), self.get, live=True, fast=True)
+        self.assertEqual(run(0)["stats"]["requested"],6)
+        self.assertEqual(run(30)["stats"]["requested"],2)
+        self.assertEqual(run(32)["stats"]["requested"],0)
+        self.assertEqual(self.collect(dict(checked_at=p.stamp(NOW-10),hour_requests=32),sources=src)
+                         ["stats"]["requested"],13)
+        self.primary = []
+        self.assertEqual(run(0)["stats"]["requested"],0)
+        self.assertEqual(self.collect(dict(checked_at=p.stamp(NOW),hour_requests=24))["stats"]["requested"],0)

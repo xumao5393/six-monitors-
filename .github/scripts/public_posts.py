@@ -12,13 +12,27 @@ ARCHIVE = "https://raw.githubusercontent.com/siweimidu/ai-daily-xmon/main/report
 CONTENTS = "https://api.github.com/repos/siweimidu/ai-daily-xmon/contents/"
 # Public JSON used by siweimidu/ai-daily-xmon's GitHub Pages live.html.
 # Never send the roster to this service. Match links locally.
-LIVE_URL = "https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=200&f=all"
+LIVE_URL = "https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=300&f=all"
+PRIMARY_URL = "https://ai-xmon-0.352388732.workers.dev/api/live?limit=300&f=all"
+LIVE_INTERVAL = 600
 PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch "
                       "sourcegraph openclaw nebiusai hume_ai qualcomm amd databricks "
-                      "huggingpapers natolambert").split())
-LIMIT = 10
-INDEX_LIMIT = 30
+                      "huggingpapers natolambert sgl_project ollama mistralai aiatmeta "
+                      "qwenlm deepseek_ai zhipuai minimax_ai kimi_moonshot moonshotai "
+                      "xai grok perplexity_ai cursor_ai github copilotkit langgraph "
+                      "elevenlabsio stabilityai runwayml togethercompute nvidia nvidiaai "
+                      "googleai googleresearch anthropicai claudeai openaidevs opencua "
+                      "aravsrinivas sundarpichai satyanadella gregisenberg goodside "
+                      "mattshumer_ jiqizhixin theaigrid scaling01 venturetwins "
+                      "andrewcurran_ thsottiaux xudong07452910 koltregaskes "
+                      "brianroemmele teortaxestex kimmonismus nooriefyi").split())
+LIMIT = 16
+HOURLY_LIMIT = 32
+INDEX_LIMIT = 60
 LIFE = 36 * 3600
+TOPICAL = {"elonmusk", "scobleizer", "sawyermerritt", "rainmaker1973"}
+TECH = re.compile(r"\b(?:ai|agi|grok\w*|xai|llms?|openai|claude|codex|chatgpt|gemini|"
+                  r"robot\w*|spacex|starship|optimus|fsd|gpu\w*|nvidia|tesla|inference|agents?)\b", re.I)
 
 
 def _epoch(value):
@@ -118,18 +132,21 @@ def _eligible(rows, allowed, now, previews=None):
                                            "is_reply", "is_retweet", "retweeted_status"))
                 or len(normalized(body)) < 8):
             continue
+        if name in TOPICAL and not TECH.search(re.sub(r"https?://\S+", "", body)):
+            continue
         if previews is not None and (assets := _media(r, sid)):
             previews.setdefault(sid, assets)
         yield sid, name, body
 
 
-def collect(sources, prior, now_iso, get=request, leads=None, live=False):
+def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=False):
     """Only confirm individual discovered posts. Stop on explicit access denial."""
     now = _epoch(now_iso)
     base = datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date()
     roster = {str(s.get("handle")).lower() for s in sources if s.get("handle")
               and s.get("group") in ("ai_first", "ai_creators", "industry_data_cn")}
-    allowed = roster | PROJECTS
+    excluded = {str(s.get("handle")).lower() for s in sources if s.get("group") == "media_caution"}
+    allowed = (roster | PROJECTS | TOPICAL) - excluded
     old = {r["id"]: r for r in prior.get("items", [])
            if _cacheable(r, now) and r["handle"].lower() in allowed}
     deferred = {sid: until for sid, until in (prior.get("deferred") or {}).items()
@@ -162,26 +179,40 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
         previous_live = prior.get("live") or {}
         if "live" in resume:
             live_info = dict(state="backoff")
-        elif _epoch(previous_live.get("checked_at")) // 3600 == now // 3600:
+        elif ("streams" in previous_live and
+              0 <= now - _epoch(previous_live.get("checked_at")) < LIVE_INTERVAL):
             live_info = dict(previous_live, reused=True)
         else:
-            code, data = read("live", LIVE_URL)
-            live_info = dict(state="unavailable", http=code, checked_at=now_iso)
-            if code == 200:
+            streams = {}
+            for key, url in (("b", LIVE_URL), ("a", PRIMARY_URL)):
+                if "live" in resume:
+                    break
+                code, data = read("live", url)
+                info = streams[key] = dict(http=code, ok=False)
+                if code != 200:
+                    continue
                 try:
                     doc = json.loads(data)
                     if (not isinstance(doc, dict) or doc.get("ok") is not True
-                            or not isinstance(doc.get("items"), list) or len(doc["items"]) > 200):
+                            or not isinstance(doc.get("items"), list) or len(doc["items"]) > 300):
                         raise ValueError
+                    found = set()
                     for sid, name, body in _eligible(doc["items"], allowed, now, previews):
                         if sid in pool and pool[sid][:2] != (name, body):
                             conflicts.add(sid)
                         pool[sid] = (name, body, None)
                         live_ids.add(sid)
-                    live_info.update(state="ok" if pool else "empty", received=len(doc["items"]),
-                                     matched=len(pool), latest_at=stamp(_posted(max(pool, key=int))) if pool else None)
+                        found.add(sid)
+                    info.update(ok=True, received=len(doc["items"]), matched=len(found),
+                                latest_at=stamp(_posted(max(found, key=int))) if found else None)
                 except (ValueError, RecursionError):
-                    live_info["state"] = "parse_error"
+                    info["parse_error"] = True
+            clean = live_ids - conflicts
+            good = sum(s["ok"] for s in streams.values())
+            live_info = dict(state=("ok" if clean else "empty") if good else "unavailable",
+                             checked_at=now_iso, streams=streams, partial=good<2,
+                             received=sum(s.get("received",0) for s in streams.values()),
+                             matched=len(clean), latest_at=stamp(_posted(max(clean,key=int))) if clean else None)
 
     for day in (base, base - timedelta(days=1)):
         if "archive" in resume:
@@ -237,14 +268,14 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
     # Include retained live discoveries when reusing this hour's live response.
     latest_discovered = stamp(_posted(max(pool, key=int))) if pool else None
     # Origin-only links have no independent body. They can never enter items.
-    # Cap their share of the same ten requests, and skip all out-of-scope handles.
+    # Cap their share of the same request budget, and skip all out-of-scope handles.
     owner_only, checks = {}, []
     for url in (leads or [])[:500]:
         match = POST.fullmatch(str(url).strip())
         if not match:
             continue
         name, sid = match.group(1).lower(), match.group(2)
-        if (name not in allowed or sid in pool or sid in conflicts or sid in old
+        if (name not in allowed or name in TOPICAL or sid in pool or sid in conflicts or sid in old
                 or not 0 <= now - _posted(sid) <= LIFE):
             continue
         if sid in owner_only and owner_only[sid][0] != name:
@@ -288,7 +319,11 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
             item = {k: v for k, v in item.items() if k != "stale"}
             stats["reused"] += 1
         else:
-            if (sid in deferred or "embed" in resume or stats["requested"] + used >= LIMIT
+            # Keep eight slots available for breaking posts, even after backfill.
+            recent = now - _posted(sid) <= 3600
+            if (sid in deferred or "embed" in resume or (fast and not recent)
+                    or stats["requested"] >= (6 if fast else LIMIT)
+                    or stats["requested"] + used >= HOURLY_LIMIT - (0 if recent else 8)
                     or time.monotonic() >= deadline):
                 continue
             query = urlencode({"url": "https://twitter.com/" + name + "/status/" + sid,
@@ -349,11 +384,13 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
     stats["items"] = len(kept)
     stats["stale"] = sum(bool(i.get("stale")) for i in kept)
     fresh = stats["archives"] > 0 or (bool(live_ids - conflicts) and not live_info.get("reused"))
-    partial = (stats["archives"] != 2 or bool(resume) or bool(stats["stale"])
+    partial = (stats["archives"] != 2 or bool(resume) or bool(stats["stale"]) or bool(live_info.get("partial"))
                or live_info["state"] not in ("disabled", "ok", "empty"))
     active = [r for r in kept if valid(r, now)]
     latest = max((_posted(r["id"]) for r in active), default=None)
     stats.update(link_requested=link_requests, link_only=len(checks),
+                 conflicts=len(conflicts), authors_within_1h=len({r["handle"] for r in active if now-_posted(r["id"])<=3600}),
+                 within_15m=sum(now-_posted(r["id"])<=900 for r in active),
                  live_verified=sum(r.get("discovery") == "public_live" for r in active),
                  latest_verified_post_at=stamp(latest) if latest else None,
                  latest_post_age_seconds=now - latest if latest else None,
@@ -363,7 +400,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
                     roster_total=len(roster), roster_verified=len(covered & roster),
                     project_verified=len(covered - roster), handles=sorted(covered),
                     latest_discovered_at=latest_discovered)
-    return dict(schema_version=1, checked_at=now_iso, ok=fresh, partial=partial,
+    return dict(schema_version=1, checked_at=now_iso, ok=fresh, partial=partial, mode="fast" if fast else "full",
                 deferred=deferred, hour_requests=used + stats["requested"],
                 hour_link_requests=link_used + link_requests,
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),

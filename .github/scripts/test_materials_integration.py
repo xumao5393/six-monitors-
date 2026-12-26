@@ -55,6 +55,36 @@ class Integration(unittest.TestCase):
         x = s.load_old("editorial-brief.json")["x_status"]
         self.assertEqual((x["item_count"], x["within_1h"], x["authors_within_1h"]), (2,0,0))
 
+    def test_fast_clock_and_admission(self):
+        post = dict(handle="example", id=XID, url=XURL, verified_at=T, published_at="2026-12-26T01:58:00Z",
+                    excerpt="An announcement about new tools",verification="x_oembed_author_id_prefix")
+        idx = dict(ok=True, checked_at=T, items=[post, dict(post, stale=True),dict(post,verification="unverified")])
+        edition = {"generated_at":"2026-12-26T01:30:00Z","events":[{"example":1}]}
+        for name in ("editorial-feed.json","editorial-brief.json"):
+            s.save(name,edition)
+        with patch.object(s,"build_public_posts", return_value=idx) as job:
+            s.refresh_x_only()
+            job.assert_called_once_with(fast=True)
+        docs = [s.load_old(name) for name in ("editorial-feed.json","editorial-brief.json")]
+        self.assertEqual(docs[0],docs[1])
+        updates = docs[0].pop("x_updates")
+        self.assertEqual(docs[0],edition)
+        self.assertEqual(updates["items"],[post])
+        self.assertEqual(updates["within_1h"],1)
+        self.assertEqual(s.x_updates(idx,"2026-12-26T03:00:00Z")["items"],[])
+        self.assertEqual(s.x_updates(dict(idx,checked_at="2026-12-26T05:00:00Z"),
+                                     "2026-12-26T05:00:00Z")["items"],[])
+
+    def test_fast_mismatched_editions_and_cooldown(self):
+        s.save("editorial-feed.json",dict(generated_at=T))
+        with patch.object(s,"build_public_posts") as job:
+            with self.assertRaises(RuntimeError):
+                s.refresh_x_only()
+            s.save("editorial-brief.json",dict(generated_at=T))
+            s.save("post-index.json",dict(live=dict(checked_at=T)))
+            s.refresh_x_only()
+            job.assert_not_called()
+
     def test_merge_evidence(self):
         rss = (f'<feed><entry><title>Example update</title><updated>2026-12-30T02:00:00Z</updated>'
                f'<link href="{URL}"/><link rel="self" href="https://openai.com/rss"/>'
