@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T19:18:17Z",
+  "checked_at": "2026-12-26T19:22:17Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2136860310690537505": "2026-12-26T19:34:17Z",
     "2136716259178012854": "2026-12-26T20:18:17Z",
@@ -16,28 +16,17 @@
   },
   "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T19:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-26T19:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T19:18:17Z",
+    "checked_at": "2026-12-26T19:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T19:06:49Z",
-        "raw_within_1h": 10,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 78,
         "latest_at": "2026-12-26T18:58:38Z"
@@ -45,16 +34,16 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T19:09:31Z",
-        "raw_within_1h": 11,
+        "latest_raw_at": "2026-12-26T19:20:00Z",
+        "raw_within_1h": 20,
         "received": 300,
-        "matched": 80,
+        "matched": 75,
         "latest_at": "2026-12-26T18:58:38Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 88,
+    "matched": 89,
     "latest_at": "2026-12-26T18:58:38Z"
   },
   "authors": {
@@ -306,7 +295,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T19:18:17Z",
+    "checked_at": "2026-12-26T19:22:17Z",
     "batch": {},
     "slow_until": 1798378457,
     "resume_at": 1798313657,
@@ -369,34 +358,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T19:18:17Z",
+      "checked_at": "2026-12-26T19:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T19:18:17Z",
+      "checked_at": "2026-12-26T19:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-25T20:04:39Z",
-      "matched": 0,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T13:39:16Z",
-      "matched": 11,
-      "added": 5
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -460,30 +434,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 205,
-    "requested": 10,
-    "confirmed": 8,
-    "reused": 52,
-    "rejected": 2,
-    "failure_counts": {
-      "text": 2
-    },
+    "archives": 0,
+    "discovered": 90,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 38,
     "latest_verified_post_at": "2026-12-26T18:58:38Z",
-    "latest_post_age_seconds": 1179,
-    "within_1h": 5,
+    "latest_post_age_seconds": 1419,
+    "within_1h": 4,
     "wire_verified": 3,
     "latest_live_candidate_at": "2026-12-26T18:58:38Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1179,
+    "live_latest_age_seconds": 1419,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -526,18 +497,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136889744512725267",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136889744512725267",
-      "published_at": "2026-12-26T18:19:51Z",
-      "verified_at": "2026-12-26T18:50:17Z",
-      "excerpt": "What Grok learned by watching this:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136892293168943191",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2136892293168943191",
@@ -548,28 +507,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
     },
     {
       "id": "2136866820111933564",
@@ -608,6 +545,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136825872703213573",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136825872703213573",
+      "published_at": "2026-12-26T14:06:03Z",
+      "verified_at": "2026-12-26T16:18:17Z",
+      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136744196543549901",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136744196543549901",
@@ -628,6 +577,28 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136567935976329430",
@@ -651,6 +622,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
+    },
+    {
+      "id": "2136889744512725267",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2136889744512725267",
+      "published_at": "2026-12-26T18:19:51Z",
+      "verified_at": "2026-12-26T18:50:17Z",
+      "excerpt": "What Grok learned by watching this:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136884757870834024",
@@ -827,18 +810,6 @@
       "published_at": "2026-12-26T18:17:28Z",
       "verified_at": "2026-12-26T18:18:17Z",
       "excerpt": "Good gadgets deserve a second act. After its servers shut down, this Jibo social robot gathered dust on",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136796629441421668",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2136796629441421668",
-      "published_at": "2026-12-26T12:09:50Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Paper: Model weights on Hugging Face: Code:",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1179,18 +1150,6 @@
       "discovery": "relay"
     },
     {
-      "id": "2136825872703213573",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136825872703213573",
-      "published_at": "2026-12-26T14:06:03Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136888113490461025",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2136888113490461025",
@@ -1305,6 +1264,18 @@
       "published_at": "2026-12-26T09:29:26Z",
       "verified_at": "2026-12-26T18:18:17Z",
       "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136796629441421668",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2136796629441421668",
+      "published_at": "2026-12-26T12:09:50Z",
+      "verified_at": "2026-12-26T16:18:17Z",
+      "excerpt": "Paper: Model weights on Hugging Face: Code:",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
