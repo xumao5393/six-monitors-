@@ -2598,11 +2598,18 @@ def build_editorial_feed():
         "source_status": source_status, "stats": stats, "events": out})
 
 
+def build_fx_probe():
+    # Separate, one-shot receipt. No X items are supplied to any builder.
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        from fx_probe import run_once
+        run_once(DATA)
+
+
 if __name__ == "__main__":
     import sys
     ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
                     build_yiwu, build_x_trends, build_quote_sources,
-                    build_editorial_feed)
+                    build_editorial_feed, build_fx_probe)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
         # (used by the hourly on-the-hour VM cron; fragile lanes are left
