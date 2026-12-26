@@ -27,6 +27,7 @@ Sources (all curl-verified 2026-11-09, see audit doc):
               (GITHUB_TOKEN via Authorization header for rate limits)
 """
 import json
+import tempfile
 import time
 import os
 import re
@@ -38,6 +39,7 @@ from datetime import datetime, timezone, timedelta
 
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DATA = os.path.join(BASE, "monitors", "data")
+LIVE_ENRICHMENT = False
 UA = {"User-Agent": "Mozilla/5.0 (six-monitors snapshot; +https://github.com/xumao5393/six-monitors-)"}
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
@@ -104,8 +106,15 @@ def time_fields(old, any_fresh):
 
 def save(name, obj):
     os.makedirs(DATA, exist_ok=True)
-    with open(os.path.join(DATA, name), "w") as f:
-        json.dump(obj, f, ensure_ascii=False, indent=2)
+    fd, tmp = tempfile.mkstemp(prefix=".snapshot-", dir=DATA)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2, allow_nan=False)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, os.path.join(DATA, name))
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
     print(f"wrote {name} ok={obj.get('ok')}")
 
 
@@ -1279,19 +1288,15 @@ def _xt_combine_lane(old_lane, parts, cap=20):
 
 # ---------------------------------------------------------------- recommendation layer
 # Deterministic scoring for Mao's X posts (no LLM, no invented data).
-# Weights: heat 0.30 / cross-platform 0.30 / fit 0.40.
-#   heat: 0.7 * rank score ((20-rank)/20) + 0.3 * heat normalized within
-#     its lane (0.5 when the source gives no heat number).
-#   cross: 1.0 when the item's terms appear in 2+ lanes (reuse the
-#     overview clustering), else 0.
-#   fit: starts 0.5; +0.15 per boost bucket hit (cap +0.30); items already
-#     in the weird/human lanes count as a hit in that bucket; -0.35
-#     AI-circle, -0.35 US politics/culture war, -0.25 pure finance,
-#     -0.30 pets; clamped 0..1. Recommendations require fit >= 0.5 (a
-#     net-penalized item can never be recommended, however hot it is).
+# Discovery only. Prefer AI and technology, then use heat and shared terms.
+# Similar terms across lanes never imply multiple independent confirmations.
 # Keyword buckets are explicit lists (ZH substring, EN word-boundary
 # regex) so they can be tuned without touching the scoring code.
 FIT_BOOST_ZH = {
+    "ai": ["ChatGPT", "Grok", "Claude", "OpenAI", "Anthropic", "Gemini",
+           "DeepSeek", "大模型", "AI模型", "模型发布", "人工智能",
+           "纳米香蕉", "即梦", "可灵", "海螺AI", "智能体", "推理模型", "千问", "混元", "智谱", "通义"],
+    "tech": ["芯片", "英伟达", "半导体", "开源", "机器人", "算力", "显卡", "量子计算"],
     "human": ["妈妈", "父亲", "母亲", "儿子", "女儿", "家庭", "夫妻", "离婚",
               "借钱", "救人", "道歉", "道德", "善良", "感动", "眼泪", "婆婆",
               "彩礼", "分手", "出轨", "原谅", "救命", "陌生人", "邻居", "老板",
@@ -1305,6 +1310,13 @@ FIT_BOOST_ZH = {
                 "爱情", "友情", "青春", "回忆", "遗憾", "孤独", "治愈", "温暖"],
 }
 FIT_BOOST_EN = {
+    "ai": [r"\bchatgpt\b", r"\bgrok\b", r"\bclaude\b", r"\bopenai\b",
+           r"\banthropic\b", r"\bgemini\b", r"\bdeepseek\b", r"\bllama\b",
+           r"\bmistral\b", r"\bgpt\b", r"\bai\b", r"\bllm\b",
+           r"\bnano banana\b", r"\bveo\b", r"\bsora\b", r"\bmidjourney\b",
+           r"\bstable diffusion\b", r"\bflux\b", r"\brunway\b",
+           r"\bkling\b", r"(?<![a-z0-9])(?:ai|gpt|llms?|qwen|chatgpt|codex|deepmind|comfyui)(?![a-z0-9])"],
+    "tech": [r"\b(?:nvidia|semiconductor|gpu|gpus|robotics|freenet|open source|github|cuda)\b"],
     "human": [r"\bmother\b", r"\bfather\b", r"\bfamily\b", r"\bwife\b",
               r"\bhusband\b", r"\bdivorce\b", r"\bbaby\b", r"\bwedding\b",
               r"\bfuneral\b", r"\bteacher\b", r"\bstranger\b",
@@ -1322,9 +1334,6 @@ FIT_BOOST_EN = {
                 r"\bmemory\b", r"\blonely\b", r"\bhealing\b"],
 }
 FIT_PENALTY_ZH = {
-    "ai": ["ChatGPT", "Grok", "Claude", "OpenAI", "Anthropic", "Gemini",
-           "DeepSeek", "大模型", "AI模型", "模型发布", "人工智能",
-           "纳米香蕉", "即梦", "可灵", "海螺AI"],
     "politics": ["特朗普", "拜登", "共和党", "民主党", "大选", "国会", "党争",
                  "文化战争", "堕胎", "枪支", "参议院", "众议院", "白宫",
                  "普京", "泽连斯基"],
@@ -1334,12 +1343,6 @@ FIT_PENALTY_ZH = {
              "汪星人", "喵星人"],
 }
 FIT_PENALTY_EN = {
-    "ai": [r"\bchatgpt\b", r"\bgrok\b", r"\bclaude\b", r"\bopenai\b",
-           r"\banthropic\b", r"\bgemini\b", r"\bdeepseek\b", r"\bllama\b",
-           r"\bmistral\b", r"\bgpt\b", r"\bai\b", r"\bllm\b",
-           r"\bnano banana\b", r"\bveo\b", r"\bsora\b", r"\bmidjourney\b",
-           r"\bstable diffusion\b", r"\bflux\b", r"\brunway\b",
-           r"\bkling\b"],
     "politics": [r"\btrump\b", r"\bbiden\b", r"\brepublican\b",
                  r"\bdemocrat\b", r"\belection\b", r"\bcongress\b",
                  r"\bsenate\b", r"\bwhite house\b", r"\bputin\b",
@@ -1350,20 +1353,12 @@ FIT_PENALTY_EN = {
                 r"\binterest rate\b", r"\bgold price\b", r"\bcrypto\b"],
     "pets": [r"\bcat\b", r"\bdog\b", r"\bpuppy\b", r"\bkitten\b", r"\bpet\b"],
 }
-FIT_PENALTY_WEIGHT = {"ai": 0.35, "politics": 0.35, "finance": 0.25, "pets": 0.30}
-FIT_PENALTY_LABEL = {"ai": "AI 圈内话题", "politics": "美国党争",
+FIT_PENALTY_WEIGHT = {"politics": 0.35, "finance": 0.25, "pets": 0.30}
+FIT_PENALTY_LABEL = {"politics": "美国党争",
                      "finance": "纯财经", "pets": "宠物话题"}
-FIT_CATEGORY_PHRASE = {"human": "人性话题，易引发讨论",
-                       "weird": "奇葩新闻，反差大",
-                       "science": "科学好奇，适合提问",
-                       "emotion": "情感/生活话题，容易共鸣",
-                       "general": "热度高"}
-FIT_QUESTION = {"human": "如果是你，你会怎么做？",
-                "weird": "这事你信吗？",
-                "science": "如果……会怎样？",
-                "emotion": "你有过这样的时刻吗？",
-                "general": "你怎么看这件事？"}
-FIT_CATEGORY_ORDER = ("human", "weird", "science", "emotion")
+FIT_CATEGORY_PHRASE = {"ai": "AI", "tech": "科技", "science": "科学",
+                       "human": "人物", "weird": "趣闻", "emotion": "生活", "general": "综合"}
+FIT_CATEGORY_ORDER = ("ai", "tech", "science", "human", "weird", "emotion")
 
 
 def _xt_fit_buckets(title):
@@ -1383,7 +1378,7 @@ def _xt_fit_buckets(title):
     for key, pats in FIT_PENALTY_EN.items():
         if any(re.search(p, low) for p in pats):
             penalty.append(key)
-    return boost, penalty
+    return list(dict.fromkeys(boost)), list(dict.fromkeys(penalty))
 
 
 def _xt_fit(title, lane):
@@ -1394,7 +1389,8 @@ def _xt_fit(title, lane):
         boost.append("weird")
     if lane == "human" and "human" not in boost:
         boost.append("human")
-    fit = 0.5 + 0.15 * min(len(boost), 2)
+    fit = (1.0 if "ai" in boost else 0.90 if "tech" in boost else
+           0.5 + 0.10 * min(len(boost), 2))
     for p in penalty:
         fit -= FIT_PENALTY_WEIGHT[p]
     fit = max(0.0, min(1.0, fit))
@@ -1428,7 +1424,10 @@ def _xt_recommendations(lanes, idx, meta):
     signals: cross-lane count, lane rank, category. Scores are 0..1."""
     cands = []
     for key, entry in lanes.items():
-        if not entry.get("ok"):
+        if not entry.get("ok") or key in ("gossip", "adult"):
+            continue
+        checked = _parse_ts(entry.get("updated_at"))
+        if checked and not timedelta(0) <= (_parse_ts(FETCHED_AT) or NOW_UTC) - checked <= timedelta(hours=2):
             continue
         items = entry.get("items", [])
         heats = [it.get("heat") for it in items
@@ -1437,16 +1436,17 @@ def _xt_recommendations(lanes, idx, meta):
         for rank, it in enumerate(items):
             title = it.get("title") or ""
             link = it.get("link") or ""
-            if not title or not link:
+            if (not title or not link or "carried_at" in it or it.get("caution")
+                    or _ef_is_search_link(link)):
                 continue
-            rank_score = (20 - rank) / 20.0
+            rank_score = max(0, 20 - rank) / 20.0
             h = it.get("heat")
             heat_norm = (h / max_heat) if isinstance(h, (int, float)) and max_heat else 0.5
             heat_score = 0.7 * rank_score + 0.3 * heat_norm
             cross_lanes = _xt_item_cross(title, idx)
             cross_score = 1.0 if cross_lanes >= 2 else 0.0
             fit, category, boost, penalty = _xt_fit(title, key)
-            total = 0.30 * heat_score + 0.30 * cross_score + 0.40 * fit
+            total = 0.30 * heat_score + 0.10 * cross_score + 0.60 * fit
             cands.append({"title": title, "gloss": it.get("gloss"),
                           "link": link, "lane": key,
                           "lane_name": meta.get(key, (key, ""))[0],
@@ -1462,18 +1462,18 @@ def _xt_recommendations(lanes, idx, meta):
             seen[k] = c
     uniq = list(seen.values())
     recs = []
-    for c in sorted((c for c in uniq if c["fit"] >= 0.5),
+    for c in sorted((c for c in uniq if not c["penalty"] and c["category"] in ("ai", "tech", "science")),
                     key=lambda c: (-c["score"], c["lane"], c["rank"]))[:10]:
         parts = []
         if c["cross_lanes"] >= 2:
-            parts.append(f"{c['cross_lanes']} 个平台都在热")
+            parts.append(f"关键词出现在 {c['cross_lanes']} 个栏目")
         parts.append(f"{c['lane_name']}第 {c['rank'] + 1} 名")
         parts.append(FIT_CATEGORY_PHRASE[c["category"]])
         recs.append({"title": c["title"], "gloss": c["gloss"], "link": c["link"],
                      "lane": c["lane"], "lane_name": c["lane_name"],
                      "score": c["score"], "reason": " · ".join(parts),
                      "category": c["category"],
-                     "question": FIT_QUESTION[c["category"]]})
+                     "question": ""})
     avoid = []
     for c in sorted((c for c in uniq if c["fit"] <= 0.30 and c["rank"] < 10),
                     key=lambda c: (-c["heat_score"], c["lane"], c["rank"]))[:5]:
@@ -1785,8 +1785,8 @@ def build_x_trends(only=None):
                 "+ TMZ / Page Six / Us Weekly RSS，Dexerto 仅作备源；重话题保留，"
                 "涉性侵/未成年/死亡等标“慎发”。成人栏：AVN 行业新闻 RSS。"
                 "黑料泄露站不接——那类站以真人隐私泄露、偷拍为主，挂链接危及账号。"
-                "今日推荐：确定性打分（热度 0.30 / 跨平台 0.30 / 契合度 0.40），契合度按 X 选题规则"
-                "（奇思妙想+短剧；不推 AI 圈、美国党争、纯财经、宠物），理由只引用真实信号。",
+                "今日推荐优先 AI、科技与科学，热度占三成、栏目关键词重合占一成、主题匹配占六成。"
+                "搜索页和旧条目不参加推荐。关键词重合不代表同一事件。",
         "overview": overview,
         "recommendations": recommendations,
         "avoid": avoid,
@@ -2053,17 +2053,30 @@ def _qs_parse_feed(body, limit=5):
     for node in root.iter():
         if local(node.tag) not in ("item", "entry"):
             continue
-        title = url = published = ""
+        title = url = published = updated = fragment = ""
         for child in node:
             t = local(child.tag)
             if t == "title" and child.text:
                 title = html.unescape(child.text).strip()
-            elif t == "link":
+            elif t == "link" and child.get("rel", "alternate") == "alternate":
                 url = (child.get("href") or (child.text or "")).strip()
-            elif t in ("pubDate", "published", "updated", "date") and child.text and not published:
+            elif t in ("pubDate", "published", "date") and child.text and not published:
                 published = child.text.strip()
+            elif t == "updated" and child.text:
+                updated = child.text.strip()
+            elif t in ("content", "encoded", "description", "summary") and child.text:
+                if len(child.text) > len(fragment):
+                    fragment = child.text
         if title and url:
-            items.append({"title": title[:220], "url": url, "published": published})
+            item = {"title": title[:220], "url": url, "published": published}
+            if updated:
+                item["updated"] = updated
+            if fragment:
+                from page_signals import extract
+                signals = extract(fragment, url)
+                if signals:
+                    item["rss_signals"] = signals
+            items.append(item)
         if len(items) >= limit:
             break
     return items
@@ -2108,6 +2121,9 @@ def build_quote_sources():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         sources = list(ex.map(one, QUOTE_SOURCES))
+    from extra_sources import extend
+    sources = extend(sources, FETCHED_AT, lambda url, timeout: _fetch_once(url, timeout, UA),
+                     _qs_parse_feed, old, _qs_merge_items)
     any_fresh = any(s["status"] == "ok" for s in sources)
     stats = _qs_stats(sources)
     print("quote-sources stats:", json.dumps(stats, ensure_ascii=False))
@@ -2118,7 +2134,7 @@ def build_quote_sources():
         "ok": any_fresh,
         "groups": QUOTE_GROUPS,
         "stats": stats,
-        "note": "引用源栏：Mao 新号关注名单 + Beacon 补充。只抓公开 RSS/Atom，每源最多 5 条"
+        "note": "引用源栏：Mao 新号关注名单 + Beacon 补充。采集公开 RSS/Atom、发布记录与核对过的官网文章，每源最多 5 条"
                 "（规范化 URL 去重，保留 first_seen_at）；"
                 "X-only 账号为 link_only 跳转卡，不编造最新帖；抓取失败保留旧条目并标 stale，"
                 "无旧条目标 unavailable。媒体时政组只监测、引用慎引，不删不降权。",
@@ -2166,6 +2182,8 @@ def _ef_load(name):
     if not isinstance(obj, dict):
         return None, {"fetched_at_cst": None, "ok": False,
                       "error": "top level is not an object"}
+    if LIVE_ENRICHMENT and obj.get("checked_at") and obj["checked_at"] != FETCHED_AT:
+        obj = dict(obj, ok=False, _old_run=True)
     return obj, {"fetched_at": obj.get("fetched_at"),
                  "checked_at": obj.get("checked_at"),
                  "fetched_at_cst": obj.get("fetched_at_cst"),
@@ -2372,7 +2390,7 @@ def _ef_sample(obj, segment=None, *, observed=None, failed=False):
     """The source owns the clock. Building the feed never advances it."""
     segment = segment or {}
     stamp = observed or (None if failed else segment.get("updated_at"))
-    failed = failed or not segment.get("ok", obj.get("ok", True))
+    failed = failed or bool(obj.get("_old_run")) or not segment.get("ok", obj.get("ok", True))
     if not stamp and not failed:
         stamp = obj.get("fetched_at")
     return stamp, failed or not _parse_ts(stamp)
@@ -2406,6 +2424,107 @@ def _ef_observe(ev, old):
     return {"current": current, "previous": baseline, "change": change}
 
 
+def build_public_posts():
+    from public_posts import collect
+    quotes = load_old("quote-sources.json") or {}
+    data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT)
+    print("post-index stats:", data["stats"])
+    save("post-index.json", data)
+
+
+def enrich_materials(rows, prev, gen_at, rss, prices, posts):
+    from page_signals import enrich
+    from story_history import update
+    old_pages = load_old("source-evidence.json") or {}
+    for row in rows:
+        url = row["evidence"].get("url")
+        if url in rss:
+            row["rss_signals"], row["rss_fetched_at"] = rss[url]
+        if url in prices:
+            row["price_per_m"] = prices[url]
+    items = enrich(rows, old_pages.get("items", {}), gen_at, online=LIVE_ENRICHMENT)
+    for row in rows:
+        row.pop("rss_signals", None)
+        row.pop("rss_fetched_at", None)
+        e = row["evidence"]
+        item = items.get(row["event_id"]) or {}
+        if item:
+            e["source_status"] = item["status"]
+        if item.get("status") == "ok":
+            if item.get("excerpt"):
+                e.update(read_status="excerpt_only", source_excerpt=item["excerpt"],
+                         excerpt_origin=item.get("excerpt_origin"), excerpt_at=item.get("fetched_at"))
+            if item.get("media"):
+                e["media"] = item["media"][:2]
+        post = posts.get(_ef_x_id(e.get("url")))
+        if post:
+            e.update(url=post["url"], read_status="excerpt_only",
+                     source_excerpt=post["excerpt"], excerpt_origin="x_oembed",
+                     verification=post["verification"], verified_at=post["verified_at"],
+                     prefix_chars=post.get("prefix_chars", 24))
+    save("source-evidence.json", dict(schema_version=1, generated_at=gen_at,
+         note="按 event_id 查原文片段、章节、数字与媒体。x_leads 仅为待核链接。stale 仅供查旧。",
+         stats=dict(indexed=len(items), with_excerpt=sum(bool(i.get("excerpt")) for i in items.values()),
+                    with_media=sum(bool(i.get("media")) for i in items.values()),
+                    page_ok=sum(i.get("page_status") == "ok" for i in items.values()),
+                    x_leads=sum(len(i.get("x_leads", [])) for i in items.values())), items=items))
+    prior = load_old("story-history.json") or {}
+    if not prior and prev.get("generated_at"):
+        prior = update(prev.get("events", []), {}, prev["generated_at"])
+    archive = update(rows, prior, gen_at)
+    save("story-history.json", archive)
+
+
+def build_reading_index(rows, gen_at):
+    """Bounded public pointers. Keep unknown dates and measured changes separate."""
+    sections = {"recent": [], "trending_tech": [], "changes": [], "undated": []}
+    now = _parse_ts(gen_at) or NOW_UTC
+    items = {}
+    by_author = {}
+    for row in rows:
+        if row["use"] != "read_source":
+            continue
+        ev, eid = row["evidence"], row["event_id"]
+        if not ev.get("url") or (ev["type"] == "x_status" and not ev.get("verification")):
+            continue
+        obs = row["observation"]["current"]
+        at = _parse_ts(obs.get("at"))
+        if not obs.get("valid") or not at or not timedelta(0) <= now - at <= timedelta(hours=6):
+            continue
+        vertical = "vertical" in row["paths"]
+        tech = bool({"ai", "tech", "science"} & set(_xt_fit_buckets(row["title"])[0]))
+        if row["publication_age"] in ("within_1h", "within_24h") and (vertical or tech):
+            group = "recent"
+        elif ("traffic" in row["paths"] and tech and
+              (row.get("trend_signals") or 0 < (row["rank"] or 0) <= 10)):
+            group = "trending_tech"
+        elif "original" in row["paths"] and row.get("metric_history") and (
+                row["metric_history"]["changes"][-1]["at"] == obs["at"]):
+            group = "changes"
+        elif vertical and row["publication_age"] == "undated" and (
+                tech or ev.get("source_excerpt") or ev.get("grade") == "vendor"):
+            group = "undated"
+        else:
+            continue
+        key = (group, obs["source"])
+        if len(sections[group]) >= (12 if group == "recent" else 5) or by_author.get(key, 0) >= 2:
+            continue
+        by_author[key] = by_author.get(key, 0) + 1
+        sections[group].append(eid)
+        items[eid] = dict(title=row["title"], url=ev["url"], grade=ev["grade"],
+                          platforms=row["platforms"], published_at=row.get("published_at"),
+                          observed_at=obs["at"], has_media=bool(ev.get("media")),
+                          has_context=any(row.get(k) for k in ("history_refs", "source_refs", "topic_hints")))
+        if ev.get("source_excerpt") and ev["source_excerpt"] not in row["title"]:
+            items[eid]["excerpt"] = ev["source_excerpt"]
+        if group == "changes":
+            items[eid]["metrics"] = row["metric_history"]
+        if group == "trending_tech":
+            items[eid].update(rank=row.get("rank"), heat=row.get("heat"))
+    return dict(schema_version=1, generated_at=gen_at, sections=sections, items=items,
+                note="按 event_id 回查同版本 editorial-feed.json。近一天发布、科技热榜、同源指标变化和日期未知分开看。取用前核对时效和原文。")
+
+
 def build_editorial_feed():
     import hashlib
     gen_at, gen_cst = FETCHED_AT, FETCHED_CST
@@ -2423,6 +2542,7 @@ def build_editorial_feed():
             prior_keys.setdefault(key, []).append(prior["event_id"])
             prior_keys[key].extend(prior.get("previous_ids") or [])
     source_status, events, merged = {}, {}, 0
+    rss, prices, posts = {}, {}, {}
 
     def add(title, lane_path, platform, paths, link=None, gloss=None,
             rank=None, heat=None, published=None, grade="unknown",
@@ -2579,6 +2699,8 @@ def build_editorial_feed():
                 grade = "repost"
             else:
                 grade = "unknown"
+            if src.get("grade") in ("vendor", "independent", "repost"):
+                grade = src["grade"]
             for i, it in enumerate(items):
                 if not isinstance(it, dict):
                     continue
@@ -2587,6 +2709,8 @@ def build_editorial_feed():
                 if it.get("article_verified") is False or it.get("discovery") == "publisher_index":
                     pending_indexes += 1
                     continue
+                if it.get("url") and it.get("rss_signals"):
+                    rss[it["url"]] = (it["rss_signals"], it.get("last_seen_at") or src.get("last_success_at"))
                 count += 1
                 add(it.get("title"), f"quote:{src.get('group')}", name,
                     ["vertical"], link=it.get("url"), rank=i + 1,
@@ -2603,6 +2727,22 @@ def build_editorial_feed():
                   x_handles_only=sum(bool(s.get("handle")) and s.get("status")=="link_only"
                                      for s in obj.get("sources", []) if isinstance(s, dict)))
     source_status["quote-sources.json"] = st
+
+    # Confirmed permalinks only. Never read probe outputs or unconfirmed leads.
+    obj, st = _ef_load("post-index.json")
+    if obj:
+        st.update(partial=bool(obj.get("partial")), backoff=bool(obj.get("retry_after")))
+        from public_posts import valid
+        for post in obj.get("items", []):
+            if obj.get("_old_run") or not valid(post, int(gen_dt.timestamp())):
+                continue
+            posts[post["id"]] = post
+            author = "@" + post["handle"]
+            add(author + " " + post["excerpt"], "x:public_link", author, ["vertical"],
+                link=post["url"], published=post["published_at"], clue_kind="quote",
+                sample=_ef_sample(obj, observed=post["verified_at"],
+                                  failed=bool(post.get("stale")) or obj.get("checked_at") != gen_at))
+    source_status["post-index.json"] = dict(st, item_count=len(posts))
 
     # ---- ph.json ----
     obj, st = _ef_load("ph.json")
@@ -2667,6 +2807,7 @@ def build_editorial_feed():
             moves.append((abs(pct), pct, m, d0, a, d1, b))
         for _, pct, m, d0, a, d1, b in sorted(moves, key=lambda x: -x[0])[:10]:
             count += 1
+            prices[f"https://openrouter.ai/{m.get('id')}"] = dict(input=b[0], output=b[1])
             add(f"{m.get('name') or m.get('id')} OpenRouter 渠道输入价 {pct:+.0f}%"
                 f"（输入 ${a[0]}→${b[0]}/M，{d0}→{d1}）",
                 "prices", "OpenRouter", ["original"],
@@ -2775,8 +2916,17 @@ def build_editorial_feed():
             if e["event_id"] not in keep_ids:
                 keep.append(e); keep_ids.add(e["event_id"])
         out = sorted(keep, key=sort_key)[:300]
+    if not out and prev.get("events") and LIVE_ENRICHMENT:
+        raise RuntimeError("empty feed, preserving last good version")
+    enrich_materials(out, prev, gen_at, rss, prices, posts)
     stats = {
         "events": len(out),
+        "with_excerpt": sum(e["evidence"]["read_status"] == "excerpt_only" for e in out),
+        "with_media": sum(bool(e["evidence"].get("media")) for e in out),
+        "x_embed_checked": sum(bool(e["evidence"].get("verification")) for e in out),
+        "with_metric_history": sum(bool(e.get("metric_history")) for e in out),
+        "by_age": {age: sum(e["publication_age"] == age for e in out)
+                   for age in ("within_1h", "within_24h", "within_7d", "undated", "old", "unreliable")},
         "x_status_links": sum(1 for e in out
                               if e["evidence"]["type"] == "x_status"),
         "web_originals": sum(1 for e in out
@@ -2792,6 +2942,10 @@ def build_editorial_feed():
         "by_use": {use: sum(e["use"] == use for e in out)
                    for use in ("read_source", "find_original", "reference_only")},
         "truncated": total_before_cap - len(out)}
+    # Short first pass for clients with small context limits. It uses event IDs
+    # shared with the full material file and does not assign editorial numbers.
+    brief = build_reading_index(out, gen_at)
+    save("editorial-brief.json", brief)
     print("editorial-feed stats:", json.dumps(stats, ensure_ascii=False))
     save("editorial-feed.json", {
         "schema_version": 1, "generated_at": gen_at,
@@ -2799,11 +2953,12 @@ def build_editorial_feed():
         "note": "公开来源事实的统一素材文件。channel 是渠道报价，不能等同厂商价。"
                 "observation 仅比较同一来源两次成功采样。重复生成不产生变化。"
                 "整点出题读最近完成版；evidence.read_status=title_only "
-                "表示只读到标题，出稿前须打开原文核实。搜索页链接不算原帖，"
+                "表示只有标题，excerpt_only 只有原文片段。出稿前打开原文核实。搜索页链接不算原帖，"
                 "标 missing_original。use=reference_only 供查背景，find_original 待找原文，"
                 "read_source 需读原文。跨榜热度、同题线索不代表独立核实。"
                 "媒体时政组与 gossip/adult 栏不进本文件。",
-        "source_status": source_status, "stats": stats, "events": out})
+        "source_status": source_status, "stats": stats,
+        "reading_index": brief["sections"], "events": out})
 
 
 def build_fx_probe():
@@ -2829,9 +2984,10 @@ def build_reverse_check():
 
 if __name__ == "__main__":
     import sys
+    LIVE_ENRICHMENT = True
     ALL_BUILDERS = (build_hot, build_ph, build_trends, build_prices, build_oss,
                     build_yiwu, build_x_trends, build_quote_sources,
-                    build_editorial_feed, build_fx_probe, build_source_comparison,
+                    build_public_posts, build_editorial_feed, build_fx_probe, build_source_comparison,
                     build_reverse_check)
     if "--only" in sys.argv:
         # Selective x-trends refresh only: snapshot.py --only x,youtube,...
@@ -2873,3 +3029,16 @@ if __name__ == "__main__":
         errors = sum(1 for v in results.values() if v == "FAILED")
         print("builder summary:", json.dumps(results, ensure_ascii=False))
         print("snapshot done", FETCHED_AT, FETCHED_CST, "errors:", errors)
+        from pipeline_health import report
+        health = report(DATA, FETCHED_AT, results)
+        save("pipeline-health.json", health)
+        for level, codes in (("warning", health["warnings"]), ("error", health["errors"])):
+            for code in codes:
+                print(f"::{level}::snapshot {code}")
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write("### Snapshot " + health["status"] + "\n\n")
+                for key, value in health["counts"].items():
+                    summary.write(f"- {key} {value}\n")
+        if health["errors"]:
+            sys.exit(1)

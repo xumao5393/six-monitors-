@@ -1,6 +1,11 @@
 name: snapshot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/**'
+      - '.github/workflows/snapshot.yml'
   schedule:
     - cron: '17 * * * *'  # 每小时跑一次（UTC）；对应北京时间每小时 17 分
   workflow_dispatch: {}
@@ -28,6 +33,9 @@ jobs:
         run: |
           git fetch origin main
           git rebase origin/main
+
+      - name: Verify snapshot logic offline
+        run: python -B -m unittest discover -s .github/scripts
 
       - name: Run snapshot
         env:
