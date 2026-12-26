@@ -306,3 +306,58 @@ class LiveCases(unittest.TestCase):
         self.primary = []
         self.assertEqual(run(0)["stats"]["requested"],0)
         self.assertEqual(self.collect(dict(checked_at=p.stamp(NOW),hour_requests=24))["stats"]["requested"],0)
+
+    def test_supplement_evidence_and_cache(self):
+        first = row(4000)
+        second = row(4200, name="swyx")
+        calls = []
+        def send(url):
+            if url in p.SUPPLEMENTS.values():
+                calls.append(url)
+                if url == p.SUPPLEMENTS["relay"]:
+                    items = [dict(source="X @swyx",url=second["url"],ts=second["created_at"],desc=TXT)]
+                    return 200,json.dumps(dict(generated_at=p.stamp(NOW),items=items)).encode()
+                tweet = dict(first,created_at=p.stamp(first["created_at"]))
+                group = dict(handle="example",tweets=[tweet,dict(tweet,id=second["id"]),
+                             dict(tweet,text="@user Reply"),dict(tweet,url=second["url"])])
+                return 200,json.dumps(dict(generated_at=p.stamp(NOW),x=[group])).encode()
+            return self.get(url)
+        result = p.collect(SRC,{},p.stamp(NOW),send,live=True,supplements=True)
+        self.assertEqual(result["stats"]["supplement_verified"],2)
+        self.assertEqual(result["supplements"]["signal"]["matched"],1)
+        self.assertEqual(result["coverage"]["roster_verified"],1)
+        self.assertEqual(result["stats"]["within_1h"],0)
+        self.assertEqual(result["items"][0]["published_at"],p.stamp(first["created_at"]))
+        next_run = p.collect(SRC,result,p.stamp(NOW+900),send,live=True,fast=True,supplements=True)
+        self.assertEqual(next_run["items"],result["items"])
+        self.assertEqual(next_run["stats"]["requested"],0)
+        self.assertEqual(len(calls),2)
+        self.assertEqual(next_run["archives"],[])
+        self.assertFalse(next_run["partial"])
+
+    def test_supplement_denial_and_expiration(self):
+        for dt in (-p.LIFE-1,1):
+            with self.assertRaises(ValueError):
+                p._supplement("relay",json.dumps(dict(items=[],generated_at=p.stamp(NOW+dt))),NOW)
+        self.archive=[row()]
+        def send(url):
+            if url == p.SUPPLEMENTS["signal"]:
+                return 429,b""
+            return self.get(url)
+        result = p.collect(SRC,{},p.stamp(NOW),send,live=True,supplements=True)
+        self.assertIn("supplement",result["retry_after"])
+        self.assertEqual(result["stats"]["confirmed"],1)
+
+    def test_fast_keeps_verified_archive_without_renewal(self):
+        self.archive=[row(7000)]
+        prior=self.collect()
+        self.live=[row(4,name="swyx")]
+        fast=p.collect(SRC,prior,p.stamp(NOW+900),self.get,live=True,fast=True)
+        self.assertEqual(fast["items"][1],prior["items"][0])
+        self.assertEqual(fast["stats"]["confirmed"],1)
+        self.assertEqual(fast["stats"]["archives"],0)
+
+    def test_roster_priority_after_breaking_news(self):
+        self.archive=[row(81000),row(4200,name="goodside"),row(name="swyx")]
+        self.collect()
+        self.assertEqual(self.lookups,[row()["id"],row(81000)["id"],row(4200)["id"]])

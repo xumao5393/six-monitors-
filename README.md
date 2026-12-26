@@ -42,6 +42,10 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 快速浏览用 [editorial-brief.json](monitors/data/editorial-brief.json)，按近一天发布、新收录的讨论、科技热榜、可比较的同源指标变化、发布日期未知分组。按 `event_id` 回查完整文件。先核对两份文件的 `generated_at`，时间不一致时以完整文件为准。短索引不含私人选题编号，也不保证每组有内容。
 
+GitHub Actions 计划每小时第 17 分钟更新全部数据，第 03、33、48 分钟仅刷新 X。排队可能延迟，以上次实际检查时间为准。快讯轮只核验近一小时的新帖，跳过归档和补充文件，复用仍在六小时核验有效期内的条目。小时版另读 [AI Signal](https://github.com/Benboerba620/ai-signal/blob/main/feeds/feed-x.json) 和 [AI News Relay](https://github.com/kekekeainie-pixel/ai-news-relay/blob/main/data/latest.json) 补漏。补充文件仅提供发现线索，不能以文件抓取时间代替发帖时间。先处理近一小时的帖子，再优先补核尚未覆盖的名单账号。
+
+`post-index.json` 的 `coverage.roster_verified` 是有有效原帖的名单账号数，`project_verified` 是名单外的补充账号数。`stats.live_latest_age_seconds` 表示快讯中最新匹配帖距本轮的秒数，`newest_checked_lag_seconds` 表示最新已核验帖比最新快讯线索落后多少秒。二者均按原帖时间计算。小时版健康报告只反映生成时的情况，轮间请查看 `x_updates`。
+
 每轮完整采集更新 [editorial-feed.json](monitors/data/editorial-feed.json)。`--only` 局部运行不更新该文件。先看 `generated_at_cst`，再看各条的来源时间。该文件最多保留 300 条公开素材，不含未发文案。
 
 | 字段 | 使用方法 |

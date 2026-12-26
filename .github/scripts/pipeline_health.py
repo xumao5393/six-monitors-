@@ -156,6 +156,16 @@ def report(data_dir, now_iso, builder_results):
     counts["x_within_1h"] = sum(e.get("type") == "x_status" and bool(e.get("verification"))
                                 and fresh(r.get("published_at"), 3600) for r, e in zip(events, evidence))
     if posts and posts.get("live"):
+        summary = _dict(posts.get("stats"))
+        if summary.get("supplement_failures"):
+            warnings.append("x_supplements_partial")
+        if fresh(posts.get("checked_at")):
+            counts["x_authors"] = len(_list(_dict(posts.get("coverage")).get("handles")))
+            counts["x_roster_verified"] = _dict(posts.get("coverage")).get("roster_verified", 0)
+            counts["x_within_15m"] = summary.get("within_15m", 0)
+            counts["x_authors_within_1h"] = summary.get("authors_within_1h", 0)
+        if _dict(posts["live"]).get("state") == "ok" and not fresh(_dict(posts["live"]).get("latest_at"),3600):
+            warnings.append("x_no_recent_live_match")
         if _dict(posts["live"]).get("state") not in ("ok", "empty"):
             warnings.append("x_live_feed_unavailable")
         if not counts["x_within_1h"]:

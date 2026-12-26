@@ -15,6 +15,10 @@ CONTENTS = "https://api.github.com/repos/siweimidu/ai-daily-xmon/contents/"
 LIVE_URL = "https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=300&f=all"
 PRIMARY_URL = "https://ai-xmon-0.352388732.workers.dev/api/live?limit=300&f=all"
 LIVE_INTERVAL = 600
+SUPPLEMENTS = {
+    "signal": "https://raw.githubusercontent.com/Benboerba620/ai-signal/main/feeds/feed-x.json",
+    "relay": "https://raw.githubusercontent.com/kekekeainie-pixel/ai-news-relay/main/data/latest.json",
+}
 PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch "
                       "sourcegraph openclaw nebiusai hume_ai qualcomm amd databricks "
                       "huggingpapers natolambert sgl_project ollama mistralai aiatmeta "
@@ -25,7 +29,12 @@ PROJECTS = frozenset(("vllm_project langchain fireworksai_hq heygen nousresearch
                       "aravsrinivas sundarpichai satyanadella gregisenberg goodside "
                       "mattshumer_ jiqizhixin theaigrid scaling01 venturetwins "
                       "andrewcurran_ thsottiaux xudong07452910 koltregaskes "
-                      "brianroemmele teortaxestex kimmonismus nooriefyi").split())
+                      "brianroemmele teortaxestex kimmonismus nooriefyi "
+                      "alibaba_qwen alibaba_cloud minimax__ai zai_org baidu_inc tencenthunyuan "
+                      "swyx bcherny alexalbert__ rauchg amandaaskell jietang openbmb "
+                      "arena valsai epochairesearch sakanaailabs claudedevs replit "
+                      "fal kling_ai cognition cohere comfyui n8n_io metr_evals "
+                      "thinkymachines coreweave llama_index openai").split())
 LIMIT = 16
 HOURLY_LIMIT = 32
 INDEX_LIMIT = 60
@@ -39,7 +48,7 @@ def _epoch(value):
     try:
         dt = datetime.fromisoformat(value)
         return int(dt.timestamp()) if dt.tzinfo is not None else 0
-    except (ValueError, TypeError, OverflowError):
+    except (ValueError, TypeError, OverflowError, OSError):
         return 0
 
 
@@ -139,7 +148,47 @@ def _eligible(rows, allowed, now, previews=None):
         yield sid, name, body
 
 
-def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=False):
+def _supplement(key, data, now):
+    """Read public snapshots only. Never infer a tweet date from publication of a feed."""
+    doc = json.loads(data)
+    if not isinstance(doc, dict):
+        raise ValueError
+    batch = _epoch(doc.get("generated_at"))
+    if not 0 <= now - batch <= LIFE:
+        raise ValueError
+    groups = doc.get("x" if key == "signal" else "items")
+    if not isinstance(groups, list) or len(groups) > 2000:
+        raise ValueError
+    rows = []
+    for group in groups:
+        if not isinstance(group, dict):
+            continue
+        if key == "signal":
+            handle = group.get("handle")
+            items = group.get("tweets")
+        else:
+            owner = re.fullmatch(r"X @([a-zA-Z0-9_]{1,15})", str(group.get("source")))
+            if not owner:
+                continue
+            handle, items = owner[1], [group]
+        if not isinstance(handle,str) or not isinstance(items,list):
+            continue
+        for item in items[:100]:
+            if not isinstance(item,dict):
+                continue
+            sid = identity(item.get("url"),handle)
+            if not sid or (item.get("id") is not None and item["id"] != sid):
+                continue
+            when = _epoch(item.get("created_at")) if key=="signal" else item.get("ts")
+            text = item.get("text" if key=="signal" else "desc")
+            if (type(when) is not int or when > batch or not isinstance(text,str)
+                    or text.lstrip().startswith("@")):
+                continue
+            rows.append(dict(item, handle=handle, id=sid, text=text, created_at=when))
+    return rows, stamp(batch)
+
+
+def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=False, supplements=False):
     """Only confirm individual discovered posts. Stop on explicit access denial."""
     now = _epoch(now_iso)
     base = datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date()
@@ -155,7 +204,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     stats = dict(archives=0, discovered=0, requested=0, confirmed=0, reused=0, rejected=0)
     pages, pool, conflicts = [], {}, set()
     resume = {k: v for k, v in (prior.get("retry_after") or {}).items()
-              if k in ("archive", "embed", "live") and _epoch(v) > now}
+              if k in ("archive", "embed", "live", "supplement") and _epoch(v) > now}
     # Manual reruns in the same hour must not multiply the request budget.
     last = _epoch(prior.get("checked_at"))
     previous = prior.get("hour_requests", (prior.get("stats") or {}).get("requested", 0))
@@ -214,7 +263,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                              received=sum(s.get("received",0) for s in streams.values()),
                              matched=len(clean), latest_at=stamp(_posted(max(clean,key=int))) if clean else None)
 
-    for day in (base, base - timedelta(days=1)):
+    for day in (() if fast else (base, base - timedelta(days=1))):
         if "archive" in resume:
             break
         day = day.isoformat()
@@ -255,6 +304,32 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             if sid in pool and pool[sid][:2] != (name, body):
                 conflicts.add(sid)
             pool[sid] = (name, body, day)
+    extra, origins = {}, {}
+    if supplements and not fast:
+        for key, url in SUPPLEMENTS.items():
+            if "supplement" in resume or "archive" in resume:
+                break
+            code, data = read("supplement",url)
+            info = extra[key] = dict(http=code,ok=False)
+            if code != 200:
+                continue
+            try:
+                candidates, generated = _supplement(key,data,now)
+            except (ValueError,RecursionError):
+                continue
+            info.update(ok=True,generated_at=generated,matched=0,added=0)
+            for sid,name,body in _eligible(candidates,allowed,now):
+                info["matched"] += 1
+                if sid in pool:
+                    other, original, _ = pool[sid]
+                    # A short archive may truncate a longer post. Never let a
+                    # disagreement replace the original or confer verification.
+                    if other != name or not _matches(original,body):
+                        conflicts.add(sid)
+                    continue
+                pool[sid] = (name,body,None)
+                origins[sid] = key
+                info["added"] += 1
     for sid in conflicts:
         pool.pop(sid, None)
         old.pop(sid, None)
@@ -262,9 +337,10 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     # A live window can slide forward within six hours. Preserve already
     # checked items in normal chronological order without renewing their TTL.
     for sid, item in old.items():
-        if (sid not in pool and not item.get("archive_date") and item.get("discovery") == "public_live"
+        if (sid not in pool and (fast or item.get("discovery") in SUPPLEMENTS
+                                or (not item.get("archive_date") and item.get("discovery")=="public_live"))
                 and valid(item, now) and sid not in deferred):
-            pool[sid] = (item["handle"], item["excerpt"], None)
+            pool[sid] = (item["handle"], item["excerpt"], item.get("archive_date"))
     # Include retained live discoveries when reusing this hour's live response.
     latest_discovered = stamp(_posted(max(pool, key=int))) if pool else None
     # Origin-only links have no independent body. They can never enter items.
@@ -295,7 +371,17 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             past_checks[sid] = item
     counts, kept, displaced = {}, [], set()
     link_requests = 0
-    for sid in _ordered({**pool, **owner_only}, roster, now):
+    order = list(_ordered({**pool, **owner_only}, roster, now))
+    # Give each currently unrepresented roster account a chance before
+    # older project backfill. Keep the first hour in chronological bands.
+    covered_before = {r["handle"] for r in old.values() if valid(r,now)}
+    def priority(sid):
+        if now - _posted(sid) <= 3600:
+            return 0
+        if sid in pool and pool[sid][0] in roster - covered_before:
+            return 1
+        return 2
+    for sid in sorted(order, key=priority):
         name, body, day = pool.get(sid) or owner_only[sid]
         if body is None:
             if sid in past_checks:
@@ -362,6 +448,8 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                         verification="x_oembed_author_id_prefix", archive_date=day, prefix_chars=n)
             if sid in live_ids:
                 item["discovery"] = "public_live"
+            elif sid in origins:
+                item["discovery"] = origins[sid]
             stats["confirmed"] += 1
         if day:
             item = dict(item, archive_date=day)
@@ -383,8 +471,8 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             kept.append(dict(item, stale=True))
     stats["items"] = len(kept)
     stats["stale"] = sum(bool(i.get("stale")) for i in kept)
-    fresh = stats["archives"] > 0 or (bool(live_ids - conflicts) and not live_info.get("reused"))
-    partial = (stats["archives"] != 2 or bool(resume) or bool(stats["stale"]) or bool(live_info.get("partial"))
+    fresh = stats["archives"] > 0 or (live_info["state"] in ("ok","empty") and not live_info.get("reused"))
+    partial = ((not fast and stats["archives"] != 2) or bool(resume) or bool(stats["stale"]) or bool(live_info.get("partial"))
                or live_info["state"] not in ("disabled", "ok", "empty"))
     active = [r for r in kept if valid(r, now)]
     latest = max((_posted(r["id"]) for r in active), default=None)
@@ -396,14 +484,21 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                  latest_post_age_seconds=now - latest if latest else None,
                  within_1h=sum(now - _posted(r["id"]) <= 3600 for r in active))
     covered = {r["handle"] for r in active}
+    discovered = {value[0] for value in pool.values()}
+    newest_live = _epoch(live_info.get("latest_at"))
+    stats["live_latest_age_seconds"] = now - newest_live if newest_live else None
+    stats["newest_checked_lag_seconds"] = max(0, newest_live - latest) if newest_live and latest else None
+    stats["supplement_failures"] = [k for k,v in extra.items() if not v["ok"]]
+    stats["supplement_verified"] = sum(r.get("discovery") in SUPPLEMENTS for r in active)
     coverage = dict(status="empty" if not latest else "within_1h" if stats["within_1h"] else "older_only",
                     roster_total=len(roster), roster_verified=len(covered & roster),
+                    roster_discovered=len(discovered & roster), roster_unverified=sorted((discovered & roster)-covered),
                     project_verified=len(covered - roster), handles=sorted(covered),
                     latest_discovered_at=latest_discovered)
     return dict(schema_version=1, checked_at=now_iso, ok=fresh, partial=partial, mode="fast" if fast else "full",
                 deferred=deferred, hour_requests=used + stats["requested"],
                 hour_link_requests=link_used + link_requests,
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),
-                archives=pages, live=live_info, link_checks=checks, coverage=coverage,
+                archives=pages, live=live_info, supplements=extra, link_checks=checks, coverage=coverage,
                 retry_after=resume, stats=stats, items=kept,
-                note="items 逐帖核对 X 嵌入页作者、帖号和文本。link_checks 只核对作者和帖号，供查证。帖内事实另行核实。")
+                note="items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。")

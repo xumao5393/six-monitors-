@@ -56,6 +56,18 @@ class PipelineHealthTest(unittest.TestCase):
             self.save("editorial-feed", dict(self.feed, events=rows))
             self.assertIn("feed_empty", self.check()["errors"])
 
+    def test_live_and_supplement_warnings(self):
+        self.save("post-index", dict(ok=True,checked_at=NOW, live=dict(state="ok",latest_at=OLD),
+                  stats=dict(supplement_failures=["signal"],within_15m=0,authors_within_1h=1),
+                  coverage=dict(handles=["a","b"],roster_verified=1)))
+        result = self.check()
+        self.assertIn("x_supplements_partial", result["warnings"])
+        self.assertIn("x_no_recent_live_match", result["warnings"])
+        self.assertEqual(result["counts"]["x_authors"],2)
+        self.assertEqual(result["counts"]["x_roster_verified"],1)
+        self.assertEqual(result["counts"]["x_authors_within_1h"],1)
+        self.assertEqual(result["errors"],[])
+
     def test_cached_items_and_untrusted_content(self):
         self.save("quote-sources", {"fetched_at": NOW, "ok": True,
                   "sources": [dict(self.source, last_success_at=OLD)]})

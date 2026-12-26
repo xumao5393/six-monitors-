@@ -2456,7 +2456,7 @@ def build_public_posts(fast=False):
             leads.extend(item.get("x_leads", []))
     links = list(dict.fromkeys(v for v in leads if _ef_x_status(v)))
     data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT,
-                   leads=links, live=True, fast=fast)
+                   leads=links, live=True, fast=fast, supplements=True)
     print("post-index stats:", data["stats"])
     save("post-index.json", data)
     # RSS/article status and X coverage are independent dimensions.
@@ -2491,7 +2491,9 @@ def x_updates(index, now_iso):
     live = index.get("live") or {}
     return dict(checked_at=index.get("checked_at"), live_checked_at=live.get("checked_at"),
                 live_reused=bool(live.get("reused")), live=live.get("state"),
+                latest_live_candidate_at=live.get("latest_at"),
                 ok=bool(current and index.get("ok")), partial=bool(not current or index.get("partial")),
+                within_15m=sum(now - _epoch(p["published_at"]) <= 900 for p in recent),
                 within_1h=len(recent), authors_within_1h=len({r["handle"].lower() for r in recent}),
                 latest_post_at=rows[0]["published_at"] if rows else None,
                 items=[{k:p[k] for k in ("id","handle","published_at","verified_at","url",
