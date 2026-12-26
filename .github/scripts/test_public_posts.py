@@ -277,12 +277,12 @@ class LiveCases(unittest.TestCase):
         self.assertEqual(first["stats"]["conflicts"],1)
         self.assertEqual(first["stats"]["authors_within_1h"],2)
         self.assertEqual(len(self.lookups),2)
-        again = self.collect(first,NOW+300)
+        again = self.collect(first,NOW+180)
         self.assertTrue(again["live"]["reused"])
         self.primary.append(row(3,name="sundarpichai"))
-        later = self.collect(again,NOW+900)
+        later = self.collect(again,NOW+240)
         self.assertEqual(later["stats"]["confirmed"],1)
-        self.assertEqual(later["stats"]["within_15m"],0)
+        self.assertEqual(later["stats"]["within_15m"],3)
         self.assertEqual(self.primary_calls,2)
 
     def test_topical_and_exclusions(self):

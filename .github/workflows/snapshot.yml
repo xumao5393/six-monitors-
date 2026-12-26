@@ -7,8 +7,7 @@ on:
       - '.github/scripts/**'
       - '.github/workflows/snapshot.yml'
   schedule:
-    - cron: '17 * * * *'  # Full edition
-    - cron: '3,33,48 * * * *'  # Only the verified X updates
+    - cron: '2-57/5 * * * *'  # Catch up the hourly edition at :17 or later
   workflow_dispatch: {}
 
 permissions:
@@ -21,8 +20,7 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    env:
-      SNAPSHOT_MODE: ${{ github.event.schedule == '3,33,48 * * * *' && '--x-only' || '--full' }}
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,15 +35,23 @@ jobs:
           git fetch origin main
           git rebase origin/main
 
+      - name: Check publication lease and edition clock
+        run: |
+          mode=$(python -B .github/scripts/x_trial.py --mode)
+          if [ "$mode" != "skip" ] && [ "$GITHUB_EVENT_NAME" != "schedule" ]; then mode=--full; fi
+          echo "SNAPSHOT_MODE=$mode" >> "$GITHUB_ENV"
+
       - name: Verify snapshot logic offline
         run: python -B -m unittest discover -s .github/scripts
 
       - name: Run snapshot
+        if: env.SNAPSHOT_MODE != 'skip'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python .github/scripts/snapshot.py "$SNAPSHOT_MODE"
 
       - name: Commit updated data
+        if: env.SNAPSHOT_MODE != 'skip'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,6 +69,7 @@ jobs:
             echo "push rejected (attempt $attempt); discarding our commit and regenerating from latest main..."
             git fetch origin main
             git reset --hard origin/main
+            if [ "$(python -B .github/scripts/x_trial.py --mode)" = "skip" ]; then exit 0; fi
             python .github/scripts/snapshot.py "$SNAPSHOT_MODE"
           done
           echo "push failed after 3 attempts"

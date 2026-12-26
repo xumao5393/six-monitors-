@@ -14,7 +14,7 @@ CONTENTS = "https://api.github.com/repos/siweimidu/ai-daily-xmon/contents/"
 # Never send the roster to this service. Match links locally.
 LIVE_URL = "https://ai-xmon-b-0.aixmon-b352.workers.dev/api/live?limit=300&f=all"
 PRIMARY_URL = "https://ai-xmon-0.352388732.workers.dev/api/live?limit=300&f=all"
-LIVE_INTERVAL = 600
+LIVE_INTERVAL = 210
 SUPPLEMENTS = {
     "signal": "https://raw.githubusercontent.com/Benboerba620/ai-signal/main/feeds/feed-x.json",
     "relay": "https://raw.githubusercontent.com/kekekeainie-pixel/ai-news-relay/main/data/latest.json",
@@ -381,6 +381,10 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             origins[sid]="author_rss"
             added.add(sid)
         eligible = matched-conflicts
+        # Count reference posts without publishing unverified text or links.
+        from x_metrics import fingerprint
+        authors["reference"] = {fingerprint(sid):_posted(sid) for sid in sorted(eligible)
+                                if now-_posted(sid)<=86400}
         authors.update(matched=len(eligible),added=len(added-conflicts),
                        latest_at=stamp(max(map(_posted,eligible))) if eligible else None)
     for sid in conflicts:
@@ -439,6 +443,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             first.setdefault(pool[sid][0], sid)
     def priority(sid):
         if now - _posted(sid) <= 3600:
+            if (author_result is not None and sid in pool and pool[sid][0] in roster
+                    and first.get(pool[sid][0]) == sid):
+                return -1
             return 0
         if sid in pool:
             name = pool[sid][0]
@@ -477,7 +484,15 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             # After breaking posts, use at most two spare lookups for distinct
             # missing roster authors, never for an owner-only link.
             fill = fast and not recent
-            exhausted = (stats["requested"] + used >= HOURLY_LIMIT - (0 if recent else 8)
+            # Save capacity for late arrivals. A whole archive should never
+            # exhaust the hourly budget in the first few minutes.
+            paced_limit = HOURLY_LIMIT - (0 if recent else 8)
+            if author_result is not None and not recent:
+                paced_limit = min(paced_limit, 8 + (now%3600)//180)
+            if (author_result is not None and recent and name not in roster
+                    and now%3600<3000):
+                paced_limit = min(paced_limit,HOURLY_LIMIT-4)
+            exhausted = (stats["requested"] + used >= paced_limit
                          or stats["requested"] >= (6 if fast else LIMIT)
                          or (fill and len(backfilled) >= 2))
             if exhausted:

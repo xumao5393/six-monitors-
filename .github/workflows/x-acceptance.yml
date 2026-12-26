@@ -1,0 +1,49 @@
+name: X publication 24h acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/x-acceptance-start.txt']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-acceptance
+  cancel-in-progress: false
+
+jobs:
+  publication-test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 310
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        segment: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test publication and admission rules offline
+        run: python -B -m unittest discover -s .github/scripts
+      - name: Check live publication and sample first commits
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -B .github/scripts/x_trial.py --segment
+      - name: Record test progress
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          path=pathlib.Path("monitors/data/x-validation.json")
+          if path.exists():
+              report=json.loads(path.read_text())
+              print(report['phase'],report['started_at'],report['ends_at'])
+              print(json.dumps(report['summary'],indent=2))
+          PY
