@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:26:17Z",
+  "checked_at": "2026-12-26T22:30:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -11,30 +11,31 @@
     "2136819503921234054": "2026-12-27T00:18:17Z",
     "2136889146975068408": "2026-12-27T00:18:17Z",
     "2136738283250168309": "2026-12-27T00:18:17Z",
-    "2136825876293517327": "2026-12-27T01:18:17Z"
+    "2136825876293517327": "2026-12-27T01:18:17Z",
+    "2136951657540014199": "2026-12-27T01:30:17Z"
   },
-  "hour_requests": 13,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:26:17Z",
+  "fetched_at": "2026-12-26T22:30:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:26:17Z",
+    "checked_at": "2026-12-26T22:30:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T22:06:12Z",
-        "raw_within_1h": 2,
+        "latest_raw_at": "2026-12-26T22:25:52Z",
+        "raw_within_1h": 3,
         "received": 300,
-        "matched": 89,
-        "latest_at": "2026-12-26T21:15:03Z"
+        "matched": 90,
+        "latest_at": "2026-12-26T22:25:52Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:06:12Z",
-        "raw_within_1h": 4,
+        "raw_within_1h": 3,
         "received": 300,
         "matched": 87,
         "latest_at": "2026-12-26T21:28:30Z"
@@ -42,12 +43,12 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 96,
-    "latest_at": "2026-12-26T21:28:30Z"
+    "matched": 97,
+    "latest_at": "2026-12-26T22:25:52Z"
   },
   "authors": {
     "hour": 499534,
-    "used": 3,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -152,9 +153,11 @@
         "retried": true
       },
       "artificialanlys": {
-        "at": 1798265182,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798324217,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T00:59:53Z"
       },
       "_akhaliq": {
         "at": 1798267635,
@@ -360,17 +363,27 @@
         "latest_at": "2026-12-26T14:14:38Z"
       }
     },
-    "checked_at": "2026-12-26T22:26:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T22:30:17Z",
+    "batch": {
+      "artificialanlys": {
+        "at": 1798324217,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T00:59:53Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 9,
+    "reviewed_6h": 10,
     "older_only": [
+      "artificialanlys",
       "demishassabis",
       "huggingface",
       "karpathy",
@@ -384,7 +397,6 @@
       "andrewyng",
       "anthropicai",
       "antigravity",
-      "artificialanlys",
       "benedictevans",
       "benthompson",
       "caseynewton",
@@ -421,12 +433,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:26:17Z",
+      "checked_at": "2026-12-26T22:30:17Z",
       "ok": false,
       "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T22:26:17Z",
+      "checked_at": "2026-12-26T22:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 21
@@ -435,7 +447,7 @@
   "supplements": {},
   "link_checks": [],
   "coverage": {
-    "status": "within_1h",
+    "status": "older_only",
     "roster_total": 55,
     "roster_verified": 11,
     "roster_discovered": 11,
@@ -494,48 +506,39 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-26T21:28:30Z"
+    "latest_discovered_at": "2026-12-26T22:25:52Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 99,
-    "requested": 0,
+    "discovered": 100,
+    "requested": 1,
     "confirmed": 0,
     "reused": 60,
-    "rejected": 0,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
+    "authors_within_1h": 0,
     "within_15m": 0,
     "live_verified": 40,
     "latest_verified_post_at": "2026-12-26T21:28:30Z",
-    "latest_post_age_seconds": 3467,
-    "within_1h": 1,
+    "latest_post_age_seconds": 3707,
+    "within_1h": 0,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T21:28:30Z",
+    "latest_live_candidate_at": "2026-12-26T22:25:52Z",
     "author_rss_verified": 2,
-    "live_latest_age_seconds": 3467,
-    "newest_checked_lag_seconds": 0,
+    "live_latest_age_seconds": 265,
+    "newest_checked_lag_seconds": 3442,
     "supplement_failures": [],
     "supplement_verified": 2
   },
   "items": [
-    {
-      "id": "2136937219134787757",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2136937219134787757",
-      "published_at": "2026-12-26T21:28:30Z",
-      "verified_at": "2026-12-26T21:34:17Z",
-      "excerpt": "On Christmas Eve, 2021, I had a dream in which I was visited by an angel. The angel",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
     {
       "id": "2136899505484443773",
       "handle": "gdb",
@@ -673,6 +676,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136937219134787757",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2136937219134787757",
+      "published_at": "2026-12-26T21:28:30Z",
+      "verified_at": "2026-12-26T21:34:17Z",
+      "excerpt": "On Christmas Eve, 2021, I had a dream in which I was visited by an angel. The angel",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136933837813039265",
@@ -813,18 +828,6 @@
       "published_at": "2026-12-26T18:00:02Z",
       "verified_at": "2026-12-26T18:02:17Z",
       "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136883838664200474",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136883838664200474",
-      "published_at": "2026-12-26T17:56:23Z",
-      "verified_at": "2026-12-26T18:30:17Z",
-      "excerpt": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1289,6 +1292,18 @@
       "published_at": "2026-12-26T18:13:22Z",
       "verified_at": "2026-12-26T18:50:17Z",
       "excerpt": "Welcome to 2027, this will prepare you for the robotics revolution that is just getting started. This team",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136883838664200474",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136883838664200474",
+      "published_at": "2026-12-26T17:56:23Z",
+      "verified_at": "2026-12-26T18:30:17Z",
+      "excerpt": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
