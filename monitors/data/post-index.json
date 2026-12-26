@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T13:38:17Z",
+  "checked_at": "2026-12-26T13:42:17Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "fast",
   "deferred": {
     "2136771265012904264": "2026-12-26T14:18:17Z",
@@ -16,19 +16,19 @@
     "2136608474586919384": "2026-12-26T16:18:17Z",
     "2136738283250168309": "2026-12-26T16:18:17Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 17,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T13:38:17Z",
+  "fetched_at": "2026-12-26T13:42:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T13:38:17Z",
+    "checked_at": "2026-12-26T13:42:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T13:21:00Z",
-        "raw_within_1h": 12,
+        "raw_within_1h": 10,
         "received": 300,
         "matched": 118,
         "latest_at": "2026-12-26T13:21:00Z"
@@ -297,7 +297,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T13:38:17Z",
+    "checked_at": "2026-12-26T13:42:17Z",
     "batch": {},
     "resume_at": 1798313657,
     "state": "backoff",
@@ -357,16 +357,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T13:38:17Z",
+      "checked_at": "2026-12-26T13:42:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T13:38:17Z",
+      "checked_at": "2026-12-26T13:42:17Z",
       "ok": true,
       "http": 200,
-      "rows": 14
+      "rows": 16
     }
   },
   "supplements": {},
@@ -430,36 +430,48 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-26T13:21:00Z"
+    "latest_discovered_at": "2026-12-26T13:35:41Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 130,
-    "requested": 0,
-    "confirmed": 0,
+    "discovered": 131,
+    "requested": 1,
+    "confirmed": 1,
     "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 1,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
-    "within_15m": 0,
+    "authors_within_1h": 2,
+    "within_15m": 1,
     "live_verified": 39,
-    "latest_verified_post_at": "2026-12-26T13:21:00Z",
-    "latest_post_age_seconds": 1037,
-    "within_1h": 1,
-    "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-26T13:21:00Z",
+    "latest_verified_post_at": "2026-12-26T13:35:41Z",
+    "latest_post_age_seconds": 396,
+    "within_1h": 2,
+    "wire_verified": 2,
+    "latest_live_candidate_at": "2026-12-26T13:35:41Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1037,
+    "live_latest_age_seconds": 396,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
   },
   "items": [
+    {
+      "id": "2136818232816173139",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136818232816173139",
+      "published_at": "2026-12-26T13:35:41Z",
+      "verified_at": "2026-12-26T13:42:17Z",
+      "excerpt": "I'm pretty pro at detecting AI text because I'm on X a lot So here's an AI reply",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
     {
       "id": "2136814535655002436",
       "handle": "teortaxestex",
@@ -733,18 +745,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136749025026326593",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136749025026326593",
-      "published_at": "2026-12-26T09:00:41Z",
-      "verified_at": "2026-12-26T09:22:17Z",
-      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2136736024227197195",
@@ -1309,6 +1309,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136749025026326593",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136749025026326593",
+      "published_at": "2026-12-26T09:00:41Z",
+      "verified_at": "2026-12-26T09:22:17Z",
+      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
+    {
       "id": "2136747343601188871",
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2136747343601188871",
@@ -1375,19 +1387,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
-    },
-    {
-      "id": "2136726402896650498",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136726402896650498",
-      "published_at": "2026-12-26T07:30:47Z",
-      "verified_at": "2026-12-26T07:34:17Z",
-      "excerpt": "This is the best preparation on brain-computer interfaces that I've seen.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
