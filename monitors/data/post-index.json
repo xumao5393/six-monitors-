@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T07:42:17Z",
+  "checked_at": "2026-12-26T07:46:17Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2136676553677246550": "2026-12-26T07:47:11Z",
     "2136639190104408285": "2026-12-26T08:12:55Z",
@@ -15,13 +15,26 @@
     "2136716259178012854": "2026-12-26T10:42:17Z",
     "2136714939167576495": "2026-12-26T10:42:17Z"
   },
-  "hour_requests": 15,
+  "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T07:42:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-26T07:46:17Z",
+  "archives": [
+    {
+      "date": "2026-12-26",
+      "http": 503,
+      "parsed": true,
+      "contents_http": 200
+    },
+    {
+      "date": "2026-12-25",
+      "http": 503,
+      "parsed": true,
+      "contents_http": 200
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T07:42:17Z",
+    "checked_at": "2026-12-26T07:46:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -36,9 +49,9 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T07:30:47Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 4,
         "received": 300,
-        "matched": 124,
+        "matched": 125,
         "latest_at": "2026-12-26T07:30:47Z"
       }
     },
@@ -246,7 +259,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T07:42:17Z",
+    "checked_at": "2026-12-26T07:46:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -278,7 +291,6 @@
       "darioamodei",
       "demishassabis",
       "dummerspast39",
-      "fchollet",
       "garymarcus",
       "hbcoop_",
       "jeffdean",
@@ -304,26 +316,42 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T07:42:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-26T07:46:17Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-26T07:42:17Z",
+      "checked_at": "2026-12-26T07:46:17Z",
       "ok": false,
       "http": 503
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-25T20:04:39Z",
+      "matched": 4,
+      "added": 2
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T06:29:29Z",
+      "matched": 11,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 14,
-    "roster_discovered": 14,
-    "roster_unverified": [],
-    "project_verified": 44,
+    "roster_discovered": 15,
+    "roster_unverified": [
+      "fchollet"
+    ],
+    "project_verified": 45,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
@@ -356,6 +384,7 @@
       "mattshumer_",
       "minchoi",
       "natolambert",
+      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "op7418",
@@ -388,30 +417,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 145,
-    "requested": 2,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 2,
-    "failure_counts": {
-      "text": 2
-    },
+    "archives": 2,
+    "discovered": 308,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 2,
-    "within_15m": 1,
-    "live_verified": 33,
+    "within_15m": 0,
+    "live_verified": 34,
     "latest_verified_post_at": "2026-12-26T07:30:47Z",
-    "latest_post_age_seconds": 690,
+    "latest_post_age_seconds": 930,
     "within_1h": 3,
     "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-26T07:30:47Z",
-    "author_rss_verified": 4,
-    "live_latest_age_seconds": 690,
+    "author_rss_verified": 3,
+    "live_latest_age_seconds": 930,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -484,6 +510,18 @@
       "published_at": "2026-12-26T02:04:51Z",
       "verified_at": "2026-12-26T03:30:05Z",
       "excerpt": "Steve mined into JJK and beat Sukuna & Mahoraga",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-26T03:30:05Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1141,6 +1179,28 @@
       "prefix_chars": 24
     },
     {
+      "id": "2136608472628134060",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2136608472628134060",
+      "published_at": "2026-12-25T23:42:10Z",
+      "verified_at": "2026-12-26T07:46:17Z",
+      "excerpt": "Wiring up a coding agent in @code is quick work. We connect @kilocode to @deepseek_ai 's V4.1 Flash",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136608472628134060/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2136602166706184668",
       "handle": "andrewcurran_",
       "url": "https://x.com/andrewcurran_/status/2136602166706184668",
@@ -1278,30 +1338,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136712703377072328",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2136712703377072328",
-      "published_at": "2026-12-26T06:36:21Z",
-      "verified_at": "2026-12-26T06:47:15Z",
-      "excerpt": "哇，有点意思，这么游戏化无用的 Harness 第一次见。 安装指令，在终端输入： npx worst-harness",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-26T03:30:05Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
