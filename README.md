@@ -52,7 +52,7 @@ S 包含核心实验室和负责人，A 为活跃作者和其他重点科技作�
 
 快速浏览用 [editorial-brief.json](monitors/data/editorial-brief.json)，按近一天发布、新收录的讨论、科技热榜、可比较的同源指标变化、发布日期未知分组。按 `event_id` 回查完整文件。先核对两份文件的 `generated_at`，时间不一致时以完整文件为准。短索引不含私人选题编号，也不保证每组有内容。
 
-按账号补漏参考了 [x-post-watch 的公开 RSS 订阅用法](https://github.com/alexking9900/x-post-watch/blob/main/collect.mjs)。只查询公开科技名单中的账号，每轮最多 6 个、每小时最多 24 个。小时开始有两个名额，此后每 150 秒增加一个，整点上限为 24 个。至少一半名额按上次尝试时间轮换，其余优先补查等待名单和 S、A 级账号。访问受限后停止后续批次。只保留订阅状态和核验合格的原帖。订阅返回的最后一条可能是旧帖，不能因此断言该账号此后没有更新。
+按账号补漏参考了 [x-post-watch 的公开 RSS 订阅用法](https://github.com/alexking9900/x-post-watch/blob/main/collect.mjs)。只查询公开科技名单中的账号，生产任务每轮最多 2 个、每小时最多 24 个。小时开始有两个名额，此后每 150 秒增加一个。至少一半名额按上次尝试时间轮换，其余优先补查等待名单和 S、A 级账号。遇到 HTTP 429 后停查 6 小时，恢复后直至该次限流满 24 小时，每轮最多查一位，至少间隔 8 分钟，不补发已积压的请求。再遇限流时重新等待。订阅返回的最后一条可能是旧帖，不能因此断言该账号此后没有更新。
 
 `post-index.json` 的 `authors.batch` 是本轮逐账号订阅结果，`authors.history` 是各账号最后一次尝试。`live.streams` 的 `latest_raw_at` 是聚合源中未筛选的最新时间，`latest_at` 是筛选后的最新时间。快讯中的 `latest_live_candidate_at` 合并两类来源，仍需与 `latest_post_at` 对照。只有通过 X 嵌入页逐条比对的内容才进入 `x_updates.items`。
 

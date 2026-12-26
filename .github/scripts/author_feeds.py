@@ -29,7 +29,8 @@ def tier(name):
 def paced_plan(roster, covered, history, now, waiting, used):
     """Release two slots per five minutes. Always reserve a fair rotation."""
     limit = min(PER_HOUR, 2 + (now % 3600)//150)
-    slots = min(PER_RUN, max(0,limit-used))
+    # Never spend a backlog of unused slots in a single cycle.
+    slots = min(2, max(0,limit-used))
     candidates = plan(roster,covered,history,now,waiting)
     def age(n):
         return history.get(n,{}).get("at",0)
@@ -105,11 +106,20 @@ def collect(roster, covered, prior, now, get=None, *, paced=False):
     used = prior.get("used",0) if prior.get("hour")==hour else 0
     until = prior.get("resume_at",0)
     report = dict(hour=hour,used=used,history=history,checked_at=stamp(now),batch={})
+    # Carry the reduced rate across hour boundaries and older snapshots.
+    # This clock is independent of the mandatory no-request period.
+    slow_until = max(prior.get("slow_until",0),max(
+        (v["at"]+86400 for v in history.values() if v.get("http")==429),default=0))
+    if slow_until>now:
+        report["slow_until"]=slow_until
     if until > now:
         return [], dict(report,resume_at=until,state="backoff")
     waiting = prior.get("waiting",())
     if paced:
         names = paced_plan(roster,covered,history,now,waiting,used)
+        if slow_until>now:
+            last = max((v["at"] for v in history.values()),default=0)
+            names = names[:1] if now-last>=480 else []
     else:
         names = plan(roster,covered,history,now,waiting)[:max(0,min(PER_RUN,PER_HOUR-used))]
     if not names:
@@ -140,6 +150,8 @@ def collect(roster, covered, prior, now, get=None, *, paced=False):
                 report["batch"][n]=info
                 rows.extend(items)
                 if info.get("http") in (401,403,429):
+                    if info["http"]==429:
+                        report["slow_until"]=now+86400
                     wait = 21600 if info["http"]==429 else 86400
                     report["resume_at"]=max(report.get("resume_at",0),now+wait)
     ok=sum(i["state"]=="ok" for i in report["batch"].values())

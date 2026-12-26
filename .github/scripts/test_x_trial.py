@@ -42,6 +42,29 @@ class Trial(unittest.TestCase):
         self.assertTrue(trial.active(state,NOW+539))
         self.assertFalse(trial.active(state,NOW+540))
 
+    def test_recovery_never_catches_up_a_backlog(self):
+        names={f"author{i}" for i in range(55)}
+        resume=NOW+6*3600+34*60
+        prior={"resume_at":resume,"history":{"author0":dict(at=resume-21600,http=429)}}
+        calls=[]
+        def send(url):
+            calls.append(url)
+            return 503,b""
+        for seconds,expected in [(-1,0),(0,1),(240,1),(480,2),(960,3),(1440,4),
+                                 (1680,4),(1920,5)]:
+            _,prior=feeds.collect(names,set(),prior,resume+seconds,send,paced=True)
+            self.assertEqual(len(calls),expected)
+            self.assertEqual(prior["slow_until"],resume+64800)
+        self.assertEqual(len(set(calls)),len(calls))
+        self.assertEqual(len(feeds.paced_plan(names,set(),{},resume,[],0)),2)
+
+    def test_repeat_limit_stops_after_one_request(self):
+        names={f"author{i}" for i in range(55)}
+        _,r=feeds.collect(names,set(),{"slow_until":NOW+1},NOW,lambda u:(429,b""),paced=True)
+        self.assertEqual(r["used"],1)
+        self.assertEqual(r["resume_at"],NOW+21600)
+        self.assertEqual(r["slow_until"],NOW+86400)
+
     def sample(self):
         a,b=row(),row(3)
         item=dict(id=a["id"],handle=a["handle"],url=a["url"],published_at=stamp(a["created_at"]),
