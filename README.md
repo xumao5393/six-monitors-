@@ -71,6 +71,8 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 公开快讯每个自然小时最多查询一次。`editorial-brief.json` 的 `x_status` 提供已核验最新帖的时间、近一小时数量和入口状态。`verified_posts` 在引用源中单独列出，不会改变该源的 RSS 状态。`link_checks` 只核对作者和帖号，不会单独生成素材。`post_preview` 来自公开索引，仅供定位，需在 X 原帖确认图片、视频和使用权。
 
+`x_status.within_1h` 按发布时间统计有效索引里最近一小时的帖子，`authors_within_1h` 统计这些帖子的不同作者数。`verified_this_run` 统计本轮核验并保留的帖子，可能包含旧帖。`live_reused` 表示复用了同一自然小时的快讯结果，上次实际请求时间见 `live_checked_at`。同一作者仅保留两条，因轮换被替换的记录不触发过期告警。
+
 三个 X 检查文件 `fx-probe.json`、`x-source-check.json`、`x-reverse-check.json` 仅保存状态，保留它们以阻止重复运行。检查只涉及两个公开账号，不向素材文件写入检查所得的链接、正文或媒体。反查使用 [七个固定版本的日报文件](https://github.com/siweimidu/ai-daily-xmon/tree/fa56128a83c3097633bc30873a07c263bacc6ac2/report/out)，按文件日期 12 月 19 至 25 日选取。官方目录与存档中相同的文章路径是线索，随后用 [X oEmbed](https://docs.x.com/x-for-websites/oembed-api) 分层核对。每个账号最多抽三条，先对作者和帖号，再比对正文去链接及标点后的前 24 个字符，最后核对链接目标。短链只读第一跳地址。没有全文核验或持续采集承诺。回放完成后自动停止。
 
 本地离线测试命令为 `python3 -B -m unittest discover -s .github/scripts`（Python 3.12）。

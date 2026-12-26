@@ -228,13 +228,14 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
         pool.pop(sid, None)
         old.pop(sid, None)
     stats["discovered"] = len(pool)
-    latest_discovered = stamp(_posted(max(pool, key=int))) if pool else None
     # A live window can slide forward within six hours. Preserve already
     # checked items in normal chronological order without renewing their TTL.
     for sid, item in old.items():
         if (sid not in pool and not item.get("archive_date") and item.get("discovery") == "public_live"
                 and valid(item, now) and sid not in deferred):
             pool[sid] = (item["handle"], item["excerpt"], None)
+    # Include retained live discoveries when reusing this hour's live response.
+    latest_discovered = stamp(_posted(max(pool, key=int))) if pool else None
     # Origin-only links have no independent body. They can never enter items.
     # Cap their share of the same ten requests, and skip all out-of-scope handles.
     owner_only, checks = {}, []
@@ -261,7 +262,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
                 and item.get("verification") == "x_oembed_author_id"
                 and 0 <= now - _epoch(item.get("verified_at")) < 21600):
             past_checks[sid] = item
-    counts, kept = {}, []
+    counts, kept, displaced = {}, [], set()
     link_requests = 0
     for sid in _ordered({**pool, **owner_only}, roster, now):
         name, body, day = pool.get(sid) or owner_only[sid]
@@ -274,6 +275,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
         if len(kept) >= INDEX_LIMIT:
             break
         if counts.get(name, 0) >= 2:
+            # Two newer verified posts replaced this author's older entry.
+            # This is normal rotation, not a failed refresh or stale fallback.
+            displaced.add(sid)
             continue
         item = old.get(sid)
         if item and (item["handle"].lower() != name or
@@ -337,7 +341,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False):
     for sid, item in old.items():
         if len(kept) >= INDEX_LIMIT:
             break
-        if sid in invalid or sid in seen:
+        if sid in invalid or sid in seen or sid in displaced:
             continue
         if (not stats["archives"] or item.get("archive_date") in failed or sid in pool
                 or ("archive" in resume and stats["archives"] < 2)):

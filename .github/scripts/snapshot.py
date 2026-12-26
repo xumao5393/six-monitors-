@@ -84,7 +84,7 @@ def fetch(url, timeout=25, headers=None):
 
 def load_old(name):
     try:
-        with open(os.path.join(DATA, name)) as f:
+        with open(os.path.join(DATA, name), encoding="utf-8") as f:
             return json.load(f)
     except Exception:
         return None
@@ -255,7 +255,7 @@ def _parse_ts(s):
 
 def cb_state(name):
     try:
-        with open(_cb_path(name)) as f:
+        with open(_cb_path(name), encoding="utf-8") as f:
             s = json.load(f)
             return {"failures": int(s.get("failures", 0) or 0),
                     "next_probe_at": s.get("next_probe_at")}
@@ -269,7 +269,7 @@ def cb_write(name, failures, next_probe_at=None):
         return  # unchanged: no write, no empty commit
     try:
         os.makedirs(DATA, exist_ok=True)
-        with open(_cb_path(name), "w") as f:
+        with open(_cb_path(name), "w", encoding="utf-8") as f:
             json.dump({"platform": name, "failures": failures,
                        "next_probe_at": next_probe_at,
                        "updated_at": FETCHED_AT}, f, ensure_ascii=False)
@@ -2180,7 +2180,7 @@ _EF_INDEPENDENT_NAMES = {"Greg Brockman", "Dario Amodei", "Sam Altman",
 def _ef_load(name):
     """(obj|None, status) -- a missing/corrupt input is reported, not fatal."""
     try:
-        with open(os.path.join(DATA, name)) as f:
+        with open(os.path.join(DATA, name), encoding="utf-8") as f:
             obj = json.load(f)
     except Exception as e:
         return None, {"fetched_at_cst": None, "ok": False,
@@ -2867,10 +2867,11 @@ def build_editorial_feed():
     # Confirmed permalinks only. Never read probe outputs or unconfirmed leads.
     obj, st = _ef_load("post-index.json")
     if obj:
-        st.update(partial=bool(obj.get("partial")), backoff=bool(obj.get("retry_after")),
-                  live=obj.get("live", {}).get("state"), latest_post_at=(obj.get("stats") or {}).get("latest_verified_post_at"),
-                  within_1h=(obj.get("stats") or {}).get("within_1h", 0))
-        from public_posts import valid
+        live = obj.get("live") or {}
+        st.update(partial=bool(obj.get("partial") or obj.get("_old_run")), backoff=bool(obj.get("retry_after")),
+                  live="stale" if obj.get("_old_run") else live.get("state"),
+                  live_checked_at=live.get("checked_at"), live_reused=bool(live.get("reused")))
+        from public_posts import valid, _epoch
         for post in obj.get("items", []):
             if obj.get("_old_run") or not valid(post, int(gen_dt.timestamp())):
                 continue
@@ -2880,6 +2881,12 @@ def build_editorial_feed():
                 link=post["url"], published=post["published_at"], clue_kind="quote",
                 sample=_ef_sample(obj, observed=post["verified_at"],
                                   failed=bool(post.get("stale")) or obj.get("checked_at") != gen_at))
+        # Compute freshness from admitted rows, never from a previous run's counters.
+        recent = [p for p in posts.values() if gen_dt.timestamp() - _epoch(p["published_at"]) <= 3600]
+        newest = max(posts.values(), key=lambda p: _epoch(p["published_at"]), default={})
+        st.update(latest_post_at=newest.get("published_at"), within_1h=len(recent),
+                  authors_within_1h=len({p["handle"].lower() for p in recent}),
+                  verified_this_run=sum(p["verified_at"] == gen_at for p in posts.values()))
     source_status["post-index.json"] = dict(st, item_count=len(posts))
 
     # ---- ph.json ----
@@ -3101,7 +3108,8 @@ def build_editorial_feed():
     # shared with the full material file and does not assign editorial numbers.
     brief = build_reading_index(out, gen_at)
     brief["x_status"] = {k: source_status["post-index.json"].get(k)
-                         for k in ("latest_post_at","within_1h","live","item_count","partial")}
+                         for k in ("latest_post_at", "within_1h", "authors_within_1h", "live",
+                                   "live_checked_at", "live_reused", "verified_this_run", "item_count", "partial")}
     save("editorial-brief.json", brief)
     print("editorial-feed stats:", json.dumps(stats, ensure_ascii=False))
     save("editorial-feed.json", {

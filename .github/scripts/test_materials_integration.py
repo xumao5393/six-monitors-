@@ -29,6 +29,32 @@ class Integration(unittest.TestCase):
         self.assertEqual(s.load_old("x.json"), dict(n=1))
         self.assertEqual(len(list(Path(s.DATA).iterdir())), 1)
 
+    def test_utf8_inputs(self):
+        doc = {"title": "选题与原帖 🐼"}
+        s.save("sample.json", doc)
+        self.assertEqual(s.load_old("sample.json"), doc)
+        self.assertEqual(s._ef_load("sample.json")[0], doc)
+
+    def test_cached_x_status(self):
+        earlier = "2026-12-26T01:59:00Z"
+        post = dict(handle="example", id=XID, url=XURL, verified_at=earlier,
+                    published_at="2026-12-26T01:58:00Z", excerpt="An announcement about new tools",
+                    verification="x_oembed_author_id_prefix")
+        other = str(int(XID)+1)
+        s.save("post-index.json", dict(ok=True, checked_at=T, fetched_at=T,
+            live=dict(state="ok", checked_at=earlier, reused=True), stats=dict(within_1h=99),
+            items=[post, dict(post, id=other, url=XURL.replace(XID,other))]))
+        s.build_editorial_feed()
+        x = s.load_old("editorial-brief.json")["x_status"]
+        self.assertEqual((x["within_1h"], x["authors_within_1h"], x["verified_this_run"]), (2,1,0))
+        self.assertEqual(x["latest_post_at"], post["published_at"])
+        self.assertEqual(x["live_checked_at"], earlier)
+        self.assertTrue(x["live_reused"])
+        with patch.object(s, "FETCHED_AT", "2026-12-26T03:00:00Z"):
+            s.build_editorial_feed()
+        x = s.load_old("editorial-brief.json")["x_status"]
+        self.assertEqual((x["item_count"], x["within_1h"], x["authors_within_1h"]), (2,0,0))
+
     def test_merge_evidence(self):
         rss = (f'<feed><entry><title>Example update</title><updated>2026-12-30T02:00:00Z</updated>'
                f'<link href="{URL}"/><link rel="self" href="https://openai.com/rss"/>'

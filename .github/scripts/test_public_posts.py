@@ -200,10 +200,21 @@ class LiveCases(unittest.TestCase):
         self.assertEqual(first["items"], again["items"])
         self.assertEqual(again["stats"]["requested"], 0)
         self.assertEqual(again["stats"]["latest_post_age_seconds"], 210)
+        self.assertEqual(again["coverage"]["latest_discovered_at"],first["coverage"]["latest_discovered_at"])
         self.live = []
         later = self.collect(again, NOW + 7*3600)
         self.assertEqual(later["stats"]["live_verified"],0)
         self.assertEqual(later["coverage"]["status"],"older_only")
+
+    def test_newer_posts_replace_old_without_failure(self):
+        self.archive = [row(5000)]
+        prior = self.collect()
+        self.live = [row(), row(1)]
+        result = self.collect(prior, NOW + 3600)
+        self.assertEqual([r["id"] for r in result["items"]], [r["id"] for r in self.live])
+        self.assertEqual(result["stats"]["stale"], 0)
+        self.assertFalse(result["partial"])
+        self.assertEqual(result["stats"]["requested"], 2)
 
     def test_author_id_only(self):
         leads = [row(i)["url"] for i in range(5)] + [row(120,name="other")["url"]]
