@@ -1,4 +1,4 @@
-"""Resolve published status permalinks. No profile calls, probe data or search."""
+"""Resolve published status permalinks. Never consume probe data or search results."""
 from datetime import datetime, timedelta, timezone
 import base64
 import json
@@ -188,7 +188,8 @@ def _supplement(key, data, now):
     return rows, stamp(batch)
 
 
-def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=False, supplements=False):
+def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=False, supplements=False,
+            author_result=None):
     """Only confirm individual discovered posts. Stop on explicit access denial."""
     now = _epoch(now_iso)
     base = datetime.fromtimestamp(now, timezone(timedelta(hours=8))).date()
@@ -246,6 +247,10 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                             or not isinstance(doc.get("items"), list) or len(doc["items"]) > 300):
                         raise ValueError
                     found = set()
+                    raw = [r["created_at"] for r in doc["items"] if isinstance(r,dict)
+                           and type(r.get("created_at")) is int and 0 < r["created_at"] <= now]
+                    info.update(latest_raw_at=stamp(max(raw)) if raw else None,
+                                raw_within_1h=sum(now-t<=3600 for t in raw))
                     for sid, name, body in _eligible(doc["items"], allowed, now, previews):
                         if sid in pool and pool[sid][:2] != (name, body):
                             conflicts.add(sid)
@@ -330,6 +335,30 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                 pool[sid] = (name,body,None)
                 origins[sid] = key
                 info["added"] += 1
+    # Independent subscriptions run alongside the aggregate requests. Never
+    # persist unverified text. Truncated copies often have different suffixes.
+    authors = {}
+    if author_result is not None:
+        started = time.monotonic()
+        try:
+            candidates,authors = author_result()
+        except Exception:
+            candidates,authors = [],dict(prior.get("authors",{}),state="failed",batch={})
+        deadline += time.monotonic()-started
+        matched, added = set(), set()
+        for sid,name,body in _eligible(candidates,roster-excluded,now):
+            matched.add(sid)
+            if sid in pool:
+                other,original,_ = pool[sid]
+                if name != other or not _matches(original,body):
+                    conflicts.add(sid)
+                continue
+            pool[sid]=(name,body,None)
+            origins[sid]="author_rss"
+            added.add(sid)
+        eligible = matched-conflicts
+        authors.update(matched=len(eligible),added=len(added-conflicts),
+                       latest_at=stamp(max(map(_posted,eligible))) if eligible else None)
     for sid in conflicts:
         pool.pop(sid, None)
         old.pop(sid, None)
@@ -337,7 +366,7 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     # A live window can slide forward within six hours. Preserve already
     # checked items in normal chronological order without renewing their TTL.
     for sid, item in old.items():
-        if (sid not in pool and (fast or item.get("discovery") in SUPPLEMENTS
+        if (sid not in pool and (fast or item.get("discovery") in SUPPLEMENTS or item.get("discovery")=="author_rss"
                                 or (not item.get("archive_date") and item.get("discovery")=="public_live"))
                 and valid(item, now) and sid not in deferred):
             pool[sid] = (item["handle"], item["excerpt"], item.get("archive_date"))
@@ -471,7 +500,8 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
             kept.append(dict(item, stale=True))
     stats["items"] = len(kept)
     stats["stale"] = sum(bool(i.get("stale")) for i in kept)
-    fresh = stats["archives"] > 0 or (live_info["state"] in ("ok","empty") and not live_info.get("reused"))
+    fresh = (stats["archives"] > 0 or bool(authors.get("matched"))
+             or (live_info["state"] in ("ok","empty") and not live_info.get("reused")))
     partial = ((not fast and stats["archives"] != 2) or bool(resume) or bool(stats["stale"]) or bool(live_info.get("partial"))
                or live_info["state"] not in ("disabled", "ok", "empty"))
     active = [r for r in kept if valid(r, now)]
@@ -485,7 +515,9 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                  within_1h=sum(now - _posted(r["id"]) <= 3600 for r in active))
     covered = {r["handle"] for r in active}
     discovered = {value[0] for value in pool.values()}
-    newest_live = _epoch(live_info.get("latest_at"))
+    newest_live = max(_epoch(live_info.get("latest_at")),_epoch(authors.get("latest_at")))
+    stats["latest_live_candidate_at"] = stamp(newest_live) if newest_live else None
+    stats["author_rss_verified"] = sum(r.get("discovery")=="author_rss" for r in active)
     stats["live_latest_age_seconds"] = now - newest_live if newest_live else None
     stats["newest_checked_lag_seconds"] = max(0, newest_live - latest) if newest_live and latest else None
     stats["supplement_failures"] = [k for k,v in extra.items() if not v["ok"]]
@@ -499,6 +531,6 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
                 deferred=deferred, hour_requests=used + stats["requested"],
                 hour_link_requests=link_used + link_requests,
                 fetched_at=now_iso if fresh else prior.get("fetched_at"),
-                archives=pages, live=live_info, supplements=extra, link_checks=checks, coverage=coverage,
+                archives=pages, live=live_info, authors=authors, supplements=extra, link_checks=checks, coverage=coverage,
                 retry_after=resume, stats=stats, items=kept,
                 note="items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。")

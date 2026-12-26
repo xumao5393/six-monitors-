@@ -159,12 +159,18 @@ def report(data_dir, now_iso, builder_results):
         summary = _dict(posts.get("stats"))
         if summary.get("supplement_failures"):
             warnings.append("x_supplements_partial")
+        authors = _dict(posts.get("authors"))
+        if authors.get("state") in ("partial","unavailable","backoff","failed"):
+            warnings.append("x_author_feeds_partial")
+        counts["x_author_feeds_ok"] = authors.get("success",0)
+        counts["x_author_rss_verified"] = summary.get("author_rss_verified",0)
         if fresh(posts.get("checked_at")):
             counts["x_authors"] = len(_list(_dict(posts.get("coverage")).get("handles")))
             counts["x_roster_verified"] = _dict(posts.get("coverage")).get("roster_verified", 0)
             counts["x_within_15m"] = summary.get("within_15m", 0)
             counts["x_authors_within_1h"] = summary.get("authors_within_1h", 0)
-        if _dict(posts["live"]).get("state") == "ok" and not fresh(_dict(posts["live"]).get("latest_at"),3600):
+        newest=summary.get("latest_live_candidate_at",_dict(posts["live"]).get("latest_at"))
+        if _dict(posts["live"]).get("state") == "ok" and not fresh(newest,3600):
             warnings.append("x_no_recent_live_match")
         if _dict(posts["live"]).get("state") not in ("ok", "empty"):
             warnings.append("x_live_feed_unavailable")

@@ -49,11 +49,11 @@ class Direct(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def request(url):
+def request(url, *, timeout=7):
     """Discard error bodies, no persistence or forwarding of headers."""
     try:
         req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
-        with urllib.request.build_opener(Direct()).open(req, timeout=7) as resp:
+        with urllib.request.build_opener(Direct()).open(req, timeout=timeout) as resp:
             if resp.status != 200:
                 return resp.status, b""
             data = resp.read(4_000_001)

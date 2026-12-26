@@ -2455,8 +2455,19 @@ def build_public_posts(fast=False):
         if item.get("status") == "ok":
             leads.extend(item.get("x_leads", []))
     links = list(dict.fromkeys(v for v in leads if _ef_x_status(v)))
-    data = collect(quotes.get("sources", []), load_old("post-index.json") or {}, FETCHED_AT,
-                   leads=links, live=True, fast=fast, supplements=True)
+    from concurrent.futures import ThreadPoolExecutor
+    import author_feeds
+    previous = load_old("post-index.json") or {}
+    now = int(_parse_ts(FETCHED_AT).timestamp())
+    sources = quotes.get("sources", [])
+    roster = {str(s["handle"]).lower() for s in sources if s.get("handle")
+              and s.get("group") in ("ai_first","ai_creators","industry_data_cn")}
+    roster -= {str(s.get("handle")).lower() for s in sources if s.get("group")=="media_caution"}
+    covered = {r["handle"] for r in previous.get("items",[]) if valid(r,now)}
+    with ThreadPoolExecutor(max_workers=1) as bg:
+        job = bg.submit(author_feeds.collect,roster,covered,previous.get("authors",{}),now)
+        data = collect(sources,previous,FETCHED_AT,leads=links,live=True,fast=fast,
+                       supplements=True,author_result=job.result)
     print("post-index stats:", data["stats"])
     save("post-index.json", data)
     # RSS/article status and X coverage are independent dimensions.
@@ -2491,13 +2502,15 @@ def x_updates(index, now_iso):
     live = index.get("live") or {}
     return dict(checked_at=index.get("checked_at"), live_checked_at=live.get("checked_at"),
                 live_reused=bool(live.get("reused")), live=live.get("state"),
-                latest_live_candidate_at=live.get("latest_at"),
+                latest_live_candidate_at=(index.get("stats") or {}).get("latest_live_candidate_at",live.get("latest_at")),
+                author_feed_state=(index.get("authors") or {}).get("state"),
+                author_feed_checked_at=(index.get("authors") or {}).get("checked_at"),
                 ok=bool(current and index.get("ok")), partial=bool(not current or index.get("partial")),
                 within_15m=sum(now - _epoch(p["published_at"]) <= 900 for p in recent),
                 within_1h=len(recent), authors_within_1h=len({r["handle"].lower() for r in recent}),
                 latest_post_at=rows[0]["published_at"] if rows else None,
                 items=[{k:p[k] for k in ("id","handle","published_at","verified_at","url",
-                                         "excerpt","verification","prefix_chars","media") if k in p}
+                                         "excerpt","verification","prefix_chars","media","discovery") if k in p}
                        for p in rows],
                 note="近3小时的X原帖，按帖号与主列表去重。核对作者、帖号和正文前缀，不代表事实核实。按发布时间判断时效。")
 

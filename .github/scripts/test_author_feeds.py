@@ -1,0 +1,85 @@
+from email.utils import formatdate
+import json
+import unittest
+from urllib.parse import urlsplit, parse_qs
+import author_feeds as feeds
+import public_posts as posts
+from test_public_posts import NOW, SRC, TXT, row
+
+
+def xml(name="example", item=None, text=TXT):
+    item=item or row()
+    return (f"<rss><channel><link>https://x.com/{name}</link>"
+            f"<item><link>{item['url']}</link><pubDate>{formatdate(item['created_at'],usegmt=True)}</pubDate>"
+            f"<description>{text}</description></item></channel></rss>").encode()
+
+
+class AuthorCases(unittest.TestCase):
+    def test_read_identity_and_time(self):
+        seen=lambda b: feeds.parse(b,"example",NOW)[0]
+        self.assertEqual(seen(xml()),[row()])
+        for body in [xml(item=row(name="other")),xml(item=dict(row(),created_at=NOW)),
+                     xml(item=row(-300)),xml(text="RT @friend something else"),xml(text="@someone hello")]:
+            self.assertEqual(seen(body),[])
+        for bad in [xml("other"),b"<!DOCTYPE feed>"+xml()]:
+            with self.assertRaises(ValueError):
+                seen(bad)
+
+    def test_budget_and_rotation(self):
+        roster={"user"+str(i) for i in range(55)}
+        contacted=[]
+        def get(url):
+            name=url.split("/")[-1]
+            contacted.append(name)
+            return 200,xml(name,row(name=name))
+        prior={}
+        for i in range(5):
+            rows,prior=feeds.collect(roster,set(),prior,NOW+i*600,get)
+        self.assertEqual(len(contacted),24)
+        self.assertEqual(len(set(contacted)),24)
+        self.assertEqual(prior["state"],"cooldown")
+        _,later=feeds.collect(roster,set(),prior,NOW+3600,get)
+        self.assertEqual(later["used"],6)
+        self.assertEqual(len(set(contacted)),30)
+
+    def test_denial_and_bad_input(self):
+        roster={"example","other","third","fourth","bad/../path"}
+        _,first=feeds.collect(roster,set(),{},NOW,lambda url:(429,b""))
+        self.assertEqual(first["used"],2)
+        _,again=feeds.collect(roster,set(),first,NOW+3600,lambda url:self.fail())
+        self.assertEqual(again["state"],"backoff")
+        _,bad=feeds.collect(roster,set(),{},NOW,lambda url:(200,b"<not_xml"))
+        self.assertEqual(bad["used"],4)
+        self.assertEqual(bad["state"],"unavailable")
+
+    def run_check(self,raw,author="example",prior=None,t=NOW):
+        def get(link):
+            if link in (posts.LIVE_URL,posts.PRIMARY_URL):
+                return 200,json.dumps(dict(ok=True,items=[])).encode()
+            self.assertEqual(urlsplit(link).hostname,"publish.x.com")
+            url=parse_qs(urlsplit(link).query)["url"][0]
+            return 200,json.dumps(dict(url=url,author_url="https://twitter.com/"+author,html="<p>"+TXT+"</p>")).encode()
+        return posts.collect(SRC,prior or {},posts.stamp(t),get,live=True,fast=True,author_result=raw)
+
+    def test_independent_confirmation_and_expiry(self):
+        def origin():
+            return feeds.collect({"example"},set(),{},NOW,lambda url:(200,xml()))
+        out=self.run_check(origin)
+        self.assertEqual(out["stats"]["author_rss_verified"],1)
+        self.assertEqual(out["stats"]["latest_live_candidate_at"],posts.stamp(NOW-120))
+        self.assertEqual(out["items"][0]["discovery"],"author_rss")
+        self.assertFalse(self.run_check(origin,author="wrong")["items"])
+        again=self.run_check(lambda:([],{}),prior=out,t=NOW+1800)
+        self.assertEqual(again["items"],out["items"])
+        self.assertEqual(again["stats"]["requested"],0)
+        expired=self.run_check(lambda:([],{}),prior=out,t=NOW+21600)
+        self.assertEqual(expired["coverage"]["roster_verified"],0)
+
+    def test_failure_isolation_and_conflict(self):
+        def failed():
+            raise RuntimeError("provider error")
+        self.assertEqual(self.run_check(failed)["authors"]["state"],"failed")
+        out=self.run_check(lambda:([row(),row(text=TXT[::-1])],{}))
+        self.assertFalse(out["items"])
+        self.assertEqual(out["stats"]["conflicts"],1)
+        self.assertNotIn(TXT,str(out))

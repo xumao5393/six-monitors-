@@ -1,0 +1,92 @@
+"""Bounded public RSS subscriptions for the existing, public technology roster.
+
+Only return candidates to the caller. A subscription never verifies its own posts.
+"""
+from concurrent.futures import ThreadPoolExecutor
+import re
+import time
+from xml.etree.ElementTree import ParseError
+
+from x_compare import identity, request, rss_rows, stamp
+
+BASE = "https://rsshub.ktachibana.party/twitter/user/"
+HOT = ("vista8", "dotey", "op7418", "testingcatalog", "ehuanglu", "minchoi")
+FIRST = ("karpathy", "sama", "OpenAI", "AnthropicAI", "GoogleDeepMind", "DrJimFan",
+         "huggingface", "GaryMarcus", "ArtificialAnlys", "rasbt", "fchollet", "_akhaliq")
+PER_HOUR = 24
+PER_RUN = 6
+
+
+def plan(roster, covered, history, now):
+    popular = [n.lower() for n in HOT if n.lower() in roster]
+    rank = {name.lower(): i for i, name in enumerate(FIRST)}
+    def last(n):
+        return history.get(n, {}).get("at", 0)
+    def ready(n):
+        return now - last(n) >= (1200 if n in popular else 3600)
+    # Two slots for frequent posters, remainder rotate through the *whole*
+    # list. Last attempt (including failures) takes precedence over rank.
+    front = sorted(filter(ready, popular), key=last)[:2]
+    rest = sorted((n for n in roster if ready(n) and n not in front),
+                  key=lambda n:(last(n), n in covered, rank.get(n,100), n))
+    return front + rest
+
+
+def parse(body, name, now):
+    from public_posts import _posted
+    candidates = []
+    newest = 0
+    for url, when, text in rss_rows(body, name):
+        sid = identity(url, name)
+        if not sid or not when or when > now or _posted(sid) != when:
+            continue
+        if re.match(r"\s*(?:RT\b|Repost(?:ed)?\b|Replying to\b|@)",text,re.I):
+            continue
+        newest = max(newest, when)
+        candidates.append(dict(handle=name, id=sid, url=url, created_at=when, text=text))
+    return candidates, newest
+
+
+def collect(roster, covered, prior, now, get=None):
+    # Do not take a URL or a hostname from a subscription or the previous run.
+    roster = {n for n in roster if re.fullmatch(r"[a-z0-9_]{1,15}",n)}
+    history = {k:v for k,v in prior.get("history",{}).items()
+               if k in roster and isinstance(v,dict) and type(v.get("at")) is int and v["at"] <= now}
+    hour = now // 3600
+    used = prior.get("used",0) if prior.get("hour")==hour else 0
+    until = prior.get("resume_at",0)
+    report = dict(hour=hour,used=used,history=history,checked_at=stamp(now),batch={})
+    if until > now:
+        return [], dict(report,resume_at=until,state="backoff")
+    names = plan(roster,covered,history,now)[:max(0,min(PER_RUN,PER_HOUR-used))]
+    if not names:
+        return [],dict(report,state="cooldown")
+    def one(name):
+        try:
+            url = BASE + name
+            code, body = get(url) if get else request(url,timeout=13)
+            if code!=200:
+                return [],dict(at=now,http=code,state="unavailable")
+            rows, newest = parse(body,name,now)
+            return rows,dict(at=now,http=code,state="ok",count=len(rows),
+                             latest_at=stamp(newest) if newest else None)
+        except (TypeError, ValueError, ParseError, OSError, RecursionError, OverflowError):
+            return [],dict(at=now,state="parse_error")
+    rows = []
+    stop = time.monotonic()+23
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        for i in range(0,len(names),2):
+            if time.monotonic()>=stop or "resume_at" in report:
+                break
+            pair = names[i:i+2]
+            for n,(items,info) in zip(pair,workers.map(one,pair)):
+                report["used"] += 1
+                history[n]=info
+                report["batch"][n]=info
+                rows.extend(items)
+                if info.get("http") in (401,403,429):
+                    wait = 21600 if info["http"]==429 else 86400
+                    report["resume_at"]=max(report.get("resume_at",0),now+wait)
+    ok=sum(i["state"]=="ok" for i in report["batch"].values())
+    report.update(success=ok,state="ok" if ok==len(names) else "partial" if ok else "unavailable")
+    return rows,report
