@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-12-26T22:18:17Z",
-  "fetched_at_cst": "2026-12-27 06:18:17 CST",
-  "checked_at": "2026-12-26T22:18:17Z",
-  "checked_at_cst": "2026-12-27 06:18:17 CST",
+  "fetched_at": "2026-12-26T23:18:17Z",
+  "fetched_at_cst": "2026-12-27 07:18:17 CST",
+  "checked_at": "2026-12-26T23:18:17Z",
+  "checked_at_cst": "2026-12-27 07:18:17 CST",
   "ok": true,
   "sources": {
     "openrouter": {
       "ok": true,
       "http": 200,
       "source": "https://openrouter.ai/api/v1/models",
-      "total_models": 493,
+      "total_models": 494,
       "flagship_ids": [
         "openai/gpt-6.1-terra",
         "openai/gpt-6.1-sol",
@@ -1786,6 +1786,13 @@
       "name": "OpenAI: gpt-oss-120b (batch)",
       "prompt_per_m": 0.0296,
       "completion_per_m": 0.136,
+      "context_length": 131072
+    },
+    {
+      "id": "openai/gpt-oss-120b:tee",
+      "name": "OpenAI: gpt-oss-120b (TEE)",
+      "prompt_per_m": 0.09,
+      "completion_per_m": 0.36,
       "context_length": 131072
     },
     {
@@ -36799,6 +36806,10 @@
       "openai/gpt-oss-120b:batch": {
         "prompt_per_m": 0.0296,
         "completion_per_m": 0.136
+      },
+      "openai/gpt-oss-120b:tee": {
+        "prompt_per_m": 0.09,
+        "completion_per_m": 0.36
       },
       "openai/gpt-oss-20b": {
         "prompt_per_m": 0.03,
