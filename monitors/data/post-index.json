@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T08:30:17Z",
+  "checked_at": "2026-12-26T08:34:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -17,17 +17,17 @@
   },
   "hour_requests": 4,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T08:30:17Z",
+  "fetched_at": "2026-12-26T08:34:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T08:30:17Z",
+    "checked_at": "2026-12-26T08:34:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T08:02:28Z",
-        "raw_within_1h": 4,
+        "latest_raw_at": "2026-12-26T08:30:10Z",
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 128,
         "latest_at": "2026-12-26T07:30:47Z"
@@ -35,10 +35,10 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T08:02:28Z",
-        "raw_within_1h": 4,
+        "latest_raw_at": "2026-12-26T08:30:10Z",
+        "raw_within_1h": 6,
         "received": 300,
-        "matched": 124,
+        "matched": 122,
         "latest_at": "2026-12-26T07:30:47Z"
       }
     },
@@ -246,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T08:30:17Z",
+    "checked_at": "2026-12-26T08:34:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -304,16 +304,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T08:30:17Z",
+      "checked_at": "2026-12-26T08:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T08:30:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 6
+      "checked_at": "2026-12-26T08:34:17Z",
+      "ok": false,
+      "http": 503
     }
   },
   "supplements": {},
@@ -389,7 +388,7 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 148,
+    "discovered": 144,
     "requested": 0,
     "confirmed": 0,
     "reused": 60,
@@ -399,16 +398,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 1,
     "within_15m": 0,
     "live_verified": 34,
     "latest_verified_post_at": "2026-12-26T07:37:07Z",
-    "latest_post_age_seconds": 3190,
-    "within_1h": 3,
+    "latest_post_age_seconds": 3430,
+    "within_1h": 1,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T07:37:07Z",
+    "latest_live_candidate_at": "2026-12-26T07:30:47Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 3190,
+    "live_latest_age_seconds": 3810,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -421,30 +420,6 @@
       "published_at": "2026-12-26T07:37:07Z",
       "verified_at": "2026-12-26T07:50:17Z",
       "excerpt": "We're going to see a preference for services being done by robots instead of humans simply because they'll",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
-    },
-    {
-      "id": "2136726402896650498",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136726402896650498",
-      "published_at": "2026-12-26T07:30:47Z",
-      "verified_at": "2026-12-26T07:34:17Z",
-      "excerpt": "This is the best preparation on brain-computer interfaces that I've seen.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136726999980765476",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136726999980765476",
-      "published_at": "2026-12-26T07:33:09Z",
-      "verified_at": "2026-12-26T07:50:17Z",
-      "excerpt": "Related Luxury jewelry brands sell you diamonds, emeralds and other jewelry anywhere from 3x to 10x more expen",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -669,6 +644,18 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2136726402896650498",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2136726402896650498",
+      "published_at": "2026-12-26T07:30:47Z",
+      "verified_at": "2026-12-26T07:34:17Z",
+      "excerpt": "This is the best preparation on brain-computer interfaces that I've seen.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136710061565370657",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2136710061565370657",
@@ -761,6 +748,28 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136688457280098414",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2136688457280098414",
+      "published_at": "2026-12-26T05:00:00Z",
+      "verified_at": "2026-12-26T06:00:34Z",
+      "excerpt": "In December 1965, an IBM 1620 computer at Arlington State College (now the University of Texas at Arlington)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136688457280098414/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2136651603491053729",
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2136651603491053729",
@@ -784,28 +793,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136688457280098414",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2136688457280098414",
-      "published_at": "2026-12-26T05:00:00Z",
-      "verified_at": "2026-12-26T06:00:34Z",
-      "excerpt": "In December 1965, an IBM 1620 computer at Arlington State College (now the University of Texas at Arlington)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136688457280098414/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1362,6 +1349,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136726999980765476",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136726999980765476",
+      "published_at": "2026-12-26T07:33:09Z",
+      "verified_at": "2026-12-26T07:50:17Z",
+      "excerpt": "Related Luxury jewelry brands sell you diamonds, emeralds and other jewelry anywhere from 3x to 10x more expen",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
     },
     {
       "id": "2136717718481236369",
