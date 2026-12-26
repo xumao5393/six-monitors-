@@ -1,50 +1,59 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T17:14:17Z",
+  "checked_at": "2026-12-26T17:18:17Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2136716259178012854": "2026-12-26T17:18:17Z",
-    "2136736034339610707": "2026-12-26T17:18:17Z",
-    "2136643116362801388": "2026-12-26T17:18:17Z",
-    "2136771265012904264": "2026-12-26T17:18:17Z",
     "2136714939167576495": "2026-12-26T18:18:17Z",
     "2136639190104408285": "2026-12-26T18:18:17Z",
     "2136851826456555759": "2026-12-26T18:58:17Z",
     "2136825876293517327": "2026-12-26T19:18:17Z",
-    "2136860310690537505": "2026-12-26T19:34:17Z"
+    "2136860310690537505": "2026-12-26T19:34:17Z",
+    "2136716259178012854": "2026-12-26T20:18:17Z",
+    "2136643116362801388": "2026-12-26T20:18:17Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T17:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-26T17:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T17:14:17Z",
+    "checked_at": "2026-12-26T17:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T16:59:01Z",
-        "raw_within_1h": 7,
+        "latest_raw_at": "2026-12-26T17:04:30Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 98,
+        "matched": 99,
         "latest_at": "2026-12-26T16:59:01Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T16:59:01Z",
-        "raw_within_1h": 6,
+        "latest_raw_at": "2026-12-26T17:04:30Z",
+        "raw_within_1h": 12,
         "received": 300,
-        "matched": 94,
+        "matched": 96,
         "latest_at": "2026-12-26T16:59:01Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 107,
+    "matched": 108,
     "latest_at": "2026-12-26T16:59:01Z"
   },
   "authors": {
@@ -296,7 +305,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T17:14:17Z",
+    "checked_at": "2026-12-26T17:18:17Z",
     "batch": {},
     "slow_until": 1798378457,
     "resume_at": 1798313657,
@@ -360,19 +369,34 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T17:14:17Z",
+      "checked_at": "2026-12-26T17:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T17:14:17Z",
+      "checked_at": "2026-12-26T17:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-25T20:04:39Z",
+      "matched": 0,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T13:39:16Z",
+      "matched": 11,
+      "added": 5
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -384,6 +408,7 @@
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
+      "arena",
       "baidu_inc",
       "brianroemmele",
       "databricks",
@@ -395,7 +420,6 @@
       "fireworksai_hq",
       "gregisenberg",
       "hbcoop_",
-      "heygen",
       "huggingpapers",
       "hume_ai",
       "jiqizhixin",
@@ -432,27 +456,31 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 108,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 58,
-    "rejected": 0,
+    "archives": 1,
+    "discovered": 204,
+    "requested": 13,
+    "confirmed": 11,
+    "reused": 47,
+    "rejected": 2,
+    "failure_counts": {
+      "text": 1,
+      "http_404": 1
+    },
     "items": 60,
     "stale": 2,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
+    "authors_within_1h": 2,
     "within_15m": 0,
-    "live_verified": 42,
+    "live_verified": 38,
     "latest_verified_post_at": "2026-12-26T16:59:01Z",
-    "latest_post_age_seconds": 916,
-    "within_1h": 1,
+    "latest_post_age_seconds": 1156,
+    "within_1h": 3,
     "wire_verified": 3,
     "latest_live_candidate_at": "2026-12-26T16:59:01Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 916,
+    "live_latest_age_seconds": 1156,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -465,6 +493,30 @@
       "published_at": "2026-12-26T16:59:01Z",
       "verified_at": "2026-12-26T17:02:17Z",
       "excerpt": "Friends don't let friends reason at <1,200 TPS.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136867093094293934",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136867093094293934",
+      "published_at": "2026-12-26T16:49:50Z",
+      "verified_at": "2026-12-26T17:18:17Z",
+      "excerpt": "Another perfect example of my thesis about the American doctrine. If China unhappy, the action is provably net",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136866160671101376",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136866160671101376",
+      "published_at": "2026-12-26T16:46:08Z",
+      "verified_at": "2026-12-26T17:18:17Z",
+      "excerpt": "We’ve made it to a release candidate 1! This is the first sequence of this exact shape for",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -576,18 +628,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-26T15:30:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136857352766710097",
       "handle": "databricks",
       "url": "https://x.com/databricks/status/2136857352766710097",
@@ -642,6 +682,30 @@
       "published_at": "2026-12-26T15:30:09Z",
       "verified_at": "2026-12-26T15:42:17Z",
       "excerpt": "Use this to help burn those tokens.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136845215465886119",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2136845215465886119",
+      "published_at": "2026-12-26T15:22:54Z",
+      "verified_at": "2026-12-26T17:18:17Z",
+      "excerpt": "Last week we launched the Arena API, allowing users to power agents with the latest frontier models, switch",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136842518025154693",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136842518025154693",
+      "published_at": "2026-12-26T15:12:11Z",
+      "verified_at": "2026-12-26T17:18:17Z",
+      "excerpt": "This is probably one of the most important discussions being held on X right now. Anthropic’s Michael argues",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -708,18 +772,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136856738586325147",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136856738586325147",
-      "published_at": "2026-12-26T16:08:42Z",
-      "verified_at": "2026-12-26T16:34:17Z",
-      "excerpt": "Bro is letting me delete it 😭😂🤣 So magnanimous Delete your ass, evil motherfucker",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136851824724283745",
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2136851824724283745",
@@ -736,7 +788,7 @@
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2136772170483482774",
       "published_at": "2026-12-26T10:32:39Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "elon confirmed link in top post is not deboosted for \"over a year\". i was calling this out",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -806,7 +858,7 @@
       "handle": "xudong07452910",
       "url": "https://x.com/xudong07452910/status/2136677382769799423",
       "published_at": "2026-12-26T04:16:00Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "给 AI 更新一条指令，为什么更新的位置不同，效果可能天差地别？ 推荐读读 Pydantic 的这篇博客。 假设系统要求 AI 用中文回答，五轮之后改用英文。正常情况下，模型看到的是： 要求说中文 → 五次中文回答 → ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -818,7 +870,7 @@
       "handle": "theaigrid",
       "url": "https://x.com/theaigrid/status/2136667440734261667",
       "published_at": "2026-12-26T03:36:29Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "I wish opus 5.6 was just opus 5.5 with enhanced capabilities. Currently using Opus 5.5 with opus 5.6",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -830,12 +882,11 @@
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2136651603491053729",
       "published_at": "2026-12-26T02:33:33Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "A swarm of autonomous agents descended upon the Moore household tonight and one-shotted this dinner. Merry Chr",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -860,12 +911,11 @@
       "handle": "sawyermerritt",
       "url": "https://x.com/sawyermerritt/status/2136641930968941027",
       "published_at": "2026-12-26T01:55:07Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "Oh cool, Tesla FSD V15.2 lets you ask Grok to \"Start Self-Driving\" or adjust your speed profile using",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -882,12 +932,11 @@
       "handle": "nooriefyi",
       "url": "https://x.com/nooriefyi/status/2136622628010148257",
       "published_at": "2026-12-26T00:38:25Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "merry christmas to you too claude",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -916,12 +965,11 @@
       "handle": "scaling01",
       "url": "https://x.com/scaling01/status/2136607296818221173",
       "published_at": "2026-12-25T23:37:30Z",
-      "verified_at": "2026-12-26T11:18:17Z",
+      "verified_at": "2026-12-26T17:18:17Z",
       "excerpt": "I'm so hyped for DeepSeek's and Moonshot's loopmaxxing approach",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2136602166706184668",
@@ -986,28 +1034,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
-    },
-    {
-      "id": "2136572135787385168",
-      "handle": "heygen",
-      "url": "https://x.com/heygen/status/2136572135787385168",
-      "published_at": "2026-12-25T21:17:47Z",
-      "verified_at": "2026-12-26T11:18:17Z",
-      "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136572135787385168/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2136563662051815657",
@@ -1094,18 +1120,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "relay"
-    },
-    {
-      "id": "2136853562512527496",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136853562512527496",
-      "published_at": "2026-12-26T15:56:04Z",
-      "verified_at": "2026-12-26T16:34:17Z",
-      "excerpt": "> how many square meters of silicon chips he’d need to build general AI Well, let’s consider Elon’s",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136852457653490045",
@@ -1200,18 +1214,6 @@
       ]
     },
     {
-      "id": "2136761631514259626",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136761631514259626",
-      "published_at": "2026-12-26T09:50:46Z",
-      "verified_at": "2026-12-26T11:18:17Z",
-      "excerpt": ". @EpochAIResearch Chief Scientist Yafah Edelman has shortened her timeline for fully automating cognitive lab",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136737736908587030",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2136737736908587030",
@@ -1294,6 +1296,18 @@
       ]
     },
     {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-26T15:30:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136698840682226117",
       "handle": "aravsrinivas",
       "url": "https://x.com/aravsrinivas/status/2136698840682226117",
@@ -1348,6 +1362,29 @@
       ]
     },
     {
+      "id": "2136572135787385168",
+      "handle": "heygen",
+      "url": "https://x.com/heygen/status/2136572135787385168",
+      "published_at": "2026-12-25T21:17:47Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136572135787385168/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ],
+      "stale": true
+    },
+    {
       "id": "2136747343601188871",
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2136747343601188871",
@@ -1358,29 +1395,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2136611927199826312",
-      "handle": "openclaw",
-      "url": "https://x.com/openclaw/status/2136611927199826312",
-      "published_at": "2026-12-25T23:55:54Z",
-      "verified_at": "2026-12-26T10:18:17Z",
-      "excerpt": "Treg might be the OpenClaw plugin you didn’t know you needed. Jason Zhou (AI Jason) joins @hrudolph and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136611927199826312/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
       "stale": true
     }
   ],
