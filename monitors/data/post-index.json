@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T09:18:17Z",
+  "checked_at": "2026-12-26T09:22:17Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2136546222362317286": "2026-12-26T10:02:27Z",
     "2136608474586919384": "2026-12-26T10:02:27Z",
@@ -15,25 +15,13 @@
     "2136738283250168309": "2026-12-26T11:54:17Z",
     "2136547262516117781": "2026-12-26T12:18:17Z"
   },
-  "hour_requests": 9,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T09:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-25",
-      "http": 503,
-      "parsed": true,
-      "contents_http": 200
-    }
-  ],
+  "fetched_at": "2026-12-26T09:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T09:18:17Z",
+    "checked_at": "2026-12-26T09:22:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -258,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T09:18:17Z",
+    "checked_at": "2026-12-26T09:22:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -290,6 +278,7 @@
       "darioamodei",
       "demishassabis",
       "dummerspast39",
+      "fchollet",
       "garymarcus",
       "hbcoop_",
       "jeffdean",
@@ -315,41 +304,26 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T09:18:17Z",
+      "checked_at": "2026-12-26T09:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T09:18:17Z",
-      "ok": false,
-      "http": 503
+      "checked_at": "2026-12-26T09:22:17Z",
+      "ok": true,
+      "http": 200,
+      "rows": 7
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-25T20:04:39Z",
-      "matched": 3,
-      "added": 1
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T06:29:29Z",
-      "matched": 11,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 13,
-    "roster_discovered": 15,
+    "roster_discovered": 14,
     "roster_unverified": [
-      "fchollet",
       "gdb"
     ],
     "project_verified": 45,
@@ -413,34 +387,31 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-26T08:49:21Z"
+    "latest_discovered_at": "2026-12-26T09:00:41Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 304,
-    "requested": 9,
-    "confirmed": 8,
-    "reused": 52,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "archives": 0,
+    "discovered": 154,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 0,
     "live_verified": 38,
-    "latest_verified_post_at": "2026-12-26T08:49:21Z",
-    "latest_post_age_seconds": 1736,
-    "within_1h": 3,
+    "latest_verified_post_at": "2026-12-26T09:00:41Z",
+    "latest_post_age_seconds": 1296,
+    "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T08:49:21Z",
+    "latest_live_candidate_at": "2026-12-26T09:00:41Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1736,
+    "live_latest_age_seconds": 1296,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -457,6 +428,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136749025026326593",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136749025026326593",
+      "published_at": "2026-12-26T09:00:41Z",
+      "verified_at": "2026-12-26T09:22:17Z",
+      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
     },
     {
       "id": "2136746174522478775",
@@ -481,70 +464,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136515015813566504",
-      "handle": "drfeifei",
-      "url": "https://x.com/drfeifei/status/2136515015813566504",
-      "published_at": "2026-12-25T17:30:48Z",
-      "verified_at": "2026-12-26T09:18:17Z",
-      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136490269990396083",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2136490269990396083",
-      "published_at": "2026-12-25T15:52:29Z",
-      "verified_at": "2026-12-26T09:18:17Z",
-      "excerpt": "Merry Christmas! I had Claude make this 3D animated scene of a pelican brass band playing classic Christmas",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-25",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136490269990396083/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136469514711949464",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2136469514711949464",
-      "published_at": "2026-12-25T14:30:00Z",
-      "verified_at": "2026-12-26T09:18:17Z",
-      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-25",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136469514711949464/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136359269536874540",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2136359269536874540",
-      "published_at": "2026-12-25T07:11:56Z",
-      "verified_at": "2026-12-26T09:18:17Z",
-      "excerpt": "🐂🐸 antigravity 终于支持简体中文了，现在一共支持 30 种语言的界面",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-25",
-      "prefix_chars": 24
     },
     {
       "id": "2136737736908587030",
@@ -625,6 +544,59 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136515015813566504",
+      "handle": "drfeifei",
+      "url": "https://x.com/drfeifei/status/2136515015813566504",
+      "published_at": "2026-12-25T17:30:48Z",
+      "verified_at": "2026-12-26T09:18:17Z",
+      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136490269990396083",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2136490269990396083",
+      "published_at": "2026-12-25T15:52:29Z",
+      "verified_at": "2026-12-26T09:18:17Z",
+      "excerpt": "Merry Christmas! I had Claude make this 3D animated scene of a pelican brass band playing classic Christmas",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-25",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136490269990396083/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136469514711949464",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2136469514711949464",
+      "published_at": "2026-12-25T14:30:00Z",
+      "verified_at": "2026-12-26T09:18:17Z",
+      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-25",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136469514711949464/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2136658233972457855",
       "handle": "dotey",
       "url": "https://x.com/dotey/status/2136658233972457855",
@@ -635,6 +607,17 @@
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136359269536874540",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2136359269536874540",
+      "published_at": "2026-12-25T07:11:56Z",
+      "verified_at": "2026-12-26T09:18:17Z",
+      "excerpt": "🐂🐸 antigravity 终于支持简体中文了，现在一共支持 30 种语言的界面",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-25",
+      "prefix_chars": 24
     },
     {
       "id": "2136339492994711864",
@@ -658,18 +641,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-25",
       "prefix_chars": 24
-    },
-    {
-      "id": "2136727996165763160",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136727996165763160",
-      "published_at": "2026-12-26T07:37:07Z",
-      "verified_at": "2026-12-26T07:50:17Z",
-      "excerpt": "We're going to see a preference for services being done by robots instead of humans simply because they'll",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2136726402896650498",
@@ -1390,12 +1361,12 @@
       ]
     },
     {
-      "id": "2136726999980765476",
+      "id": "2136727996165763160",
       "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136726999980765476",
-      "published_at": "2026-12-26T07:33:09Z",
+      "url": "https://x.com/levelsio/status/2136727996165763160",
+      "published_at": "2026-12-26T07:37:07Z",
       "verified_at": "2026-12-26T07:50:17Z",
-      "excerpt": "Related Luxury jewelry brands sell you diamonds, emeralds and other jewelry anywhere from 3x to 10x more expen",
+      "excerpt": "We're going to see a preference for services being done by robots instead of humans simply because they'll",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
