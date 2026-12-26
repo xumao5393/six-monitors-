@@ -431,12 +431,22 @@ def collect(sources, prior, now_iso, get=request, leads=None, live=False, fast=F
     backfilled = set()
     waiting = set((prior.get("authors") or {}).get("waiting", ())) & roster
     waiting.difference_update(authors.get("batch",{}))
+    # Allocate the first usable post of every roster member before filling the
+    # index with repeats. Keep breaking news in front even when the index is full.
+    first = {}
+    for sid in order:
+        if sid in pool and sid not in deferred:
+            first.setdefault(pool[sid][0], sid)
     def priority(sid):
         if now - _posted(sid) <= 3600:
             return 0
-        if sid in pool and pool[sid][0] in roster - covered_before:
-            return 1
-        return 2
+        if sid in pool:
+            name = pool[sid][0]
+            if first.get(name) == sid:
+                if name in roster:
+                    return 2 if name in covered_before else 1
+                return 3
+        return 4
     for sid in sorted(order, key=priority):
         name, body, day = pool.get(sid) or owner_only[sid]
         if body is None:

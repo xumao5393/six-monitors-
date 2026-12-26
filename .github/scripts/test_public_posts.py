@@ -387,6 +387,21 @@ class LiveCases(unittest.TestCase):
         self.assertEqual(fast["stats"]["confirmed"],1)
         self.assertEqual(fast["stats"]["archives"],0)
 
+    def test_full_index_keeps_roster_without_displacing_breaking_news(self):
+        from unittest.mock import patch
+        self.archive = [row(120000),row(125000,"alice")]
+        src = SRC + [dict(group="ai_first",handle="alice")]
+        old=self.collect(sources=src)
+        self.live = [row(name="swyx"),row(4100,"goodside"),row(4200,"goodside")]
+        with patch.object(p,"INDEX_LIMIT",3):
+            first=self.collect(old,NOW+900,sources=src)
+            self.assertEqual([r["handle"] for r in first["items"]],["swyx","example","alice"])
+            second=self.collect(first,NOW+1800,sources=src)
+            self.assertEqual(second["items"],first["items"])
+        with patch.object(p,"INDEX_LIMIT",1):
+            limited=self.collect(old,NOW+900,sources=src)
+            self.assertEqual(limited["items"][0]["handle"],"swyx")
+
     def test_roster_priority_after_breaking_news(self):
         self.archive=[row(81000),row(4200,name="goodside"),row(name="swyx")]
         self.collect()

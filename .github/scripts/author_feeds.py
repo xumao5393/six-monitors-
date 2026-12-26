@@ -37,6 +37,13 @@ def plan(roster, covered, history, now, waiting=()):
                       if history.get(n,{}).get("state")=="ok"
                       and last(n)//3600 == now//3600-1 and now-last(n)>=300),
                      key=lambda n:(last(n),n))[:2]
+    # Spare revisit slots may retry recent network failures once for missing
+    # authors. A real HTTP response, including a denial, never qualifies.
+    missed = sorted((n for n in roster-covered-set(front)-set(revisit)
+                     if history.get(n,{}).get("http")==0 and not history[n].get("retried")
+                     and 300 <= now-last(n) < 3600 and n not in popular),
+                    key=lambda n:(-last(n),n))
+    revisit += missed[:2-len(revisit)]
     rest = sorted((n for n in roster if ready(n) and n not in front and n not in revisit),
                   key=lambda n:(last(n), n in covered, rank.get(n,100), n))
     return front + revisit + rest

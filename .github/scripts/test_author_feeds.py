@@ -61,6 +61,17 @@ class AuthorCases(unittest.TestCase):
         history["vista8"]["retried"]=True
         self.assertEqual(feeds.plan(roster,set(),history,NOW)[0],"dotey")
 
+    def test_missing_author_timeout_slots(self):
+        history={n:dict(at=NOW-400,http=0) for n in ("a","b","c","d","e","f")}
+        history["a"]["retried"]=True
+        history["b"]["http"]=403
+        history["c"]["at"]=NOW-200
+        roster=set(history)|{"new"}
+        self.assertEqual(feeds.plan(roster,{"d"},history,NOW),["e","f","new"])
+        _,out=feeds.collect(roster,{"d"},{"history":history},NOW,lambda url:(0,b""))
+        self.assertTrue(out["history"]["e"]["retried"])
+        self.assertNotIn("f",feeds.plan(roster,set(),out["history"],NOW+400))
+
     def test_recheck_missed_author_after_budget_resets(self):
         t = NOW + 3200
         raw = row(4000)
