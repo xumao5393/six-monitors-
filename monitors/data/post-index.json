@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T09:30:17Z",
+  "checked_at": "2026-12-26T09:34:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -17,26 +17,26 @@
   },
   "hour_requests": 13,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T09:30:17Z",
+  "fetched_at": "2026-12-26T09:34:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T09:30:17Z",
+    "checked_at": "2026-12-26T09:34:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T09:21:14Z",
-        "raw_within_1h": 2,
+        "raw_within_1h": 4,
         "received": 300,
-        "matched": 129,
+        "matched": 130,
         "latest_at": "2026-12-26T09:21:14Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T08:49:21Z",
-        "raw_within_1h": 2,
+        "latest_raw_at": "2026-12-26T09:17:23Z",
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 126,
         "latest_at": "2026-12-26T08:49:21Z"
@@ -246,7 +246,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T09:30:17Z",
+    "checked_at": "2026-12-26T09:34:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -304,15 +304,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T09:30:17Z",
+      "checked_at": "2026-12-26T09:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T09:30:17Z",
-      "ok": false,
-      "http": 503
+      "checked_at": "2026-12-26T09:34:17Z",
+      "ok": true,
+      "http": 200,
+      "rows": 7
     }
   },
   "supplements": {},
@@ -387,12 +388,11 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 149,
-    "requested": 3,
-    "confirmed": 3,
-    "reused": 54,
+    "discovered": 154,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 57,
     "rejected": 0,
-    "roster_backfill_requests": 2,
     "items": 60,
     "stale": 3,
     "link_requested": 0,
@@ -402,12 +402,12 @@
     "within_15m": 1,
     "live_verified": 35,
     "latest_verified_post_at": "2026-12-26T09:21:14Z",
-    "latest_post_age_seconds": 543,
+    "latest_post_age_seconds": 783,
     "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T09:21:14Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 543,
+    "live_latest_age_seconds": 783,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -462,30 +462,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136644379377103117",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2136644379377103117",
-      "published_at": "2026-12-26T02:04:51Z",
-      "verified_at": "2026-12-26T09:30:17Z",
-      "excerpt": "Steve mined into JJK and beat Sukuna & Mahoraga",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-26T09:30:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136737736908587030",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2136737736908587030",
@@ -526,6 +502,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136644379377103117",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2136644379377103117",
+      "published_at": "2026-12-26T02:04:51Z",
+      "verified_at": "2026-12-26T09:30:17Z",
+      "excerpt": "Steve mined into JJK and beat Sukuna & Mahoraga",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136627478986699159",
@@ -603,6 +591,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-26T09:30:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136359269536874540",
