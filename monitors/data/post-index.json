@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:58:17Z",
+  "checked_at": "2026-12-26T23:02:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2136856443743547623": "2026-12-26T23:18:17Z",
@@ -15,19 +15,19 @@
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z"
   },
-  "hour_requests": 20,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:58:17Z",
+  "fetched_at": "2026-12-26T23:02:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:58:17Z",
+    "checked_at": "2026-12-26T23:02:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:43:00Z",
-        "raw_within_1h": 10,
+        "raw_within_1h": 7,
         "received": 300,
         "matched": 94,
         "latest_at": "2026-12-26T22:36:15Z"
@@ -36,7 +36,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:43:00Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 88,
         "latest_at": "2026-12-26T22:30:08Z"
@@ -48,8 +48,8 @@
     "latest_at": "2026-12-26T22:36:15Z"
   },
   "authors": {
-    "hour": 499534,
-    "used": 7,
+    "hour": 499535,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -378,12 +378,24 @@
         "state": "ok",
         "count": 5,
         "latest_at": "2026-12-26T21:01:48Z"
+      },
+      "umesh_ai": {
+        "at": 1798326137,
+        "http": 0,
+        "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T22:58:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T23:02:17Z",
+    "batch": {
+      "umesh_ai": {
+        "at": 1798326137,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -439,13 +451,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:58:17Z",
+      "checked_at": "2026-12-26T23:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T22:58:17Z",
+      "checked_at": "2026-12-26T23:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 19
@@ -459,7 +471,7 @@
     "roster_verified": 13,
     "roster_discovered": 13,
     "roster_unverified": [],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "andrewcurran_",
       "arena",
@@ -472,7 +484,6 @@
       "ehuanglu",
       "elonmusk",
       "emollick",
-      "fireworksai_hq",
       "gdb",
       "github",
       "goodside",
@@ -520,25 +531,25 @@
   "stats": {
     "archives": 0,
     "discovered": 104,
-    "requested": 1,
-    "confirmed": 1,
+    "requested": 0,
+    "confirmed": 0,
     "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 2,
     "within_15m": 0,
-    "live_verified": 38,
+    "live_verified": 37,
     "latest_verified_post_at": "2026-12-26T22:30:08Z",
-    "latest_post_age_seconds": 1689,
-    "within_1h": 4,
+    "latest_post_age_seconds": 1929,
+    "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T22:36:15Z",
     "author_rss_verified": 4,
-    "live_latest_age_seconds": 1322,
+    "live_latest_age_seconds": 1562,
     "newest_checked_lag_seconds": 367,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -557,18 +568,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136945614802071742",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136945614802071742",
-      "published_at": "2026-12-26T22:01:51Z",
-      "verified_at": "2026-12-26T22:58:17Z",
-      "excerpt": "GOOGLE 🔥: Antigravity now lets all users deploy apps directly from remote agents hosted on Google Cloud. >",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136952730593948051",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2136952730593948051",
@@ -581,12 +580,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136945406139375850",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136945406139375850",
-      "published_at": "2026-12-26T22:01:02Z",
-      "verified_at": "2026-12-26T22:34:17Z",
-      "excerpt": "«Russians are no less racist than the Nazis were; when all the non-ethnic Russians from the provinces are",
+      "id": "2136945614802071742",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136945614802071742",
+      "published_at": "2026-12-26T22:01:51Z",
+      "verified_at": "2026-12-26T22:58:17Z",
+      "excerpt": "GOOGLE 🔥: Antigravity now lets all users deploy apps directly from remote agents hosted on Google Cloud. >",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -729,6 +728,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136945406139375850",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136945406139375850",
+      "published_at": "2026-12-26T22:01:02Z",
+      "verified_at": "2026-12-26T22:34:17Z",
+      "excerpt": "«Russians are no less racist than the Nazis were; when all the non-ethnic Russians from the provinces are",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136937219134787757",
@@ -881,18 +892,6 @@
       "published_at": "2026-12-26T17:30:30Z",
       "verified_at": "2026-12-26T17:34:17Z",
       "excerpt": "Some 2027 predictions from @sydneyrunkle 🔮",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136869402855571461",
-      "handle": "fireworksai_hq",
-      "url": "https://x.com/fireworksai_hq/status/2136869402855571461",
-      "published_at": "2026-12-26T16:59:01Z",
-      "verified_at": "2026-12-26T17:02:17Z",
-      "excerpt": "Friends don't let friends reason at <1,200 TPS.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1337,6 +1336,19 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136869402855571461",
+      "handle": "fireworksai_hq",
+      "url": "https://x.com/fireworksai_hq/status/2136869402855571461",
+      "published_at": "2026-12-26T16:59:01Z",
+      "verified_at": "2026-12-26T17:02:17Z",
+      "excerpt": "Friends don't let friends reason at <1,200 TPS.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
