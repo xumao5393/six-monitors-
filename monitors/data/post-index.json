@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:50:17Z",
+  "checked_at": "2026-12-26T22:54:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -15,21 +15,21 @@
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z"
   },
-  "hour_requests": 18,
+  "hour_requests": 19,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:50:17Z",
+  "fetched_at": "2026-12-26T22:54:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:50:17Z",
+    "checked_at": "2026-12-26T22:54:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:43:00Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 93,
+        "matched": 94,
         "latest_at": "2026-12-26T22:36:15Z"
       },
       "a": {
@@ -49,7 +49,7 @@
   },
   "authors": {
     "hour": 499534,
-    "used": 6,
+    "used": 7,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -371,18 +371,37 @@
         "state": "ok",
         "count": 5,
         "latest_at": "2026-12-26T22:20:12Z"
+      },
+      "techhalla": {
+        "at": 1798325657,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T21:01:48Z"
       }
     },
-    "checked_at": "2026-12-26T22:50:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T22:54:17Z",
+    "batch": {
+      "techhalla": {
+        "at": 1798325657,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T21:01:48Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "6a563503d0bcd342cfe9f232": 1798279084,
+      "f73cb018e932dc793de112c5": 1798318908
+    },
+    "matched": 4,
+    "added": 4,
+    "latest_at": "2026-12-26T21:01:48Z",
     "waiting": [],
-    "reviewed_6h": 12,
+    "reviewed_6h": 13,
     "older_only": [
       "artificialanlys",
       "demishassabis",
@@ -426,20 +445,19 @@
       "rowancheung",
       "runwayml",
       "simonw",
-      "techhalla",
       "umesh_ai",
       "xiaohu"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:50:17Z",
+      "checked_at": "2026-12-26T22:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T22:50:17Z",
+      "checked_at": "2026-12-26T22:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 19
@@ -450,8 +468,8 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 12,
-    "roster_discovered": 12,
+    "roster_verified": 13,
+    "roster_discovered": 13,
     "roster_unverified": [],
     "project_verified": 39,
     "handles": [
@@ -497,6 +515,7 @@
       "spacex",
       "sundarpichai",
       "swyx",
+      "techhalla",
       "teortaxestex",
       "testingcatalog",
       "theaigrid",
@@ -512,11 +531,12 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 103,
+    "discovered": 107,
     "requested": 1,
     "confirmed": 1,
     "reused": 59,
     "rejected": 0,
+    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -524,14 +544,14 @@
     "conflicts": 0,
     "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 39,
+    "live_verified": 38,
     "latest_verified_post_at": "2026-12-26T22:30:08Z",
-    "latest_post_age_seconds": 1209,
+    "latest_post_age_seconds": 1449,
     "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T22:36:15Z",
-    "author_rss_verified": 3,
-    "live_latest_age_seconds": 842,
+    "author_rss_verified": 4,
+    "live_latest_age_seconds": 1082,
     "newest_checked_lag_seconds": 367,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -572,6 +592,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136930503047463068",
+      "handle": "techhalla",
+      "url": "https://x.com/techhalla/status/2136930503047463068",
+      "published_at": "2026-12-26T21:01:48Z",
+      "verified_at": "2026-12-26T22:54:17Z",
+      "excerpt": "trying some Arrakis recipes for my IG channel MV2 prompts 👇 1️⃣ first 20s, using my face and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2136899505484443773",
@@ -1314,18 +1346,6 @@
       "published_at": "2026-12-26T17:56:23Z",
       "verified_at": "2026-12-26T18:30:17Z",
       "excerpt": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136876930284859850",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136876930284859850",
-      "published_at": "2026-12-26T17:28:56Z",
-      "verified_at": "2026-12-26T17:50:17Z",
-      "excerpt": "Would love to hear @karpathy position on this.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
