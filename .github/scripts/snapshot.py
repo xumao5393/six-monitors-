@@ -1259,7 +1259,10 @@ def _xt_combine_lane(old_lane, parts, cap=20):
         if ok:
             fresh.extend(items)
         elif keep:
-            fresh.extend(keep)
+            # This lane can contain a mix of new and carried-over rows.
+            for it in keep:
+                fresh.append(dict(it, carried_at=it.get("carried_at") or
+                                  (old_lane or {}).get("updated_at")))
     fresh = fresh[:cap]
     if fresh:
         err = audit_collapse(fresh, old_items)
@@ -2163,7 +2166,9 @@ def _ef_load(name):
     if not isinstance(obj, dict):
         return None, {"fetched_at_cst": None, "ok": False,
                       "error": "top level is not an object"}
-    return obj, {"fetched_at_cst": obj.get("fetched_at_cst"),
+    return obj, {"fetched_at": obj.get("fetched_at"),
+                 "checked_at": obj.get("checked_at"),
+                 "fetched_at_cst": obj.get("fetched_at_cst"),
                  "ok": bool(obj.get("ok", True))}
 
 
@@ -2217,6 +2222,44 @@ def _ef_clue(kind, title, extra=""):
     return base + (f"；{extra}" if extra else "")
 
 
+def _ef_sample(obj, segment=None, *, observed=None, failed=False):
+    """The source owns the clock. Building the feed never advances it."""
+    segment = segment or {}
+    stamp = observed or (None if failed else segment.get("updated_at"))
+    failed = failed or not segment.get("ok", obj.get("ok", True))
+    if not stamp and not failed:
+        stamp = obj.get("fetched_at")
+    return stamp, failed or not _parse_ts(stamp)
+
+
+def _ef_observe(ev, old):
+    """Only compare strictly increasing measurements on the SAME scale.
+
+    Older editions used generation time and mixed lanes. Do not turn that
+    data into a baseline. A stale row may display its last successful value
+    but can't introduce a new point or become a false fresh baseline.
+    """
+    prev = (old.get("observation") or {}).get("current") or {}
+    current = {"at": ev["_sample_at"], "source": ev["_sample_source"],
+               "rank": ev["rank"], "heat": ev["heat"], "valid": not ev["_stale"]}
+    a, b = _parse_ts(prev.get("at")), _parse_ts(current["at"])
+    same = prev.get("source") == current["source"]
+    if same and a and prev.get("valid") and (ev["_stale"] or not b or b < a):
+        ev["_stale"] = True
+        ev["rank"], ev["heat"] = prev.get("rank"), prev.get("heat")
+        return {"current": prev, "previous": None, "change": None}
+    change = baseline = None
+    if same and prev.get("valid") and current["valid"] and a and b and b > a:
+        baseline = prev
+        delta = {}
+        for field in ("rank", "heat"):
+            x, y = prev.get(field), current[field]
+            delta[field + "_delta"] = y - x if x is not None and y is not None else None
+        if any(v is not None for v in delta.values()):
+            change = dict(delta, from_at=prev["at"], to_at=current["at"])
+    return {"current": current, "previous": baseline, "change": change}
+
+
 def build_editorial_feed():
     import hashlib
     gen_at, gen_cst = FETCHED_AT, FETCHED_CST
@@ -2228,12 +2271,17 @@ def build_editorial_feed():
 
     def add(title, lane_path, platform, paths, link=None, gloss=None,
             rank=None, heat=None, published=None, grade="unknown",
-            clue_kind="hot", clue_extra="", stale=False):
+            clue_kind="hot", clue_extra="", *, sample):
         nonlocal merged
         title = (title or "").strip()
         if not title:
             return
         link = (link or "").strip() or None
+        stamp, stale = sample
+        stamp_dt = _parse_ts(stamp)
+        if stamp_dt is None or stamp_dt > gen_dt:
+            stale, stamp = True, None
+        source_key = lane_path + "|" + platform
         search_link = bool(link and _ef_is_search_link(link))
         canon = _qs_normalize_url(link) if link and not search_link else None
         key = canon or f"{platform}|{_ef_norm_title(title)}"
@@ -2244,7 +2292,8 @@ def build_editorial_feed():
                 "title": title, "gloss": gloss or None,
                 "_paths": set(), "_lanes": [], "_platforms": set(),
                 "_links": set(), "rank": rank, "heat": _ef_heat(heat),
-                "published_at": None, "_stale": False,
+                "published_at": None, "_stale": stale,
+                "_sample_at": stamp, "_sample_source": source_key,
                 "_evidence": None, "_clue_kind": clue_kind,
                 "_clue_extra": clue_extra}
         else:
@@ -2256,15 +2305,13 @@ def build_editorial_feed():
             ev["_platforms"].add(platform)
         if canon:
             ev["_links"].add(canon)
-        if rank is not None and (ev["rank"] is None or rank < ev["rank"]):
-            ev["rank"] = rank
-        h = _ef_heat(heat)
-        if h is not None and (ev["heat"] is None or h > ev["heat"]):
-            ev["heat"] = h
+        # Choose one intact measurement; never mix two platforms' rank & heat.
+        if (ev["_stale"] and not stale) or (
+                ev["_stale"] == stale and (stamp or "") > (ev["_sample_at"] or "")):
+            ev.update(_sample_at=stamp, _sample_source=source_key,
+                      _stale=stale, rank=rank, heat=_ef_heat(heat))
         if gloss and not ev["gloss"]:
             ev["gloss"] = gloss
-        if stale:
-            ev["_stale"] = True
         pub_dt = _qs_parse_published(published) if published else None
         if pub_dt and ev["published_at"] is None:
             ev["published_at"] = pub_dt.astimezone(timezone.utc).strftime(
@@ -2311,7 +2358,9 @@ def build_editorial_feed():
                 add(it.get("title"), f"x-trends:{lane_key}", platform, paths,
                     link=it.get("link"), gloss=it.get("gloss"), rank=i + 1,
                     heat=it.get("heat"),
-                    grade="repost" if lane_key.startswith("gnews") else "unknown")
+                    grade="repost" if lane_key.startswith("gnews") else "unknown",
+                    sample=_ef_sample(obj, lane, observed=it.get("carried_at"),
+                                      failed="carried_at" in it))
     source_status["x-trends.json"] = dict(st, item_count=count) if obj else st
 
     # ---- hot.json platforms ----
@@ -2327,7 +2376,8 @@ def build_editorial_feed():
                 count += 1
                 add(it.get("title"), f"hot:{plat_key}",
                     _EF_PLATFORM.get(plat_key, plat_key), ["traffic"],
-                    link=it.get("link"), rank=i + 1, heat=it.get("heat"))
+                    link=it.get("link"), rank=i + 1, heat=it.get("heat"),
+                    sample=_ef_sample(obj, plat))
     source_status["hot.json"] = dict(st, item_count=count) if obj else st
 
     # ---- trends.json geos (RSS link is the feed itself, not an original) ----
@@ -2343,7 +2393,7 @@ def build_editorial_feed():
                 count += 1
                 add(it.get("title"), f"trends:{geo}", "Google Trends",
                     ["traffic"], link=it.get("link"), rank=i + 1,
-                    heat=it.get("traffic"))
+                    heat=it.get("traffic"), sample=_ef_sample(obj, g))
     source_status["trends.json"] = dict(st, item_count=count) if obj else st
 
     # ---- quote-sources (media_caution counted, never fed) ----
@@ -2375,7 +2425,11 @@ def build_editorial_feed():
                 add(it.get("title"), f"quote:{src.get('group')}", name,
                     ["vertical"], link=it.get("url"), rank=i + 1,
                     published=it.get("published"), grade=grade,
-                    clue_kind="quote", stale=src.get("status") == "stale")
+                    clue_kind="quote", sample=_ef_sample(
+                        obj, observed=it.get("last_seen_at") or src.get("last_success_at"),
+                        failed=(src.get("status") != "ok" or bool(
+                            it.get("last_seen_at") and src.get("last_success_at")
+                            and it["last_seen_at"] != src["last_success_at"]))))
     if obj:
         st = dict(st, item_count=count,
                   excluded_media_caution_items=media_items)
@@ -2393,7 +2447,7 @@ def build_editorial_feed():
             add(it.get("title"), "ph", "Product Hunt",
                 ["vertical", "original"], link=it.get("link"), rank=i + 1,
                 heat=votes, published=it.get("published"), grade="repost",
-                clue_kind="ph",
+                clue_kind="ph", sample=_ef_sample(obj),
                 clue_extra="" if votes is not None else "票数未获取（RSS 不含票数）")
     source_status["ph.json"] = dict(st, item_count=count) if obj else st
 
@@ -2416,7 +2470,9 @@ def build_editorial_feed():
                 link=f"https://github.com/{r.get('name')}",
                 rank=star_rank.get(r.get("name")), heat=r.get("stars"),
                 grade="independent",
-                clue_kind="oss", clue_extra=extra)
+                clue_kind="oss", clue_extra=extra,
+                sample=_ef_sample(obj, {"ok": r.get("name") not in (obj.get("failed") or [])}
+                                  if "failed" in obj else None))
     source_status["oss.json"] = dict(st, item_count=count) if obj else st
 
     # ---- prices.json: only models with a real history price move, <=10 ----
@@ -2442,11 +2498,12 @@ def build_editorial_feed():
             moves.append((abs(pct), pct, m, d0, a, d1, b))
         for _, pct, m, d0, a, d1, b in sorted(moves, key=lambda x: -x[0])[:10]:
             count += 1
-            add(f"{m.get('name') or m.get('id')} 价格变动 {pct:+.0f}%"
+            add(f"{m.get('name') or m.get('id')} OpenRouter 渠道输入价 {pct:+.0f}%"
                 f"（输入 ${a[0]}→${b[0]}/M，{d0}→{d1}）",
                 "prices", "OpenRouter", ["original"],
                 link=f"https://openrouter.ai/{m.get('id')}",
-                heat=round(pct, 1), grade="vendor", clue_kind="prices",
+                heat=round(pct, 1), grade="channel", clue_kind="prices",
+                sample=_ef_sample(obj, (obj.get("sources") or {}).get("openrouter")),
                 clue_extra=f"输出 ${a[1]}→${b[1]}/M，渠道价口径")
     source_status["prices.json"] = dict(st, item_count=count) if obj else st
 
@@ -2459,28 +2516,17 @@ def build_editorial_feed():
             flags.append("future")
         if not ev["published_at"]:
             flags.append("missing_time")
+        old = prev_by_id.get(ev["event_id"]) or {}
+        observation = _ef_observe(ev, old)
         if ev["_stale"]:
             flags.append("stale")
-        old = prev_by_id.get(ev["event_id"]) or {}
         first_seen = old.get("first_seen_at") or gen_at
         changed = (old.get("title") != ev["title"]
                    or old.get("heat") != ev["heat"]
                    or old.get("rank") != ev["rank"])
-        last_changed = gen_at if (not old or changed) \
-            else old.get("last_changed_at") or gen_at
-        prev_obs = (old.get("observation") or {}).get("current") or {}
-        change = None
-        if old and prev_obs.get("at") and prev_obs.get("at") != gen_at:
-            change = {
-                "rank_delta": (ev["rank"] - prev_obs["rank"])
-                if ev["rank"] is not None and prev_obs.get("rank") is not None
-                else None,
-                "heat_delta": (ev["heat"] - prev_obs["heat"])
-                if ev["heat"] is not None and prev_obs.get("heat") is not None
-                else None,
-                "from_at": prev_obs["at"], "to_at": gen_at}
-            if change["rank_delta"] is None and change["heat_delta"] is None:
-                change = None
+        last_changed = old.get("last_changed_at") or first_seen
+        if changed and old and not ev["_stale"] and observation["previous"]:
+            last_changed = observation["current"]["at"]
         out.append({
             "event_id": ev["event_id"], "title": ev["title"],
             "gloss": ev["gloss"],
@@ -2494,15 +2540,12 @@ def build_editorial_feed():
             "first_seen_at": first_seen, "last_checked_at": gen_at,
             "last_changed_at": last_changed, "time_flags": flags,
             "evidence": ev["_evidence"],
-            "observation": {
-                "current": {"at": gen_at, "rank": ev["rank"],
-                            "heat": ev["heat"]},
-                "previous": prev_obs or None, "change": change},
+            "observation": observation,
             "clue": _ef_clue(ev["_clue_kind"], ev["title"], ev["_clue_extra"]),
             "history_refs": []})
 
     def sort_key(e):
-        demoted = ("future" in e["time_flags"]
+        demoted = ("stale" in e["time_flags"] or "future" in e["time_flags"]
                    or e["evidence"]["type"] == "missing_original")
         return (1 if demoted else 0, -e["platform_count"],
                 e["rank"] if e["rank"] is not None else 10 ** 6,
@@ -2547,7 +2590,8 @@ def build_editorial_feed():
     save("editorial-feed.json", {
         "schema_version": 1, "generated_at": gen_at,
         "generated_at_cst": gen_cst,
-        "note": "公开来源事实的统一素材文件：无私有角度、未发稿或偏好。"
+        "note": "公开来源事实的统一素材文件。channel 是渠道报价，不能等同厂商价。"
+                "observation 仅比较同一来源两次成功采样。重复生成不产生变化。"
                 "整点出题读最近完成版；evidence.read_status=title_only "
                 "表示只读到标题，出稿前须打开原文核实。搜索页链接不算原帖，"
                 "标 missing_original。媒体时政组与 gossip/adult 栏不进本文件。",
