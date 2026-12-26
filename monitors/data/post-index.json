@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T21:18:17Z",
+  "checked_at": "2026-12-26T21:22:17Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2136825876293517327": "2026-12-26T22:18:17Z",
     "2136851826456555759": "2026-12-26T22:18:17Z",
@@ -16,28 +16,17 @@
   },
   "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T21:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-26T21:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T21:18:17Z",
+    "checked_at": "2026-12-26T21:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T21:03:57Z",
-        "raw_within_1h": 21,
+        "raw_within_1h": 20,
         "received": 300,
         "matched": 79,
         "latest_at": "2026-12-26T20:52:08Z"
@@ -351,17 +340,10 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T21:18:17Z",
-    "batch": {
-      "polymarket": {
-        "at": 1798319897,
-        "http": 0,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-26T21:22:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -420,33 +402,18 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T21:18:17Z",
+      "checked_at": "2026-12-26T21:22:17Z",
       "ok": false,
       "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T21:18:17Z",
+      "checked_at": "2026-12-26T21:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T13:39:16Z",
-      "matched": 11,
-      "added": 6
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -509,16 +476,12 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 224,
-    "requested": 9,
-    "confirmed": 6,
-    "reused": 54,
-    "rejected": 3,
-    "failure_counts": {
-      "http_404": 1,
-      "text": 2
-    },
+    "archives": 0,
+    "discovered": 93,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -528,12 +491,12 @@
     "within_15m": 0,
     "live_verified": 40,
     "latest_verified_post_at": "2026-12-26T20:52:08Z",
-    "latest_post_age_seconds": 1569,
+    "latest_post_age_seconds": 1809,
     "within_1h": 5,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-26T20:52:08Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1569,
+    "live_latest_age_seconds": 1809,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
@@ -598,17 +561,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136515015813566504",
-      "handle": "drfeifei",
-      "url": "https://x.com/drfeifei/status/2136515015813566504",
-      "published_at": "2026-12-25T17:30:48Z",
-      "verified_at": "2026-12-26T21:18:17Z",
-      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
     },
     {
       "id": "2136899505484443773",
@@ -700,6 +652,29 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136756260292972848",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2136756260292972848",
+      "published_at": "2026-12-26T09:29:26Z",
+      "verified_at": "2026-12-26T18:18:17Z",
+      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136515015813566504",
+      "handle": "drfeifei",
+      "url": "https://x.com/drfeifei/status/2136515015813566504",
+      "published_at": "2026-12-25T17:30:48Z",
+      "verified_at": "2026-12-26T21:18:17Z",
+      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136469514711949464",
@@ -1265,18 +1240,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136756260292972848",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2136756260292972848",
-      "published_at": "2026-12-26T09:29:26Z",
-      "verified_at": "2026-12-26T18:18:17Z",
-      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136737736908587030",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2136737736908587030",
@@ -1327,18 +1290,6 @@
       ]
     },
     {
-      "id": "2136838248446263340",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2136838248446263340",
-      "published_at": "2026-12-26T14:55:13Z",
-      "verified_at": "2026-12-26T21:18:17Z",
-      "excerpt": "I think the way abliterated models are discussed today is a fad, and there will be much more",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136702976282567041",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2136702976282567041",
@@ -1366,6 +1317,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136838248446263340",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2136838248446263340",
+      "published_at": "2026-12-26T14:55:13Z",
+      "verified_at": "2026-12-26T21:18:17Z",
+      "excerpt": "I think the way abliterated models are discussed today is a fad, and there will be much more",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
