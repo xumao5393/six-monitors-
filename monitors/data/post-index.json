@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:42:17Z",
+  "checked_at": "2026-12-26T22:46:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -17,17 +17,17 @@
   },
   "hour_requests": 17,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T22:42:17Z",
+  "fetched_at": "2026-12-26T22:46:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T22:42:17Z",
+    "checked_at": "2026-12-26T22:46:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:36:15Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 92,
         "latest_at": "2026-12-26T22:36:15Z"
@@ -36,7 +36,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:06:12Z",
-        "raw_within_1h": 3,
+        "raw_within_1h": 2,
         "received": 300,
         "matched": 86,
         "latest_at": "2026-12-26T21:28:30Z"
@@ -49,7 +49,7 @@
   },
   "authors": {
     "hour": 499534,
-    "used": 5,
+    "used": 6,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -73,9 +73,11 @@
         "latest_at": "2026-11-26T02:31:52Z"
       },
       "sama": {
-        "at": 1798270217,
-        "http": 429,
-        "state": "unavailable"
+        "at": 1798325177,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T18:14:33Z"
       },
       "op7418": {
         "at": 1798265182,
@@ -371,23 +373,33 @@
         "latest_at": "2026-12-26T22:20:12Z"
       }
     },
-    "checked_at": "2026-12-26T22:42:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T22:46:17Z",
+    "batch": {
+      "sama": {
+        "at": 1798325177,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T18:14:33Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 11,
+    "reviewed_6h": 12,
     "older_only": [
       "artificialanlys",
       "demishassabis",
       "huggingface",
       "karpathy",
       "midjourney",
-      "openai"
+      "openai",
+      "sama"
     ],
     "no_current_evidence": [
       "0xink_",
@@ -422,7 +434,6 @@
       "rileybrown",
       "rowancheung",
       "runwayml",
-      "sama",
       "simonw",
       "techhalla",
       "umesh_ai",
@@ -431,12 +442,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T22:42:17Z",
+      "checked_at": "2026-12-26T22:46:17Z",
       "ok": false,
       "http": 0
     },
     "watch": {
-      "checked_at": "2026-12-26T22:42:17Z",
+      "checked_at": "2026-12-26T22:46:17Z",
       "ok": true,
       "http": 200,
       "rows": 21
@@ -510,13 +521,10 @@
   "stats": {
     "archives": 0,
     "discovered": 101,
-    "requested": 1,
+    "requested": 0,
     "confirmed": 0,
     "reused": 60,
-    "rejected": 1,
-    "failure_counts": {
-      "http_404": 1
-    },
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -526,12 +534,12 @@
     "within_15m": 0,
     "live_verified": 39,
     "latest_verified_post_at": "2026-12-26T22:20:12Z",
-    "latest_post_age_seconds": 1325,
+    "latest_post_age_seconds": 1565,
     "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T22:36:15Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 362,
+    "live_latest_age_seconds": 602,
     "newest_checked_lag_seconds": 963,
     "supplement_failures": [],
     "supplement_verified": 2
@@ -659,6 +667,18 @@
       "published_at": "2026-12-26T14:06:03Z",
       "verified_at": "2026-12-26T22:18:17Z",
       "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136756260292972848",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2136756260292972848",
+      "published_at": "2026-12-26T09:29:26Z",
+      "verified_at": "2026-12-26T18:18:17Z",
+      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1314,18 +1334,6 @@
       "published_at": "2026-12-26T17:28:00Z",
       "verified_at": "2026-12-26T17:34:17Z",
       "excerpt": "Why can the same reasoning model and robot policy succeed or fail depending on the code connecting them?",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136756260292972848",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2136756260292972848",
-      "published_at": "2026-12-26T09:29:26Z",
-      "verified_at": "2026-12-26T18:18:17Z",
-      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
