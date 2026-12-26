@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T09:42:17Z",
+  "checked_at": "2026-12-26T09:46:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -18,17 +18,17 @@
   },
   "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T09:42:17Z",
+  "fetched_at": "2026-12-26T09:46:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T09:42:17Z",
+    "checked_at": "2026-12-26T09:46:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T09:21:14Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 131,
         "latest_at": "2026-12-26T09:21:14Z"
@@ -247,7 +247,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T09:42:17Z",
+    "checked_at": "2026-12-26T09:46:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -305,16 +305,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T09:42:17Z",
+      "checked_at": "2026-12-26T09:46:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T09:42:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 9
+      "checked_at": "2026-12-26T09:46:17Z",
+      "ok": false,
+      "http": 503
     }
   },
   "supplements": {},
@@ -384,19 +383,16 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-26T09:22:47Z"
+    "latest_discovered_at": "2026-12-26T09:21:14Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 156,
-    "requested": 2,
-    "confirmed": 1,
-    "reused": 57,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "discovered": 150,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 58,
+    "rejected": 0,
     "items": 60,
     "stale": 2,
     "link_requested": 0,
@@ -406,13 +402,13 @@
     "within_15m": 0,
     "live_verified": 36,
     "latest_verified_post_at": "2026-12-26T09:21:14Z",
-    "latest_post_age_seconds": 1263,
+    "latest_post_age_seconds": 1503,
     "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T09:22:47Z",
+    "latest_live_candidate_at": "2026-12-26T09:21:14Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1170,
-    "newest_checked_lag_seconds": 93,
+    "live_latest_age_seconds": 1503,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 2
   },
@@ -442,18 +438,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136746174522478775",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136746174522478775",
-      "published_at": "2026-12-26T08:49:21Z",
-      "verified_at": "2026-12-26T08:50:17Z",
-      "excerpt": "No way! We are getting a reset for Codey every single day for a few days?! Thanks @thsottiaux",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136749025026326593",
       "handle": "levelsio",
       "url": "https://x.com/levelsio/status/2136749025026326593",
@@ -464,6 +448,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
+    },
+    {
+      "id": "2136746174522478775",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136746174522478775",
+      "published_at": "2026-12-26T08:49:21Z",
+      "verified_at": "2026-12-26T08:50:17Z",
+      "excerpt": "No way! We are getting a reset for Codey every single day for a few days?! Thanks @thsottiaux",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136744196543549901",
