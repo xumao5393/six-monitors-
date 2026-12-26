@@ -1,15 +1,15 @@
 {
-  "fetched_at": "2026-12-26T18:18:17Z",
-  "fetched_at_cst": "2026-12-27 02:18:17 CST",
-  "checked_at": "2026-12-26T18:18:17Z",
-  "checked_at_cst": "2026-12-27 02:18:17 CST",
+  "fetched_at": "2026-12-26T19:18:17Z",
+  "fetched_at_cst": "2026-12-27 03:18:17 CST",
+  "checked_at": "2026-12-26T19:18:17Z",
+  "checked_at_cst": "2026-12-27 03:18:17 CST",
   "ok": true,
   "sources": {
     "openrouter": {
       "ok": true,
       "http": 200,
       "source": "https://openrouter.ai/api/v1/models",
-      "total_models": 495,
+      "total_models": 493,
       "flagship_ids": [
         "openai/gpt-6.1-terra",
         "openai/gpt-6.1-sol",
@@ -890,13 +890,6 @@
       "name": "MoonshotAI: Kimi K3 (batch)",
       "prompt_per_m": 2.28,
       "completion_per_m": 11.4,
-      "context_length": 1048576
-    },
-    {
-      "id": "moonshotai/kimi-k3:tee",
-      "name": "MoonshotAI: Kimi K3 (TEE)",
-      "prompt_per_m": 2.3,
-      "completion_per_m": 12.0,
       "context_length": 1048576
     },
     {
@@ -2091,12 +2084,12 @@
     }
   ],
   "models_dev_models": {
-    "deepseek/deepseek-v4-pro": {
+    "deepseek/deepseek-v4-flash-vision-exp": {
       "provider": "deepseek",
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "input_per_m": 0.66,
-      "output_per_m": 1.98
+      "id": "deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
     },
     "deepseek/deepseek-v4-flash": {
       "provider": "deepseek",
@@ -2105,19 +2098,33 @@
       "input_per_m": 0.15,
       "output_per_m": 0.6
     },
-    "deepseek/deepseek-v4-flash-vision-exp": {
+    "deepseek/deepseek-v4-pro": {
       "provider": "deepseek",
-      "id": "deepseek-v4-flash-vision-exp",
-      "name": "DeepSeek V4 Flash Vision Exp",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "input_per_m": 0.66,
+      "output_per_m": 1.98
     },
-    "google/gemini-4-carbon": {
-      "provider": "google",
-      "id": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
+    "moonshotai/kimi-k3.1-pro": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "input_per_m": 2,
+      "output_per_m": 10
+    },
+    "moonshotai/kimi-k3.1-pro-highspeed": {
+      "provider": "moonshotai",
+      "id": "kimi-k3.1-pro-highspeed",
+      "name": "Kimi K3.1 Pro Highspeed",
       "input_per_m": 4,
       "output_per_m": 20
+    },
+    "moonshotai/kimi-k3": {
+      "provider": "moonshotai",
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "input_per_m": 3,
+      "output_per_m": 15
     },
     "google/gemini-4-neon": {
       "provider": "google",
@@ -2126,10 +2133,10 @@
       "input_per_m": 3,
       "output_per_m": 15
     },
-    "google/gemini-4-argon": {
+    "google/gemini-4-carbon": {
       "provider": "google",
-      "id": "gemini-4-argon",
-      "name": "Gemini 4 Argon",
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
       "input_per_m": 4,
       "output_per_m": 20
     },
@@ -2140,54 +2147,12 @@
       "input_per_m": 1.5,
       "output_per_m": 7.5
     },
-    "openai/gpt-6.1-sol-healthcare": {
-      "provider": "openai",
-      "id": "gpt-6.1-sol-healthcare",
-      "name": "GPT-6.1 Sol Healthcare",
-      "input_per_m": 2,
-      "output_per_m": 10
-    },
-    "openai/gpt-6.1-sol": {
-      "provider": "openai",
-      "id": "gpt-6.1-sol",
-      "name": "GPT-6.1 Sol",
-      "input_per_m": 2,
-      "output_per_m": 10
-    },
-    "openai/gpt-6.1-terra-healthcare": {
-      "provider": "openai",
-      "id": "gpt-6.1-terra-healthcare",
-      "name": "GPT-6.1 Terra Healthcare",
-      "input_per_m": 1,
-      "output_per_m": 5
-    },
-    "openai/gpt-6.1-terra": {
-      "provider": "openai",
-      "id": "gpt-6.1-terra",
-      "name": "GPT-6.1 Terra",
-      "input_per_m": 1,
-      "output_per_m": 5
-    },
-    "moonshotai/kimi-k3": {
-      "provider": "moonshotai",
-      "id": "kimi-k3",
-      "name": "Kimi K3",
-      "input_per_m": 3,
-      "output_per_m": 15
-    },
-    "moonshotai/kimi-k3.1-pro-highspeed": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro-highspeed",
-      "name": "Kimi K3.1 Pro Highspeed",
+    "google/gemini-4-argon": {
+      "provider": "google",
+      "id": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
       "input_per_m": 4,
       "output_per_m": 20
-    },
-    "moonshotai/kimi-k3.1-pro": {
-      "provider": "moonshotai",
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "input_per_m": 2,
-      "output_per_m": 10
     },
     "anthropic/claude-opus-5-6": {
       "provider": "anthropic",
@@ -2196,12 +2161,12 @@
       "input_per_m": 4,
       "output_per_m": 20
     },
-    "anthropic/claude-opus-5": {
+    "anthropic/claude-opus-5-5": {
       "provider": "anthropic",
-      "id": "claude-opus-5",
-      "name": "Claude Opus 5",
-      "input_per_m": 5,
-      "output_per_m": 25
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "input_per_m": 4,
+      "output_per_m": 20
     },
     "anthropic/claude-opus-4-5": {
       "provider": "anthropic",
@@ -2217,12 +2182,40 @@
       "input_per_m": 5,
       "output_per_m": 25
     },
-    "anthropic/claude-opus-5-5": {
+    "anthropic/claude-opus-5": {
       "provider": "anthropic",
-      "id": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
-      "input_per_m": 4,
-      "output_per_m": 20
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
+    "openai/gpt-6.1-terra": {
+      "provider": "openai",
+      "id": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "input_per_m": 1,
+      "output_per_m": 5
+    },
+    "openai/gpt-6.1-sol-healthcare": {
+      "provider": "openai",
+      "id": "gpt-6.1-sol-healthcare",
+      "name": "GPT-6.1 Sol Healthcare",
+      "input_per_m": 2,
+      "output_per_m": 10
+    },
+    "openai/gpt-6.1-terra-healthcare": {
+      "provider": "openai",
+      "id": "gpt-6.1-terra-healthcare",
+      "name": "GPT-6.1 Terra Healthcare",
+      "input_per_m": 1,
+      "output_per_m": 5
+    },
+    "openai/gpt-6.1-sol": {
+      "provider": "openai",
+      "id": "gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "input_per_m": 2,
+      "output_per_m": 10
     }
   },
   "history": {
@@ -36294,10 +36287,6 @@
       "moonshotai/kimi-k3:batch": {
         "prompt_per_m": 2.28,
         "completion_per_m": 11.4
-      },
-      "moonshotai/kimi-k3:tee": {
-        "prompt_per_m": 2.3,
-        "completion_per_m": 12.0
       },
       "openai/gpt-5.6-luna-pro": {
         "prompt_per_m": 0.2,

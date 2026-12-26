@@ -1,49 +1,61 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T19:14:17Z",
+  "checked_at": "2026-12-26T19:18:17Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2136825876293517327": "2026-12-26T19:18:17Z",
     "2136860310690537505": "2026-12-26T19:34:17Z",
     "2136716259178012854": "2026-12-26T20:18:17Z",
     "2136643116362801388": "2026-12-26T20:18:17Z",
     "2136889146975068408": "2026-12-26T21:18:17Z",
     "2136714939167576495": "2026-12-26T21:18:17Z",
-    "2136738283250168309": "2026-12-26T21:18:17Z"
+    "2136738283250168309": "2026-12-26T21:18:17Z",
+    "2136825876293517327": "2026-12-26T22:18:17Z",
+    "2136851826456555759": "2026-12-26T22:18:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T19:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-26T19:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T19:14:17Z",
+    "checked_at": "2026-12-26T19:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T19:03:46Z",
-        "raw_within_1h": 11,
+        "latest_raw_at": "2026-12-26T19:06:49Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 76,
-        "latest_at": "2026-12-26T18:19:51Z"
+        "matched": 78,
+        "latest_at": "2026-12-26T18:58:38Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T18:42:21Z",
-        "raw_within_1h": 10,
+        "latest_raw_at": "2026-12-26T19:09:31Z",
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 82,
-        "latest_at": "2026-12-26T18:42:21Z"
+        "matched": 80,
+        "latest_at": "2026-12-26T18:58:38Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 86,
-    "latest_at": "2026-12-26T18:42:21Z"
+    "matched": 88,
+    "latest_at": "2026-12-26T18:58:38Z"
   },
   "authors": {
     "hour": 499531,
@@ -294,7 +306,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T19:14:17Z",
+    "checked_at": "2026-12-26T19:18:17Z",
     "batch": {},
     "slow_until": 1798378457,
     "resume_at": 1798313657,
@@ -326,10 +338,8 @@
       "civitai",
       "darioamodei",
       "demishassabis",
-      "dotey",
       "fchollet",
       "garymarcus",
-      "gdb",
       "huggingface",
       "karpathy",
       "lennysan",
@@ -359,25 +369,40 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T19:14:17Z",
+      "checked_at": "2026-12-26T19:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T19:14:17Z",
+      "checked_at": "2026-12-26T19:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-25T20:04:39Z",
+      "matched": 0,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T13:39:16Z",
+      "matched": 11,
+      "added": 5
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 8,
-    "roster_discovered": 8,
+    "roster_verified": 10,
+    "roster_discovered": 10,
     "roster_unverified": [],
     "project_verified": 39,
     "handles": [
@@ -388,11 +413,13 @@
       "brianroemmele",
       "cohere",
       "databricks",
+      "dotey",
       "drfeifei",
       "ehuanglu",
       "elonmusk",
       "emollick",
       "fireworksai_hq",
+      "gdb",
       "gregisenberg",
       "hbcoop_",
       "heygen",
@@ -429,36 +456,51 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-26T18:42:21Z"
+    "latest_discovered_at": "2026-12-26T18:58:38Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 87,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 59,
-    "rejected": 0,
+    "archives": 1,
+    "discovered": 205,
+    "requested": 10,
+    "confirmed": 8,
+    "reused": 52,
+    "rejected": 2,
+    "failure_counts": {
+      "text": 2
+    },
     "items": 60,
-    "stale": 1,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 0,
-    "live_verified": 40,
-    "latest_verified_post_at": "2026-12-26T18:42:21Z",
-    "latest_post_age_seconds": 1916,
-    "within_1h": 4,
+    "live_verified": 38,
+    "latest_verified_post_at": "2026-12-26T18:58:38Z",
+    "latest_post_age_seconds": 1179,
+    "within_1h": 5,
     "wire_verified": 3,
-    "latest_live_candidate_at": "2026-12-26T18:42:21Z",
+    "latest_live_candidate_at": "2026-12-26T18:58:38Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 1916,
+    "live_latest_age_seconds": 1179,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
   },
   "items": [
+    {
+      "id": "2136899505484443773",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2136899505484443773",
+      "published_at": "2026-12-26T18:58:38Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "even more behind the scenes:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 23,
+      "discovery": "public_live"
+    },
     {
       "id": "2136895408265642102",
       "handle": "teortaxestex",
@@ -466,6 +508,18 @@
       "published_at": "2026-12-26T18:42:21Z",
       "verified_at": "2026-12-26T18:46:17Z",
       "excerpt": "Curiously, almost all of this I recall from the standard Russian school program, except the bit that Lithuania",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136895150207226246",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136895150207226246",
+      "published_at": "2026-12-26T18:41:20Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "The Atlantic just published a interesting article on a growing movement in Silicon Valley called “Coevolution.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -496,16 +550,26 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136889145221915061",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2136889145221915061",
-      "published_at": "2026-12-26T18:17:28Z",
-      "verified_at": "2026-12-26T18:18:17Z",
-      "excerpt": "Good gadgets deserve a second act. After its servers shut down, this Jibo social robot gathered dust on",
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136866820111933564",
@@ -544,18 +608,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136825872703213573",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136825872703213573",
-      "published_at": "2026-12-26T14:06:03Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136744196543549901",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136744196543549901",
@@ -576,18 +628,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-26T13:18:17Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136567935976329430",
@@ -649,18 +689,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136876930284859850",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136876930284859850",
-      "published_at": "2026-12-26T17:28:56Z",
-      "verified_at": "2026-12-26T17:50:17Z",
-      "excerpt": "Would love to hear @karpathy position on this.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136876696582361388",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2136876696582361388",
@@ -679,6 +707,18 @@
       "published_at": "2026-12-26T16:59:01Z",
       "verified_at": "2026-12-26T17:02:17Z",
       "excerpt": "Friends don't let friends reason at <1,200 TPS.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136867811293376701",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136867811293376701",
+      "published_at": "2026-12-26T16:52:41Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "You have no idea how these cards can change lives of our keepers of wisdom. We send our",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -781,6 +821,18 @@
       "discovery": "watch"
     },
     {
+      "id": "2136889145221915061",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2136889145221915061",
+      "published_at": "2026-12-26T18:17:28Z",
+      "verified_at": "2026-12-26T18:18:17Z",
+      "excerpt": "Good gadgets deserve a second act. After its servers shut down, this Jibo social robot gathered dust on",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136796629441421668",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2136796629441421668",
@@ -824,18 +876,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136700672422650068",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136700672422650068",
-      "published_at": "2026-12-26T05:48:32Z",
-      "verified_at": "2026-12-26T13:18:17Z",
-      "excerpt": "Got swarmed",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 10,
       "discovery": "public_live"
     },
     {
@@ -989,6 +1029,17 @@
       "prefix_chars": 24
     },
     {
+      "id": "2136595292728484104",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136595292728484104",
+      "published_at": "2026-12-25T22:49:48Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "Mostly propagated. Second reset landing tomorrow by 4pm PST. Enjoy the holidays.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
       "id": "2136586590122070356",
       "handle": "sourcegraph",
       "url": "https://x.com/sourcegraph/status/2136586590122070356",
@@ -1108,7 +1159,7 @@
       "handle": "baidu_inc",
       "url": "https://x.com/baidu_inc/status/2136421727844651488",
       "published_at": "2026-12-25T11:20:07Z",
-      "verified_at": "2026-12-26T13:18:17Z",
+      "verified_at": "2026-12-26T19:18:17Z",
       "excerpt": "Congrats to our PaddleOCR team on having their BlackHoleMerge paper accepted to AAAI 2027! Their research show",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
@@ -1128,12 +1179,36 @@
       "discovery": "relay"
     },
     {
+      "id": "2136825872703213573",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136825872703213573",
+      "published_at": "2026-12-26T14:06:03Z",
+      "verified_at": "2026-12-26T16:18:17Z",
+      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136888113490461025",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2136888113490461025",
       "published_at": "2026-12-26T18:13:22Z",
       "verified_at": "2026-12-26T18:50:17Z",
       "excerpt": "Welcome to 2027, this will prepare you for the robotics revolution that is just getting started. This team",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136876930284859850",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136876930284859850",
+      "published_at": "2026-12-26T17:28:56Z",
+      "verified_at": "2026-12-26T17:50:17Z",
+      "excerpt": "Would love to hear @karpathy position on this.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1152,24 +1227,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136853894202589468",
+      "id": "2136860371361427481",
       "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136853894202589468",
-      "published_at": "2026-12-26T15:57:23Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Send a deck of stories to a senior center Here's an idea for the quiet days between Christmas",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136852457653490045",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136852457653490045",
-      "published_at": "2026-12-26T15:51:41Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "BOOM! The universe’s largest directory of Grok Bots: now has 14,167 bots! I have hand curated and evaluated",
+      "url": "https://x.com/brianroemmele/status/2136860371361427481",
+      "published_at": "2026-12-26T16:23:08Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "WOW! I just got notice today that last week a person that follows me here on X ordered",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1194,18 +1257,6 @@
       "published_at": "2026-12-26T15:30:06Z",
       "verified_at": "2026-12-26T15:42:17Z",
       "excerpt": "More global Codex resets are coming. Tibo, how about turning off the 5 hour limits though?",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136842518025154693",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136842518025154693",
-      "published_at": "2026-12-26T15:12:11Z",
-      "verified_at": "2026-12-26T17:18:17Z",
-      "excerpt": "This is probably one of the most important discussions being held on X right now. Anthropic’s Michael argues",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1258,49 +1309,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136737736908587030",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136737736908587030",
-      "published_at": "2026-12-26T08:15:49Z",
-      "verified_at": "2026-12-26T14:42:17Z",
-      "excerpt": "OPENAI 🔥: Codex rate limits are getting daily resets for the next few days! > After yesterday's Christmas",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136737736908587030/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136737736908587030/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136627478986699159",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2136627478986699159",
-      "published_at": "2026-12-26T00:57:42Z",
-      "verified_at": "2026-12-26T13:06:17Z",
-      "excerpt": "Robots are now moving into homes and folding laundries.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
