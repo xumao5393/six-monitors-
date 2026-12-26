@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:18:17Z",
+  "checked_at": "2026-12-26T23:22:17Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-26T23:58:17Z",
     "2136819503921234054": "2026-12-27T00:18:17Z",
@@ -16,27 +16,16 @@
   },
   "hour_requests": 13,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-26T23:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:18:17Z",
+    "checked_at": "2026-12-26T23:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T23:15:23Z",
+        "latest_raw_at": "2026-12-26T23:19:24Z",
         "raw_within_1h": 10,
         "received": 300,
         "matched": 97,
@@ -46,7 +35,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:49:50Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 93,
         "latest_at": "2026-12-26T22:30:08Z"
@@ -402,23 +391,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-26T23:18:17Z",
-    "batch": {
-      "xiaohu": {
-        "at": 1798327097,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T14:20:58Z"
-      }
-    },
+    "checked_at": "2026-12-26T23:22:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
-    "matched": 1,
-    "added": 1,
-    "latest_at": "2026-12-25T14:20:58Z",
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 15,
     "older_only": [
@@ -469,34 +449,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:18:17Z",
+      "checked_at": "2026-12-26T23:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:18:17Z",
+      "checked_at": "2026-12-26T23:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T22:17:23Z",
-      "matched": 13,
-      "added": 6
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -504,12 +469,11 @@
     "roster_verified": 14,
     "roster_discovered": 14,
     "roster_unverified": [],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
       "arena",
-      "baidu_inc",
       "brianroemmele",
       "cohere",
       "databricks",
@@ -564,33 +528,30 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 243,
-    "requested": 11,
-    "confirmed": 10,
-    "reused": 50,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
-    "items": 60,
+    "archives": 0,
+    "discovered": 108,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 59,
+    "rejected": 0,
+    "items": 59,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 2,
     "within_15m": 1,
     "live_verified": 35,
     "latest_verified_post_at": "2026-12-26T23:15:23Z",
-    "latest_post_age_seconds": 174,
-    "within_1h": 5,
+    "latest_post_age_seconds": 414,
+    "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:15:23Z",
     "author_rss_verified": 5,
-    "live_latest_age_seconds": 174,
+    "live_latest_age_seconds": 414,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
-    "supplement_verified": 2
+    "supplement_verified": 1
   },
   "items": [
     {
@@ -606,18 +567,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136950232176906556",
-      "handle": "spacex",
-      "url": "https://x.com/spacex/status/2136950232176906556",
-      "published_at": "2026-12-26T22:20:12Z",
-      "verified_at": "2026-12-26T22:38:17Z",
-      "excerpt": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136952730593948051",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2136952730593948051",
@@ -630,36 +579,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136950577896870018",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950577896870018",
-      "published_at": "2026-12-26T22:21:35Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "Give it 15 mins, should be all set",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136950463580999714",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950463580999714",
-      "published_at": "2026-12-26T22:21:07Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "It is time",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 8,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136467242623946825",
-      "handle": "xiaohu",
-      "url": "https://x.com/xiaohu/status/2136467242623946825",
-      "published_at": "2026-12-25T14:20:58Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "这 Claude 用量根本用不完啊 我跑冒烟了 用量进度条都不动啊 如果是这样的用量 真是要把我锁死在电脑前了🤣 而且开到最大的 MAX 和 Fable 一起跑，爽翻天了",
+      "id": "2136950232176906556",
+      "handle": "spacex",
+      "url": "https://x.com/spacex/status/2136950232176906556",
+      "published_at": "2026-12-26T22:20:12Z",
+      "verified_at": "2026-12-26T22:38:17Z",
+      "excerpt": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -802,6 +727,30 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136467242623946825",
+      "handle": "xiaohu",
+      "url": "https://x.com/xiaohu/status/2136467242623946825",
+      "published_at": "2026-12-25T14:20:58Z",
+      "verified_at": "2026-12-26T23:18:17Z",
+      "excerpt": "这 Claude 用量根本用不完啊 我跑冒烟了 用量进度条都不动啊 如果是这样的用量 真是要把我锁死在电脑前了🤣 而且开到最大的 MAX 和 Fable 一起跑，爽翻天了",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2136950577896870018",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950577896870018",
+      "published_at": "2026-12-26T22:21:35Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "Give it 15 mins, should be all set",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136945406139375850",
@@ -1302,27 +1251,15 @@
       ]
     },
     {
-      "id": "2136421727844651488",
-      "handle": "baidu_inc",
-      "url": "https://x.com/baidu_inc/status/2136421727844651488",
-      "published_at": "2026-12-25T11:20:07Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "Congrats to our PaddleOCR team on having their BlackHoleMerge paper accepted to AAAI 2027! Their research show",
+      "id": "2136950463580999714",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950463580999714",
+      "published_at": "2026-12-26T22:21:07Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "It is time",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
-    },
-    {
-      "id": "2136933837813039265",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136933837813039265",
-      "published_at": "2026-12-26T21:15:03Z",
-      "verified_at": "2026-12-26T21:46:17Z",
-      "excerpt": "What is also extremely comical is that it's a *Taiwanese* meme. The Mainland Chinese here are swarthy bug-like",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
+      "prefix_chars": 8,
       "discovery": "public_live"
     },
     {
@@ -1335,6 +1272,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 23,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136933837813039265",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136933837813039265",
+      "published_at": "2026-12-26T21:15:03Z",
+      "verified_at": "2026-12-26T21:46:17Z",
+      "excerpt": "What is also extremely comical is that it's a *Taiwanese* meme. The Mainland Chinese here are swarthy bug-like",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
