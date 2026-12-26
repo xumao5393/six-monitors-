@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T11:14:17Z",
+  "checked_at": "2026-12-26T11:18:17Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2136242092485771327": "2026-12-26T11:26:17Z",
     "2136676553677246550": "2026-12-26T11:26:17Z",
@@ -11,21 +11,36 @@
     "2136738283250168309": "2026-12-26T11:54:17Z",
     "2136547262516117781": "2026-12-26T12:18:17Z",
     "2136754590418903187": "2026-12-26T12:42:17Z",
-    "2136608474586919384": "2026-12-26T13:18:17Z"
+    "2136608474586919384": "2026-12-26T13:18:17Z",
+    "2136771265012904264": "2026-12-26T14:18:17Z",
+    "2136716259178012854": "2026-12-26T14:18:17Z",
+    "2136736034339610707": "2026-12-26T14:18:17Z",
+    "2136643116362801388": "2026-12-26T14:18:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T11:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-26T11:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-25",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T11:14:17Z",
+    "checked_at": "2026-12-26T11:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T10:54:00Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 118,
         "latest_at": "2026-12-26T09:52:27Z"
@@ -33,17 +48,17 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T10:22:06Z",
-        "raw_within_1h": 1,
+        "latest_raw_at": "2026-12-26T10:32:39Z",
+        "raw_within_1h": 3,
         "received": 300,
-        "matched": 121,
-        "latest_at": "2026-12-26T09:52:27Z"
+        "matched": 122,
+        "latest_at": "2026-12-26T10:32:39Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 133,
-    "latest_at": "2026-12-26T09:52:27Z"
+    "matched": 135,
+    "latest_at": "2026-12-26T10:32:39Z"
   },
   "authors": {
     "hour": 499523,
@@ -244,7 +259,7 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T11:14:17Z",
+    "checked_at": "2026-12-26T11:18:17Z",
     "batch": {},
     "resume_at": 1798291817,
     "state": "backoff",
@@ -276,7 +291,6 @@
       "darioamodei",
       "demishassabis",
       "dummerspast39",
-      "fchollet",
       "garymarcus",
       "gdb",
       "hbcoop_",
@@ -303,26 +317,44 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T11:14:17Z",
+      "checked_at": "2026-12-26T11:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T11:14:17Z",
-      "ok": false,
-      "http": 503
+      "checked_at": "2026-12-26T11:18:17Z",
+      "ok": true,
+      "http": 200,
+      "rows": 12
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-25T20:04:39Z",
+      "matched": 1,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T06:29:29Z",
+      "matched": 10,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
-    "status": "older_only",
+    "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 13,
-    "roster_discovered": 13,
-    "roster_unverified": [],
-    "project_verified": 30,
+    "roster_discovered": 14,
+    "roster_unverified": [
+      "fchollet"
+    ],
+    "project_verified": 37,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
@@ -338,6 +370,7 @@
       "elonmusk",
       "emollick",
       "fireworksai_hq",
+      "heygen",
       "huggingpapers",
       "jiqizhixin",
       "kimmonismus",
@@ -348,56 +381,78 @@
       "markgurman",
       "mattshumer_",
       "minchoi",
+      "nooriefyi",
       "nousresearch",
       "op7418",
       "openbmb",
       "openclaw",
       "rainmaker1973",
-      "rauchg",
       "sakanaailabs",
+      "sawyermerritt",
+      "scaling01",
       "scobleizer",
       "simonw",
       "sourcegraph",
       "sundarpichai",
       "swyx",
       "tencenthunyuan",
+      "teortaxestex",
       "testingcatalog",
+      "theaigrid",
       "thinkymachines",
       "thsottiaux",
       "togethercompute",
+      "venturetwins",
       "vista8",
-      "vllm_project"
+      "vllm_project",
+      "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-26T09:52:27Z"
+    "latest_discovered_at": "2026-12-26T10:32:39Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 133,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 46,
-    "rejected": 0,
+    "archives": 2,
+    "discovered": 285,
+    "requested": 14,
+    "confirmed": 10,
+    "reused": 45,
+    "rejected": 4,
+    "failure_counts": {
+      "text": 3,
+      "http_404": 1
+    },
     "items": 59,
-    "stale": 13,
+    "stale": 4,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 0,
+    "authors_within_1h": 1,
     "within_15m": 0,
-    "live_verified": 29,
-    "latest_verified_post_at": "2026-12-26T09:52:27Z",
-    "latest_post_age_seconds": 4910,
-    "within_1h": 0,
+    "live_verified": 39,
+    "latest_verified_post_at": "2026-12-26T10:32:39Z",
+    "latest_post_age_seconds": 2738,
+    "within_1h": 1,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-26T09:52:27Z",
+    "latest_live_candidate_at": "2026-12-26T10:32:39Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 4910,
+    "live_latest_age_seconds": 2738,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
-    "supplement_verified": 2
+    "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136772170483482774",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2136772170483482774",
+      "published_at": "2026-12-26T10:32:39Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "elon confirmed link in top post is not deboosted for \"over a year\". i was calling this out",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136756260292972848",
       "handle": "ehuanglu",
@@ -588,6 +643,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136761631514259626",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136761631514259626",
+      "published_at": "2026-12-26T09:50:46Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": ". @EpochAIResearch Chief Scientist Yafah Edelman has shortened her timeline for fully automating cognitive lab",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136754893457109270",
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2136754893457109270",
@@ -610,18 +677,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136749025026326593",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2136749025026326593",
-      "published_at": "2026-12-26T09:00:41Z",
-      "verified_at": "2026-12-26T09:22:17Z",
-      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2136740046040604863",
@@ -694,6 +749,116 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136749025026326593",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2136749025026326593",
+      "published_at": "2026-12-26T09:00:41Z",
+      "verified_at": "2026-12-26T09:22:17Z",
+      "excerpt": "It's almost 2 years since the plane game And AI has progressed so much, so I asked Astra",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
+    {
+      "id": "2136677382769799423",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2136677382769799423",
+      "published_at": "2026-12-26T04:16:00Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "给 AI 更新一条指令，为什么更新的位置不同，效果可能天差地别？ 推荐读读 Pydantic 的这篇博客。 假设系统要求 AI 用中文回答，五轮之后改用英文。正常情况下，模型看到的是： 要求说中文 → 五次中文回答 → ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136667440734261667",
+      "handle": "theaigrid",
+      "url": "https://x.com/theaigrid/status/2136667440734261667",
+      "published_at": "2026-12-26T03:36:29Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "I wish opus 5.6 was just opus 5.5 with enhanced capabilities. Currently using Opus 5.5 with opus 5.6",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136651603491053729",
+      "handle": "venturetwins",
+      "url": "https://x.com/venturetwins/status/2136651603491053729",
+      "published_at": "2026-12-26T02:33:33Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "A swarm of autonomous agents descended upon the Moore household tonight and one-shotted this dinner. Merry Chr",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136641930968941027",
+      "handle": "sawyermerritt",
+      "url": "https://x.com/sawyermerritt/status/2136641930968941027",
+      "published_at": "2026-12-26T01:55:07Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "Oh cool, Tesla FSD V15.2 lets you ask Grok to \"Start Self-Driving\" or adjust your speed profile using",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136641930968941027/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136622628010148257",
+      "handle": "nooriefyi",
+      "url": "https://x.com/nooriefyi/status/2136622628010148257",
+      "published_at": "2026-12-26T00:38:25Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "merry christmas to you too claude",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136622628010148257/image_0.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2136618713776541871",
       "handle": "vllm_project",
       "url": "https://x.com/vllm_project/status/2136618713776541871",
@@ -702,6 +867,18 @@
       "excerpt": "🎉 Day-0 support for @AntLingAGI 's Ling-3.3-flash in vLLM! A native multimodal MoE with 560B total / 25B",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136616472302502056",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136616472302502056",
+      "published_at": "2026-12-26T00:13:58Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "Really cool idea to counter FPV murderbots I hope something like this works",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -726,6 +903,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136607296818221173",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2136607296818221173",
+      "published_at": "2026-12-25T23:37:30Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "I'm so hyped for DeepSeek's and Moonshot's loopmaxxing approach",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136599372678795350",
@@ -794,6 +983,28 @@
       "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136572135787385168",
+      "handle": "heygen",
+      "url": "https://x.com/heygen/status/2136572135787385168",
+      "published_at": "2026-12-25T21:17:47Z",
+      "verified_at": "2026-12-26T11:18:17Z",
+      "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136572135787385168/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136563662051815657",
@@ -949,17 +1160,6 @@
       ]
     },
     {
-      "id": "2136273442525884711",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2136273442525884711",
-      "published_at": "2026-12-25T01:30:53Z",
-      "verified_at": "2026-12-26T06:06:22Z",
-      "excerpt": "everyone is doing intro posts so i am trying my hand to announce our handle change to @AIE",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-25",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136268848815050952",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2136268848815050952",
@@ -992,18 +1192,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136240031555858900",
-      "handle": "rauchg",
-      "url": "https://x.com/rauchg/status/2136240031555858900",
-      "published_at": "2026-12-24T23:18:07Z",
-      "verified_at": "2026-12-26T07:02:27Z",
-      "excerpt": "This week we processed 7x the number of deployments as the same week last year. And that was",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "signal"
-    },
-    {
       "id": "2136749610341413059",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2136749610341413059",
@@ -1016,24 +1204,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136747343601188871",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2136747343601188871",
-      "published_at": "2026-12-26T08:54:00Z",
-      "verified_at": "2026-12-26T10:18:17Z",
-      "excerpt": "A guy checks his computer on New Year's night, 2000.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136737080147587202",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136737080147587202",
       "published_at": "2026-12-26T08:13:13Z",
       "verified_at": "2026-12-26T08:54:17Z",
       "excerpt": "Capwise 下个版本增加 AI 配音功能。 如果觉得自己音色不好听，可一键换成 AI 配音。 每个音色都会新增音轨，保留旧音轨（静音即可）。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136747343601188871",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2136747343601188871",
+      "published_at": "2026-12-26T08:54:00Z",
+      "verified_at": "2026-12-26T10:18:17Z",
+      "excerpt": "A guy checks his computer on New Year's night, 2000.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1086,179 +1274,15 @@
       ]
     },
     {
-      "id": "2136677382769799423",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2136677382769799423",
-      "published_at": "2026-12-26T04:16:00Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "给 AI 更新一条指令，为什么更新的位置不同，效果可能天差地别？ 推荐读读 Pydantic 的这篇博客。 假设系统要求 AI 用中文回答，五轮之后改用英文。正常情况下，模型看到的是： 要求说中文 → 五次中文回答 → ",
+      "id": "2136273442525884711",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2136273442525884711",
+      "published_at": "2026-12-25T01:30:53Z",
+      "verified_at": "2026-12-26T06:06:22Z",
+      "excerpt": "everyone is doing intro posts so i am trying my hand to announce our handle change to @AIE",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2136667440734261667",
-      "handle": "theaigrid",
-      "url": "https://x.com/theaigrid/status/2136667440734261667",
-      "published_at": "2026-12-26T03:36:29Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "I wish opus 5.6 was just opus 5.5 with enhanced capabilities. Currently using Opus 5.5 with opus 5.6",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2136651603491053729",
-      "handle": "venturetwins",
-      "url": "https://x.com/venturetwins/status/2136651603491053729",
-      "published_at": "2026-12-26T02:33:33Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "A swarm of autonomous agents descended upon the Moore household tonight and one-shotted this dinner. Merry Chr",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136651603491053729/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2136643116362801388",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2136643116362801388",
-      "published_at": "2026-12-26T01:59:50Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "One of my fondest childhood Christmas memories is turning on the Nintendo and playing Third-Order Word-Level M",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136643116362801388/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2136641930968941027",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2136641930968941027",
-      "published_at": "2026-12-26T01:55:07Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "Oh cool, Tesla FSD V15.2 lets you ask Grok to \"Start Self-Driving\" or adjust your speed profile using",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136641930968941027/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2136622628010148257",
-      "handle": "nooriefyi",
-      "url": "https://x.com/nooriefyi/status/2136622628010148257",
-      "published_at": "2026-12-26T00:38:25Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "merry christmas to you too claude",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136622628010148257/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2136616472302502056",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136616472302502056",
-      "published_at": "2026-12-26T00:13:58Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "Really cool idea to counter FPV murderbots I hope something like this works",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2136607296818221173",
-      "handle": "scaling01",
-      "url": "https://x.com/scaling01/status/2136607296818221173",
-      "published_at": "2026-12-25T23:37:30Z",
-      "verified_at": "2026-12-26T05:12:55Z",
-      "excerpt": "I'm so hyped for DeepSeek's and Moonshot's loopmaxxing approach",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2136572135787385168",
-      "handle": "heygen",
-      "url": "https://x.com/heygen/status/2136572135787385168",
-      "published_at": "2026-12-25T21:17:47Z",
-      "verified_at": "2026-12-26T04:47:11Z",
-      "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136572135787385168/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
+      "archive_date": "2026-12-25",
+      "prefix_chars": 24
     },
     {
       "id": "2136560109778075716",
