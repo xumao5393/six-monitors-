@@ -66,6 +66,97 @@
         }
       },
       "stopped": []
+    },
+    {
+      "checked_at": "2026-12-26T00:44:19Z",
+      "page_parser_fixture": true,
+      "checks": {
+        "OpenAI": {
+          "xprofiles_html": {
+            "http": 200,
+            "state": "no_embedded_timeline"
+          },
+          "rsshub": {
+            "http": 302,
+            "state": "redirect",
+            "destination": "other_site"
+          },
+          "x_embedded": {
+            "http": 200,
+            "matched": 5,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-23T17:41:47Z",
+            "state": "older_only"
+          },
+          "github_archive": {
+            "http": 200,
+            "matched": 1,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-22T19:22:33Z",
+            "state": "older_only"
+          },
+          "shared_ids": 0,
+          "also_archived": 1,
+          "oembed": {
+            "http": 200,
+            "identity_match": true,
+            "text_prefix_match": true,
+            "from": [
+              "x_embedded"
+            ]
+          }
+        },
+        "AnthropicAI": {
+          "xprofiles_html": {
+            "http": 200,
+            "state": "no_embedded_timeline"
+          },
+          "rsshub": {
+            "http": 302,
+            "state": "redirect",
+            "destination": "other_site"
+          },
+          "x_embedded": {
+            "http": 200,
+            "matched": 8,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-23T21:17:06Z",
+            "state": "older_only"
+          },
+          "github_archive": {
+            "http": 200,
+            "matched": 5,
+            "rejected": 0,
+            "duplicate": 0,
+            "last_1h": 0,
+            "last_24h": 0,
+            "newest_at": "2026-12-23T21:17:06Z",
+            "state": "older_only"
+          },
+          "shared_ids": 0,
+          "also_archived": 5,
+          "oembed": {
+            "http": 200,
+            "identity_match": true,
+            "text_prefix_match": true,
+            "from": [
+              "x_embedded",
+              "github_archive"
+            ]
+          }
+        }
+      },
+      "stopped": [],
+      "revision": 2
     }
   ],
   "complete": false
