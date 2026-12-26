@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:26:17Z",
+  "checked_at": "2026-12-26T23:30:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -16,17 +16,17 @@
   },
   "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:26:17Z",
+  "fetched_at": "2026-12-26T23:30:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:26:17Z",
+    "checked_at": "2026-12-26T23:30:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T23:19:24Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 97,
         "latest_at": "2026-12-26T23:15:23Z"
@@ -35,7 +35,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T22:49:50Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 93,
         "latest_at": "2026-12-26T22:30:08Z"
@@ -392,23 +392,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-26T23:26:17Z",
-    "batch": {
-      "fchollet": {
-        "at": 1798327577,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T16:24:53Z"
-      }
-    },
+    "checked_at": "2026-12-26T23:30:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
-    "matched": 1,
-    "added": 1,
-    "latest_at": "2026-12-25T16:24:53Z",
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 16,
     "older_only": [
@@ -458,13 +449,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:26:17Z",
+      "checked_at": "2026-12-26T23:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:26:17Z",
+      "checked_at": "2026-12-26T23:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -539,27 +530,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 109,
-    "requested": 1,
-    "confirmed": 1,
-    "reused": 59,
+    "discovered": 108,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 1,
     "within_15m": 1,
     "live_verified": 35,
     "latest_verified_post_at": "2026-12-26T23:15:23Z",
-    "latest_post_age_seconds": 654,
-    "within_1h": 2,
+    "latest_post_age_seconds": 894,
+    "within_1h": 1,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:15:23Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 654,
+    "live_latest_age_seconds": 894,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -576,30 +566,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136952730593948051",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136952730593948051",
-      "published_at": "2026-12-26T22:30:08Z",
-      "verified_at": "2026-12-26T22:50:17Z",
-      "excerpt": "Give Grok @Bot your hardest tasks",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136498425479024912",
-      "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2136498425479024912",
-      "published_at": "2026-12-25T16:24:53Z",
-      "verified_at": "2026-12-26T23:26:17Z",
-      "excerpt": "Merry Christmas! 🎁🎄",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 14,
-      "discovery": "author_rss"
     },
     {
       "id": "2136950232176906556",
@@ -740,6 +706,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2136498425479024912",
+      "handle": "fchollet",
+      "url": "https://x.com/fchollet/status/2136498425479024912",
+      "published_at": "2026-12-25T16:24:53Z",
+      "verified_at": "2026-12-26T23:26:17Z",
+      "excerpt": "Merry Christmas! 🎁🎄",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 14,
+      "discovery": "author_rss"
+    },
+    {
       "id": "2136469514711949464",
       "handle": "lumalabsai",
       "url": "https://x.com/lumalabsai/status/2136469514711949464",
@@ -762,6 +740,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136952730593948051",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136952730593948051",
+      "published_at": "2026-12-26T22:30:08Z",
+      "verified_at": "2026-12-26T22:50:17Z",
+      "excerpt": "Give Grok @Bot your hardest tasks",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136950577896870018",
