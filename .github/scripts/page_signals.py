@@ -31,7 +31,8 @@ qbitai.com www.aiera.com.cn testingcatalog.com latent.space interconnects.ai
 LIMIT, BUDGET, SIZE = 24, 18, 1_300_000
 _STATUS = re.compile(r'https://(?:www\.)?(?:x|twitter)\.com/[A-Za-z0-9_]{1,15}/status/[0-9]{5,23}/?$', re.I)
 _BAD = re.compile(r'avatar|logo|badge|shields\.io|icon[._-]|placeholder|spacer|emoji|tracking|pixel\.|gravatar|\.svg(?:$|\?)'
-                  r'|qr[-_ ]?code|二维码|公众号|opengraph\.githubassets\.com|(?:^|[ /_.-])(?:qr|menu|triangle|search|advert|ads?|sponsor|weixin|wechat|banner-ad|og-card)(?:[ /_.-]|$)', re.I)
+                  r'|(?:^|[/_.-])(?:user[-_]default|default[-_]user|list[-_]dujia|author[-_]photo|head[-_]pic|nav[-_]bar)(?:[/_.-]|$)'
+                  r'|\.latepost\.com/images/|s0\.wp\.com/_si/|qr[-_ ]?code|二维码|公众号|opengraph\.githubassets\.com|(?:^|[ /_.-])(?:qr|menu|triangle|search|advert|ads?|sponsor|weixin|wechat|banner-ad|og-card)(?:[ /_.-]|$)', re.I)
 _SECRET = re.compile(r'(?:^|[?&])(?:[^&=]*(?:token|signature|password|session|credential)|auth|key|sig|expires)=', re.I)
 _TRACK = re.compile(r'^(?:utm_.*|[fg]bclid|gclid|dclid|msclkid|mc_cid|mc_eid|igshid|spm|ref_src|ref_url|_hsenc|_hsmi|_ga|si|email|user_id)$', re.I)
 _NUMBER = re.compile(r'(?<![\d.])\d{1,6}(?:[.,]\d{1,4})?(?:\s?(?:[%％倍万亿]|ms|GB|MB|TB|seconds?|tokens?))?(?!\d)', re.I)
@@ -315,6 +316,17 @@ def _clean(signals):
     return data
 
 
+def _media_id(url):
+    """Ignore known CDN resize wrappers. Do not rewrite the actual published URL."""
+    if url.startswith("https://substackcdn.com/image/fetch/"):
+        raw = unquote(url.rsplit("/", 1)[-1])
+        if raw.startswith("https://substack-post-media.s3.amazonaws.com/public/images/"):
+            return raw
+    if url.startswith("https://storage.ghost.io/"):
+        return re.sub(r"/images/size/w[0-9]+/(?:format/[a-z]+/)?", "/images/", url)
+    return url
+
+
 def _remove_shared_media(result):
     # The same publisher embedding a resource on several articles is weak
     # evidence of an article-specific visual. Keep previews out in that case.
@@ -322,11 +334,18 @@ def _remove_shared_media(result):
     for item in result.values():
         for medium in item.get('media', []):
             url = item['source_url']
-            occurrences[urlsplit(url).hostname, medium.get('url')].add(url)
+            occurrences[urlsplit(url).hostname, _media_id(medium.get('url', ''))].add(url)
     for uid, item in result.items():
         if item.get('media'):
             host = urlsplit(item['source_url']).hostname
-            media = [m for m in item['media'] if len(occurrences[host, m.get('url')]) == 1]
+            media, seen = [], set()
+            for m in item['media']:
+                addr = unquote(m.get('url', ''))
+                key = _media_id(m.get('url', ''))
+                if key in seen or _BAD.search(addr) or len(occurrences[host, key]) > 1:
+                    continue
+                media.append(m)
+                seen.add(key)
             if len(media) != len(item['media']):
                 item = result[uid] = dict(item, media=media)
                 if not media:

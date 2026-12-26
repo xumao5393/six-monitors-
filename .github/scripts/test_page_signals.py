@@ -194,3 +194,15 @@ class PageSignals(unittest.TestCase):
         self.assertNotIn('media', data['foo'])
         self.assertEqual(data['two']['status'], 'empty')
         self.assertEqual(len(data['three']['media']), 1)
+
+    def test_cached_ui_images_and_cdn_copies(self):
+        urls = ["https://www.latepost.com/images/list_dujia.png",
+                "https://www.latepost.com/images/user-default.png",
+                "https://s0.wp.com/_si/?t=site",
+                "https://storage.ghost.io/p/content/images/size/w600/format/webp/2026/12/hero.jpg",
+                "https://storage.ghost.io/p/content/images/2026/12/hero.jpg"]
+        old = dict(source_url=URL, index_revision=2, page_status='ok', page_checked_at=NOW,
+                   media=[dict(url=url) for url in urls], status='ok')
+        out = pages.enrich([row()], {'foo': old}, NOW, online=False)
+        self.assertEqual([m['url'] for m in out['foo']['media']], [urls[3]])
+        self.assertEqual(len(old['media']), 5)
