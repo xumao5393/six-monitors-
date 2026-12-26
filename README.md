@@ -38,11 +38,21 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 ## 选题素材与来源核对
 
+### X 原帖发布验证
+
+[24 小时验证](.github/workflows/x-acceptance.yml) 只在更新启动文件或手动触发时执行。5 段串行测试共享同一时钟，目标每 240 秒一次，迟到时跳过已错过的时段。验收任务正常更新时，常规发布让出写入权。9 分钟没有验收心跳后，常规定时任务可接管。验收结束后继续使用常规定时发布。GitHub 的调度和公共订阅均可能延迟。
+
+[进度文件](monitors/data/x-validation.json) 的 started_at 和 ends_at 使用 UTC。phase 为 finished 仅说明观察期结束。通过时间差、最大空档、缺测时段和 failures 判断是否连续。ticks 是实际采集记录，live_slots 排除缓存复用。快照提交时间在下一轮从 Git 取得，首轮或最后一轮待确认时不计算延迟。summary.groups 中的 latency 按原帖发布到首次有效数据提交计算，S 目标为 300 秒，A 和 B 为 900 秒。没有样本时百分位为空。只统计观察期内发布的原帖。
+
+S 包含核心实验室和负责人，A 为活跃作者和其他重点科技作者，B 为其余名单。每次读聚合源都匹配完整名单。逐账号补查受上游限制，不能保证每个账号按目标频率实际返回时间线。attempted_accounts 是尝试过的账号数，read_accounts 是成功解析的账号数，两项都不能当作有新帖的账号数。reference_percent 只按逐账号订阅独立发现、通过候选筛选且在观察期内发布的原帖样本计算。未经核验的线索不进入简报。该样本不能代表全网实际发帖总量。
+
+独立主机也可使用 [APScheduler](https://github.com/agronholm/apscheduler) 3.x。安装依赖后在独立副本中执行 `python -B .github/scripts/x_trial.py --serve ../live-output`，每 4 分钟发布到本地目录，单实例执行，错过的触发合并。该模式不会推送 Git。不要对同一数据目录并发运行两个写入进程。
+
 先看简报和完整文件里的 `x_updates`。该字段单独记录最近三小时已核验的帖子，按 `id` 与小时版去重，检查自身的 `checked_at`、`live_checked_at`、`partial` 和每条帖子的 `published_at`。快讯模式 `--x-only` 不改变小时版的生成时间、榜单、事件编号、热度或历史档案。快讯与小时版的抓取时间可以不同。
 
 快速浏览用 [editorial-brief.json](monitors/data/editorial-brief.json)，按近一天发布、新收录的讨论、科技热榜、可比较的同源指标变化、发布日期未知分组。按 `event_id` 回查完整文件。先核对两份文件的 `generated_at`，时间不一致时以完整文件为准。短索引不含私人选题编号，也不保证每组有内容。
 
-按账号补漏参考了 [x-post-watch 的公开 RSS 订阅用法](https://github.com/alexking9900/x-post-watch/blob/main/collect.mjs)。只查询公开科技名单中的账号，每轮最多 6 个、每小时最多 24 个。每轮优先给近期活跃作者保留两个位置，其余优先轮询最久没查过的账号。访问受限后停止后续批次。只保留订阅状态和核验合格的原帖。订阅返回的最后一条可能是旧帖，不能因此断言该账号此后没有更新。
+按账号补漏参考了 [x-post-watch 的公开 RSS 订阅用法](https://github.com/alexking9900/x-post-watch/blob/main/collect.mjs)。只查询公开科技名单中的账号，每轮最多 6 个、每小时最多 24 个。小时开始有两个名额，此后每 150 秒增加一个，整点上限为 24 个。至少一半名额按上次尝试时间轮换，其余优先补查等待名单和 S、A 级账号。访问受限后停止后续批次。只保留订阅状态和核验合格的原帖。订阅返回的最后一条可能是旧帖，不能因此断言该账号此后没有更新。
 
 `post-index.json` 的 `authors.batch` 是本轮逐账号订阅结果，`authors.history` 是各账号最后一次尝试。`live.streams` 的 `latest_raw_at` 是聚合源中未筛选的最新时间，`latest_at` 是筛选后的最新时间。快讯中的 `latest_live_candidate_at` 合并两类来源，仍需与 `latest_post_at` 对照。只有通过 X 嵌入页逐条比对的内容才进入 `x_updates.items`。
 
@@ -54,7 +64,7 @@ All pages are **pure static HTML** — no backend, no database, no account or pa
 
 `authors.older_only` 记录最近六小时订阅读取成功、返回的最后一条早于 36 小时且没有本期匹配帖的名单账号。这些不计入已核验账号数。`authors.no_current_evidence` 列出其余未匹配账号，可能未轮到、请求超时或缺少内容。两者均不能解读为作者没有发帖。
 
-GitHub Actions 计划每小时第 17 分钟更新全部数据，第 03、33、48 分钟仅刷新 X。排队可能延迟，以上次实际检查时间为准。快讯轮只核验近一小时的新帖，跳过归档和补充文件，复用仍在六小时核验有效期内的条目。小时版另读 [AI Signal](https://github.com/Benboerba620/ai-signal/blob/main/feeds/feed-x.json) 和 [AI News Relay](https://github.com/kekekeainie-pixel/ai-news-relay/blob/main/data/latest.json) 补漏。补充文件仅提供发现线索，不能以文件抓取时间代替发帖时间。先处理近一小时的帖子，再优先补核尚未覆盖的名单账号。
+GitHub Actions 常规发布从每小时第 02 分钟起每 5 分钟安排一次。第 17 分钟后补做本轮小时版，两次小时版至少间隔 40 分钟。其余轮次只刷新 X。排队可能延迟，以上次实际检查时间为准。快讯优先核验近一小时的新帖，跳过日归档和小时版的补充文件，复用仍在六小时核验有效期内的条目。小时版另读 [AI Signal](https://github.com/Benboerba620/ai-signal/blob/main/feeds/feed-x.json) 和 [AI News Relay](https://github.com/kekekeainie-pixel/ai-news-relay/blob/main/data/latest.json) 补漏。补充文件仅提供发现线索，不能以文件抓取时间代替发帖时间。先处理近一小时的帖子，再优先补核尚未覆盖的名单账号。
 
 `post-index.json` 的 `coverage.roster_verified` 是有有效原帖的名单账号数，`project_verified` 是名单外的补充账号数。`stats.live_latest_age_seconds` 表示快讯中最新匹配帖距本轮的秒数，`newest_checked_lag_seconds` 表示最新已核验帖比最新快讯线索落后多少秒。二者均按原帖时间计算。小时版健康报告只反映生成时的情况，轮间请查看 `x_updates`。
 
@@ -87,7 +97,7 @@ GitHub Actions 计划每小时第 17 分钟更新全部数据，第 03、33、48
 - [story-history.json](monitors/data/story-history.json) 保存近 30 天内最多 1200 个事件的公开记录。`metric_history` 只比较同一来源同一网址的变化。价格同时列出每百万 token 的输入和输出美元数。两次变化之间可能跨过多个小时。
 - [pipeline-health.json](monitors/data/pipeline-health.json) 记录活跃来源、摘录与图片数量、上游故障及明显下降。核心产出失败会使 Actions 失败并保留上次成功快照，使用时也应检查文件时间。其他来源失败时允许正常来源继续更新。
 
-合并同一公开项目的 A、B 两路快讯，每路最多 300 条，间隔至少 10 分钟。两路可能重叠，按帖号去重，作者或正文冲突时剔除。`editorial-brief.json` 的 `x_status` 提供已核验最新帖的时间、近一小时数量和入口状态。`verified_posts` 在引用源中单独列出，不会改变该源的 RSS 状态。`link_checks` 只核对作者和帖号，不会单独生成素材。`post_preview` 来自公开索引，仅供定位，需在 X 原帖确认图片、视频和使用权。
+合并同一公开项目的 A、B 两路快讯，每路最多 300 条，间隔至少 210 秒。两路可能重叠，按帖号去重，作者或正文冲突时剔除。`editorial-brief.json` 的 `x_status` 提供已核验最新帖的时间、近一小时数量和入口状态。`verified_posts` 在引用源中单独列出，不会改变该源的 RSS 状态。`link_checks` 只核对作者和帖号，不会单独生成素材。`post_preview` 来自公开索引，仅供定位，需在 X 原帖确认图片、视频和使用权。
 
 `x_status.within_1h` 按发布时间统计有效索引里最近一小时的帖子，`authors_within_1h` 统计这些帖子的不同作者数。`verified_this_run` 统计本轮核验并保留的帖子，可能包含旧帖。`live_reused` 表示复用了同一自然小时的快讯结果，上次实际请求时间见 `live_checked_at`。同一作者仅保留两条，因轮换被替换的记录不触发过期告警。
 
