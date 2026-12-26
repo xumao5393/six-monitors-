@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T20:02:17Z",
+  "checked_at": "2026-12-26T20:06:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -13,19 +13,19 @@
     "2136825876293517327": "2026-12-26T22:18:17Z",
     "2136851826456555759": "2026-12-26T22:18:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 2,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T20:02:17Z",
+  "fetched_at": "2026-12-26T20:06:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T20:02:17Z",
+    "checked_at": "2026-12-26T20:06:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T19:55:00Z",
-        "raw_within_1h": 16,
+        "raw_within_1h": 14,
         "received": 300,
         "matched": 75,
         "latest_at": "2026-12-26T19:13:52Z"
@@ -33,21 +33,21 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T19:55:00Z",
-        "raw_within_1h": 21,
+        "latest_raw_at": "2026-12-26T20:03:19Z",
+        "raw_within_1h": 24,
         "received": 300,
-        "matched": 75,
-        "latest_at": "2026-12-26T19:13:52Z"
+        "matched": 83,
+        "latest_at": "2026-12-26T20:03:19Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 84,
-    "latest_at": "2026-12-26T19:13:52Z"
+    "matched": 91,
+    "latest_at": "2026-12-26T20:03:19Z"
   },
   "authors": {
     "hour": 499532,
-    "used": 0,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -306,12 +306,24 @@
         "state": "ok",
         "count": 5,
         "latest_at": "2026-12-23T03:31:03Z"
+      },
+      "nasa": {
+        "at": 1798315577,
+        "http": 0,
+        "state": "unavailable"
       }
     },
-    "checked_at": "2026-12-26T20:02:17Z",
-    "batch": {},
+    "checked_at": "2026-12-26T20:06:17Z",
+    "batch": {
+      "nasa": {
+        "at": 1798315577,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -370,13 +382,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T20:02:17Z",
+      "checked_at": "2026-12-26T20:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T20:02:17Z",
+      "checked_at": "2026-12-26T20:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -442,36 +454,48 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-26T19:13:52Z"
+    "latest_discovered_at": "2026-12-26T20:03:19Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 85,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 59,
+    "discovered": 92,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 57,
     "rejected": 0,
     "items": 60,
     "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
-    "within_15m": 0,
+    "authors_within_1h": 2,
+    "within_15m": 2,
     "live_verified": 39,
-    "latest_verified_post_at": "2026-12-26T19:13:52Z",
-    "latest_post_age_seconds": 2905,
-    "within_1h": 2,
+    "latest_verified_post_at": "2026-12-26T20:03:19Z",
+    "latest_post_age_seconds": 178,
+    "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T19:13:52Z",
+    "latest_live_candidate_at": "2026-12-26T20:03:19Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 2905,
+    "live_latest_age_seconds": 178,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 3
   },
   "items": [
+    {
+      "id": "2136915784052191424",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136915784052191424",
+      "published_at": "2026-12-26T20:03:19Z",
+      "verified_at": "2026-12-26T20:06:17Z",
+      "excerpt": "LANMAOA ASIATICA MUSHROOMS CAUSE LITTLE PEOPLE HALLUCINATIONS. No one knows why…",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136903338398761403",
       "handle": "teortaxestex",
@@ -479,6 +503,18 @@
       "published_at": "2026-12-26T19:13:52Z",
       "verified_at": "2026-12-26T19:34:17Z",
       "excerpt": "Definitional example of American Doctrine: if China Angry, Thing Right. Ragebait civilization.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136913907721892284",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136913907721892284",
+      "published_at": "2026-12-26T19:55:52Z",
+      "verified_at": "2026-12-26T20:06:17Z",
+      "excerpt": "What do Mongolians wear outside to stay warm? This (via YouTube MongolianNomadFamily):",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -527,18 +563,6 @@
       "published_at": "2026-12-26T15:16:39Z",
       "verified_at": "2026-12-26T15:34:17Z",
       "excerpt": "I hate the unthinking assumption that the humanities and social sciences are doomed due to AI. Like many",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136825872703213573",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136825872703213573",
-      "published_at": "2026-12-26T14:06:03Z",
-      "verified_at": "2026-12-26T16:18:17Z",
-      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -599,6 +623,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
+    },
+    {
+      "id": "2136825872703213573",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136825872703213573",
+      "published_at": "2026-12-26T14:06:03Z",
+      "verified_at": "2026-12-26T16:18:17Z",
+      "excerpt": "Anthropic is working on \"Playable pages\", new interactive and step-based experiences. > Chats display a dedica",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136515015813566504",
@@ -714,18 +750,6 @@
       "published_at": "2026-12-26T16:59:01Z",
       "verified_at": "2026-12-26T17:02:17Z",
       "excerpt": "Friends don't let friends reason at <1,200 TPS.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136867811293376701",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136867811293376701",
-      "published_at": "2026-12-26T16:52:41Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "You have no idea how these cards can change lives of our keepers of wisdom. We send our",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1175,18 +1199,6 @@
       "published_at": "2026-12-26T17:10:45Z",
       "verified_at": "2026-12-26T17:50:17Z",
       "excerpt": "Try the latest Tesla self-driving software!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136860371361427481",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136860371361427481",
-      "published_at": "2026-12-26T16:23:08Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "WOW! I just got notice today that last week a person that follows me here on X ordered",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
