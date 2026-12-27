@@ -1,19 +1,18 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T07:47:28Z",
+  "checked_at": "2026-12-27T08:47:15Z",
   "ok": true,
   "partial": false,
   "mode": "full",
   "deferred": {
-    "2137038134533595586": "2026-12-27T08:06:17Z",
-    "2136954272038404240": "2026-12-27T08:18:17Z",
-    "2136997001174909025": "2026-12-27T08:18:17Z",
     "2136928068878897264": "2026-12-27T09:18:17Z",
-    "2137089128076378449": "2026-12-27T10:47:28Z"
+    "2137089128076378449": "2026-12-27T10:47:28Z",
+    "2137104636310147280": "2026-12-27T11:47:15Z",
+    "2137038134533595586": "2026-12-27T11:47:15Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T07:47:28Z",
+  "fetched_at": "2026-12-27T08:47:15Z",
   "archives": [
     {
       "date": "2026-12-27",
@@ -22,41 +21,42 @@
     },
     {
       "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
+      "http": 503,
+      "parsed": true,
+      "contents_http": 200
     }
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T07:47:28Z",
+    "checked_at": "2026-12-27T08:47:15Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T07:14:33Z",
-        "raw_within_1h": 5,
+        "latest_raw_at": "2026-12-27T08:36:00Z",
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 95,
-        "latest_at": "2026-12-27T07:14:33Z"
+        "matched": 98,
+        "latest_at": "2026-12-27T08:33:45Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T07:32:07Z",
-        "raw_within_1h": 15,
+        "latest_raw_at": "2026-12-27T08:33:45Z",
+        "raw_within_1h": 7,
         "received": 300,
-        "matched": 101,
-        "latest_at": "2026-12-27T07:32:07Z"
+        "matched": 95,
+        "latest_at": "2026-12-27T08:33:45Z"
       }
     },
     "partial": false,
     "received": 600,
     "matched": 108,
-    "latest_at": "2026-12-27T07:32:07Z"
+    "latest_at": "2026-12-27T08:33:45Z"
   },
   "authors": {
-    "hour": 499543,
-    "used": 3,
+    "hour": 499544,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -395,9 +395,11 @@
         "state": "unavailable"
       },
       "umesh_ai": {
-        "at": 1798326137,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798361235,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T16:38:10Z"
       },
       "xiaohu": {
         "at": 1798327097,
@@ -407,27 +409,31 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T07:47:28Z",
+    "checked_at": "2026-12-27T08:47:15Z",
     "batch": {
-      "techhalla": {
-        "at": 1798357648,
-        "http": 0,
-        "state": "unavailable"
+      "umesh_ai": {
+        "at": 1798361235,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T16:38:10Z"
       }
     },
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "3d7eb0b69d5e77b17e1c6fb9": 1798281457,
+      "8466ae98e5e4df032ecedc0c": 1798303090
+    },
+    "matched": 3,
+    "added": 3,
+    "latest_at": "2026-12-26T16:38:10Z",
     "waiting": [],
-    "reviewed_6h": 24,
+    "reviewed_6h": 19,
     "older_only": [
       "artificialanlys",
       "demishassabis",
-      "dummerspast39",
       "googledeepmind",
       "huggingface",
       "jeffdean",
@@ -438,8 +444,7 @@
       "rasbt",
       "runwayml",
       "sama",
-      "simonw",
-      "ylecun"
+      "simonw"
     ],
     "no_current_evidence": [
       "0xink_",
@@ -450,10 +455,12 @@
       "antigravity",
       "benedictevans",
       "benthompson",
+      "caseynewton",
       "civitai",
       "darioamodei",
       "drfeifei",
       "drjimfan",
+      "dummerspast39",
       "garymarcus",
       "lumalabsai",
       "midjourney",
@@ -465,22 +472,20 @@
       "rileybrown",
       "rowancheung",
       "techhalla",
-      "umesh_ai",
-      "xiaohu"
+      "xiaohu",
+      "ylecun"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T07:47:28Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-27T08:47:15Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-27T07:47:28Z",
-      "ok": true,
-      "http": 200,
-      "rows": 1
+      "checked_at": "2026-12-27T08:47:15Z",
+      "ok": false,
+      "http": 503
     }
   },
   "supplements": {
@@ -495,8 +500,8 @@
       "http": 200,
       "ok": true,
       "generated_at": "2026-12-27T06:19:49Z",
-      "matched": 10,
-      "added": 3
+      "matched": 9,
+      "added": 2
     }
   },
   "link_checks": [],
@@ -506,14 +511,13 @@
     "roster_verified": 15,
     "roster_discovered": 15,
     "roster_unverified": [],
-    "project_verified": 37,
+    "project_verified": 35,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
       "arena",
       "bcherny",
       "brianroemmele",
-      "caseynewton",
       "cohere",
       "databricks",
       "dotey",
@@ -542,7 +546,6 @@
       "op7418",
       "openclaw",
       "polymarket",
-      "qualcomm",
       "rainmaker1973",
       "sawyermerritt",
       "scaling01",
@@ -550,29 +553,30 @@
       "shao__meng",
       "sourcegraph",
       "spacex",
-      "sundarpichai",
       "swyx",
       "teortaxestex",
       "testingcatalog",
       "theaigrid",
       "thsottiaux",
+      "umesh_ai",
       "venturetwins",
       "vista8",
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-27T07:32:07Z"
+    "latest_discovered_at": "2026-12-27T08:33:45Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
     "discovered": 264,
-    "requested": 4,
-    "confirmed": 3,
-    "reused": 57,
-    "rejected": 1,
+    "requested": 10,
+    "confirmed": 8,
+    "reused": 52,
+    "rejected": 2,
     "failure_counts": {
-      "http_404": 1
+      "http_404": 1,
+      "text": 1
     },
     "items": 60,
     "stale": 0,
@@ -581,78 +585,76 @@
     "conflicts": 0,
     "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 38,
-    "latest_verified_post_at": "2026-12-27T07:14:33Z",
-    "latest_post_age_seconds": 1975,
-    "within_1h": 4,
+    "live_verified": 40,
+    "latest_verified_post_at": "2026-12-27T08:16:27Z",
+    "latest_post_age_seconds": 1848,
+    "within_1h": 3,
     "wire_verified": 0,
-    "latest_live_candidate_at": "2026-12-27T07:32:07Z",
+    "latest_live_candidate_at": "2026-12-27T08:33:45Z",
     "author_rss_verified": 5,
-    "live_latest_age_seconds": 921,
-    "newest_checked_lag_seconds": 1054,
+    "live_latest_age_seconds": 810,
+    "newest_checked_lag_seconds": 1038,
     "supplement_failures": [],
-    "supplement_verified": 1
+    "supplement_verified": 0
   },
   "items": [
     {
-      "id": "2137084704402616566",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137084704402616566",
-      "published_at": "2026-12-27T07:14:33Z",
-      "verified_at": "2026-12-27T07:31:34Z",
-      "excerpt": "Ukraine in contrast is very nice and simple. Ukrainians are a great and noble people, eh fighting empires",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137083754195644885",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2137083754195644885",
-      "published_at": "2026-12-27T07:10:46Z",
-      "verified_at": "2026-12-27T07:47:28Z",
-      "excerpt": "So it will go with all digital super intelligence and humanoid robots",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137081440252899832",
+      "id": "2137100284023492830",
       "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137081440252899832",
-      "published_at": "2026-12-27T07:01:35Z",
-      "verified_at": "2026-12-27T07:31:34Z",
-      "excerpt": "Over the next year, these little garage projects are gonna turn into some weird-ass robots. Might want a",
+      "url": "https://x.com/scobleizer/status/2137100284023492830",
+      "published_at": "2026-12-27T08:16:27Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "What is interesting is to see the fear in the comments on this post. Not that this post",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2137083611551535583",
+      "id": "2137099113686769850",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2137099113686769850",
+      "published_at": "2026-12-27T08:11:48Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "openai/math has been updated. Late night update.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137099113686769850/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137098709846376891",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137083611551535583",
-      "published_at": "2026-12-27T07:10:12Z",
-      "verified_at": "2026-12-27T07:31:34Z",
-      "excerpt": "The issue is that Russia really is a fascist state, but not a Russian ethnonationalist one. It's a",
+      "url": "https://x.com/teortaxestex/status/2137098709846376891",
+      "published_at": "2026-12-27T08:10:12Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "at the end of the day I just really hate natural slaves and wish they didn't exist",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2136999080434008348",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2136999080434008348",
-      "published_at": "2026-12-27T01:34:18Z",
-      "verified_at": "2026-12-27T07:47:28Z",
-      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
+      "id": "2136864156095840289",
+      "handle": "umesh_ai",
+      "url": "https://x.com/umesh_ai/status/2136864156095840289",
+      "published_at": "2026-12-26T16:38:10Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "Even as a pro-AI guy, I’m nervous about a \"Skydive\" feature on iOS. What if things go wrong?",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "author_rss"
     },
     {
       "id": "2137070484197871650",
@@ -674,7 +676,7 @@
       "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "This is my most important epistemic update of the decade, by the way. A few short years ago",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -686,7 +688,7 @@
       "verified_at": "2026-12-27T06:14:17Z",
       "excerpt": "删除能删除 10 个名额。这 10 个名额算的是同时在线的应用，官方文档写明，到了上限，删掉一个不用的就能再发新的。在 AI Studio 里发布的也占同一份名额，下线或删除同样能腾出来。 要删的是单个应用，直接在对话里",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -733,6 +735,18 @@
       "published_at": "2026-12-27T02:39:00Z",
       "verified_at": "2026-12-27T02:58:17Z",
       "excerpt": "code is surprisingly often all you need",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136999080434008348",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2136999080434008348",
+      "published_at": "2026-12-27T01:34:18Z",
+      "verified_at": "2026-12-27T07:47:28Z",
+      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -819,18 +833,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136928504881291405",
-      "handle": "caseynewton",
-      "url": "https://x.com/caseynewton/status/2136928504881291405",
-      "published_at": "2026-12-26T20:53:52Z",
-      "verified_at": "2026-12-27T02:06:17Z",
-      "excerpt": "A must read on the state of software engineering: “The western game dev industry, traditionally very anti-AI a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136719728257458259",
       "handle": "markgurman",
       "url": "https://x.com/markgurman/status/2136719728257458259",
@@ -842,6 +844,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2137083754195644885",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137083754195644885",
+      "published_at": "2026-12-27T07:10:46Z",
+      "verified_at": "2026-12-27T07:47:28Z",
+      "excerpt": "So it will go with all digital super intelligence and humanoid robots",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137074500021948536",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2137074500021948536",
@@ -849,7 +863,7 @@
       "verified_at": "2026-12-27T06:42:17Z",
       "excerpt": "Something that is easily missed on X is that many of us have full-time jobs. I do too.",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -861,7 +875,7 @@
       "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "花 Token 写出更快的 Kernel，再用更快的 Kernel 生产更多 Token。 NVIDIA、MIT 等团队最近发布的论文《KDA: Kernel Design Agents》，正在尝试让 Coding Ag",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -873,9 +887,19 @@
       "verified_at": "2026-12-27T07:31:34Z",
       "excerpt": "A sphere can look unknotted topologically yet resist smooth unknotting, according to a new OpenAI mathematics ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137058897298923662/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137038547534401676",
@@ -885,7 +909,7 @@
       "verified_at": "2026-12-27T04:34:17Z",
       "excerpt": "The best multi-model multi-agent coding harness. Has crossed 2T tokens (across Mac App, Windows App, and CLI) ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -897,7 +921,7 @@
       "verified_at": "2026-12-27T04:18:17Z",
       "excerpt": "TONIGHT! 📻 10:00 PM PT The Unknown Frequency: The Keepers of Flannan Isles (premiere) This story will leave",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -921,7 +945,7 @@
       "verified_at": "2026-12-27T03:46:17Z",
       "excerpt": "Emotional realism in digital humans is as much about performance as it is about rendering. @LOOKMOM is explori",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -933,21 +957,19 @@
       "verified_at": "2026-12-27T05:18:17Z",
       "excerpt": "I had the ‘this is definitely not our last Christmas’ talk with my twin sister (she’s the one",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137038124303687973",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2137038124303687973",
-      "published_at": "2026-12-27T04:09:27Z",
-      "verified_at": "2026-12-27T05:06:17Z",
-      "excerpt": "SwiftWAM A 0.63B world-action model trained from scratch that outperforms multi-billion-parameter baselines an",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137010276147011967/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136994025341362669",
@@ -1000,7 +1022,7 @@
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2136954010271645761",
       "published_at": "2026-12-26T22:35:13Z",
-      "verified_at": "2026-12-27T02:18:17Z",
+      "verified_at": "2026-12-27T08:47:15Z",
       "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
@@ -1026,18 +1048,6 @@
       "published_at": "2026-12-26T20:33:36Z",
       "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136917226699821403",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
-      "published_at": "2026-12-26T20:09:03Z",
-      "verified_at": "2026-12-27T03:18:17Z",
-      "excerpt": "He strikes without warning. Nowhere is safe.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1300,53 +1310,12 @@
       ]
     },
     {
-      "id": "2136563662051815657",
-      "handle": "sundarpichai",
-      "url": "https://x.com/sundarpichai/status/2136563662051815657",
-      "published_at": "2026-12-25T20:44:07Z",
-      "verified_at": "2026-12-27T07:31:34Z",
-      "excerpt": "Merry Christmas to everyone celebrating today! Hope you're enjoying some quiet time with friends, family + lov",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
-    },
-    {
-      "id": "2136560109778075716",
-      "handle": "qualcomm",
-      "url": "https://x.com/qualcomm/status/2136560109778075716",
-      "published_at": "2026-12-25T20:30:00Z",
-      "verified_at": "2026-12-27T04:18:17Z",
-      "excerpt": "Before a gift arrives, it travels through a network of intelligence. From autonomous robotics and 5G logistics",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136560109778075716/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136560109778075716/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137074200536096974",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137074200536096974",
-      "published_at": "2026-12-27T06:32:48Z",
-      "verified_at": "2026-12-27T06:50:17Z",
-      "excerpt": "It isn’t controversial to me. Elon hired people who never have built a brain computer interface before working",
+      "id": "2137092315152011294",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137092315152011294",
+      "published_at": "2026-12-27T07:44:47Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "haven't thought of it like this",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1372,7 +1341,7 @@
       "verified_at": "2026-12-27T06:14:17Z",
       "excerpt": "Google Antigravity 能把 AI 写好的网页应用直接发布上线：最多 10 个免费托管，要 Pro 或 Ultra 订阅 你在 Antigravity 开发好网页应用后，在对话里说一声“发布”，它就给你一个",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1384,9 +1353,43 @@
       "verified_at": "2026-12-27T04:34:17Z",
       "excerpt": "10. Put yourself directly into an anime video using HappyWan",
       "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137081440252899832",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2137081440252899832",
+      "published_at": "2026-12-27T07:01:35Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Over the next year, these little garage projects are gonna turn into some weird-ass robots. Might want a",
+      "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2137038124303687973",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2137038124303687973",
+      "published_at": "2026-12-27T04:09:27Z",
+      "verified_at": "2026-12-27T05:06:17Z",
+      "excerpt": "SwiftWAM A 0.63B world-action model trained from scratch that outperforms multi-billion-parameter baselines an",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137038124303687973/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137033688072499608",
@@ -1408,7 +1411,7 @@
       "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1432,7 +1435,51 @@
       "verified_at": "2026-12-27T02:50:17Z",
       "excerpt": "A proposed gluing theory turns local Khovanov relations into a way to study global four-dimensional topology. ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137013347157520426/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136971448921231485",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136971448921231485",
+      "published_at": "2026-12-26T23:44:31Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971448921231485/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137009519335182585",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137009519335182585",
+      "published_at": "2026-12-27T02:15:47Z",
+      "verified_at": "2026-12-27T08:47:15Z",
+      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     }
