@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T03:34:17Z",
+  "checked_at": "2026-12-27T03:38:17Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "fast",
   "deferred": {
     "2136995593327456383": "2026-12-27T04:30:17Z",
@@ -10,13 +10,13 @@
     "2136997001174909025": "2026-12-27T05:10:17Z",
     "2136928068878897264": "2026-12-27T06:18:17Z"
   },
-  "hour_requests": 9,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T03:34:17Z",
+  "fetched_at": "2026-12-27T03:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T03:34:17Z",
+    "checked_at": "2026-12-27T03:38:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -31,15 +31,15 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T03:13:10Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 6,
         "received": 300,
-        "matched": 89,
+        "matched": 90,
         "latest_at": "2026-12-27T02:56:56Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 101,
+    "matched": 102,
     "latest_at": "2026-12-27T02:56:56Z"
   },
   "authors": {
@@ -392,19 +392,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T03:34:17Z",
-    "batch": {
-      "karminski3": {
-        "at": 1798342457,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-18T18:31:09Z"
-      }
-    },
+    "checked_at": "2026-12-27T03:38:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -452,13 +443,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T03:34:17Z",
+      "checked_at": "2026-12-27T03:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T03:34:17Z",
+      "checked_at": "2026-12-27T03:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 8
@@ -472,7 +463,7 @@
     "roster_verified": 21,
     "roster_discovered": 21,
     "roster_unverified": [],
-    "project_verified": 38,
+    "project_verified": 39,
     "handles": [
       "0xink_",
       "abskoop",
@@ -494,6 +485,7 @@
       "garymarcus",
       "gdb",
       "github",
+      "goodside",
       "gregisenberg",
       "hbcoop_",
       "heygen",
@@ -539,26 +531,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 103,
-    "requested": 0,
-    "confirmed": 0,
+    "discovered": 104,
+    "requested": 1,
+    "confirmed": 1,
     "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 1,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 29,
+    "live_verified": 30,
     "latest_verified_post_at": "2026-12-27T02:56:56Z",
-    "latest_post_age_seconds": 2241,
-    "within_1h": 2,
+    "latest_post_age_seconds": 2481,
+    "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T02:56:56Z",
     "author_rss_verified": 12,
-    "live_latest_age_seconds": 2241,
+    "live_latest_age_seconds": 2481,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -583,6 +575,18 @@
       "published_at": "2026-12-27T02:56:56Z",
       "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137018957622382921",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2137018957622382921",
+      "published_at": "2026-12-27T02:53:18Z",
+      "verified_at": "2026-12-27T03:38:17Z",
+      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1404,19 +1408,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136937219134787757",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2136937219134787757",
-      "published_at": "2026-12-26T21:28:30Z",
-      "verified_at": "2026-12-26T21:34:17Z",
-      "excerpt": "On Christmas Eve, 2021, I had a dream in which I was visited by an angel. The angel",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
