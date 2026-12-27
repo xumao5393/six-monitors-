@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T00:22:17Z",
+  "checked_at": "2026-12-27T00:26:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -11,28 +11,28 @@
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z"
   },
-  "hour_requests": 12,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T00:22:17Z",
+  "fetched_at": "2026-12-27T00:26:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T00:22:17Z",
+    "checked_at": "2026-12-27T00:26:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T00:12:08Z",
-        "raw_within_1h": 8,
+        "latest_raw_at": "2026-12-27T00:15:00Z",
+        "raw_within_1h": 13,
         "received": 300,
-        "matched": 98,
-        "latest_at": "2026-12-26T23:16:08Z"
+        "matched": 99,
+        "latest_at": "2026-12-26T23:44:31Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T23:46:32Z",
-        "raw_within_1h": 10,
+        "raw_within_1h": 9,
         "received": 300,
         "matched": 90,
         "latest_at": "2026-12-26T23:30:01Z"
@@ -40,8 +40,8 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 103,
-    "latest_at": "2026-12-26T23:30:01Z"
+    "matched": 104,
+    "latest_at": "2026-12-26T23:44:31Z"
   },
   "authors": {
     "hour": 499536,
@@ -387,17 +387,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T00:22:17Z",
-    "batch": {
-      "testingcatalog": {
-        "at": 1798330937,
-        "http": 0,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-27T00:26:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -449,13 +442,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T00:22:17Z",
+      "checked_at": "2026-12-27T00:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T00:22:17Z",
+      "checked_at": "2026-12-27T00:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -528,36 +521,48 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-26T23:30:01Z"
+    "latest_discovered_at": "2026-12-26T23:44:31Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 107,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "discovered": 108,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
+    "authors_within_1h": 2,
     "within_15m": 0,
     "live_verified": 33,
-    "latest_verified_post_at": "2026-12-26T23:30:01Z",
-    "latest_post_age_seconds": 3136,
-    "within_1h": 1,
+    "latest_verified_post_at": "2026-12-26T23:44:31Z",
+    "latest_post_age_seconds": 2506,
+    "within_1h": 3,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-26T23:30:01Z",
+    "latest_live_candidate_at": "2026-12-26T23:44:31Z",
     "author_rss_verified": 8,
-    "live_latest_age_seconds": 3136,
+    "live_latest_age_seconds": 2506,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136971451487924435",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136971451487924435",
+      "published_at": "2026-12-26T23:44:31Z",
+      "verified_at": "2026-12-27T00:26:17Z",
+      "excerpt": "A sample image 👀",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 12,
+      "discovery": "public_live"
+    },
     {
       "id": "2136967800921215362",
       "handle": "jiqizhixin",
@@ -565,6 +570,18 @@
       "published_at": "2026-12-26T23:30:01Z",
       "verified_at": "2026-12-26T23:54:17Z",
       "excerpt": "How could one proposed exotic four-sphere lead to infinitely many different smooth structures? An OpenAI mathe",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136971448921231485",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136971448921231485",
+      "published_at": "2026-12-26T23:44:31Z",
+      "verified_at": "2026-12-27T00:26:17Z",
+      "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -617,18 +634,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2136945614802071742",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136945614802071742",
-      "published_at": "2026-12-26T22:01:51Z",
-      "verified_at": "2026-12-26T22:58:17Z",
-      "excerpt": "GOOGLE 🔥: Antigravity now lets all users deploy apps directly from remote agents hosted on Google Cloud. >",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136930503047463068",
@@ -1130,17 +1135,6 @@
       ]
     },
     {
-      "id": "2136618713776541871",
-      "handle": "vllm_project",
-      "url": "https://x.com/vllm_project/status/2136618713776541871",
-      "published_at": "2026-12-26T00:22:52Z",
-      "verified_at": "2026-12-26T21:18:17Z",
-      "excerpt": "🎉 Day-0 support for @AntLingAGI 's Ling-3.3-flash in vLLM! A native multimodal MoE with 560B total / 25B",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136856433631051781",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2136856433631051781",
@@ -1151,6 +1145,17 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136618713776541871",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2136618713776541871",
+      "published_at": "2026-12-26T00:22:52Z",
+      "verified_at": "2026-12-26T21:18:17Z",
+      "excerpt": "🎉 Day-0 support for @AntLingAGI 's Ling-3.3-flash in vLLM! A native multimodal MoE with 560B total / 25B",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136599372678795350",
@@ -1291,18 +1296,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136899505484443773",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2136899505484443773",
-      "published_at": "2026-12-26T18:58:38Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "even more behind the scenes:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 23,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136950463580999714",
       "handle": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2136950463580999714",
@@ -1312,6 +1305,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 8,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136899505484443773",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2136899505484443773",
+      "published_at": "2026-12-26T18:58:38Z",
+      "verified_at": "2026-12-26T19:18:17Z",
+      "excerpt": "even more behind the scenes:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 23,
       "discovery": "public_live"
     },
     {
@@ -1336,18 +1341,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136928309816746042",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136928309816746042",
-      "published_at": "2026-12-26T20:53:05Z",
-      "verified_at": "2026-12-26T21:34:17Z",
-      "excerpt": "“He is right” The birds know…",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 21,
       "discovery": "public_live"
     }
   ],
