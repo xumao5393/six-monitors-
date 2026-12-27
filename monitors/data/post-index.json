@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T06:10:17Z",
+  "checked_at": "2026-12-27T06:14:17Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T06:18:17Z",
@@ -10,21 +10,21 @@
     "2136954272038404240": "2026-12-27T08:18:17Z",
     "2136997001174909025": "2026-12-27T08:18:17Z"
   },
-  "hour_requests": 3,
+  "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T06:10:17Z",
+  "fetched_at": "2026-12-27T06:14:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T06:10:17Z",
+    "checked_at": "2026-12-27T06:14:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T06:01:06Z",
-        "raw_within_1h": 22,
+        "raw_within_1h": 24,
         "received": 300,
-        "matched": 90,
+        "matched": 93,
         "latest_at": "2026-12-27T06:01:06Z"
       },
       "a": {
@@ -33,18 +33,18 @@
         "latest_raw_at": "2026-12-27T05:58:29Z",
         "raw_within_1h": 23,
         "received": 300,
-        "matched": 101,
+        "matched": 102,
         "latest_at": "2026-12-27T05:58:29Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 105,
+    "matched": 108,
     "latest_at": "2026-12-27T06:01:06Z"
   },
   "authors": {
     "hour": 499542,
-    "used": 1,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -183,7 +183,7 @@
         "state": "unavailable"
       },
       "darioamodei": {
-        "at": 1798333817,
+        "at": 1798352057,
         "http": 0,
         "state": "unavailable",
         "retried": true
@@ -394,10 +394,18 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T06:10:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T06:14:17Z",
+    "batch": {
+      "darioamodei": {
+        "at": 1798352057,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -451,16 +459,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T06:10:17Z",
+      "checked_at": "2026-12-27T06:14:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T06:10:17Z",
+      "checked_at": "2026-12-27T06:14:17Z",
       "ok": true,
       "http": 200,
-      "rows": 4
+      "rows": 3
     }
   },
   "supplements": {},
@@ -468,11 +476,9 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 14,
+    "roster_verified": 15,
     "roster_discovered": 15,
-    "roster_unverified": [
-      "ehuanglu"
-    ],
+    "roster_unverified": [],
     "project_verified": 38,
     "handles": [
       "0xink_",
@@ -486,6 +492,7 @@
       "cohere",
       "databricks",
       "dotey",
+      "ehuanglu",
       "elonmusk",
       "emollick",
       "fal",
@@ -533,26 +540,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 107,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 58,
+    "discovered": 110,
+    "requested": 3,
+    "confirmed": 3,
+    "reused": 57,
     "rejected": 0,
-    "items": 59,
-    "stale": 1,
+    "items": 60,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
-    "within_15m": 2,
-    "live_verified": 34,
+    "authors_within_1h": 5,
+    "within_15m": 1,
+    "live_verified": 37,
     "latest_verified_post_at": "2026-12-27T06:01:06Z",
-    "latest_post_age_seconds": 551,
-    "within_1h": 5,
+    "latest_post_age_seconds": 791,
+    "within_1h": 7,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T06:01:06Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 551,
+    "live_latest_age_seconds": 791,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -571,16 +578,28 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137053662891356446",
-      "handle": "polymarket",
-      "url": "https://x.com/polymarket/status/2137053662891356446",
-      "published_at": "2026-12-27T05:11:12Z",
-      "verified_at": "2026-12-27T05:50:17Z",
-      "excerpt": "JUST IN: Kawasaki Heavy Industries CEO warns humanoid robots are overhyped, calling the race to deploy them in",
+      "id": "2137062480333390260",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137062480333390260",
+      "published_at": "2026-12-27T05:46:14Z",
+      "verified_at": "2026-12-27T06:14:17Z",
+      "excerpt": "删除能删除 10 个名额。这 10 个名额算的是同时在线的应用，官方文档写明，到了上限，删掉一个不用的就能再发新的。在 AI Studio 里发布的也占同一份名额，下线或删除同样能腾出来。 要删的是单个应用，直接在对话里",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss"
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137062467092230601",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2137062467092230601",
+      "published_at": "2026-12-27T05:46:11Z",
+      "verified_at": "2026-12-27T06:14:17Z",
+      "excerpt": "Taro blew himself up to beat EX Tyrant",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137066222571462908",
@@ -617,6 +636,30 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2137059469611630721",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137059469611630721",
+      "published_at": "2026-12-27T05:34:16Z",
+      "verified_at": "2026-12-27T06:14:17Z",
+      "excerpt": "Google Antigravity 能把 AI 写好的网页应用直接发布上线：最多 10 个免费托管，要 Pro 或 Ultra 订阅 你在 Antigravity 开发好网页应用后，在对话里说一声“发布”，它就给你一个",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137053662891356446",
+      "handle": "polymarket",
+      "url": "https://x.com/polymarket/status/2137053662891356446",
+      "published_at": "2026-12-27T05:11:12Z",
+      "verified_at": "2026-12-27T05:50:17Z",
+      "excerpt": "JUST IN: Kawasaki Heavy Industries CEO warns humanoid robots are overhyped, calling the race to deploy them in",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2137039853338386920",
@@ -765,17 +808,6 @@
       "published_at": "2026-12-26T07:04:16Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
@@ -1394,19 +1426,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136964301722427531",
-      "handle": "garymarcus",
-      "url": "https://x.com/garymarcus/status/2136964301722427531",
-      "published_at": "2026-12-26T23:16:07Z",
-      "verified_at": "2026-12-26T23:34:17Z",
-      "excerpt": "One more reason the data center buildout is a mistake.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
