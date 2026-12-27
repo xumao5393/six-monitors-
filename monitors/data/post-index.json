@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T00:50:17Z",
+  "checked_at": "2026-12-27T00:54:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -11,13 +11,13 @@
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z"
   },
-  "hour_requests": 21,
+  "hour_requests": 22,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T00:50:17Z",
+  "fetched_at": "2026-12-27T00:54:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T00:50:17Z",
+    "checked_at": "2026-12-27T00:54:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -45,7 +45,7 @@
   },
   "authors": {
     "hour": 499536,
-    "used": 6,
+    "used": 7,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -174,9 +174,11 @@
         "latest_at": "2026-12-26T21:00:01Z"
       },
       "abskoop": {
-        "at": 1798268777,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798332857,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T08:10:37Z"
       },
       "andrewyng": {
         "at": 1798329977,
@@ -389,16 +391,27 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T00:50:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T00:54:17Z",
+    "batch": {
+      "abskoop": {
+        "at": 1798332857,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T08:10:37Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "881ede477c61d42e5b596bf9": 1798272637
+    },
+    "matched": 3,
+    "added": 3,
+    "latest_at": "2026-12-26T08:10:37Z",
     "waiting": [],
-    "reviewed_6h": 23,
+    "reviewed_6h": 24,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -414,7 +427,6 @@
       "sama"
     ],
     "no_current_evidence": [
-      "abskoop",
       "andrewyng",
       "antigravity",
       "benedictevans",
@@ -443,13 +455,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T00:50:17Z",
+      "checked_at": "2026-12-27T00:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T00:50:17Z",
+      "checked_at": "2026-12-27T00:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -460,14 +472,15 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 17,
-    "roster_discovered": 18,
+    "roster_verified": 18,
+    "roster_discovered": 19,
     "roster_unverified": [
       "ehuanglu"
     ],
     "project_verified": 38,
     "handles": [
       "0xink_",
+      "abskoop",
       "andrewcurran_",
       "aravsrinivas",
       "arena",
@@ -528,11 +541,12 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 117,
-    "requested": 2,
-    "confirmed": 2,
-    "reused": 58,
+    "discovered": 120,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
     "rejected": 0,
+    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -540,14 +554,14 @@
     "conflicts": 0,
     "authors_within_1h": 5,
     "within_15m": 1,
-    "live_verified": 32,
+    "live_verified": 31,
     "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 431,
+    "latest_post_age_seconds": 671,
     "within_1h": 6,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T00:43:06Z",
-    "author_rss_verified": 10,
-    "live_latest_age_seconds": 431,
+    "author_rss_verified": 11,
+    "live_latest_age_seconds": 671,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -624,6 +638,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136736427912425838",
+      "handle": "abskoop",
+      "url": "https://x.com/abskoop/status/2136736427912425838",
+      "published_at": "2026-12-26T08:10:37Z",
+      "verified_at": "2026-12-27T00:54:17Z",
+      "excerpt": "这几天 马上又要被各种APP的年度报告刷屏了🤠",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 21,
+      "discovery": "author_rss"
     },
     {
       "id": "2136971451487924435",
@@ -1322,18 +1348,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 23,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136950463580999714",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950463580999714",
-      "published_at": "2026-12-26T22:21:07Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "It is time",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 8,
       "discovery": "public_live"
     }
   ],
