@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:18:17Z",
+  "checked_at": "2026-12-27T01:22:17Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z",
@@ -12,30 +12,19 @@
   },
   "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T01:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:18:17Z",
+    "checked_at": "2026-12-27T01:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 94,
+        "matched": 97,
         "latest_at": "2026-12-27T00:43:06Z"
       },
       "a": {
@@ -44,13 +33,13 @@
         "latest_raw_at": "2026-12-27T01:04:50Z",
         "raw_within_1h": 8,
         "received": 300,
-        "matched": 95,
+        "matched": 96,
         "latest_at": "2026-12-27T00:39:02Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 114,
+    "matched": 119,
     "latest_at": "2026-12-27T00:43:06Z"
   },
   "authors": {
@@ -399,17 +388,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:18:17Z",
-    "batch": {
-      "benedictevans": {
-        "at": 1798334297,
-        "http": 503,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-27T01:22:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -459,34 +441,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:18:17Z",
+      "checked_at": "2026-12-27T01:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:18:17Z",
+      "checked_at": "2026-12-27T01:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T22:17:23Z",
-      "matched": 11,
-      "added": 4
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -561,27 +528,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 257,
-    "requested": 6,
-    "confirmed": 6,
-    "reused": 54,
+    "archives": 0,
+    "discovered": 123,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 5,
+    "authors_within_1h": 4,
     "within_15m": 0,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 2111,
-    "within_1h": 6,
+    "latest_post_age_seconds": 2351,
+    "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T00:43:06Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 2111,
+    "live_latest_age_seconds": 2351,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -634,52 +601,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136980172557402348",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136980172557402348",
-      "published_at": "2026-12-27T00:19:10Z",
-      "verified_at": "2026-12-27T00:46:17Z",
-      "excerpt": "you old beards may cringe at this but it's probably the endgame",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136980939377152467",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136980939377152467",
-      "published_at": "2026-12-27T00:22:13Z",
-      "verified_at": "2026-12-27T00:50:17Z",
-      "excerpt": "How do I stay sober? Photography. While my family is inside @darioushwinery in Napa I take photos of",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
     },
     {
       "id": "2136975538455531859",
@@ -814,6 +735,28 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
       "id": "2136515015813566504",
       "handle": "drfeifei",
       "url": "https://x.com/drfeifei/status/2136515015813566504",
@@ -859,6 +802,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136980172557402348",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136980172557402348",
+      "published_at": "2026-12-27T00:19:10Z",
+      "verified_at": "2026-12-27T00:46:17Z",
+      "excerpt": "you old beards may cringe at this but it's probably the endgame",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136967800921215362",
@@ -1230,18 +1185,6 @@
       ]
     },
     {
-      "id": "2136856433631051781",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2136856433631051781",
-      "published_at": "2026-12-26T16:07:29Z",
-      "verified_at": "2026-12-27T00:18:17Z",
-      "excerpt": "LLLab releases LLScenes: 2,000 editable 3D scenes built by coding agents From real-world scans, agents write B",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136618713776541871",
       "handle": "vllm_project",
       "url": "https://x.com/vllm_project/status/2136618713776541871",
@@ -1379,12 +1322,36 @@
       ]
     },
     {
+      "id": "2136980939377152467",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2136980939377152467",
+      "published_at": "2026-12-27T00:22:13Z",
+      "verified_at": "2026-12-27T00:50:17Z",
+      "excerpt": "How do I stay sober? Photography. While my family is inside @darioushwinery in Napa I take photos of",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136971448921231485",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2136971448921231485",
       "published_at": "2026-12-26T23:44:31Z",
       "verified_at": "2026-12-27T00:26:17Z",
       "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136856433631051781",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2136856433631051781",
+      "published_at": "2026-12-26T16:07:29Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "LLLab releases LLScenes: 2,000 editable 3D scenes built by coding agents From real-world scans, agents write B",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
