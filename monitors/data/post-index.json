@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T00:34:17Z",
+  "checked_at": "2026-12-27T00:38:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -11,21 +11,21 @@
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 17,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T00:34:17Z",
+  "fetched_at": "2026-12-27T00:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T00:34:17Z",
+    "checked_at": "2026-12-27T00:38:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T00:23:56Z",
-        "raw_within_1h": 14,
+        "latest_raw_at": "2026-12-27T00:30:00Z",
+        "raw_within_1h": 28,
         "received": 300,
-        "matched": 100,
+        "matched": 94,
         "latest_at": "2026-12-27T00:00:46Z"
       },
       "a": {
@@ -45,7 +45,7 @@
   },
   "authors": {
     "hour": 499536,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -167,9 +167,11 @@
         "latest_at": "2026-12-24T16:24:17Z"
       },
       "0xink_": {
-        "at": 1798268547,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798331897,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T21:00:01Z"
       },
       "abskoop": {
         "at": 1798268777,
@@ -387,16 +389,29 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T00:34:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T00:38:17Z",
+    "batch": {
+      "0xink_": {
+        "at": 1798331897,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T21:00:01Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "78409348481c46d084021691": 1798278204,
+      "3d56c76f9caa131d53ab0847": 1798288557,
+      "7c09748313aa4176036280ba": 1798302029
+    },
+    "matched": 3,
+    "added": 3,
+    "latest_at": "2026-12-26T16:20:29Z",
     "waiting": [],
-    "reviewed_6h": 22,
+    "reviewed_6h": 23,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -412,7 +427,6 @@
       "sama"
     ],
     "no_current_evidence": [
-      "0xink_",
       "abskoop",
       "andrewyng",
       "antigravity",
@@ -442,13 +456,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T00:34:17Z",
+      "checked_at": "2026-12-27T00:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T00:34:17Z",
+      "checked_at": "2026-12-27T00:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -459,17 +473,17 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 16,
-    "roster_discovered": 17,
+    "roster_verified": 17,
+    "roster_discovered": 18,
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 38,
+    "project_verified": 37,
     "handles": [
+      "0xink_",
       "andrewcurran_",
       "aravsrinivas",
       "arena",
-      "brianroemmele",
       "cohere",
       "databricks",
       "dotey",
@@ -526,26 +540,27 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 110,
+    "discovered": 113,
     "requested": 1,
     "confirmed": 1,
     "reused": 59,
     "rejected": 0,
+    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
-    "within_15m": 1,
-    "live_verified": 33,
+    "within_15m": 0,
+    "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T00:23:15Z",
-    "latest_post_age_seconds": 662,
+    "latest_post_age_seconds": 902,
     "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T00:00:46Z",
-    "author_rss_verified": 9,
-    "live_latest_age_seconds": 2011,
+    "author_rss_verified": 10,
+    "live_latest_age_seconds": 2251,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -598,6 +613,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136859705410793477",
+      "handle": "0xink_",
+      "url": "https://x.com/0xink_/status/2136859705410793477",
+      "published_at": "2026-12-26T16:20:29Z",
+      "verified_at": "2026-12-27T00:38:17Z",
+      "excerpt": "Abducted",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 8,
+      "discovery": "author_rss"
     },
     {
       "id": "2136964308747665620",
@@ -1317,18 +1344,6 @@
       "published_at": "2026-12-26T21:15:03Z",
       "verified_at": "2026-12-26T21:46:17Z",
       "excerpt": "What is also extremely comical is that it's a *Taiwanese* meme. The Mainland Chinese here are swarthy bug-like",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136928805348606009",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2136928805348606009",
-      "published_at": "2026-12-26T20:55:04Z",
-      "verified_at": "2026-12-26T21:34:17Z",
-      "excerpt": "Grace Hopper on the 8K COBOL Compiler.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
