@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:54:17Z",
+  "checked_at": "2026-12-27T02:58:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -10,19 +10,19 @@
     "2136954272038404240": "2026-12-27T04:42:17Z",
     "2136997001174909025": "2026-12-27T05:10:17Z"
   },
-  "hour_requests": 11,
+  "hour_requests": 12,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:54:17Z",
+  "fetched_at": "2026-12-27T02:58:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:54:17Z",
+    "checked_at": "2026-12-27T02:58:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T02:50:00Z",
-        "raw_within_1h": 17,
+        "raw_within_1h": 16,
         "received": 300,
         "matched": 91,
         "latest_at": "2026-12-27T02:31:00Z"
@@ -30,17 +30,17 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:19:38Z",
+        "latest_raw_at": "2026-12-27T02:39:00Z",
         "raw_within_1h": 8,
         "received": 300,
         "matched": 90,
-        "latest_at": "2026-12-27T02:00:11Z"
+        "latest_at": "2026-12-27T02:39:00Z"
       }
     },
     "partial": false,
     "received": 600,
     "matched": 105,
-    "latest_at": "2026-12-27T02:31:00Z"
+    "latest_at": "2026-12-27T02:39:00Z"
   },
   "authors": {
     "hour": 499538,
@@ -392,26 +392,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:54:17Z",
-    "batch": {
-      "hbcoop_": {
-        "at": 1798340057,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-26T21:00:12Z"
-      }
-    },
+    "checked_at": "2026-12-27T02:58:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
-    "reference": {
-      "c05664cdd328382987038b5d": 1798304418,
-      "ae2cd7cd1017b64daf322958": 1798318812
-    },
-    "matched": 4,
-    "added": 4,
-    "latest_at": "2026-12-26T21:00:12Z",
+    "state": "cooldown",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 28,
     "older_only": [
@@ -456,13 +444,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:54:17Z",
+      "checked_at": "2026-12-27T02:58:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:54:17Z",
+      "checked_at": "2026-12-27T02:58:17Z",
       "ok": true,
       "http": 200,
       "rows": 8
@@ -536,37 +524,48 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T02:31:00Z"
+    "latest_discovered_at": "2026-12-27T02:39:00Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 111,
+    "discovered": 107,
     "requested": 1,
     "confirmed": 1,
     "reused": 59,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 0,
     "live_verified": 31,
-    "latest_verified_post_at": "2026-12-27T02:31:00Z",
-    "latest_post_age_seconds": 1397,
-    "within_1h": 3,
+    "latest_verified_post_at": "2026-12-27T02:39:00Z",
+    "latest_post_age_seconds": 1157,
+    "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T02:31:00Z",
+    "latest_live_candidate_at": "2026-12-27T02:39:00Z",
     "author_rss_verified": 11,
-    "live_latest_age_seconds": 1397,
+    "live_latest_age_seconds": 1157,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2137015359102402842",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2137015359102402842",
+      "published_at": "2026-12-27T02:39:00Z",
+      "verified_at": "2026-12-27T02:58:17Z",
+      "excerpt": "code is surprisingly often all you need",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2137013347157520426",
       "handle": "jiqizhixin",
@@ -602,18 +601,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136930098632851797",
-      "handle": "hbcoop_",
-      "url": "https://x.com/hbcoop_/status/2136930098632851797",
-      "published_at": "2026-12-26T21:00:12Z",
-      "verified_at": "2026-12-27T02:54:17Z",
-      "excerpt": "The morning after ☀️ Snow, low sun and nowhere to be. Made with @midjourney",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2136999080434008348",
@@ -708,18 +695,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136964118783672681",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2136964118783672681",
-      "published_at": "2026-12-26T23:15:23Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "there is a joy in translating a vision in your head into a working system in the real",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136950232176906556",
       "handle": "spacex",
       "url": "https://x.com/spacex/status/2136950232176906556",
@@ -738,6 +713,18 @@
       "published_at": "2026-12-26T21:01:48Z",
       "verified_at": "2026-12-26T22:54:17Z",
       "excerpt": "trying some Arrakis recipes for my IG channel MV2 prompts 👇 1️⃣ first 20s, using my face and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2136930098632851797",
+      "handle": "hbcoop_",
+      "url": "https://x.com/hbcoop_/status/2136930098632851797",
+      "published_at": "2026-12-26T21:00:12Z",
+      "verified_at": "2026-12-27T02:54:17Z",
+      "excerpt": "The morning after ☀️ Snow, low sun and nowhere to be. Made with @midjourney",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1407,6 +1394,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136964118783672681",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2136964118783672681",
+      "published_at": "2026-12-26T23:15:23Z",
+      "verified_at": "2026-12-26T23:18:17Z",
+      "excerpt": "there is a joy in translating a vision in your head into a working system in the real",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136967800921215362",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2136967800921215362",
@@ -1427,18 +1426,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136952730593948051",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136952730593948051",
-      "published_at": "2026-12-26T22:30:08Z",
-      "verified_at": "2026-12-26T22:50:17Z",
-      "excerpt": "Give Grok @Bot your hardest tasks",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
