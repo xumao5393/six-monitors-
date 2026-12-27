@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:02:17Z",
+  "checked_at": "2026-12-27T02:06:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -10,41 +10,41 @@
     "2136995593327456383": "2026-12-27T04:30:17Z",
     "2136954272038404240": "2026-12-27T04:42:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 1,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:02:17Z",
+  "fetched_at": "2026-12-27T02:06:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:02:17Z",
+    "checked_at": "2026-12-27T02:06:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T01:34:18Z",
-        "raw_within_1h": 6,
+        "latest_raw_at": "2026-12-27T02:00:00Z",
+        "raw_within_1h": 7,
         "received": 300,
-        "matched": 95,
+        "matched": 94,
         "latest_at": "2026-12-27T01:34:18Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T02:00:00Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 15,
         "received": 300,
-        "matched": 98,
+        "matched": 89,
         "latest_at": "2026-12-27T01:23:30Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 118,
+    "matched": 111,
     "latest_at": "2026-12-27T01:34:18Z"
   },
   "authors": {
     "hour": 499538,
-    "used": 0,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -237,9 +237,11 @@
         "latest_at": "2026-12-27T00:00:46Z"
       },
       "caseynewton": {
-        "at": 1798270217,
-        "http": 429,
-        "state": "unavailable"
+        "at": 1798337177,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T20:53:52Z"
       },
       "civitai": {
         "at": 1798291817,
@@ -386,16 +388,27 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:02:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T02:06:17Z",
+    "batch": {
+      "caseynewton": {
+        "at": 1798337177,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T20:53:52Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "20590723ff1fec351cac6c22": 1798318432
+    },
+    "matched": 1,
+    "added": 1,
+    "latest_at": "2026-12-26T20:53:52Z",
     "waiting": [],
-    "reviewed_6h": 23,
+    "reviewed_6h": 24,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -411,7 +424,6 @@
       "antigravity",
       "benedictevans",
       "benthompson",
-      "caseynewton",
       "civitai",
       "darioamodei",
       "demishassabis",
@@ -439,13 +451,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:02:17Z",
+      "checked_at": "2026-12-27T02:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:02:17Z",
+      "checked_at": "2026-12-27T02:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 14
@@ -456,12 +468,12 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 18,
-    "roster_discovered": 19,
+    "roster_verified": 19,
+    "roster_discovered": 20,
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "0xink_",
       "abskoop",
@@ -470,6 +482,7 @@
       "arena",
       "bcherny",
       "brianroemmele",
+      "caseynewton",
       "cohere",
       "databricks",
       "dotey",
@@ -486,7 +499,6 @@
       "heygen",
       "hume_ai",
       "jiqizhixin",
-      "kimmonismus",
       "koltregaskes",
       "langchain",
       "levelsio",
@@ -526,11 +538,12 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 122,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "discovered": 116,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
     "rejected": 0,
+    "roster_backfill_requests": 1,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -538,14 +551,14 @@
     "conflicts": 0,
     "authors_within_1h": 2,
     "within_15m": 0,
-    "live_verified": 33,
+    "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T01:34:18Z",
-    "latest_post_age_seconds": 1679,
+    "latest_post_age_seconds": 1919,
     "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T01:34:18Z",
-    "author_rss_verified": 9,
-    "live_latest_age_seconds": 1679,
+    "author_rss_verified": 10,
+    "live_latest_age_seconds": 1919,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -586,6 +599,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136928504881291405",
+      "handle": "caseynewton",
+      "url": "https://x.com/caseynewton/status/2136928504881291405",
+      "published_at": "2026-12-26T20:53:52Z",
+      "verified_at": "2026-12-27T02:06:17Z",
+      "excerpt": "A must read on the state of software engineering: “The western game dev industry, traditionally very anti-AI a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2136981197972742645",
@@ -951,18 +976,6 @@
       "published_at": "2026-12-26T20:52:08Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136895150207226246",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136895150207226246",
-      "published_at": "2026-12-26T18:41:20Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "The Atlantic just published a interesting article on a growing movement in Silicon Valley called “Coevolution.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
