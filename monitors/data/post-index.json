@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:26:17Z",
+  "checked_at": "2026-12-27T02:30:17Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T03:18:17Z",
@@ -10,28 +10,28 @@
     "2136954272038404240": "2026-12-27T04:42:17Z",
     "2136997001174909025": "2026-12-27T05:10:17Z"
   },
-  "hour_requests": 7,
+  "hour_requests": 9,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:26:17Z",
+  "fetched_at": "2026-12-27T02:30:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:26:17Z",
+    "checked_at": "2026-12-27T02:30:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:15:00Z",
-        "raw_within_1h": 7,
+        "latest_raw_at": "2026-12-27T02:15:47Z",
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 95,
-        "latest_at": "2026-12-27T02:00:11Z"
+        "latest_at": "2026-12-27T02:15:47Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T02:15:00Z",
-        "raw_within_1h": 16,
+        "raw_within_1h": 14,
         "received": 300,
         "matched": 92,
         "latest_at": "2026-12-27T02:00:11Z"
@@ -39,12 +39,12 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 105,
-    "latest_at": "2026-12-27T02:00:11Z"
+    "matched": 106,
+    "latest_at": "2026-12-27T02:15:47Z"
   },
   "authors": {
     "hour": 499538,
-    "used": 3,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -115,9 +115,11 @@
         "latest_at": "2026-12-18T19:38:39Z"
       },
       "ehuanglu": {
-        "at": 1798292057,
-        "http": 429,
-        "state": "unavailable"
+        "at": 1798338617,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T09:29:26Z"
       },
       "huggingface": {
         "at": 1798315097,
@@ -388,16 +390,27 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:26:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T02:30:17Z",
+    "batch": {
+      "ehuanglu": {
+        "at": 1798338617,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-26T09:29:26Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "ok",
+    "reference": {
+      "8da416c03cee2e3406ecd431": 1798277366
+    },
+    "matched": 2,
+    "added": 2,
+    "latest_at": "2026-12-26T09:29:26Z",
     "waiting": [],
-    "reviewed_6h": 24,
+    "reviewed_6h": 25,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -441,13 +454,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:26:17Z",
+      "checked_at": "2026-12-27T02:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:26:17Z",
+      "checked_at": "2026-12-27T02:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 11
@@ -458,11 +471,9 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 18,
+    "roster_verified": 19,
     "roster_discovered": 19,
-    "roster_unverified": [
-      "ehuanglu"
-    ],
+    "roster_unverified": [],
     "project_verified": 39,
     "handles": [
       "0xink_",
@@ -476,6 +487,7 @@
       "databricks",
       "dotey",
       "drfeifei",
+      "ehuanglu",
       "elonmusk",
       "emollick",
       "fchollet",
@@ -523,31 +535,32 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T02:00:11Z"
+    "latest_discovered_at": "2026-12-27T02:15:47Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 108,
-    "requested": 0,
-    "confirmed": 0,
+    "discovered": 111,
+    "requested": 2,
+    "confirmed": 2,
     "reused": 58,
     "rejected": 0,
-    "items": 59,
-    "stale": 1,
+    "roster_backfill_requests": 1,
+    "items": 60,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
-    "within_15m": 0,
-    "live_verified": 31,
-    "latest_verified_post_at": "2026-12-27T02:00:11Z",
-    "latest_post_age_seconds": 1566,
-    "within_1h": 3,
+    "authors_within_1h": 3,
+    "within_15m": 1,
+    "live_verified": 32,
+    "latest_verified_post_at": "2026-12-27T02:15:47Z",
+    "latest_post_age_seconds": 870,
+    "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T02:00:11Z",
-    "author_rss_verified": 9,
-    "live_latest_age_seconds": 1566,
+    "latest_live_candidate_at": "2026-12-27T02:15:47Z",
+    "author_rss_verified": 10,
+    "live_latest_age_seconds": 870,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -560,6 +573,18 @@
       "published_at": "2026-12-27T01:34:18Z",
       "verified_at": "2026-12-27T01:38:17Z",
       "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137009519335182585",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137009519335182585",
+      "published_at": "2026-12-27T02:15:47Z",
+      "verified_at": "2026-12-27T02:30:17Z",
+      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -588,6 +613,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136756260292972848",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2136756260292972848",
+      "published_at": "2026-12-26T09:29:26Z",
+      "verified_at": "2026-12-27T02:30:17Z",
+      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2136981197972742645",
@@ -911,18 +948,6 @@
       "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136952730593948051",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2136952730593948051",
-      "published_at": "2026-12-26T22:30:08Z",
-      "verified_at": "2026-12-26T22:50:17Z",
-      "excerpt": "Give Grok @Bot your hardest tasks",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1403,17 +1428,16 @@
       ]
     },
     {
-      "id": "2136917226699821403",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
-      "published_at": "2026-12-26T20:09:03Z",
-      "verified_at": "2026-12-26T20:22:17Z",
-      "excerpt": "He strikes without warning. Nowhere is safe.",
+      "id": "2136952730593948051",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2136952730593948051",
+      "published_at": "2026-12-26T22:30:08Z",
+      "verified_at": "2026-12-26T22:50:17Z",
+      "excerpt": "Give Grok @Bot your hardest tasks",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
+      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
