@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T22:47:15Z",
+  "checked_at": "2026-12-27T22:57:31Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2137278631843860899": "2026-12-27T23:39:58Z",
     "2137084006529151313": "2026-12-27T23:39:58Z",
@@ -12,39 +12,28 @@
     "2137287392881242405": "2026-12-28T00:47:12Z",
     "2137246492700094800": "2026-12-28T01:47:15Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 17,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T22:47:15Z",
-  "archives": [
-    {
-      "date": "2026-12-28",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-27",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T22:57:31Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T22:47:15Z",
+    "checked_at": "2026-12-27T22:57:31Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T22:30:01Z",
-        "raw_within_1h": 12,
+        "latest_raw_at": "2026-12-27T22:49:17Z",
+        "raw_within_1h": 10,
         "received": 300,
         "matched": 103,
-        "latest_at": "2026-12-27T22:30:01Z"
+        "latest_at": "2026-12-27T22:43:40Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T22:30:01Z",
-        "raw_within_1h": 12,
+        "raw_within_1h": 9,
         "received": 300,
         "matched": 104,
         "latest_at": "2026-12-27T22:30:01Z"
@@ -53,11 +42,11 @@
     "partial": false,
     "received": 600,
     "matched": 114,
-    "latest_at": "2026-12-27T22:30:01Z"
+    "latest_at": "2026-12-27T22:43:40Z"
   },
   "authors": {
     "hour": 499558,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798384874,
@@ -128,7 +117,7 @@
         "latest_at": "2026-12-27T12:33:41Z"
       },
       "huggingface": {
-        "at": 1798341977,
+        "at": 1798412251,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -291,7 +280,7 @@
         "latest_at": "2026-12-25T00:11:41Z"
       },
       "simonw": {
-        "at": 1798340537,
+        "at": 1798412251,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -411,43 +400,40 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T22:47:15Z",
+    "checked_at": "2026-12-27T22:57:31Z",
     "batch": {
-      "hbcoop_": {
-        "at": 1798411635,
+      "simonw": {
+        "at": 1798412251,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-27T20:56:06Z"
+        "latest_at": "2026-12-25T15:59:29Z"
       },
-      "gdb": {
-        "at": 1798411635,
+      "huggingface": {
+        "at": 1798412251,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-27T08:52:04Z"
+        "latest_at": "2026-12-04T15:49:29Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {
-      "909f60d6ca8fc11e2ff81759": 1798326923,
-      "f935f9bc7261eca8e545f33f": 1798339140,
-      "61d5ba4b43da9ac67790d483": 1798361524,
-      "0218d1c1eabc97ad82d3f1ec": 1798404966
-    },
-    "matched": 6,
-    "added": 6,
-    "latest_at": "2026-12-27T20:56:06Z",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 14,
+    "reviewed_6h": 16,
     "older_only": [
       "benthompson",
       "darioamodei",
       "demishassabis",
       "drjimfan",
       "googledeepmind",
-      "openai"
+      "huggingface",
+      "openai",
+      "simonw"
     ],
     "no_current_evidence": [
       "0xink_",
@@ -460,7 +446,6 @@
       "civitai",
       "drfeifei",
       "garymarcus",
-      "huggingface",
       "jeffdean",
       "karminski3",
       "karpathy",
@@ -479,7 +464,6 @@
       "runwayml",
       "sama",
       "shao__meng",
-      "simonw",
       "spacex",
       "techhalla",
       "umesh_ai",
@@ -488,33 +472,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T22:47:15Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2026-12-27T22:57:31Z",
+      "ok": true,
+      "http": 200,
+      "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T22:47:15Z",
+      "checked_at": "2026-12-27T22:57:31Z",
       "ok": true,
       "http": 200,
       "rows": 12
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 0,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-27T22:36:02Z",
-      "matched": 7,
-      "added": 4
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -568,39 +538,48 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T22:30:01Z"
+    "latest_discovered_at": "2026-12-27T22:43:40Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 239,
-    "requested": 16,
-    "confirmed": 15,
-    "reused": 45,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "archives": 0,
+    "discovered": 118,
+    "requested": 1,
+    "confirmed": 1,
+    "reused": 59,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
-    "within_15m": 0,
+    "within_15m": 1,
     "live_verified": 43,
-    "latest_verified_post_at": "2026-12-27T22:30:01Z",
-    "latest_post_age_seconds": 1034,
-    "within_1h": 5,
+    "latest_verified_post_at": "2026-12-27T22:43:40Z",
+    "latest_post_age_seconds": 831,
+    "within_1h": 4,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-27T22:30:01Z",
+    "latest_live_candidate_at": "2026-12-27T22:43:40Z",
     "author_rss_verified": 7,
-    "live_latest_age_seconds": 1034,
+    "live_latest_age_seconds": 831,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
+    {
+      "id": "2137318526696460621",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137318526696460621",
+      "published_at": "2026-12-27T22:43:40Z",
+      "verified_at": "2026-12-27T22:57:31Z",
+      "excerpt": "SPACEXSI 🔥: Are we getting a hint that Grok 4.8 is about to be finally released tomorrow? At",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2137315090709754279",
       "handle": "sakanaailabs",
@@ -626,72 +605,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137306685383598115",
-      "handle": "perplexity_ai",
-      "url": "https://x.com/perplexity_ai/status/2137306685383598115",
-      "published_at": "2026-12-27T21:56:37Z",
-      "verified_at": "2026-12-27T22:47:15Z",
-      "excerpt": "Both are open-weight models running alongside Claude, GPT, Gemini, and Grok in one agent harness. Free usage a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137311309888950573",
       "handle": "sakanaailabs",
       "url": "https://x.com/sakanaailabs/status/2137311309888950573",
       "published_at": "2026-12-27T22:15:00Z",
       "verified_at": "2026-12-27T22:47:15Z",
       "excerpt": "【イベント情報】Sakana AI Defense Engineering Meetup を開催します🐟 connpass: ・日時：2027年1月27日(水) 18:30 - 21:00 ※ 開催時間は懇親会を含みます",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137306673471742213",
-      "handle": "perplexity_ai",
-      "url": "https://x.com/perplexity_ai/status/2137306673471742213",
-      "published_at": "2026-12-27T21:56:34Z",
-      "verified_at": "2026-12-27T22:47:15Z",
-      "excerpt": "Code with DeepSeek V4.1 Flash and Amazon Ergo 1.0 for free in the Mac app, Windows app, and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137291454166995331",
-      "handle": "hbcoop_",
-      "url": "https://x.com/hbcoop_/status/2137291454166995331",
-      "published_at": "2026-12-27T20:56:06Z",
-      "verified_at": "2026-12-27T22:47:15Z",
-      "excerpt": "The people who run the weather, made in @midjourney V9.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2137109245749575957",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2137109245749575957",
-      "published_at": "2026-12-27T08:52:04Z",
-      "verified_at": "2026-12-27T22:47:15Z",
-      "excerpt": "proof of the full Birch and Swinnerton-Dyer conjecture, including some related theory development:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2137222707007684619",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2137222707007684619",
-      "published_at": "2026-12-27T16:22:55Z",
-      "verified_at": "2026-12-27T22:47:15Z",
-      "excerpt": "I'm not losing anything. I've never been in competition with LLMs. My objective is AI for the real",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -710,16 +629,16 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2137240276922155176",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137240276922155176",
-      "published_at": "2026-12-27T17:32:44Z",
-      "verified_at": "2026-12-27T17:47:14Z",
-      "excerpt": "GOOGLE 🔥: AI Studio is about to start getting deployments directly from external coding agents. > The new",
+      "id": "2137291454166995331",
+      "handle": "hbcoop_",
+      "url": "https://x.com/hbcoop_/status/2137291454166995331",
+      "published_at": "2026-12-27T20:56:06Z",
+      "verified_at": "2026-12-27T22:47:15Z",
+      "excerpt": "The people who run the weather, made in @midjourney V9.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "author_rss"
     },
     {
       "id": "2137238796102254694",
@@ -756,6 +675,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2137109245749575957",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2137109245749575957",
+      "published_at": "2026-12-27T08:52:04Z",
+      "verified_at": "2026-12-27T22:47:15Z",
+      "excerpt": "proof of the full Birch and Swinnerton-Dyer conjecture, including some related theory development:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2137070484197871650",
@@ -815,6 +746,18 @@
       ]
     },
     {
+      "id": "2137222707007684619",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2137222707007684619",
+      "published_at": "2026-12-27T16:22:55Z",
+      "verified_at": "2026-12-27T22:47:15Z",
+      "excerpt": "I'm not losing anything. I've never been in competition with LLMs. My objective is AI for the real",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137109582929449404",
       "handle": "dotey",
       "url": "https://x.com/dotey/status/2137109582929449404",
@@ -866,6 +809,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2137306685383598115",
+      "handle": "perplexity_ai",
+      "url": "https://x.com/perplexity_ai/status/2137306685383598115",
+      "published_at": "2026-12-27T21:56:37Z",
+      "verified_at": "2026-12-27T22:47:15Z",
+      "excerpt": "Both are open-weight models running alongside Claude, GPT, Gemini, and Grok in one agent harness. Free usage a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137298142605578241",
@@ -1012,18 +967,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137230788198277450",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2137230788198277450",
-      "published_at": "2026-12-27T16:55:02Z",
-      "verified_at": "2026-12-27T17:47:14Z",
-      "excerpt": "“Migrate every Power BI report in /Volumes/finance/bi/reports to AI/BI Dashboards.” You can now ask Genie Code",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137278630216507437",
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2137278630216507437",
@@ -1042,6 +985,18 @@
       "published_at": "2026-12-27T18:44:38Z",
       "verified_at": "2026-12-27T19:47:14Z",
       "excerpt": "Your short-form video feeds are about to be overtaken by Muse Video 2. This was a one-shot generation",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137230788198277450",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2137230788198277450",
+      "published_at": "2026-12-27T16:55:02Z",
+      "verified_at": "2026-12-27T17:47:14Z",
+      "excerpt": "“Migrate every Power BI report in /Volumes/finance/bi/reports to AI/BI Dashboards.” You can now ask Genie Code",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1171,6 +1126,30 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
       "prefix_chars": 24
+    },
+    {
+      "id": "2137306673471742213",
+      "handle": "perplexity_ai",
+      "url": "https://x.com/perplexity_ai/status/2137306673471742213",
+      "published_at": "2026-12-27T21:56:34Z",
+      "verified_at": "2026-12-27T22:47:15Z",
+      "excerpt": "Code with DeepSeek V4.1 Flash and Amazon Ergo 1.0 for free in the Mac app, Windows app, and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137240276922155176",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137240276922155176",
+      "published_at": "2026-12-27T17:32:44Z",
+      "verified_at": "2026-12-27T17:47:14Z",
+      "excerpt": "GOOGLE 🔥: AI Studio is about to start getting deployments directly from external coding agents. > The new",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137303319580442715",
@@ -1337,18 +1316,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
       "prefix_chars": 24
-    },
-    {
-      "id": "2137173149556920501",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2137173149556920501",
-      "published_at": "2026-12-27T13:06:00Z",
-      "verified_at": "2026-12-27T20:47:12Z",
-      "excerpt": "Tilly Lockey is double amputee due to meningococcal septicaemia. She can literally snap on a robotic hand and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
