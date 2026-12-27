@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T06:22:17Z",
+  "checked_at": "2026-12-27T06:26:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2137038134533595586": "2026-12-27T08:06:17Z",
@@ -12,17 +12,17 @@
   },
   "hour_requests": 13,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T06:22:17Z",
+  "fetched_at": "2026-12-27T06:26:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T06:22:17Z",
+    "checked_at": "2026-12-27T06:26:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T06:01:06Z",
-        "raw_within_1h": 24,
+        "raw_within_1h": 21,
         "received": 300,
         "matched": 94,
         "latest_at": "2026-12-27T06:01:06Z"
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:59:52Z",
-        "raw_within_1h": 21,
+        "raw_within_1h": 18,
         "received": 300,
         "matched": 103,
         "latest_at": "2026-12-27T05:59:52Z"
@@ -395,18 +395,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T06:22:17Z",
-    "batch": {
-      "rowancheung": {
-        "at": 1798352537,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
-      }
-    },
+    "checked_at": "2026-12-27T06:26:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -460,13 +452,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T06:22:17Z",
+      "checked_at": "2026-12-27T06:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T06:22:17Z",
+      "checked_at": "2026-12-27T06:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 3
@@ -541,23 +533,23 @@
     "discovered": 112,
     "requested": 0,
     "confirmed": 0,
-    "reused": 60,
+    "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 6,
+    "authors_within_1h": 5,
     "within_15m": 0,
-    "live_verified": 37,
+    "live_verified": 36,
     "latest_verified_post_at": "2026-12-27T06:01:06Z",
-    "latest_post_age_seconds": 1271,
-    "within_1h": 9,
+    "latest_post_age_seconds": 1511,
+    "within_1h": 8,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T06:01:06Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 1271,
+    "live_latest_age_seconds": 1511,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
@@ -618,18 +610,6 @@
       "published_at": "2026-12-27T05:39:13Z",
       "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "花 Token 写出更快的 Kernel，再用更快的 Kernel 生产更多 Token。 NVIDIA、MIT 等团队最近发布的论文《KDA: Kernel Design Agents》，正在尝试让 Coding Ag",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137057147057844363",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137057147057844363",
-      "published_at": "2026-12-27T05:25:03Z",
-      "verified_at": "2026-12-27T06:06:17Z",
-      "excerpt": "When you stare at the results from a neural network for hours you are AI Pilled. I watched",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -764,18 +744,6 @@
       ]
     },
     {
-      "id": "2136971451487924435",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136971451487924435",
-      "published_at": "2026-12-26T23:44:31Z",
-      "verified_at": "2026-12-27T00:26:17Z",
-      "excerpt": "A sample image 👀",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 12,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136930098632851797",
       "handle": "hbcoop_",
       "url": "https://x.com/hbcoop_/status/2136930098632851797",
@@ -833,6 +801,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
+    },
+    {
+      "id": "2137057147057844363",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2137057147057844363",
+      "published_at": "2026-12-27T05:25:03Z",
+      "verified_at": "2026-12-27T06:06:17Z",
+      "excerpt": "When you stare at the results from a neural network for hours you are AI Pilled. I watched",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137038547534401676",
@@ -1413,6 +1393,19 @@
       "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136971451487924435",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136971451487924435",
+      "published_at": "2026-12-26T23:44:31Z",
+      "verified_at": "2026-12-27T00:26:17Z",
+      "excerpt": "A sample image 👀",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 12,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
