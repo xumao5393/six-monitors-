@@ -1,28 +1,28 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:38:17Z",
+  "checked_at": "2026-12-27T01:42:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
   "deferred": {
-    "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z",
-    "2136995593327456383": "2026-12-27T04:30:17Z"
+    "2136995593327456383": "2026-12-27T04:30:17Z",
+    "2136954272038404240": "2026-12-27T04:42:17Z"
   },
-  "hour_requests": 10,
+  "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:38:17Z",
+  "fetched_at": "2026-12-27T01:42:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:38:17Z",
+    "checked_at": "2026-12-27T01:42:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:34:18Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 7,
         "received": 300,
         "matched": 96,
         "latest_at": "2026-12-27T01:34:18Z"
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:34:47Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 98,
         "latest_at": "2026-12-27T01:23:30Z"
@@ -39,12 +39,12 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 119,
+    "matched": 118,
     "latest_at": "2026-12-27T01:34:18Z"
   },
   "authors": {
     "hour": 499537,
-    "used": 5,
+    "used": 6,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -191,11 +191,9 @@
         "retried": true
       },
       "demishassabis": {
-        "at": 1798317977,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-21T23:29:59Z"
+        "at": 1798335737,
+        "http": 0,
+        "state": "unavailable"
       },
       "gdb": {
         "at": 1798319417,
@@ -388,21 +386,27 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:38:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T01:42:17Z",
+    "batch": {
+      "demishassabis": {
+        "at": 1798335737,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 24,
+    "reviewed_6h": 23,
     "older_only": [
       "_akhaliq",
       "anthropicai",
       "artificialanlys",
-      "demishassabis",
       "drjimfan",
       "googledeepmind",
       "huggingface",
@@ -419,6 +423,7 @@
       "caseynewton",
       "civitai",
       "darioamodei",
+      "demishassabis",
       "dummerspast39",
       "hbcoop_",
       "jeffdean",
@@ -441,13 +446,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:38:17Z",
+      "checked_at": "2026-12-27T01:42:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:38:17Z",
+      "checked_at": "2026-12-27T01:42:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -528,26 +533,30 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 124,
+    "discovered": 123,
     "requested": 1,
-    "confirmed": 1,
-    "reused": 59,
-    "rejected": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 1,
+    "roster_backfill_requests": 1,
+    "failure_counts": {
+      "http_404": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
-    "within_15m": 3,
+    "authors_within_1h": 3,
+    "within_15m": 2,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-27T01:34:18Z",
-    "latest_post_age_seconds": 239,
-    "within_1h": 5,
+    "latest_post_age_seconds": 479,
+    "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T01:34:18Z",
     "author_rss_verified": 9,
-    "live_latest_age_seconds": 239,
+    "live_latest_age_seconds": 479,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -584,18 +593,6 @@
       "published_at": "2026-12-27T00:43:06Z",
       "verified_at": "2026-12-27T00:50:17Z",
       "excerpt": "My wife @maryamie lays out what @tesla FSD does for her mental health.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136985171840872877",
-      "handle": "nooriefyi",
-      "url": "https://x.com/nooriefyi/status/2136985171840872877",
-      "published_at": "2026-12-27T00:39:02Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "a rare mango choco pie appears",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -813,6 +810,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136985171840872877",
+      "handle": "nooriefyi",
+      "url": "https://x.com/nooriefyi/status/2136985171840872877",
+      "published_at": "2026-12-27T00:39:02Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "a rare mango choco pie appears",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136982002243101156",
