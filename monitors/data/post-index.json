@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:22:17Z",
+  "checked_at": "2026-12-27T01:26:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -12,26 +12,26 @@
   },
   "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:22:17Z",
+  "fetched_at": "2026-12-27T01:26:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:22:17Z",
+    "checked_at": "2026-12-27T01:26:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 11,
+        "raw_within_1h": 9,
         "received": 300,
-        "matched": 97,
+        "matched": 98,
         "latest_at": "2026-12-27T00:43:06Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 96,
         "latest_at": "2026-12-27T00:39:02Z"
@@ -44,7 +44,7 @@
   },
   "authors": {
     "hour": 499537,
-    "used": 3,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -215,9 +215,11 @@
         "state": "unavailable"
       },
       "drfeifei": {
-        "at": 1798269497,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798334777,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T17:30:48Z"
       },
       "benedictevans": {
         "at": 1798334297,
@@ -388,16 +390,25 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:22:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T01:26:17Z",
+    "batch": {
+      "drfeifei": {
+        "at": 1798334777,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T17:30:48Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "matched": 1,
+    "added": 1,
+    "latest_at": "2026-12-25T17:30:48Z",
     "waiting": [],
-    "reviewed_6h": 24,
+    "reviewed_6h": 25,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -441,13 +452,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:22:17Z",
+      "checked_at": "2026-12-27T01:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:22:17Z",
+      "checked_at": "2026-12-27T01:26:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -529,7 +540,7 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 123,
+    "discovered": 124,
     "requested": 0,
     "confirmed": 0,
     "reused": 60,
@@ -539,33 +550,21 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 2351,
-    "within_1h": 4,
+    "latest_post_age_seconds": 2591,
+    "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T00:43:06Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 2351,
+    "live_latest_age_seconds": 2591,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
-    {
-      "id": "2136981197972742645",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2136981197972742645",
-      "published_at": "2026-12-27T00:23:15Z",
-      "verified_at": "2026-12-27T00:30:17Z",
-      "excerpt": "昨天睡觉前，开 Codex 持续模式让给 Sip 做一个 iPad 版。 早上醒来，累计运行 12 小时 26 分钟 iPad 搞定了，不仅功能完整，设计感也相当不赖。 Astra 持续模式 YYDS",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
     {
       "id": "2136986194651333008",
       "handle": "scobleizer",
@@ -601,6 +600,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136981197972742645",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2136981197972742645",
+      "published_at": "2026-12-27T00:23:15Z",
+      "verified_at": "2026-12-27T00:30:17Z",
+      "excerpt": "昨天睡觉前，开 Codex 持续模式让给 Sip 做一个 iPad 版。 早上醒来，累计运行 12 小时 26 分钟 iPad 搞定了，不仅功能完整，设计感也相当不赖。 Astra 持续模式 YYDS",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2136975538455531859",
