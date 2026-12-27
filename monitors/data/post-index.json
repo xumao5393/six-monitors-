@@ -1,37 +1,37 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:26:17Z",
+  "checked_at": "2026-12-27T01:30:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
   "deferred": {
-    "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z",
-    "2136928068878897264": "2026-12-27T03:18:17Z"
+    "2136928068878897264": "2026-12-27T03:18:17Z",
+    "2136995593327456383": "2026-12-27T04:30:17Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 7,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:26:17Z",
+  "fetched_at": "2026-12-27T01:30:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:26:17Z",
+    "checked_at": "2026-12-27T01:30:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 9,
+        "latest_raw_at": "2026-12-27T01:16:16Z",
+        "raw_within_1h": 5,
         "received": 300,
-        "matched": 98,
+        "matched": 97,
         "latest_at": "2026-12-27T00:43:06Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 3,
         "received": 300,
         "matched": 96,
         "latest_at": "2026-12-27T00:39:02Z"
@@ -390,23 +390,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:26:17Z",
-    "batch": {
-      "drfeifei": {
-        "at": 1798334777,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T17:30:48Z"
-      }
-    },
+    "checked_at": "2026-12-27T01:30:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
-    "matched": 1,
-    "added": 1,
-    "latest_at": "2026-12-25T17:30:48Z",
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 25,
     "older_only": [
@@ -452,13 +443,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:26:17Z",
+      "checked_at": "2026-12-27T01:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:26:17Z",
+      "checked_at": "2026-12-27T01:30:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -535,32 +526,35 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T00:43:06Z"
+    "latest_discovered_at": "2026-12-27T01:20:27Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
     "discovered": 124,
-    "requested": 0,
+    "requested": 1,
     "confirmed": 0,
     "reused": 60,
-    "rejected": 0,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 2,
     "within_15m": 0,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 2591,
-    "within_1h": 3,
+    "latest_post_age_seconds": 2831,
+    "within_1h": 2,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T00:43:06Z",
+    "latest_live_candidate_at": "2026-12-27T01:20:27Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 2591,
-    "newest_checked_lag_seconds": 0,
+    "live_latest_age_seconds": 590,
+    "newest_checked_lag_seconds": 2241,
     "supplement_failures": [],
     "supplement_verified": 1
   },
@@ -584,18 +578,6 @@
       "published_at": "2026-12-27T00:39:02Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "a rare mango choco pie appears",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136982002243101156",
-      "handle": "bcherny",
-      "url": "https://x.com/bcherny/status/2136982002243101156",
-      "published_at": "2026-12-27T00:26:27Z",
-      "verified_at": "2026-12-27T00:42:17Z",
-      "excerpt": "A fun prompt to try on large brownfield codebases",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -815,6 +797,18 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2136982002243101156",
+      "handle": "bcherny",
+      "url": "https://x.com/bcherny/status/2136982002243101156",
+      "published_at": "2026-12-27T00:26:27Z",
+      "verified_at": "2026-12-27T00:42:17Z",
+      "excerpt": "A fun prompt to try on large brownfield codebases",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136980172557402348",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2136980172557402348",
@@ -869,18 +863,6 @@
       "published_at": "2026-12-26T22:30:08Z",
       "verified_at": "2026-12-26T22:50:17Z",
       "excerpt": "Give Grok @Bot your hardest tasks",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136950577896870018",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950577896870018",
-      "published_at": "2026-12-26T22:21:35Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "Give it 15 mins, should be all set",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1351,6 +1333,18 @@
       "published_at": "2026-12-26T23:44:31Z",
       "verified_at": "2026-12-27T00:26:17Z",
       "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136950577896870018",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950577896870018",
+      "published_at": "2026-12-26T22:21:35Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "Give it 15 mins, should be all set",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
