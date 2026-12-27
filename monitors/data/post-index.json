@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:18:17Z",
+  "checked_at": "2026-12-27T02:22:17Z",
   "ok": true,
-  "partial": false,
-  "mode": "full",
+  "partial": true,
+  "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T03:18:17Z",
     "2136995593327456383": "2026-12-27T04:30:17Z",
@@ -12,30 +12,19 @@
   },
   "hour_requests": 7,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T02:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:18:17Z",
+    "checked_at": "2026-12-27T02:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:00:11Z",
-        "raw_within_1h": 8,
+        "latest_raw_at": "2026-12-27T02:15:00Z",
+        "raw_within_1h": 9,
         "received": 300,
-        "matched": 96,
+        "matched": 95,
         "latest_at": "2026-12-27T02:00:11Z"
       },
       "a": {
@@ -55,7 +44,7 @@
   },
   "authors": {
     "hour": 499538,
-    "used": 2,
+    "used": 3,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -255,7 +244,7 @@
         "latest_at": "2026-12-26T20:53:52Z"
       },
       "civitai": {
-        "at": 1798291817,
+        "at": 1798338137,
         "http": 503,
         "state": "unavailable"
       },
@@ -399,10 +388,17 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:18:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T02:22:17Z",
+    "batch": {
+      "civitai": {
+        "at": 1798338137,
+        "http": 503,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -417,7 +413,8 @@
       "googledeepmind",
       "karpathy",
       "openai",
-      "sama"
+      "sama",
+      "xiaohu"
     ],
     "no_current_evidence": [
       "andrewyng",
@@ -451,48 +448,32 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:18:17Z",
+      "checked_at": "2026-12-27T02:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:18:17Z",
+      "checked_at": "2026-12-27T02:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 11
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T22:17:23Z",
-      "matched": 11,
-      "added": 4
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 19,
-    "roster_discovered": 20,
+    "roster_verified": 18,
+    "roster_discovered": 19,
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 40,
+    "project_verified": 39,
     "handles": [
       "0xink_",
       "abskoop",
-      "andrewcurran_",
       "aravsrinivas",
       "arena",
       "bcherny",
@@ -546,7 +527,6 @@
       "venturetwins",
       "vista8",
       "vllm_project",
-      "xiaohu",
       "xudong07452910",
       "ylecun"
     ],
@@ -554,27 +534,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 260,
-    "requested": 4,
-    "confirmed": 4,
-    "reused": 56,
+    "archives": 0,
+    "discovered": 108,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 58,
     "rejected": 0,
-    "items": 60,
-    "stale": 0,
+    "items": 59,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 32,
+    "live_verified": 31,
     "latest_verified_post_at": "2026-12-27T02:00:11Z",
-    "latest_post_age_seconds": 1086,
+    "latest_post_age_seconds": 1326,
     "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T02:00:11Z",
-    "author_rss_verified": 10,
-    "live_latest_age_seconds": 1086,
+    "author_rss_verified": 9,
+    "live_latest_age_seconds": 1326,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -850,18 +830,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136467242623946825",
-      "handle": "xiaohu",
-      "url": "https://x.com/xiaohu/status/2136467242623946825",
-      "published_at": "2026-12-25T14:20:58Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "这 Claude 用量根本用不完啊 我跑冒烟了 用量进度条都不动啊 如果是这样的用量 真是要把我锁死在电脑前了🤣 而且开到最大的 MAX 和 Fable 一起跑，爽翻天了",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136986194651333008",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2136986194651333008",
@@ -1058,18 +1026,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136917226699821403",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
-      "published_at": "2026-12-26T20:09:03Z",
-      "verified_at": "2026-12-26T20:22:17Z",
-      "excerpt": "He strikes without warning. Nowhere is safe.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136884757870834024",
@@ -1452,6 +1408,19 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136917226699821403",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
+      "published_at": "2026-12-26T20:09:03Z",
+      "verified_at": "2026-12-26T20:22:17Z",
+      "excerpt": "He strikes without warning. Nowhere is safe.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
