@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T04:58:17Z",
+  "checked_at": "2026-12-27T05:02:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -8,19 +8,19 @@
     "2136997001174909025": "2026-12-27T05:10:17Z",
     "2136928068878897264": "2026-12-27T06:18:17Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T04:58:17Z",
+  "fetched_at": "2026-12-27T05:02:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T04:58:17Z",
+    "checked_at": "2026-12-27T05:02:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T04:21:44Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 7,
         "received": 300,
         "matched": 95,
         "latest_at": "2026-12-27T04:18:24Z"
@@ -29,7 +29,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T04:30:00Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 13,
         "received": 300,
         "matched": 97,
         "latest_at": "2026-12-27T04:18:24Z"
@@ -41,8 +41,8 @@
     "latest_at": "2026-12-27T04:18:24Z"
   },
   "authors": {
-    "hour": 499540,
-    "used": 7,
+    "hour": 499541,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -318,9 +318,10 @@
         "retried": true
       },
       "paulg": {
-        "at": 1798317497,
+        "at": 1798347737,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "pewresearch": {
         "at": 1798318457,
@@ -386,10 +387,18 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T04:58:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T05:02:17Z",
+    "batch": {
+      "paulg": {
+        "at": 1798347737,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -442,13 +451,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T04:58:17Z",
+      "checked_at": "2026-12-27T05:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T04:58:17Z",
+      "checked_at": "2026-12-27T05:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
@@ -538,12 +547,12 @@
     "within_15m": 0,
     "live_verified": 34,
     "latest_verified_post_at": "2026-12-27T04:18:24Z",
-    "latest_post_age_seconds": 2393,
+    "latest_post_age_seconds": 2633,
     "within_1h": 5,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T04:18:24Z",
     "author_rss_verified": 7,
-    "live_latest_age_seconds": 2393,
+    "live_latest_age_seconds": 2633,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -1141,27 +1150,6 @@
       ]
     },
     {
-      "id": "2136688457280098414",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2136688457280098414",
-      "published_at": "2026-12-26T05:00:00Z",
-      "verified_at": "2026-12-27T04:18:17Z",
-      "excerpt": "In December 1965, an IBM 1620 computer at Arlington State College (now the University of Texas at Arlington)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136688457280098414/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2136928067071176771",
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2136928067071176771",
@@ -1177,6 +1165,27 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136688457280098414",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2136688457280098414",
+      "published_at": "2026-12-26T05:00:00Z",
+      "verified_at": "2026-12-27T04:18:17Z",
+      "excerpt": "In December 1965, an IBM 1620 computer at Arlington State College (now the University of Texas at Arlington)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136688457280098414/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
