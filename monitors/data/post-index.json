@@ -1,11 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T14:45:44Z",
+  "checked_at": "2026-12-27T15:21:14Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
-    "2137089128076378449": "2026-12-27T14:47:13Z",
     "2137162511455818013": "2026-12-27T15:47:14Z",
     "2137104636310147280": "2026-12-27T15:47:14Z",
     "2137098672769019945": "2026-12-27T15:47:14Z",
@@ -14,59 +13,46 @@
     "2137122953053749354": "2026-12-27T17:45:44Z",
     "2137104185997107303": "2026-12-27T17:45:44Z"
   },
-  "hour_requests": 11,
+  "hour_requests": 4,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T14:45:44Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T15:21:14Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T14:45:44Z",
+    "checked_at": "2026-12-27T15:21:14Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T14:30:00Z",
-        "raw_within_1h": 10,
+        "latest_raw_at": "2026-12-27T15:09:09Z",
+        "raw_within_1h": 6,
         "received": 300,
-        "matched": 97,
-        "latest_at": "2026-12-27T13:59:15Z"
+        "matched": 103,
+        "latest_at": "2026-12-27T15:09:09Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T14:34:13Z",
-        "raw_within_1h": 17,
+        "latest_raw_at": "2026-12-27T15:09:09Z",
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 74,
-        "latest_at": "2026-12-27T13:06:00Z"
+        "matched": 76,
+        "latest_at": "2026-12-27T15:09:09Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 106,
-    "latest_at": "2026-12-27T13:59:15Z"
+    "matched": 110,
+    "latest_at": "2026-12-27T15:09:09Z"
   },
   "authors": {
-    "hour": 499550,
+    "hour": 499551,
     "used": 2,
     "history": {
       "vista8": {
-        "at": 1798331417,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-27T00:23:15Z"
+        "at": 1798384874,
+        "http": 0,
+        "state": "unavailable"
       },
       "dotey": {
         "at": 1798345817,
@@ -79,7 +65,7 @@
         "state": "unavailable"
       },
       "sama": {
-        "at": 1798342937,
+        "at": 1798384874,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -406,22 +392,23 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T14:45:44Z",
+    "checked_at": "2026-12-27T15:21:14Z",
     "batch": {
-      "testingcatalog": {
-        "at": 1798382744,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
-      },
-      "karpathy": {
-        "at": 1798382744,
+      "vista8": {
+        "at": 1798384874,
         "http": 0,
         "state": "unavailable"
+      },
+      "sama": {
+        "at": 1798384874,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T18:14:33Z"
       }
     },
-    "success": 0,
-    "state": "unavailable",
+    "success": 1,
+    "state": "partial",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -430,6 +417,7 @@
     "reviewed_6h": 3,
     "older_only": [
       "_akhaliq",
+      "sama",
       "xiaohu"
     ],
     "no_current_evidence": [
@@ -469,47 +457,35 @@
       "rileybrown",
       "rowancheung",
       "runwayml",
-      "sama",
       "shao__meng",
       "simonw",
       "spacex",
       "techhalla",
+      "umesh_ai",
       "ylecun"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T14:45:44Z",
+      "checked_at": "2026-12-27T15:21:14Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T14:45:44Z",
+      "checked_at": "2026-12-27T15:21:14Z",
       "ok": true,
       "http": 200,
       "rows": 7
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 503,
-      "ok": false
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-27T13:50:59Z",
-      "matched": 6,
-      "added": 1
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 11,
-    "roster_discovered": 11,
+    "roster_verified": 10,
+    "roster_discovered": 10,
     "roster_unverified": [],
     "project_verified": 30,
     "handles": [
@@ -550,46 +526,64 @@
       "testingcatalog",
       "theaigrid",
       "thsottiaux",
-      "umesh_ai",
       "venturetwins",
       "vista8",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-27T14:38:14Z"
+    "latest_discovered_at": "2026-12-27T15:09:09Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 230,
-    "requested": 11,
-    "confirmed": 9,
-    "reused": 51,
-    "rejected": 2,
-    "failure_counts": {
-      "text": 2
-    },
+    "archives": 0,
+    "discovered": 113,
+    "requested": 4,
+    "confirmed": 4,
+    "reused": 56,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 1,
-    "live_verified": 44,
-    "latest_verified_post_at": "2026-12-27T14:38:14Z",
-    "latest_post_age_seconds": 450,
-    "within_1h": 3,
+    "live_verified": 46,
+    "latest_verified_post_at": "2026-12-27T15:09:09Z",
+    "latest_post_age_seconds": 725,
+    "within_1h": 5,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T14:38:14Z",
-    "author_rss_verified": 1,
-    "live_latest_age_seconds": 450,
+    "latest_live_candidate_at": "2026-12-27T15:09:09Z",
+    "author_rss_verified": 0,
+    "live_latest_age_seconds": 725,
     "newest_checked_lag_seconds": 0,
-    "supplement_failures": [
-      "signal"
-    ],
+    "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
+    {
+      "id": "2137204142892368157",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137204142892368157",
+      "published_at": "2026-12-27T15:09:09Z",
+      "verified_at": "2026-12-27T15:21:14Z",
+      "excerpt": "Imagine millions of agents collaborating on a single project at once. @dN0t and @devopsjacquie riff on that an",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137201861954294133",
+      "handle": "cohere",
+      "url": "https://x.com/cohere/status/2137201861954294133",
+      "published_at": "2026-12-27T15:00:05Z",
+      "verified_at": "2026-12-27T15:21:14Z",
+      "excerpt": "Thank you to all of our partners who’ve helped make Transcribe 2 easier to use, customize, and fine-tune.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2137196360676069418",
       "handle": "gregisenberg",
@@ -603,36 +597,24 @@
       "discovery": "watch"
     },
     {
-      "id": "2137186549737697707",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2137186549737697707",
-      "published_at": "2026-12-27T13:59:15Z",
-      "verified_at": "2026-12-27T14:45:44Z",
-      "excerpt": "“They gave Anthropic the keys…” A future you can change if you act now and speak up.",
+      "id": "2137194037987926391",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137194037987926391",
+      "published_at": "2026-12-27T14:29:00Z",
+      "verified_at": "2026-12-27T15:21:14Z",
+      "excerpt": "2026 was the year AI stopped being a chatbot. In January most of us still opened a box,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2137185587866087750",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2137185587866087750",
-      "published_at": "2026-12-27T13:55:25Z",
-      "verified_at": "2026-12-27T14:45:44Z",
-      "excerpt": "I get so much done thanks to the daily codex reset. i love it. Hope it continues a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136999080434008348",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2136999080434008348",
-      "published_at": "2026-12-27T01:34:18Z",
-      "verified_at": "2026-12-27T14:45:44Z",
-      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
+      "id": "2137201861706838320",
+      "handle": "cohere",
+      "url": "https://x.com/cohere/status/2137201861706838320",
+      "published_at": "2026-12-27T15:00:05Z",
+      "verified_at": "2026-12-27T15:21:14Z",
+      "excerpt": "Last but not least, for fine-tuning, Transcribe 2 runs: - fine-tuned on your own data, thanks to @axolotl_ai",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -687,6 +669,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136999080434008348",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2136999080434008348",
+      "published_at": "2026-12-27T01:34:18Z",
+      "verified_at": "2026-12-27T14:45:44Z",
+      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136981197972742645",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136981197972742645",
@@ -731,16 +725,28 @@
       ]
     },
     {
-      "id": "2136864156095840289",
-      "handle": "umesh_ai",
-      "url": "https://x.com/umesh_ai/status/2136864156095840289",
-      "published_at": "2026-12-26T16:38:10Z",
-      "verified_at": "2026-12-27T08:47:15Z",
-      "excerpt": "Even as a pro-AI guy, I’m nervous about a \"Skydive\" feature on iOS. What if things go wrong?",
+      "id": "2137109582929449404",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137109582929449404",
+      "published_at": "2026-12-27T08:53:24Z",
+      "verified_at": "2026-12-27T09:47:14Z",
+      "excerpt": "可能最近很多人都看到了“shift left”这个词，最早是 Lauren 在推文里面写的： “每当你发现自己在纠正智能体时，就告诉它把检查‘前置’（shift left）。” 我在这里把“shift left”这个词翻",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss"
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137096617652019669",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137096617652019669",
+      "published_at": "2026-12-27T08:01:53Z",
+      "verified_at": "2026-12-27T10:47:14Z",
+      "excerpt": "SPACEXSI 🔥: Internal Grok 4.8 benchmarks on Artificial Analysis v5.1.1 put the 1.8T looped frontrunner at 56.8",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136719728257458259",
@@ -754,24 +760,36 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137173149556920501",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2137173149556920501",
-      "published_at": "2026-12-27T13:06:00Z",
+      "id": "2137186549737697707",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2137186549737697707",
+      "published_at": "2026-12-27T13:59:15Z",
       "verified_at": "2026-12-27T14:45:44Z",
-      "excerpt": "Tilly Lockey is double amputee due to meningococcal septicaemia. She can literally snap on a robotic hand and",
+      "excerpt": "“They gave Anthropic the keys…” A future you can change if you act now and speak up.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2137148301502021756",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137148301502021756",
-      "published_at": "2026-12-27T11:27:16Z",
-      "verified_at": "2026-12-27T12:47:14Z",
-      "excerpt": "The next four parts will look at frontier models, agents and work, coding and creative AI, and science,",
+      "id": "2137185587866087750",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2137185587866087750",
+      "published_at": "2026-12-27T13:55:25Z",
+      "verified_at": "2026-12-27T14:45:44Z",
+      "excerpt": "I get so much done thanks to the daily codex reset. i love it. Hope it continues a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137173149556920501",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2137173149556920501",
+      "published_at": "2026-12-27T13:06:00Z",
+      "verified_at": "2026-12-27T14:45:44Z",
+      "excerpt": "Tilly Lockey is double amputee due to meningococcal septicaemia. She can literally snap on a robotic hand and",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -814,24 +832,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137108987036217709",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137108987036217709",
-      "published_at": "2026-12-27T08:51:02Z",
-      "verified_at": "2026-12-27T09:47:14Z",
-      "excerpt": "lol but does Calypso not own any stock?",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137159329639739579",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2137159329639739579",
       "published_at": "2026-12-27T12:11:05Z",
       "verified_at": "2026-12-27T13:47:12Z",
       "excerpt": "KlingAI Research releases RSI-Galaxy: a recursive self-improvement framework for general agents Evolves task-s",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137108987036217709",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137108987036217709",
+      "published_at": "2026-12-27T08:51:02Z",
+      "verified_at": "2026-12-27T09:47:14Z",
+      "excerpt": "lol but does Calypso not own any stock?",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -978,27 +996,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136928067071176771",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2136928067071176771",
-      "published_at": "2026-12-26T20:52:08Z",
-      "verified_at": "2026-12-27T13:47:12Z",
-      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2136927535631900793",
       "handle": "github",
       "url": "https://x.com/github/status/2136927535631900793",
@@ -1008,27 +1005,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
       "prefix_chars": 24
-    },
-    {
-      "id": "2136884757870834024",
-      "handle": "cohere",
-      "url": "https://x.com/cohere/status/2136884757870834024",
-      "published_at": "2026-12-26T18:00:02Z",
-      "verified_at": "2026-12-27T12:47:14Z",
-      "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136884757870834024/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2136857352766710097",
@@ -1082,18 +1058,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
-    },
-    {
-      "id": "2137018957622382921",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2137018957622382921",
-      "published_at": "2026-12-27T02:53:18Z",
-      "verified_at": "2026-12-27T09:47:14Z",
-      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136799848082857995",
@@ -1151,18 +1115,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137109582929449404",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2137109582929449404",
-      "published_at": "2026-12-27T08:53:24Z",
-      "verified_at": "2026-12-27T09:47:14Z",
-      "excerpt": "可能最近很多人都看到了“shift left”这个词，最早是 Lauren 在推文里面写的： “每当你发现自己在纠正智能体时，就告诉它把检查‘前置’（shift left）。” 我在这里把“shift left”这个词翻",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137178559525327339",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2137178559525327339",
@@ -1175,12 +1127,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137148289514611061",
+      "id": "2137148301502021756",
       "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137148289514611061",
-      "published_at": "2026-12-27T11:27:13Z",
+      "url": "https://x.com/koltregaskes/status/2137148301502021756",
+      "published_at": "2026-12-27T11:27:16Z",
       "verified_at": "2026-12-27T12:47:14Z",
-      "excerpt": "Science, hardware and economics Biology and physics could see faster discovery, humanoids could start reaching",
+      "excerpt": "The next four parts will look at frontier models, agents and work, coding and creative AI, and science,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1211,12 +1163,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137096617652019669",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137096617652019669",
-      "published_at": "2026-12-27T08:01:53Z",
-      "verified_at": "2026-12-27T10:47:14Z",
-      "excerpt": "SPACEXSI 🔥: Internal Grok 4.8 benchmarks on Artificial Analysis v5.1.1 put the 1.8T looped frontrunner at 56.8",
+      "id": "2137064506421543112",
+      "handle": "fchollet",
+      "url": "https://x.com/fchollet/status/2137064506421543112",
+      "published_at": "2026-12-27T05:54:17Z",
+      "verified_at": "2026-12-27T12:47:14Z",
+      "excerpt": "As it turns out, you *can* play 20 questions with nature and win",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1229,18 +1181,6 @@
       "published_at": "2026-12-27T08:31:13Z",
       "verified_at": "2026-12-27T11:47:13Z",
       "excerpt": "The problem with consciousness arguments is @boardyai already feels conscious to me. Even though it's running ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137064506421543112",
-      "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2137064506421543112",
-      "published_at": "2026-12-27T05:54:17Z",
-      "verified_at": "2026-12-27T12:47:14Z",
-      "excerpt": "As it turns out, you *can* play 20 questions with nature and win",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1328,17 +1268,6 @@
       ]
     },
     {
-      "id": "2136843641737859467",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2136843641737859467",
-      "published_at": "2026-12-26T15:16:39Z",
-      "verified_at": "2026-12-27T11:47:13Z",
-      "excerpt": "I hate the unthinking assumption that the humanities and social sciences are doomed due to AI. Like many",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137060714212733273",
       "handle": "xudong07452910",
       "url": "https://x.com/xudong07452910/status/2137060714212733273",
@@ -1373,14 +1302,14 @@
       ]
     },
     {
-      "id": "2137009519335182585",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2137009519335182585",
-      "published_at": "2026-12-27T02:15:47Z",
-      "verified_at": "2026-12-27T08:47:15Z",
-      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
+      "id": "2137018957622382921",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2137018957622382921",
+      "published_at": "2026-12-27T02:53:18Z",
+      "verified_at": "2026-12-27T09:47:14Z",
+      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
+      "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1405,6 +1334,38 @@
       "excerpt": "On Christmas Eve, 2021, I had a dream in which I was visited by an angel. The angel",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136928067071176771",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2136928067071176771",
+      "published_at": "2026-12-26T20:52:08Z",
+      "verified_at": "2026-12-27T13:47:12Z",
+      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136843641737859467",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2136843641737859467",
+      "published_at": "2026-12-26T15:16:39Z",
+      "verified_at": "2026-12-27T11:47:13Z",
+      "excerpt": "I hate the unthinking assumption that the humanities and social sciences are doomed due to AI. Like many",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
       "prefix_chars": 24
     }
   ],
