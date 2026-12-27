@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T03:54:17Z",
+  "checked_at": "2026-12-27T03:58:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -12,17 +12,17 @@
   },
   "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T03:54:17Z",
+  "fetched_at": "2026-12-27T03:58:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T03:54:17Z",
+    "checked_at": "2026-12-27T03:58:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T03:47:33Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 7,
         "received": 300,
         "matched": 91,
         "latest_at": "2026-12-27T03:47:33Z"
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T03:43:28Z",
-        "raw_within_1h": 8,
+        "raw_within_1h": 7,
         "received": 300,
         "matched": 93,
         "latest_at": "2026-12-27T03:43:28Z"
@@ -44,7 +44,7 @@
   },
   "authors": {
     "hour": 499539,
-    "used": 7,
+    "used": 8,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -136,9 +136,11 @@
         "latest_at": "2026-12-26T23:16:07Z"
       },
       "rasbt": {
-        "at": 1798317017,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798343897,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T14:16:00Z"
       },
       "fchollet": {
         "at": 1798327577,
@@ -394,16 +396,25 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T03:54:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T03:58:17Z",
+    "batch": {
+      "rasbt": {
+        "at": 1798343897,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T14:16:00Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 32,
+    "reviewed_6h": 33,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -417,6 +428,7 @@
       "karpathy",
       "lennysan",
       "openai",
+      "rasbt",
       "sama",
       "xiaohu"
     ],
@@ -436,7 +448,6 @@
       "pewresearch",
       "pika_labs",
       "polymarket",
-      "rasbt",
       "rileybrown",
       "rowancheung",
       "runwayml",
@@ -445,13 +456,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T03:54:17Z",
+      "checked_at": "2026-12-27T03:58:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T03:54:17Z",
+      "checked_at": "2026-12-27T03:58:17Z",
       "ok": true,
       "http": 200,
       "rows": 7
@@ -541,16 +552,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
-    "within_15m": 3,
+    "authors_within_1h": 3,
+    "within_15m": 2,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T03:47:33Z",
-    "latest_post_age_seconds": 404,
-    "within_1h": 6,
+    "latest_post_age_seconds": 644,
+    "within_1h": 5,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T03:47:33Z",
     "author_rss_verified": 12,
-    "live_latest_age_seconds": 404,
+    "live_latest_age_seconds": 644,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -587,18 +598,6 @@
       "published_at": "2026-12-27T03:35:45Z",
       "verified_at": "2026-12-27T03:46:17Z",
       "excerpt": "last (?) note: though I hate Dario, it has more to do with the enormity of the problem.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137019875612602403",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2137019875612602403",
-      "published_at": "2026-12-27T02:56:56Z",
-      "verified_at": "2026-12-27T03:18:17Z",
-      "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -898,6 +897,18 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2137019875612602403",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137019875612602403",
+      "published_at": "2026-12-27T02:56:56Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137018957622382921",
       "handle": "goodside",
       "url": "https://x.com/goodside/status/2137018957622382921",
@@ -1004,24 +1015,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136944519728025754",
-      "handle": "venturetwins",
-      "url": "https://x.com/venturetwins/status/2136944519728025754",
-      "published_at": "2026-12-26T21:57:30Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "You don’t realize how much of your communication is contingent on the 😂 emoji until you have to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136996989208568104",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2136996989208568104",
       "published_at": "2026-12-27T01:26:00Z",
       "verified_at": "2026-12-27T02:10:17Z",
       "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136944519728025754",
+      "handle": "venturetwins",
+      "url": "https://x.com/venturetwins/status/2136944519728025754",
+      "published_at": "2026-12-26T21:57:30Z",
+      "verified_at": "2026-12-26T23:18:17Z",
+      "excerpt": "You don’t realize how much of your communication is contingent on the 😂 emoji until you have to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
