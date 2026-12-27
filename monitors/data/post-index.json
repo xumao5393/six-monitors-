@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:38:17Z",
+  "checked_at": "2026-12-27T02:42:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T03:18:17Z",
@@ -12,11 +12,11 @@
   },
   "hour_requests": 9,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:38:17Z",
+  "fetched_at": "2026-12-27T02:42:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:38:17Z",
+    "checked_at": "2026-12-27T02:42:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -390,19 +390,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:38:17Z",
-    "batch": {
-      "dummerspast39": {
-        "at": 1798339097,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T20:04:13Z"
-      }
-    },
+    "checked_at": "2026-12-27T02:42:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -452,16 +443,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:38:17Z",
+      "checked_at": "2026-12-27T02:42:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:38:17Z",
+      "checked_at": "2026-12-27T02:42:17Z",
       "ok": true,
       "http": 200,
-      "rows": 11
+      "rows": 8
     }
   },
   "supplements": {},
@@ -472,7 +463,7 @@
     "roster_verified": 19,
     "roster_discovered": 19,
     "roster_unverified": [],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "0xink_",
       "abskoop",
@@ -515,7 +506,6 @@
       "qualcomm",
       "rainmaker1973",
       "sawyermerritt",
-      "scaling01",
       "scobleizer",
       "shao__meng",
       "sourcegraph",
@@ -538,26 +528,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 109,
+    "discovered": 108,
     "requested": 0,
     "confirmed": 0,
-    "reused": 60,
+    "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 2,
     "within_15m": 0,
-    "live_verified": 32,
+    "live_verified": 31,
     "latest_verified_post_at": "2026-12-27T02:15:47Z",
-    "latest_post_age_seconds": 1350,
+    "latest_post_age_seconds": 1590,
     "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T02:15:47Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 1350,
+    "live_latest_age_seconds": 1590,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -1019,18 +1009,6 @@
       ]
     },
     {
-      "id": "2136923406306357321",
-      "handle": "scaling01",
-      "url": "https://x.com/scaling01/status/2136923406306357321",
-      "published_at": "2026-12-26T20:33:36Z",
-      "verified_at": "2026-12-26T20:42:17Z",
-      "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136884757870834024",
       "handle": "cohere",
       "url": "https://x.com/cohere/status/2136884757870834024",
@@ -1435,6 +1413,19 @@
       "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136923406306357321",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2136923406306357321",
+      "published_at": "2026-12-26T20:33:36Z",
+      "verified_at": "2026-12-26T20:42:17Z",
+      "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
