@@ -7,7 +7,9 @@ on:
       - '.github/scripts/**'
       - '.github/workflows/snapshot.yml'
   schedule:
-    - cron: '2-57/5 * * * *'  # Catch up the hourly edition at :17 or later
+    # Keep the hourly slot separate. Any later slot can still catch it up.
+    - cron: '17 * * * *'
+    - cron: '2,7,12,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -19,11 +21,14 @@ concurrency:
 
 jobs:
   snapshot:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,8 +37,7 @@ jobs:
 
       - name: Sync to latest
         run: |
-          git fetch origin main
-          git rebase origin/main
+          git pull --ff-only origin main
 
       - name: Check publication lease and edition clock
         run: |
@@ -66,8 +70,12 @@ jobs:
               echo "pushed on attempt $attempt"
               exit 0
             fi
-            echo "push rejected (attempt $attempt); discarding our commit and regenerating from latest main..."
+            echo "push rejected (attempt $attempt); checking latest main before retrying..."
             git fetch origin main
+            if ! git diff --quiet HEAD^ origin/main -- monitors/data/post-index.json; then
+              echo "A newer X snapshot won the race. Keep its request counters."
+              exit 0
+            fi
             git reset --hard origin/main
             if [ "$(python -B .github/scripts/x_trial.py --mode)" = "skip" ]; then exit 0; fi
             python .github/scripts/snapshot.py "$SNAPSHOT_MODE"
