@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T00:18:17Z",
+  "checked_at": "2026-12-27T00:22:17Z",
   "ok": true,
-  "partial": true,
-  "mode": "full",
+  "partial": false,
+  "mode": "fast",
   "deferred": {
     "2136825876293517327": "2026-12-27T01:18:17Z",
     "2136951657540014199": "2026-12-27T01:30:17Z",
@@ -13,37 +13,26 @@
   },
   "hour_requests": 12,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T00:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T00:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T00:18:17Z",
+    "checked_at": "2026-12-27T00:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T00:12:08Z",
-        "raw_within_1h": 11,
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 100,
+        "matched": 98,
         "latest_at": "2026-12-26T23:16:08Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T23:46:32Z",
-        "raw_within_1h": 12,
+        "raw_within_1h": 10,
         "received": 300,
         "matched": 90,
         "latest_at": "2026-12-26T23:30:01Z"
@@ -51,12 +40,12 @@
     },
     "partial": false,
     "received": 600,
-    "matched": 105,
+    "matched": 103,
     "latest_at": "2026-12-26T23:30:01Z"
   },
   "authors": {
     "hour": 499536,
-    "used": 2,
+    "used": 3,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -94,11 +83,9 @@
         "latest_at": "2026-12-25T07:11:56Z"
       },
       "testingcatalog": {
-        "at": 1798267635,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T19:57:24Z"
+        "at": 1798330937,
+        "http": 0,
+        "state": "unavailable"
       },
       "openai": {
         "at": 1798314137,
@@ -400,10 +387,17 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T00:18:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T00:22:17Z",
+    "batch": {
+      "testingcatalog": {
+        "at": 1798330937,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -455,34 +449,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T00:18:17Z",
+      "checked_at": "2026-12-27T00:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T00:18:17Z",
+      "checked_at": "2026-12-27T00:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T22:17:23Z",
-      "matched": 12,
-      "added": 5
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -553,15 +532,12 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 243,
-    "requested": 11,
-    "confirmed": 10,
-    "reused": 50,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "archives": 0,
+    "discovered": 107,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -571,12 +547,12 @@
     "within_15m": 0,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-26T23:30:01Z",
-    "latest_post_age_seconds": 2896,
+    "latest_post_age_seconds": 3136,
     "within_1h": 1,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:30:01Z",
     "author_rss_verified": 8,
-    "live_latest_age_seconds": 2896,
+    "live_latest_age_seconds": 3136,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
