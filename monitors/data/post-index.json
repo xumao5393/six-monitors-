@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:30:17Z",
+  "checked_at": "2026-12-27T01:34:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -10,41 +10,41 @@
     "2136928068878897264": "2026-12-27T03:18:17Z",
     "2136995593327456383": "2026-12-27T04:30:17Z"
   },
-  "hour_requests": 7,
+  "hour_requests": 9,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:30:17Z",
+  "fetched_at": "2026-12-27T01:34:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:30:17Z",
+    "checked_at": "2026-12-27T01:34:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T01:16:16Z",
-        "raw_within_1h": 5,
+        "latest_raw_at": "2026-12-27T01:31:18Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 97,
-        "latest_at": "2026-12-27T00:43:06Z"
+        "matched": 95,
+        "latest_at": "2026-12-27T01:31:18Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 3,
+        "latest_raw_at": "2026-12-27T01:23:30Z",
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 96,
-        "latest_at": "2026-12-27T00:39:02Z"
+        "matched": 98,
+        "latest_at": "2026-12-27T01:23:30Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 119,
-    "latest_at": "2026-12-27T00:43:06Z"
+    "matched": 118,
+    "latest_at": "2026-12-27T01:31:18Z"
   },
   "authors": {
     "hour": 499537,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -227,11 +227,9 @@
         "state": "unavailable"
       },
       "benthompson": {
-        "at": 1798269977,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-22T23:31:08Z"
+        "at": 1798335257,
+        "http": 0,
+        "state": "unavailable"
       },
       "emollick": {
         "at": 1798269977,
@@ -390,10 +388,17 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:30:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T01:34:17Z",
+    "batch": {
+      "benthompson": {
+        "at": 1798335257,
+        "http": 0,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -427,6 +432,7 @@
       "jeffdean",
       "karminski3",
       "lennysan",
+      "lumalabsai",
       "nasa",
       "ourworldindata",
       "paulg",
@@ -443,13 +449,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:30:17Z",
+      "checked_at": "2026-12-27T01:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:30:17Z",
+      "checked_at": "2026-12-27T01:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -460,8 +466,8 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 18,
-    "roster_discovered": 19,
+    "roster_verified": 17,
+    "roster_discovered": 18,
     "roster_unverified": [
       "ehuanglu"
     ],
@@ -495,7 +501,6 @@
       "koltregaskes",
       "langchain",
       "levelsio",
-      "lumalabsai",
       "markgurman",
       "mattshumer_",
       "minchoi",
@@ -526,39 +531,48 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T01:20:27Z"
+    "latest_discovered_at": "2026-12-27T01:31:18Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 124,
-    "requested": 1,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "discovered": 123,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
-    "within_15m": 0,
-    "live_verified": 32,
-    "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 2831,
-    "within_1h": 2,
+    "authors_within_1h": 3,
+    "within_15m": 2,
+    "live_verified": 33,
+    "latest_verified_post_at": "2026-12-27T01:31:18Z",
+    "latest_post_age_seconds": 179,
+    "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T01:20:27Z",
-    "author_rss_verified": 10,
-    "live_latest_age_seconds": 590,
-    "newest_checked_lag_seconds": 2241,
+    "latest_live_candidate_at": "2026-12-27T01:31:18Z",
+    "author_rss_verified": 9,
+    "live_latest_age_seconds": 179,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136998325471563818",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136998325471563818",
+      "published_at": "2026-12-27T01:31:18Z",
+      "verified_at": "2026-12-27T01:34:17Z",
+      "excerpt": "I've just had 4 days without power, and the main reason I'm not cooked (literally) is that the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136986194651333008",
       "handle": "scobleizer",
@@ -578,6 +592,18 @@
       "published_at": "2026-12-27T00:39:02Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "a rare mango choco pie appears",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136996359286714547",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136996359286714547",
+      "published_at": "2026-12-27T01:23:30Z",
+      "verified_at": "2026-12-27T01:34:17Z",
+      "excerpt": "I don't want to clutch my pearls about this, in my book Wentworth was very honest about his",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -773,18 +799,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136469514711949464",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2136469514711949464",
-      "published_at": "2026-12-25T14:30:00Z",
-      "verified_at": "2026-12-26T19:34:17Z",
-      "excerpt": "Merry Christmas from Pip 🎄 Pip started as a still image. Motion Studio in Luma Build brought it",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136467242623946825",
       "handle": "xiaohu",
       "url": "https://x.com/xiaohu/status/2136467242623946825",
@@ -803,18 +817,6 @@
       "published_at": "2026-12-27T00:26:27Z",
       "verified_at": "2026-12-27T00:42:17Z",
       "excerpt": "A fun prompt to try on large brownfield codebases",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136980172557402348",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136980172557402348",
-      "published_at": "2026-12-27T00:19:10Z",
-      "verified_at": "2026-12-27T00:46:17Z",
-      "excerpt": "you old beards may cringe at this but it's probably the endgame",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -923,6 +925,18 @@
       "published_at": "2026-12-26T20:09:03Z",
       "verified_at": "2026-12-26T20:22:17Z",
       "excerpt": "He strikes without warning. Nowhere is safe.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136950577896870018",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136950577896870018",
+      "published_at": "2026-12-26T22:21:35Z",
+      "verified_at": "2026-12-26T23:06:17Z",
+      "excerpt": "Give it 15 mins, should be all set",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1333,18 +1347,6 @@
       "published_at": "2026-12-26T23:44:31Z",
       "verified_at": "2026-12-27T00:26:17Z",
       "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136950577896870018",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136950577896870018",
-      "published_at": "2026-12-26T22:21:35Z",
-      "verified_at": "2026-12-26T23:06:17Z",
-      "excerpt": "Give it 15 mins, should be all set",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
