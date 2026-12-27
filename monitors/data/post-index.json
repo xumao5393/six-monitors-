@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T06:02:17Z",
+  "checked_at": "2026-12-27T06:06:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -10,41 +10,41 @@
     "2136954272038404240": "2026-12-27T08:18:17Z",
     "2136997001174909025": "2026-12-27T08:18:17Z"
   },
-  "hour_requests": 2,
+  "hour_requests": 3,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T06:02:17Z",
+  "fetched_at": "2026-12-27T06:06:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T06:02:17Z",
+    "checked_at": "2026-12-27T06:06:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T06:01:06Z",
-        "raw_within_1h": 21,
+        "raw_within_1h": 26,
         "received": 300,
-        "matched": 91,
+        "matched": 90,
         "latest_at": "2026-12-27T06:01:06Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:58:29Z",
-        "raw_within_1h": 22,
+        "raw_within_1h": 27,
         "received": 300,
-        "matched": 102,
+        "matched": 101,
         "latest_at": "2026-12-27T05:58:29Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 106,
+    "matched": 105,
     "latest_at": "2026-12-27T06:01:06Z"
   },
   "authors": {
     "hour": 499542,
-    "used": 0,
+    "used": 1,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -345,9 +345,10 @@
         "latest_at": "2026-12-27T05:11:12Z"
       },
       "rileybrown": {
-        "at": 1798320857,
+        "at": 1798351577,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "rowancheung": {
         "at": 1798321817,
@@ -393,10 +394,18 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T06:02:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T06:06:17Z",
+    "batch": {
+      "rileybrown": {
+        "at": 1798351577,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -450,13 +459,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T06:02:17Z",
+      "checked_at": "2026-12-27T06:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T06:02:17Z",
+      "checked_at": "2026-12-27T06:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
@@ -472,7 +481,7 @@
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "0xink_",
       "abskoop",
@@ -496,7 +505,6 @@
       "hbcoop_",
       "heygen",
       "huggingpapers",
-      "hume_ai",
       "jiqizhixin",
       "kimmonismus",
       "koltregaskes",
@@ -533,26 +541,26 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 108,
-    "requested": 2,
-    "confirmed": 2,
+    "discovered": 107,
+    "requested": 1,
+    "confirmed": 1,
     "reused": 57,
     "rejected": 0,
-    "items": 60,
+    "items": 59,
     "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 3,
     "live_verified": 34,
     "latest_verified_post_at": "2026-12-27T06:01:06Z",
-    "latest_post_age_seconds": 71,
-    "within_1h": 4,
+    "latest_post_age_seconds": 311,
+    "within_1h": 5,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T06:01:06Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 71,
+    "live_latest_age_seconds": 311,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -589,6 +597,18 @@
       "published_at": "2026-12-27T06:01:06Z",
       "verified_at": "2026-12-27T06:02:17Z",
       "excerpt": "my position on Anthropic's theory of victory and my opposition to their supremacy bonus: my idea of the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137057147057844363",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2137057147057844363",
+      "published_at": "2026-12-27T05:25:03Z",
+      "verified_at": "2026-12-27T06:06:17Z",
+      "excerpt": "When you stare at the results from a neural network for hours you are AI Pilled. I watched",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -787,18 +807,6 @@
       "published_at": "2026-12-27T03:53:25Z",
       "verified_at": "2026-12-27T04:18:17Z",
       "excerpt": "TONIGHT! 📻 10:00 PM PT The Unknown Frequency: The Keepers of Flannan Isles (premiere) This story will leave",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137032610241241577",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137032610241241577",
-      "published_at": "2026-12-27T03:47:33Z",
-      "verified_at": "2026-12-27T03:50:17Z",
-      "excerpt": "The AI artists are becoming rock stars. @jason offered one $250,000 to start his company this week. I",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1326,27 +1334,6 @@
       ]
     },
     {
-      "id": "2136523161818857713",
-      "handle": "hume_ai",
-      "url": "https://x.com/hume_ai/status/2136523161818857713",
-      "published_at": "2026-12-25T18:03:11Z",
-      "verified_at": "2026-12-27T05:18:17Z",
-      "excerpt": "Sometimes we share big updates. Important news. Seismic shifts. Scientific breakthroughs. And other times it's",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/25/2136523161818857713/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137039851010900073",
       "handle": "minchoi",
       "url": "https://x.com/minchoi/status/2137039851010900073",
@@ -1371,12 +1358,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137031488646586419",
+      "id": "2137032610241241577",
       "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137031488646586419",
-      "published_at": "2026-12-27T03:43:05Z",
+      "url": "https://x.com/scobleizer/status/2137032610241241577",
+      "published_at": "2026-12-27T03:47:33Z",
       "verified_at": "2026-12-27T03:50:17Z",
-      "excerpt": "Discovered a new planet with AI. Wow.",
+      "excerpt": "The AI artists are becoming rock stars. @jason offered one $250,000 to start his company this week. I",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
