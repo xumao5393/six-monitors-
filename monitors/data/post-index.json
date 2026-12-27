@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T05:10:17Z",
+  "checked_at": "2026-12-27T05:14:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -10,17 +10,17 @@
   },
   "hour_requests": 2,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T05:10:17Z",
+  "fetched_at": "2026-12-27T05:14:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T05:10:17Z",
+    "checked_at": "2026-12-27T05:14:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:00:00Z",
-        "raw_within_1h": 22,
+        "raw_within_1h": 18,
         "received": 300,
         "matched": 89,
         "latest_at": "2026-12-27T04:18:24Z"
@@ -29,7 +29,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:00:00Z",
-        "raw_within_1h": 28,
+        "raw_within_1h": 23,
         "received": 300,
         "matched": 99,
         "latest_at": "2026-12-27T04:18:24Z"
@@ -387,19 +387,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T05:10:17Z",
-    "batch": {
-      "googledeepmind": {
-        "at": 1798348217,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T17:00:26Z"
-      }
-    },
+    "checked_at": "2026-12-27T05:14:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -452,13 +443,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T05:10:17Z",
+      "checked_at": "2026-12-27T05:14:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T05:10:17Z",
+      "checked_at": "2026-12-27T05:14:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
@@ -544,16 +535,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 2,
     "within_15m": 0,
     "live_verified": 35,
     "latest_verified_post_at": "2026-12-27T04:18:24Z",
-    "latest_post_age_seconds": 3113,
-    "within_1h": 5,
+    "latest_post_age_seconds": 3353,
+    "within_1h": 3,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T04:18:24Z",
     "author_rss_verified": 7,
-    "live_latest_age_seconds": 3113,
+    "live_latest_age_seconds": 3353,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -584,36 +575,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137038547534401676",
-      "handle": "aravsrinivas",
-      "url": "https://x.com/aravsrinivas/status/2137038547534401676",
-      "published_at": "2026-12-27T04:11:08Z",
-      "verified_at": "2026-12-27T04:34:17Z",
-      "excerpt": "The best multi-model multi-agent coding harness. Has crossed 2T tokens (across Mac App, Windows App, and CLI) ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137039851010900073",
       "handle": "minchoi",
       "url": "https://x.com/minchoi/status/2137039851010900073",
       "published_at": "2026-12-27T04:16:19Z",
       "verified_at": "2026-12-27T04:34:17Z",
       "excerpt": "9. An entire 18-minute anime episode built in 24 hours. Kling 4.5 + ChatGPT 6.3 Astra + Opus",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137038688043336088",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137038688043336088",
-      "published_at": "2026-12-27T04:11:42Z",
-      "verified_at": "2026-12-27T04:34:17Z",
-      "excerpt": "Tbh a bit surprised at the positive reception People’s ranking of my works is different from my own",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -805,6 +772,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2137038547534401676",
+      "handle": "aravsrinivas",
+      "url": "https://x.com/aravsrinivas/status/2137038547534401676",
+      "published_at": "2026-12-27T04:11:08Z",
+      "verified_at": "2026-12-27T04:34:17Z",
+      "excerpt": "The best multi-model multi-agent coding harness. Has crossed 2T tokens (across Mac App, Windows App, and CLI) ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137034087412232449",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2137034087412232449",
@@ -953,18 +932,6 @@
       "published_at": "2026-12-26T22:35:13Z",
       "verified_at": "2026-12-27T02:18:17Z",
       "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136944519728025754",
-      "handle": "venturetwins",
-      "url": "https://x.com/venturetwins/status/2136944519728025754",
-      "published_at": "2026-12-26T21:57:30Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "You don’t realize how much of your communication is contingent on the 😂 emoji until you have to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1330,6 +1297,18 @@
       ]
     },
     {
+      "id": "2137038688043336088",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137038688043336088",
+      "published_at": "2026-12-27T04:11:42Z",
+      "verified_at": "2026-12-27T04:34:17Z",
+      "excerpt": "Tbh a bit surprised at the positive reception People’s ranking of my works is different from my own",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137033688072499608",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2137033688072499608",
@@ -1388,6 +1367,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136944519728025754",
+      "handle": "venturetwins",
+      "url": "https://x.com/venturetwins/status/2136944519728025754",
+      "published_at": "2026-12-26T21:57:30Z",
+      "verified_at": "2026-12-26T23:18:17Z",
+      "excerpt": "You don’t realize how much of your communication is contingent on the 😂 emoji until you have to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136930503047463068",
