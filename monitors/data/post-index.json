@@ -1,30 +1,39 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T00:14:17Z",
+  "checked_at": "2026-12-27T00:18:17Z",
   "ok": true,
-  "partial": false,
-  "mode": "fast",
+  "partial": true,
+  "mode": "full",
   "deferred": {
-    "2136819503921234054": "2026-12-27T00:18:17Z",
-    "2136889146975068408": "2026-12-27T00:18:17Z",
-    "2136738283250168309": "2026-12-27T00:18:17Z",
     "2136825876293517327": "2026-12-27T01:18:17Z",
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z",
-    "2136856443743547623": "2026-12-27T02:18:17Z"
+    "2136856443743547623": "2026-12-27T02:18:17Z",
+    "2136928068878897264": "2026-12-27T03:18:17Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 12,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T00:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T00:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T00:14:17Z",
+    "checked_at": "2026-12-27T00:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T23:44:42Z",
+        "latest_raw_at": "2026-12-27T00:12:08Z",
         "raw_within_1h": 11,
         "received": 300,
         "matched": 100,
@@ -33,8 +42,8 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-26T23:44:42Z",
-        "raw_within_1h": 13,
+        "latest_raw_at": "2026-12-26T23:46:32Z",
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 90,
         "latest_at": "2026-12-26T23:30:01Z"
@@ -391,19 +400,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T00:14:17Z",
-    "batch": {
-      "googledeepmind": {
-        "at": 1798330457,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T17:00:26Z"
-      }
-    },
+    "checked_at": "2026-12-27T00:18:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -455,36 +455,53 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T00:14:17Z",
+      "checked_at": "2026-12-27T00:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T00:14:17Z",
+      "checked_at": "2026-12-27T00:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T22:17:23Z",
+      "matched": 12,
+      "added": 5
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 17,
+    "roster_verified": 16,
     "roster_discovered": 17,
-    "roster_unverified": [],
-    "project_verified": 36,
+    "roster_unverified": [
+      "ehuanglu"
+    ],
+    "project_verified": 38,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
       "arena",
       "brianroemmele",
+      "cohere",
       "databricks",
       "dotey",
       "drfeifei",
-      "ehuanglu",
       "elonmusk",
       "emollick",
       "fchollet",
@@ -495,17 +512,18 @@
       "goodside",
       "gregisenberg",
       "heygen",
+      "huggingpapers",
       "hume_ai",
       "jiqizhixin",
       "kimmonismus",
       "koltregaskes",
+      "langchain",
       "levelsio",
       "lumalabsai",
       "markgurman",
       "mattshumer_",
       "minchoi",
       "natolambert",
-      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "openclaw",
@@ -535,32 +553,47 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 109,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 0,
+    "archives": 1,
+    "discovered": 243,
+    "requested": 11,
+    "confirmed": 10,
+    "reused": 50,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 1,
     "within_15m": 0,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-26T23:30:01Z",
-    "latest_post_age_seconds": 2656,
-    "within_1h": 4,
+    "latest_post_age_seconds": 2896,
+    "within_1h": 1,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:30:01Z",
     "author_rss_verified": 8,
-    "live_latest_age_seconds": 2656,
+    "live_latest_age_seconds": 2896,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2136967800921215362",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2136967800921215362",
+      "published_at": "2026-12-26T23:30:01Z",
+      "verified_at": "2026-12-26T23:54:17Z",
+      "excerpt": "How could one proposed exotic four-sphere lead to infinitely many different smooth structures? An OpenAI mathe",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2136964308747665620",
       "handle": "minchoi",
@@ -592,18 +625,6 @@
       "published_at": "2026-12-26T23:15:23Z",
       "verified_at": "2026-12-26T23:18:17Z",
       "excerpt": "there is a joy in translating a vision in your head into a working system in the real",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136967800921215362",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2136967800921215362",
-      "published_at": "2026-12-26T23:30:01Z",
-      "verified_at": "2026-12-26T23:54:17Z",
-      "excerpt": "How could one proposed exotic four-sphere lead to infinitely many different smooth structures? An OpenAI mathe",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -725,18 +746,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136756260292972848",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2136756260292972848",
-      "published_at": "2026-12-26T09:29:26Z",
-      "verified_at": "2026-12-26T18:18:17Z",
-      "excerpt": "Madara and Hashirama got into JJK just to beat up Sukuna",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136515015813566504",
       "handle": "drfeifei",
       "url": "https://x.com/drfeifei/status/2136515015813566504",
@@ -782,6 +791,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136959744464294141",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136959744464294141",
+      "published_at": "2026-12-26T22:58:00Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "I'm finding more of a use for ChatGPT Dot now. What I've done is I've connected it to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136952730593948051",
@@ -922,6 +943,30 @@
       "published_at": "2026-12-26T18:19:51Z",
       "verified_at": "2026-12-26T18:50:17Z",
       "excerpt": "What Grok learned by watching this:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136884757870834024",
+      "handle": "cohere",
+      "url": "https://x.com/cohere/status/2136884757870834024",
+      "published_at": "2026-12-26T18:00:02Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136877325283180639",
+      "handle": "langchain",
+      "url": "https://x.com/langchain/status/2136877325283180639",
+      "published_at": "2026-12-26T17:30:30Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "Some 2027 predictions from @sydneyrunkle 🔮",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1120,6 +1165,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2136856433631051781",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2136856433631051781",
+      "published_at": "2026-12-26T16:07:29Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "LLLab releases LLScenes: 2,000 editable 3D scenes built by coding agents From real-world scans, agents write B",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136599372678795350",
       "handle": "nousresearch",
       "url": "https://x.com/nousresearch/status/2136599372678795350",
@@ -1156,7 +1213,7 @@
       "handle": "mattshumer_",
       "url": "https://x.com/mattshumer_/status/2136572604261519507",
       "published_at": "2026-12-25T21:19:39Z",
-      "verified_at": "2026-12-26T18:18:17Z",
+      "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "This is the most frustrating thing about Claude. I had my final straw yesterday, so I’m working on",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1167,7 +1224,7 @@
       "handle": "heygen",
       "url": "https://x.com/heygen/status/2136572135787385168",
       "published_at": "2026-12-25T21:17:47Z",
-      "verified_at": "2026-12-26T18:18:17Z",
+      "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1188,7 +1245,7 @@
       "handle": "sundarpichai",
       "url": "https://x.com/sundarpichai/status/2136563662051815657",
       "published_at": "2026-12-25T20:44:07Z",
-      "verified_at": "2026-12-26T18:18:17Z",
+      "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "Merry Christmas to everyone celebrating today! Hope you're enjoying some quiet time with friends, family + lov",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
@@ -1200,7 +1257,7 @@
       "handle": "qualcomm",
       "url": "https://x.com/qualcomm/status/2136560109778075716",
       "published_at": "2026-12-25T20:30:00Z",
-      "verified_at": "2026-12-26T18:18:17Z",
+      "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "Before a gift arrives, it travels through a network of intelligence. From autonomous robotics and 5G logistics",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1229,7 +1286,7 @@
       "handle": "hume_ai",
       "url": "https://x.com/hume_ai/status/2136523161818857713",
       "published_at": "2026-12-25T18:03:11Z",
-      "verified_at": "2026-12-26T18:18:17Z",
+      "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "Sometimes we share big updates. Important news. Seismic shifts. Scientific breakthroughs. And other times it's",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1282,6 +1339,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136941226364707140",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136941226364707140",
+      "published_at": "2026-12-26T21:44:25Z",
+      "verified_at": "2026-12-27T00:18:17Z",
+      "excerpt": "Test conditions: one original take per model/test, no rerolls. Muse via @runwayml at 720p with sound; other ro",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136933837813039265",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2136933837813039265",
@@ -1303,54 +1372,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 21,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136928067071176771",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2136928067071176771",
-      "published_at": "2026-12-26T20:52:08Z",
-      "verified_at": "2026-12-26T20:58:17Z",
-      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136922246652338265",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2136922246652338265",
-      "published_at": "2026-12-26T20:29:00Z",
-      "verified_at": "2026-12-26T21:14:17Z",
-      "excerpt": "A new mathematical manuscript claims to distinguish exotic four-spheres using surfaces and Khovanov homology. ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136919289307562179",
-      "handle": "venturetwins",
-      "url": "https://x.com/venturetwins/status/2136919289307562179",
-      "published_at": "2026-12-26T20:17:15Z",
-      "verified_at": "2026-12-26T22:18:17Z",
-      "excerpt": "POV: you’re an AI agent scrolling TikTok on the day of the Chinese lesbian wedding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136902682879422581",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136902682879422581",
-      "published_at": "2026-12-26T19:11:15Z",
-      "verified_at": "2026-12-26T20:10:17Z",
-      "excerpt": "Test conditions: one original take per model/prompt, no rerolls. Via @ElevenLabs , @runwayml and @krea_ai . Mo",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
       "discovery": "public_live"
     }
   ],
