@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T04:34:17Z",
+  "checked_at": "2026-12-27T04:38:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2136954272038404240": "2026-12-27T04:42:17Z",
@@ -11,17 +11,17 @@
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T04:34:17Z",
+  "fetched_at": "2026-12-27T04:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T04:34:17Z",
+    "checked_at": "2026-12-27T04:38:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T04:21:44Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 13,
         "received": 300,
         "matched": 95,
         "latest_at": "2026-12-27T04:18:24Z"
@@ -30,9 +30,9 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T04:21:44Z",
-        "raw_within_1h": 19,
+        "raw_within_1h": 18,
         "received": 300,
-        "matched": 100,
+        "matched": 101,
         "latest_at": "2026-12-27T04:18:24Z"
       }
     },
@@ -43,7 +43,7 @@
   },
   "authors": {
     "hour": 499540,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -309,9 +309,10 @@
         "state": "unavailable"
       },
       "nasa": {
-        "at": 1798315577,
+        "at": 1798346297,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "ourworldindata": {
         "at": 1798316537,
@@ -387,10 +388,18 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T04:34:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T04:38:17Z",
+    "batch": {
+      "nasa": {
+        "at": 1798346297,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -436,18 +445,19 @@
       "rowancheung",
       "runwayml",
       "shao__meng",
+      "spacex",
       "umesh_ai"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T04:34:17Z",
+      "checked_at": "2026-12-27T04:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T04:34:17Z",
+      "checked_at": "2026-12-27T04:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
@@ -458,8 +468,8 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 18,
-    "roster_discovered": 18,
+    "roster_verified": 17,
+    "roster_discovered": 17,
     "roster_unverified": [],
     "project_verified": 38,
     "handles": [
@@ -506,7 +516,6 @@
       "scaling01",
       "scobleizer",
       "sourcegraph",
-      "spacex",
       "sundarpichai",
       "swyx",
       "techhalla",
@@ -526,12 +535,12 @@
   "stats": {
     "archives": 0,
     "discovered": 112,
-    "requested": 5,
-    "confirmed": 5,
-    "reused": 55,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
@@ -539,12 +548,12 @@
     "within_15m": 0,
     "live_verified": 34,
     "latest_verified_post_at": "2026-12-27T04:18:24Z",
-    "latest_post_age_seconds": 953,
+    "latest_post_age_seconds": 1193,
     "within_1h": 11,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T04:18:24Z",
-    "author_rss_verified": 9,
-    "live_latest_age_seconds": 953,
+    "author_rss_verified": 8,
+    "live_latest_age_seconds": 1193,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -775,18 +784,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136950232176906556",
-      "handle": "spacex",
-      "url": "https://x.com/spacex/status/2136950232176906556",
-      "published_at": "2026-12-26T22:20:12Z",
-      "verified_at": "2026-12-26T22:38:17Z",
-      "excerpt": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136930503047463068",
       "handle": "techhalla",
       "url": "https://x.com/techhalla/status/2136930503047463068",
@@ -998,24 +995,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136954010271645761",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2136954010271645761",
-      "published_at": "2026-12-26T22:35:13Z",
-      "verified_at": "2026-12-27T02:18:17Z",
-      "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136996989208568104",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2136996989208568104",
       "published_at": "2026-12-27T01:26:00Z",
       "verified_at": "2026-12-27T02:10:17Z",
       "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136954010271645761",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136954010271645761",
+      "published_at": "2026-12-26T22:35:13Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1391,6 +1388,19 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136950232176906556",
+      "handle": "spacex",
+      "url": "https://x.com/spacex/status/2136950232176906556",
+      "published_at": "2026-12-26T22:20:12Z",
+      "verified_at": "2026-12-26T22:38:17Z",
+      "excerpt": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
