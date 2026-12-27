@@ -1,50 +1,61 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T03:14:17Z",
+  "checked_at": "2026-12-27T03:18:17Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2136928068878897264": "2026-12-27T03:18:17Z",
     "2136995593327456383": "2026-12-27T04:30:17Z",
     "2136954272038404240": "2026-12-27T04:42:17Z",
-    "2136997001174909025": "2026-12-27T05:10:17Z"
+    "2136997001174909025": "2026-12-27T05:10:17Z",
+    "2136928068878897264": "2026-12-27T06:18:17Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 9,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T03:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T03:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T03:14:17Z",
+    "checked_at": "2026-12-27T03:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:50:00Z",
+        "latest_raw_at": "2026-12-27T03:13:10Z",
         "raw_within_1h": 11,
         "received": 300,
         "matched": 91,
-        "latest_at": "2026-12-27T02:31:00Z"
+        "latest_at": "2026-12-27T02:56:56Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:39:00Z",
-        "raw_within_1h": 3,
+        "latest_raw_at": "2026-12-27T03:13:10Z",
+        "raw_within_1h": 5,
         "received": 300,
-        "matched": 89,
-        "latest_at": "2026-12-27T02:39:00Z"
+        "matched": 90,
+        "latest_at": "2026-12-27T02:56:56Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 104,
-    "latest_at": "2026-12-27T02:39:00Z"
+    "matched": 105,
+    "latest_at": "2026-12-27T02:56:56Z"
   },
   "authors": {
     "hour": 499539,
-    "used": 2,
+    "used": 3,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -274,7 +285,7 @@
         "latest_at": "2026-12-26T21:00:12Z"
       },
       "jeffdean": {
-        "at": 1798292057,
+        "at": 1798341497,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -392,16 +403,25 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T03:14:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T03:18:17Z",
+    "batch": {
+      "jeffdean": {
+        "at": 1798341497,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-25T00:11:41Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 29,
+    "reviewed_6h": 30,
     "older_only": [
       "_akhaliq",
       "anthropicai",
@@ -409,6 +429,7 @@
       "drjimfan",
       "dummerspast39",
       "googledeepmind",
+      "jeffdean",
       "karpathy",
       "openai",
       "sama",
@@ -423,7 +444,6 @@
       "darioamodei",
       "demishassabis",
       "huggingface",
-      "jeffdean",
       "karminski3",
       "lennysan",
       "lumalabsai",
@@ -443,19 +463,34 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T03:14:17Z",
+      "checked_at": "2026-12-27T03:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T03:14:17Z",
+      "checked_at": "2026-12-27T03:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 8
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T22:17:23Z",
+      "matched": 11,
+      "added": 4
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -463,10 +498,11 @@
     "roster_verified": 21,
     "roster_discovered": 21,
     "roster_unverified": [],
-    "project_verified": 37,
+    "project_verified": 39,
     "handles": [
       "0xink_",
       "abskoop",
+      "andrewcurran_",
       "aravsrinivas",
       "arena",
       "bcherny",
@@ -483,6 +519,7 @@
       "fireworksai_hq",
       "garymarcus",
       "gdb",
+      "github",
       "goodside",
       "gregisenberg",
       "hbcoop_",
@@ -498,7 +535,6 @@
       "mattshumer_",
       "minchoi",
       "natolambert",
-      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "op7418",
@@ -506,6 +542,7 @@
       "qualcomm",
       "rainmaker1973",
       "sawyermerritt",
+      "scaling01",
       "scobleizer",
       "shao__meng",
       "simonw",
@@ -524,16 +561,19 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T02:39:00Z"
+    "latest_discovered_at": "2026-12-27T02:56:56Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 106,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 0,
+    "archives": 2,
+    "discovered": 263,
+    "requested": 8,
+    "confirmed": 7,
+    "reused": 53,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -542,13 +582,13 @@
     "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 30,
-    "latest_verified_post_at": "2026-12-27T02:39:00Z",
-    "latest_post_age_seconds": 2117,
+    "latest_verified_post_at": "2026-12-27T02:56:56Z",
+    "latest_post_age_seconds": 1281,
     "within_1h": 3,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T02:39:00Z",
+    "latest_live_candidate_at": "2026-12-27T02:56:56Z",
     "author_rss_verified": 12,
-    "live_latest_age_seconds": 2117,
+    "live_latest_age_seconds": 1281,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -567,6 +607,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137019875612602403",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137019875612602403",
+      "published_at": "2026-12-27T02:56:56Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137013347157520426",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2137013347157520426",
@@ -579,16 +631,15 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137009519335182585",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2137009519335182585",
-      "published_at": "2026-12-27T02:15:47Z",
-      "verified_at": "2026-12-27T02:30:17Z",
-      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
+      "id": "2136515015813566504",
+      "handle": "drfeifei",
+      "url": "https://x.com/drfeifei/status/2136515015813566504",
+      "published_at": "2026-12-25T17:30:48Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136999080434008348",
@@ -813,17 +864,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136515015813566504",
-      "handle": "drfeifei",
-      "url": "https://x.com/drfeifei/status/2136515015813566504",
-      "published_at": "2026-12-25T17:30:48Z",
-      "verified_at": "2026-12-26T21:18:17Z",
-      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136498425479024912",
       "handle": "fchollet",
       "url": "https://x.com/fchollet/status/2136498425479024912",
@@ -846,6 +886,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2137009519335182585",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137009519335182585",
+      "published_at": "2026-12-27T02:15:47Z",
+      "verified_at": "2026-12-27T02:30:17Z",
+      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137005591407063291",
@@ -990,6 +1042,42 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136927535631900793",
+      "handle": "github",
+      "url": "https://x.com/github/status/2136927535631900793",
+      "published_at": "2026-12-26T20:50:01Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "The GitHub Security Bug Bounty program turns 12, and 2026 was one of its busiest years. Researchers sent",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136923406306357321",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2136923406306357321",
+      "published_at": "2026-12-26T20:33:36Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136917226699821403",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
+      "published_at": "2026-12-26T20:09:03Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "He strikes without warning. Nowhere is safe.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136884757870834024",
       "handle": "cohere",
       "url": "https://x.com/cohere/status/2136884757870834024",
@@ -1114,18 +1202,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136839207503212637",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2136839207503212637",
-      "published_at": "2026-12-26T14:59:02Z",
-      "verified_at": "2026-12-26T21:18:17Z",
-      "excerpt": "You don't really want a half assed cleanup of a complicated technology running free in your digital life",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136834481025925190",
       "handle": "gregisenberg",
       "url": "https://x.com/gregisenberg/status/2136834481025925190",
@@ -1148,6 +1224,17 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
+    },
+    {
+      "id": "2136799848082857995",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2136799848082857995",
+      "published_at": "2026-12-26T12:22:38Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "Many of my most AGI pilled friends just don’t want to work at Anthropic because you all say",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136772170483482774",
@@ -1192,17 +1279,6 @@
       ]
     },
     {
-      "id": "2136677382769799423",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2136677382769799423",
-      "published_at": "2026-12-26T04:16:00Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "给 AI 更新一条指令，为什么更新的位置不同，效果可能天差地别？ 推荐读读 Pydantic 的这篇博客。 假设系统要求 AI 用中文回答，五轮之后改用英文。正常情况下，模型看到的是： 要求说中文 → 五次中文回答 → ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136667440734261667",
       "handle": "theaigrid",
       "url": "https://x.com/theaigrid/status/2136667440734261667",
@@ -1212,28 +1288,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
-    },
-    {
-      "id": "2136928067071176771",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2136928067071176771",
-      "published_at": "2026-12-26T20:52:08Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2136641930968941027",
@@ -1261,7 +1315,7 @@
       "handle": "vllm_project",
       "url": "https://x.com/vllm_project/status/2136618713776541871",
       "published_at": "2026-12-26T00:22:52Z",
-      "verified_at": "2026-12-26T21:18:17Z",
+      "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "🎉 Day-0 support for @AntLingAGI 's Ling-3.3-flash in vLLM! A native multimodal MoE with 560B total / 25B",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1392,30 +1446,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136998786605949401",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136998786605949401",
-      "published_at": "2026-12-27T01:33:08Z",
-      "verified_at": "2026-12-27T02:18:17Z",
-      "excerpt": "to clarify, \"just\" is > a week ago, but the memory is fresh, unlike the contents of my",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136964118783672681",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2136964118783672681",
-      "published_at": "2026-12-26T23:15:23Z",
-      "verified_at": "2026-12-26T23:18:17Z",
-      "excerpt": "there is a joy in translating a vision in your head into a working system in the real",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
