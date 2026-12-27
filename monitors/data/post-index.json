@@ -1,45 +1,56 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T06:14:17Z",
+  "checked_at": "2026-12-27T06:18:17Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2136928068878897264": "2026-12-27T06:18:17Z",
     "2137038134533595586": "2026-12-27T08:06:17Z",
     "2136954272038404240": "2026-12-27T08:18:17Z",
-    "2136997001174909025": "2026-12-27T08:18:17Z"
+    "2136997001174909025": "2026-12-27T08:18:17Z",
+    "2136928068878897264": "2026-12-27T09:18:17Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 13,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T06:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T06:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T06:14:17Z",
+    "checked_at": "2026-12-27T06:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T06:01:06Z",
-        "raw_within_1h": 24,
+        "raw_within_1h": 25,
         "received": 300,
-        "matched": 93,
+        "matched": 94,
         "latest_at": "2026-12-27T06:01:06Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T05:58:29Z",
-        "raw_within_1h": 23,
+        "latest_raw_at": "2026-12-27T05:59:52Z",
+        "raw_within_1h": 22,
         "received": 300,
-        "matched": 102,
-        "latest_at": "2026-12-27T05:58:29Z"
+        "matched": 103,
+        "latest_at": "2026-12-27T05:59:52Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 108,
+    "matched": 110,
     "latest_at": "2026-12-27T06:01:06Z"
   },
   "authors": {
@@ -394,18 +405,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T06:14:17Z",
-    "batch": {
-      "darioamodei": {
-        "at": 1798352057,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
-      }
-    },
+    "checked_at": "2026-12-27T06:18:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -459,19 +462,30 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T06:14:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-27T06:18:17Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-27T06:14:17Z",
+      "checked_at": "2026-12-27T06:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 3
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": false
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -479,7 +493,7 @@
     "roster_verified": 15,
     "roster_discovered": 15,
     "roster_unverified": [],
-    "project_verified": 38,
+    "project_verified": 35,
     "handles": [
       "0xink_",
       "abskoop",
@@ -507,12 +521,10 @@
       "jiqizhixin",
       "kimmonismus",
       "koltregaskes",
-      "langchain",
       "markgurman",
       "mattshumer_",
       "minchoi",
       "natolambert",
-      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "op7418",
@@ -524,7 +536,6 @@
       "scaling01",
       "scobleizer",
       "sourcegraph",
-      "sundarpichai",
       "swyx",
       "teortaxestex",
       "testingcatalog",
@@ -539,39 +550,44 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 110,
-    "requested": 3,
-    "confirmed": 3,
-    "reused": 57,
-    "rejected": 0,
+    "archives": 2,
+    "discovered": 264,
+    "requested": 7,
+    "confirmed": 6,
+    "reused": 54,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 5,
-    "within_15m": 1,
+    "authors_within_1h": 6,
+    "within_15m": 0,
     "live_verified": 37,
     "latest_verified_post_at": "2026-12-27T06:01:06Z",
-    "latest_post_age_seconds": 791,
-    "within_1h": 7,
+    "latest_post_age_seconds": 1031,
+    "within_1h": 9,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T06:01:06Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 791,
+    "live_latest_age_seconds": 1031,
     "newest_checked_lag_seconds": 0,
-    "supplement_failures": [],
-    "supplement_verified": 1
+    "supplement_failures": [
+      "relay"
+    ],
+    "supplement_verified": 0
   },
   "items": [
     {
-      "id": "2137064506421543112",
+      "id": "2137065912574574980",
       "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2137064506421543112",
-      "published_at": "2026-12-27T05:54:17Z",
-      "verified_at": "2026-12-27T05:58:17Z",
-      "excerpt": "As it turns out, you *can* play 20 questions with nature and win",
+      "url": "https://x.com/fchollet/status/2137065912574574980",
+      "published_at": "2026-12-27T05:59:52Z",
+      "verified_at": "2026-12-27T06:18:17Z",
+      "excerpt": "This is my most important epistemic update of the decade, by the way. A few short years ago",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -614,6 +630,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137060714212733273",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137060714212733273",
+      "published_at": "2026-12-27T05:39:13Z",
+      "verified_at": "2026-12-27T06:18:17Z",
+      "excerpt": "花 Token 写出更快的 Kernel，再用更快的 Kernel 生产更多 Token。 NVIDIA、MIT 等团队最近发布的论文《KDA: Kernel Design Agents》，正在尝试让 Coding Ag",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137057147057844363",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2137057147057844363",
@@ -632,6 +660,18 @@
       "published_at": "2026-12-27T05:58:29Z",
       "verified_at": "2026-12-27T06:02:17Z",
       "excerpt": "Get a Slav in a frontier lab @ things quickly become much clearer 🤝",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137064506421543112",
+      "handle": "fchollet",
+      "url": "https://x.com/fchollet/status/2137064506421543112",
+      "published_at": "2026-12-27T05:54:17Z",
+      "verified_at": "2026-12-27T05:58:17Z",
+      "excerpt": "As it turns out, you *can* play 20 questions with nature and win",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -861,18 +901,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137019875612602403",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2137019875612602403",
-      "published_at": "2026-12-27T02:56:56Z",
-      "verified_at": "2026-12-27T03:18:17Z",
-      "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137018957622382921",
       "handle": "goodside",
       "url": "https://x.com/goodside/status/2137018957622382921",
@@ -1031,12 +1059,11 @@
       "handle": "cohere",
       "url": "https://x.com/cohere/status/2136884757870834024",
       "published_at": "2026-12-26T18:00:02Z",
-      "verified_at": "2026-12-27T00:18:17Z",
+      "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -1047,18 +1074,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136877325283180639",
-      "handle": "langchain",
-      "url": "https://x.com/langchain/status/2136877325283180639",
-      "published_at": "2026-12-26T17:30:30Z",
-      "verified_at": "2026-12-27T00:18:17Z",
-      "excerpt": "Some 2027 predictions from @sydneyrunkle 🔮",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136857352766710097",
@@ -1139,28 +1154,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136772170483482774/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136928067071176771",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2136928067071176771",
-      "published_at": "2026-12-26T20:52:08Z",
-      "verified_at": "2026-12-27T04:18:17Z",
-      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1289,7 +1282,7 @@
       "handle": "mattshumer_",
       "url": "https://x.com/mattshumer_/status/2136572604261519507",
       "published_at": "2026-12-25T21:19:39Z",
-      "verified_at": "2026-12-27T00:18:17Z",
+      "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "This is the most frustrating thing about Claude. I had my final straw yesterday, so I’m working on",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1300,7 +1293,7 @@
       "handle": "heygen",
       "url": "https://x.com/heygen/status/2136572135787385168",
       "published_at": "2026-12-25T21:17:47Z",
-      "verified_at": "2026-12-27T00:18:17Z",
+      "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "if you're making 4K video with Seedance 2.6, check what you're paying per clip we compared standard prices",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
@@ -1315,18 +1308,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136563662051815657",
-      "handle": "sundarpichai",
-      "url": "https://x.com/sundarpichai/status/2136563662051815657",
-      "published_at": "2026-12-25T20:44:07Z",
-      "verified_at": "2026-12-27T00:18:17Z",
-      "excerpt": "Merry Christmas to everyone celebrating today! Hope you're enjoying some quiet time with friends, family + lov",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
     },
     {
       "id": "2136560109778075716",
@@ -1388,6 +1369,30 @@
       "published_at": "2026-12-27T03:47:33Z",
       "verified_at": "2026-12-27T03:50:17Z",
       "excerpt": "The AI artists are becoming rock stars. @jason offered one $250,000 to start his company this week. I",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137019875612602403",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137019875612602403",
+      "published_at": "2026-12-27T02:56:56Z",
+      "verified_at": "2026-12-27T03:18:17Z",
+      "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136995950824673692",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2136995950824673692",
+      "published_at": "2026-12-27T01:21:52Z",
+      "verified_at": "2026-12-27T06:18:17Z",
+      "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
