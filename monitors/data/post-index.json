@@ -1,50 +1,61 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T07:02:17Z",
+  "checked_at": "2026-12-27T07:31:34Z",
   "ok": true,
-  "partial": true,
-  "mode": "fast",
+  "partial": false,
+  "mode": "full",
   "deferred": {
     "2137038134533595586": "2026-12-27T08:06:17Z",
     "2136954272038404240": "2026-12-27T08:18:17Z",
     "2136997001174909025": "2026-12-27T08:18:17Z",
     "2136928068878897264": "2026-12-27T09:18:17Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 12,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T07:02:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T07:31:34Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T07:02:17Z",
+    "checked_at": "2026-12-27T07:31:34Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T06:40:35Z",
+        "latest_raw_at": "2026-12-27T07:14:33Z",
         "raw_within_1h": 6,
         "received": 300,
-        "matched": 92,
-        "latest_at": "2026-12-27T06:32:48Z"
+        "matched": 94,
+        "latest_at": "2026-12-27T07:14:33Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T06:40:35Z",
-        "raw_within_1h": 10,
+        "latest_raw_at": "2026-12-27T07:22:34Z",
+        "raw_within_1h": 15,
         "received": 300,
-        "matched": 104,
-        "latest_at": "2026-12-27T06:34:00Z"
+        "matched": 105,
+        "latest_at": "2026-12-27T07:14:33Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 111,
-    "latest_at": "2026-12-27T06:34:00Z"
+    "matched": 112,
+    "latest_at": "2026-12-27T07:14:33Z"
   },
   "authors": {
     "hour": 499543,
-    "used": 1,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -194,11 +205,11 @@
         "latest_at": "2026-12-21T23:29:59Z"
       },
       "gdb": {
-        "at": 1798337657,
+        "at": 1798356694,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-26T23:15:23Z"
+        "latest_at": "2026-12-27T02:39:00Z"
       },
       "ylecun": {
         "at": 1798339577,
@@ -397,33 +408,31 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T07:02:17Z",
+    "checked_at": "2026-12-27T07:31:34Z",
     "batch": {
-      "spacex": {
-        "at": 1798354937,
+      "gdb": {
+        "at": 1798356694,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-27T00:02:06Z"
+        "latest_at": "2026-12-27T02:39:00Z"
       }
     },
     "slow_until": 1798378457,
     "success": 1,
     "state": "ok",
     "reference": {
-      "75d8eeebbc3e44beff09699e": 1798323612,
-      "a9f872e3d6a02a3d87ea70b9": 1798327853,
-      "8ef5e4a1507713914f592d5f": 1798329726
+      "909f60d6ca8fc11e2ff81759": 1798326923,
+      "f935f9bc7261eca8e545f33f": 1798339140
     },
-    "matched": 3,
-    "added": 3,
-    "latest_at": "2026-12-27T00:02:06Z",
+    "matched": 4,
+    "added": 2,
+    "latest_at": "2026-12-27T02:39:00Z",
     "waiting": [],
-    "reviewed_6h": 25,
+    "reviewed_6h": 24,
     "older_only": [
       "artificialanlys",
       "demishassabis",
-      "drfeifei",
       "dummerspast39",
       "googledeepmind",
       "huggingface",
@@ -449,6 +458,7 @@
       "benthompson",
       "civitai",
       "darioamodei",
+      "drfeifei",
       "drjimfan",
       "garymarcus",
       "lumalabsai",
@@ -467,19 +477,33 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T07:02:17Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-27T07:31:34Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-27T07:02:17Z",
+      "checked_at": "2026-12-27T07:31:34Z",
       "ok": true,
       "http": 200,
       "rows": 2
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-27T06:19:49Z",
+      "matched": 10,
+      "added": 3
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -487,11 +511,12 @@
     "roster_verified": 15,
     "roster_discovered": 15,
     "roster_unverified": [],
-    "project_verified": 34,
+    "project_verified": 37,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
       "arena",
+      "bcherny",
       "brianroemmele",
       "caseynewton",
       "cohere",
@@ -516,6 +541,7 @@
       "mattshumer_",
       "minchoi",
       "natolambert",
+      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "op7418",
@@ -529,6 +555,7 @@
       "shao__meng",
       "sourcegraph",
       "spacex",
+      "sundarpichai",
       "swyx",
       "teortaxestex",
       "testingcatalog",
@@ -539,37 +566,60 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-27T06:34:00Z"
+    "latest_discovered_at": "2026-12-27T07:14:33Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 116,
-    "requested": 1,
-    "confirmed": 1,
-    "reused": 58,
+    "archives": 2,
+    "discovered": 268,
+    "requested": 11,
+    "confirmed": 11,
+    "reused": 49,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
-    "stale": 1,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 37,
-    "latest_verified_post_at": "2026-12-27T06:34:00Z",
-    "latest_post_age_seconds": 1697,
-    "within_1h": 4,
+    "live_verified": 38,
+    "latest_verified_post_at": "2026-12-27T07:14:33Z",
+    "latest_post_age_seconds": 1021,
+    "within_1h": 5,
     "wire_verified": 0,
-    "latest_live_candidate_at": "2026-12-27T06:34:00Z",
+    "latest_live_candidate_at": "2026-12-27T07:14:33Z",
     "author_rss_verified": 5,
-    "live_latest_age_seconds": 1697,
+    "live_latest_age_seconds": 1021,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
-    "supplement_verified": 0
+    "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2137084704402616566",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137084704402616566",
+      "published_at": "2026-12-27T07:14:33Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Ukraine in contrast is very nice and simple. Ukrainians are a great and noble people, eh fighting empires",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137081440252899832",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2137081440252899832",
+      "published_at": "2026-12-27T07:01:35Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Over the next year, these little garage projects are gonna turn into some weird-ass robots. Might want a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2137074500021948536",
       "handle": "koltregaskes",
@@ -577,6 +627,18 @@
       "published_at": "2026-12-27T06:34:00Z",
       "verified_at": "2026-12-27T06:42:17Z",
       "excerpt": "Something that is easily missed on X is that many of us have full-time jobs. I do too.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137083611551535583",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137083611551535583",
+      "published_at": "2026-12-27T07:10:12Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "The issue is that Russia really is a fascist state, but not a Russian ethnonationalist one. It's a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -595,40 +657,15 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137073563807240632",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137073563807240632",
-      "published_at": "2026-12-27T06:30:17Z",
-      "verified_at": "2026-12-27T06:46:17Z",
-      "excerpt": "Know the multi-agent work rules! Appropriate Inappropriate",
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137071371402563757",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137071371402563757",
-      "published_at": "2026-12-27T06:21:34Z",
-      "verified_at": "2026-12-27T06:46:17Z",
-      "excerpt": "Hating big fat fish is the infallible marker of a base Hylic soul",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136975877590450682",
-      "handle": "spacex",
-      "url": "https://x.com/spacex/status/2136975877590450682",
-      "published_at": "2026-12-27T00:02:06Z",
-      "verified_at": "2026-12-27T07:02:17Z",
-      "excerpt": "Falcon 9 launches 27 @Starlink satellites from California",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2137065912574574980",
@@ -734,9 +771,31 @@
       "verified_at": "2026-12-27T06:30:17Z",
       "excerpt": "昨天睡觉前，开 Codex 持续模式让给 Sip 做一个 iPad 版。 早上醒来，累计运行 12 小时 26 分钟 iPad 搞定了，不仅功能完整，设计感也相当不赖。 Astra 持续模式 YYDS",
       "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136981197972742645/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136975877590450682",
+      "handle": "spacex",
+      "url": "https://x.com/spacex/status/2136975877590450682",
+      "published_at": "2026-12-27T00:02:06Z",
+      "verified_at": "2026-12-27T07:02:17Z",
+      "excerpt": "Falcon 9 launches 27 @Starlink satellites from California",
+      "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "author_rss"
     },
     {
       "id": "2136975538455531859",
@@ -746,8 +805,30 @@
       "verified_at": "2026-12-27T06:34:17Z",
       "excerpt": "Solving small historical mysteries with AI: did Napoleon see the Prussians coming before they defeated him at ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136975538455531859/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2136971451487924435",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2136971451487924435",
+      "published_at": "2026-12-26T23:44:31Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "A sample image 👀",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 12,
       "discovery": "public_live"
     },
     {
@@ -775,23 +856,24 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-27T01:18:17Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137060714212733273",
       "handle": "xudong07452910",
       "url": "https://x.com/xudong07452910/status/2137060714212733273",
       "published_at": "2026-12-27T05:39:13Z",
       "verified_at": "2026-12-27T06:18:17Z",
       "excerpt": "花 Token 写出更快的 Kernel，再用更快的 Kernel 生产更多 Token。 NVIDIA、MIT 等团队最近发布的论文《KDA: Kernel Design Agents》，正在尝试让 Coding Ag",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137058897298923662",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2137058897298923662",
+      "published_at": "2026-12-27T05:32:00Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "A sphere can look unknotted topologically yet resist smooth unknotting, according to a new OpenAI mathematics ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -894,11 +976,23 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136994025341362669",
+      "handle": "sawyermerritt",
+      "url": "https://x.com/sawyermerritt/status/2136994025341362669",
+      "published_at": "2026-12-27T01:14:13Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "More Tesla FSD Tap to Go and vehicle parking orientation improvements coming",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136985171840872877",
       "handle": "nooriefyi",
       "url": "https://x.com/nooriefyi/status/2136985171840872877",
       "published_at": "2026-12-27T00:39:02Z",
-      "verified_at": "2026-12-27T01:18:17Z",
+      "verified_at": "2026-12-27T07:31:34Z",
       "excerpt": "a rare mango choco pie appears",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
@@ -914,6 +1008,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2136982002243101156",
+      "handle": "bcherny",
+      "url": "https://x.com/bcherny/status/2136982002243101156",
+      "published_at": "2026-12-27T00:26:27Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "A fun prompt to try on large brownfield codebases",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136954010271645761",
@@ -1070,6 +1176,28 @@
       ]
     },
     {
+      "id": "2136928067071176771",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2136928067071176771",
+      "published_at": "2026-12-26T20:52:08Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2136688457280098414",
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2136688457280098414",
@@ -1198,6 +1326,18 @@
       ]
     },
     {
+      "id": "2136563662051815657",
+      "handle": "sundarpichai",
+      "url": "https://x.com/sundarpichai/status/2136563662051815657",
+      "published_at": "2026-12-25T20:44:07Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Merry Christmas to everyone celebrating today! Hope you're enjoying some quiet time with friends, family + lov",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "relay"
+    },
+    {
       "id": "2136560109778075716",
       "handle": "qualcomm",
       "url": "https://x.com/qualcomm/status/2136560109778075716",
@@ -1263,18 +1403,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137057147057844363",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137057147057844363",
-      "published_at": "2026-12-27T05:25:03Z",
-      "verified_at": "2026-12-27T06:06:17Z",
-      "excerpt": "When you stare at the results from a neural network for hours you are AI Pilled. I watched",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137033688072499608",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2137033688072499608",
@@ -1309,98 +1437,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136996989208568104",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136996989208568104",
-      "published_at": "2026-12-27T01:26:00Z",
-      "verified_at": "2026-12-27T02:10:17Z",
-      "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136995950824673692",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2136995950824673692",
-      "published_at": "2026-12-27T01:21:52Z",
-      "verified_at": "2026-12-27T06:18:17Z",
-      "excerpt": "Plus reset got a bit stuck, but done now. Tomorrow there is another one to celebrate the holidays.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136971448921231485",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136971448921231485",
-      "published_at": "2026-12-26T23:44:31Z",
-      "verified_at": "2026-12-27T05:18:17Z",
-      "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136971448921231485/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136979803953857001",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2136979803953857001",
-      "published_at": "2026-12-27T00:17:43Z",
-      "verified_at": "2026-12-27T02:18:17Z",
-      "excerpt": "30 SKY130A circuits anchored by 248h of human-expert layouts. Paper: Dataset: Project:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136641930968941027",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2136641930968941027",
-      "published_at": "2026-12-26T01:55:07Z",
-      "verified_at": "2026-12-27T05:18:17Z",
-      "excerpt": "Oh cool, Tesla FSD V15.2 lets you ask Grok to \"Start Self-Driving\" or adjust your speed profile using",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136641930968941027/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2136736427912425838",
-      "handle": "abskoop",
-      "url": "https://x.com/abskoop/status/2136736427912425838",
-      "published_at": "2026-12-26T08:10:37Z",
-      "verified_at": "2026-12-27T00:54:17Z",
-      "excerpt": "这几天 马上又要被各种APP的年度报告刷屏了🤠",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 21,
-      "discovery": "author_rss",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
