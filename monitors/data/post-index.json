@@ -1,51 +1,61 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:14:17Z",
+  "checked_at": "2026-12-27T01:18:17Z",
   "ok": true,
-  "partial": false,
-  "mode": "fast",
+  "partial": true,
+  "mode": "full",
   "deferred": {
-    "2136825876293517327": "2026-12-27T01:18:17Z",
     "2136951657540014199": "2026-12-27T01:30:17Z",
     "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T01:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:14:17Z",
+    "checked_at": "2026-12-27T01:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T00:43:06Z",
-        "raw_within_1h": 13,
+        "latest_raw_at": "2026-12-27T01:04:50Z",
+        "raw_within_1h": 14,
         "received": 300,
-        "matched": 95,
+        "matched": 94,
         "latest_at": "2026-12-27T00:43:06Z"
       },
       "a": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:04:50Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 94,
-        "latest_at": "2026-12-27T00:19:10Z"
+        "matched": 95,
+        "latest_at": "2026-12-27T00:39:02Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 113,
+    "matched": 114,
     "latest_at": "2026-12-27T00:43:06Z"
   },
   "authors": {
     "hour": 499537,
-    "used": 2,
+    "used": 3,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -221,8 +231,8 @@
         "state": "unavailable"
       },
       "benedictevans": {
-        "at": 1798269497,
-        "http": 0,
+        "at": 1798334297,
+        "http": 503,
         "state": "unavailable"
       },
       "benthompson": {
@@ -389,10 +399,17 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:14:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T01:18:17Z",
+    "batch": {
+      "benedictevans": {
+        "at": 1798334297,
+        "http": 503,
+        "state": "unavailable"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -442,19 +459,34 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:14:17Z",
+      "checked_at": "2026-12-27T01:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:14:17Z",
+      "checked_at": "2026-12-27T01:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T22:17:23Z",
+      "matched": 11,
+      "added": 4
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -464,7 +496,7 @@
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 38,
+    "project_verified": 40,
     "handles": [
       "0xink_",
       "abskoop",
@@ -472,6 +504,7 @@
       "aravsrinivas",
       "arena",
       "bcherny",
+      "brianroemmele",
       "cohere",
       "databricks",
       "dotey",
@@ -498,6 +531,7 @@
       "mattshumer_",
       "minchoi",
       "natolambert",
+      "nebiusai",
       "nooriefyi",
       "nousresearch",
       "openclaw",
@@ -527,27 +561,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 117,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "archives": 1,
+    "discovered": 257,
+    "requested": 6,
+    "confirmed": 6,
+    "reused": 54,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 5,
     "within_15m": 0,
-    "live_verified": 31,
+    "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T00:43:06Z",
-    "latest_post_age_seconds": 1871,
-    "within_1h": 5,
+    "latest_post_age_seconds": 2111,
+    "within_1h": 6,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T00:43:06Z",
-    "author_rss_verified": 11,
-    "live_latest_age_seconds": 1871,
+    "author_rss_verified": 10,
+    "live_latest_age_seconds": 2111,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -572,6 +606,18 @@
       "published_at": "2026-12-27T00:43:06Z",
       "verified_at": "2026-12-27T00:50:17Z",
       "excerpt": "My wife @maryamie lays out what @tesla FSD does for her mental health.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136985171840872877",
+      "handle": "nooriefyi",
+      "url": "https://x.com/nooriefyi/status/2136985171840872877",
+      "published_at": "2026-12-27T00:39:02Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "a rare mango choco pie appears",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -612,6 +658,28 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2136658233972457855",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2136658233972457855",
+      "published_at": "2026-12-26T02:59:54Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
     },
     {
       "id": "2136975538455531859",
@@ -746,28 +814,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136658233972457855",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2136658233972457855",
-      "published_at": "2026-12-26T02:59:54Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
       "id": "2136515015813566504",
       "handle": "drfeifei",
       "url": "https://x.com/drfeifei/status/2136515015813566504",
@@ -839,6 +885,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136956826659016805",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2136956826659016805",
+      "published_at": "2026-12-26T22:46:24Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "“This is what it’s like when a species departs to the stars”—Terence McKenna, 1999 2027 will absolutely be",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136952730593948051",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2136952730593948051",
@@ -899,18 +957,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136926412112286028",
-      "handle": "nooriefyi",
-      "url": "https://x.com/nooriefyi/status/2136926412112286028",
-      "published_at": "2026-12-26T20:45:33Z",
-      "verified_at": "2026-12-26T20:50:17Z",
-      "excerpt": "got a tamagotchi for christmas and it is so needy omg i did not remember the annoying beeping",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136923406306357321",
       "handle": "scaling01",
       "url": "https://x.com/scaling01/status/2136923406306357321",
@@ -935,11 +981,23 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136928067071176771",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2136928067071176771",
+      "published_at": "2026-12-26T20:52:08Z",
+      "verified_at": "2026-12-27T01:18:17Z",
+      "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136895150207226246",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2136895150207226246",
       "published_at": "2026-12-26T18:41:20Z",
-      "verified_at": "2026-12-26T19:18:17Z",
+      "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "The Atlantic just published a interesting article on a growing movement in Silicon Valley called “Coevolution.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
@@ -1002,9 +1060,19 @@
       "verified_at": "2026-12-26T23:18:17Z",
       "excerpt": "Computer made a 3D simulation of the life of a honeybee. A swarm of Astra 6.3 and Opus",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136854512023507365/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136853567575400906",
@@ -1014,9 +1082,19 @@
       "verified_at": "2026-12-26T22:18:17Z",
       "excerpt": "Happy New Year, OpenClaw community! 🦞🎉 Thank you for 2026! ❤️",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136853567575400906/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136845215465886119",
@@ -1026,7 +1104,7 @@
       "verified_at": "2026-12-26T23:18:17Z",
       "excerpt": "Last week we launched the Arena API, allowing users to power agents with the latest frontier models, switch",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-26",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1310,30 +1388,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136957540890202229",
-      "handle": "garymarcus",
-      "url": "https://x.com/garymarcus/status/2136957540890202229",
-      "published_at": "2026-12-26T22:49:15Z",
-      "verified_at": "2026-12-26T23:34:17Z",
-      "excerpt": "Anyone who says I am always wrong (and a lot of people do say that) is just plain",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2136899505484443773",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2136899505484443773",
-      "published_at": "2026-12-26T18:58:38Z",
-      "verified_at": "2026-12-26T19:18:17Z",
-      "excerpt": "even more behind the scenes:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 23,
       "discovery": "public_live"
     }
   ],
