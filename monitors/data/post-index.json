@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T06:34:17Z",
+  "checked_at": "2026-12-27T06:38:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
@@ -12,17 +12,17 @@
   },
   "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T06:34:17Z",
+  "fetched_at": "2026-12-27T06:38:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T06:34:17Z",
+    "checked_at": "2026-12-27T06:38:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T06:01:06Z",
-        "raw_within_1h": 17,
+        "raw_within_1h": 16,
         "received": 300,
         "matched": 94,
         "latest_at": "2026-12-27T06:01:06Z"
@@ -30,8 +30,8 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T05:59:52Z",
-        "raw_within_1h": 14,
+        "latest_raw_at": "2026-12-27T06:30:00Z",
+        "raw_within_1h": 16,
         "received": 300,
         "matched": 103,
         "latest_at": "2026-12-27T05:59:52Z"
@@ -44,7 +44,7 @@
   },
   "authors": {
     "hour": 499542,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -355,9 +355,11 @@
         "retried": true
       },
       "runwayml": {
-        "at": 1798322777,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798353497,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-23T16:58:20Z"
       },
       "shao__meng": {
         "at": 1798323737,
@@ -393,16 +395,25 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T06:34:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T06:38:17Z",
+    "batch": {
+      "runwayml": {
+        "at": 1798353497,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-23T16:58:20Z"
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 1,
+    "state": "ok",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 23,
+    "reviewed_6h": 24,
     "older_only": [
       "artificialanlys",
       "drfeifei",
@@ -415,11 +426,13 @@
       "lennysan",
       "openai",
       "rasbt",
+      "runwayml",
       "sama",
       "simonw",
       "ylecun"
     ],
     "no_current_evidence": [
+      "0xink_",
       "_akhaliq",
       "andrewyng",
       "anthropicai",
@@ -440,7 +453,6 @@
       "pika_labs",
       "rileybrown",
       "rowancheung",
-      "runwayml",
       "shao__meng",
       "spacex",
       "techhalla",
@@ -450,13 +462,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T06:34:17Z",
+      "checked_at": "2026-12-27T06:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T06:34:17Z",
+      "checked_at": "2026-12-27T06:38:17Z",
       "ok": true,
       "http": 200,
       "rows": 3
@@ -467,12 +479,11 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 14,
+    "roster_discovered": 14,
     "roster_unverified": [],
     "project_verified": 35,
     "handles": [
-      "0xink_",
       "abskoop",
       "andrewcurran_",
       "aravsrinivas",
@@ -529,13 +540,12 @@
   "stats": {
     "archives": 0,
     "discovered": 112,
-    "requested": 1,
-    "confirmed": 1,
+    "requested": 0,
+    "confirmed": 0,
     "reused": 58,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
-    "stale": 1,
+    "stale": 2,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
@@ -543,12 +553,12 @@
     "within_15m": 0,
     "live_verified": 37,
     "latest_verified_post_at": "2026-12-27T06:01:06Z",
-    "latest_post_age_seconds": 1991,
+    "latest_post_age_seconds": 2231,
     "within_1h": 7,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T06:01:06Z",
-    "author_rss_verified": 5,
-    "live_latest_age_seconds": 1991,
+    "author_rss_verified": 4,
+    "live_latest_age_seconds": 2231,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
@@ -639,18 +649,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136975538455531859",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2136975538455531859",
-      "published_at": "2026-12-27T00:00:46Z",
-      "verified_at": "2026-12-27T06:34:17Z",
-      "excerpt": "Solving small historical mysteries with AI: did Napoleon see the Prussians coming before they defeated him at ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137053662891356446",
       "handle": "polymarket",
       "url": "https://x.com/polymarket/status/2137053662891356446",
@@ -711,6 +709,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136975538455531859",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2136975538455531859",
+      "published_at": "2026-12-27T00:00:46Z",
+      "verified_at": "2026-12-27T06:34:17Z",
+      "excerpt": "Solving small historical mysteries with AI: did Napoleon see the Prussians coming before they defeated him at ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136930098632851797",
       "handle": "hbcoop_",
       "url": "https://x.com/hbcoop_/status/2136930098632851797",
@@ -732,18 +742,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2136859705410793477",
-      "handle": "0xink_",
-      "url": "https://x.com/0xink_/status/2136859705410793477",
-      "published_at": "2026-12-26T16:20:29Z",
-      "verified_at": "2026-12-27T00:38:17Z",
-      "excerpt": "Abducted",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 8,
       "discovery": "author_rss"
     },
     {
@@ -1372,6 +1370,19 @@
       "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136859705410793477",
+      "handle": "0xink_",
+      "url": "https://x.com/0xink_/status/2136859705410793477",
+      "published_at": "2026-12-26T16:20:29Z",
+      "verified_at": "2026-12-27T00:38:17Z",
+      "excerpt": "Abducted",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 8,
+      "discovery": "author_rss",
+      "stale": true
     },
     {
       "id": "2136971451487924435",
