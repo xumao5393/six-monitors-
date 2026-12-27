@@ -1,43 +1,44 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T05:02:17Z",
+  "checked_at": "2026-12-27T05:06:17Z",
   "ok": true,
   "partial": true,
   "mode": "fast",
   "deferred": {
     "2136997001174909025": "2026-12-27T05:10:17Z",
-    "2136928068878897264": "2026-12-27T06:18:17Z"
+    "2136928068878897264": "2026-12-27T06:18:17Z",
+    "2137038134533595586": "2026-12-27T08:06:17Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 2,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T05:02:17Z",
+  "fetched_at": "2026-12-27T05:06:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T05:02:17Z",
+    "checked_at": "2026-12-27T05:06:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T04:21:44Z",
-        "raw_within_1h": 7,
+        "latest_raw_at": "2026-12-27T05:00:00Z",
+        "raw_within_1h": 23,
         "received": 300,
-        "matched": 95,
+        "matched": 89,
         "latest_at": "2026-12-27T04:18:24Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T04:30:00Z",
-        "raw_within_1h": 13,
+        "latest_raw_at": "2026-12-27T05:00:00Z",
+        "raw_within_1h": 31,
         "received": 300,
-        "matched": 97,
+        "matched": 99,
         "latest_at": "2026-12-27T04:18:24Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 105,
+    "matched": 103,
     "latest_at": "2026-12-27T04:18:24Z"
   },
   "authors": {
@@ -387,18 +388,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T05:02:17Z",
-    "batch": {
-      "paulg": {
-        "at": 1798347737,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
-      }
-    },
+    "checked_at": "2026-12-27T05:06:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -451,13 +444,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T05:02:17Z",
+      "checked_at": "2026-12-27T05:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T05:02:17Z",
+      "checked_at": "2026-12-27T05:06:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
@@ -533,26 +526,29 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 107,
-    "requested": 0,
-    "confirmed": 0,
+    "discovered": 105,
+    "requested": 2,
+    "confirmed": 1,
     "reused": 58,
-    "rejected": 0,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
-    "stale": 2,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 0,
-    "live_verified": 34,
+    "live_verified": 35,
     "latest_verified_post_at": "2026-12-27T04:18:24Z",
-    "latest_post_age_seconds": 2633,
-    "within_1h": 5,
+    "latest_post_age_seconds": 2873,
+    "within_1h": 6,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T04:18:24Z",
     "author_rss_verified": 7,
-    "live_latest_age_seconds": 2633,
+    "live_latest_age_seconds": 2873,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -613,6 +609,18 @@
       "published_at": "2026-12-27T04:11:42Z",
       "verified_at": "2026-12-27T04:34:17Z",
       "excerpt": "Tbh a bit surprised at the positive reception People’s ranking of my works is different from my own",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137038124303687973",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2137038124303687973",
+      "published_at": "2026-12-27T04:09:27Z",
+      "verified_at": "2026-12-27T05:06:17Z",
+      "excerpt": "SwiftWAM A 0.63B world-action model trained from scratch that outperforms multi-billion-parameter baselines an",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -930,18 +938,6 @@
       "excerpt": "A fun prompt to try on large brownfield codebases",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136979803953857001",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2136979803953857001",
-      "published_at": "2026-12-27T00:17:43Z",
-      "verified_at": "2026-12-27T02:18:17Z",
-      "excerpt": "30 SKY130A circuits anchored by 248h of human-expert layouts. Paper: Dataset: Project:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1365,6 +1361,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136979803953857001",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2136979803953857001",
+      "published_at": "2026-12-27T00:17:43Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "30 SKY130A circuits anchored by 248h of human-expert layouts. Paper: Dataset: Project:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136756260292972848",
       "handle": "ehuanglu",
       "url": "https://x.com/ehuanglu/status/2136756260292972848",
@@ -1383,19 +1391,6 @@
       "published_at": "2026-12-26T21:01:48Z",
       "verified_at": "2026-12-26T22:54:17Z",
       "excerpt": "trying some Arrakis recipes for my IG channel MV2 prompts 👇 1️⃣ first 20s, using my face and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
-    },
-    {
-      "id": "2136950232176906556",
-      "handle": "spacex",
-      "url": "https://x.com/spacex/status/2136950232176906556",
-      "published_at": "2026-12-26T22:20:12Z",
-      "verified_at": "2026-12-26T22:38:17Z",
-      "excerpt": "Watch Falcon 9 launch 27 @Starlink satellites to orbit from California",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
