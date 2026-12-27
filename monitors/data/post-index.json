@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T07:31:34Z",
+  "checked_at": "2026-12-27T07:47:28Z",
   "ok": true,
   "partial": false,
   "mode": "full",
@@ -8,11 +8,12 @@
     "2137038134533595586": "2026-12-27T08:06:17Z",
     "2136954272038404240": "2026-12-27T08:18:17Z",
     "2136997001174909025": "2026-12-27T08:18:17Z",
-    "2136928068878897264": "2026-12-27T09:18:17Z"
+    "2136928068878897264": "2026-12-27T09:18:17Z",
+    "2137089128076378449": "2026-12-27T10:47:28Z"
   },
-  "hour_requests": 12,
+  "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T07:31:34Z",
+  "fetched_at": "2026-12-27T07:47:28Z",
   "archives": [
     {
       "date": "2026-12-27",
@@ -27,35 +28,35 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T07:31:34Z",
+    "checked_at": "2026-12-27T07:47:28Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T07:14:33Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 5,
         "received": 300,
-        "matched": 94,
+        "matched": 95,
         "latest_at": "2026-12-27T07:14:33Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T07:22:34Z",
+        "latest_raw_at": "2026-12-27T07:32:07Z",
         "raw_within_1h": 15,
         "received": 300,
-        "matched": 105,
-        "latest_at": "2026-12-27T07:14:33Z"
+        "matched": 101,
+        "latest_at": "2026-12-27T07:32:07Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 112,
-    "latest_at": "2026-12-27T07:14:33Z"
+    "matched": 108,
+    "latest_at": "2026-12-27T07:32:07Z"
   },
   "authors": {
     "hour": 499543,
-    "used": 2,
+    "used": 3,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -389,11 +390,9 @@
         "latest_at": "2026-12-27T00:02:06Z"
       },
       "techhalla": {
-        "at": 1798325657,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-26T21:01:48Z"
+        "at": 1798357648,
+        "http": 0,
+        "state": "unavailable"
       },
       "umesh_ai": {
         "at": 1798326137,
@@ -408,26 +407,21 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T07:31:34Z",
+    "checked_at": "2026-12-27T07:47:28Z",
     "batch": {
-      "gdb": {
-        "at": 1798356694,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-27T02:39:00Z"
+      "techhalla": {
+        "at": 1798357648,
+        "http": 0,
+        "state": "unavailable"
       }
     },
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
-    "reference": {
-      "909f60d6ca8fc11e2ff81759": 1798326923,
-      "f935f9bc7261eca8e545f33f": 1798339140
-    },
-    "matched": 4,
-    "added": 2,
-    "latest_at": "2026-12-27T02:39:00Z",
+    "success": 0,
+    "state": "unavailable",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 24,
     "older_only": [
@@ -477,15 +471,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T07:31:34Z",
-      "ok": false,
-      "http": 200
-    },
-    "watch": {
-      "checked_at": "2026-12-27T07:31:34Z",
+      "checked_at": "2026-12-27T07:47:28Z",
       "ok": true,
       "http": 200,
-      "rows": 2
+      "rows": 5
+    },
+    "watch": {
+      "checked_at": "2026-12-27T07:47:28Z",
+      "ok": true,
+      "http": 200,
+      "rows": 1
     }
   },
   "supplements": {
@@ -566,16 +561,19 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-27T07:14:33Z"
+    "latest_discovered_at": "2026-12-27T07:32:07Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 268,
-    "requested": 11,
-    "confirmed": 11,
-    "reused": 49,
-    "rejected": 0,
+    "discovered": 264,
+    "requested": 4,
+    "confirmed": 3,
+    "reused": 57,
+    "rejected": 1,
+    "failure_counts": {
+      "http_404": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -585,13 +583,13 @@
     "within_15m": 0,
     "live_verified": 38,
     "latest_verified_post_at": "2026-12-27T07:14:33Z",
-    "latest_post_age_seconds": 1021,
-    "within_1h": 5,
+    "latest_post_age_seconds": 1975,
+    "within_1h": 4,
     "wire_verified": 0,
-    "latest_live_candidate_at": "2026-12-27T07:14:33Z",
+    "latest_live_candidate_at": "2026-12-27T07:32:07Z",
     "author_rss_verified": 5,
-    "live_latest_age_seconds": 1021,
-    "newest_checked_lag_seconds": 0,
+    "live_latest_age_seconds": 921,
+    "newest_checked_lag_seconds": 1054,
     "supplement_failures": [],
     "supplement_verified": 1
   },
@@ -603,6 +601,18 @@
       "published_at": "2026-12-27T07:14:33Z",
       "verified_at": "2026-12-27T07:31:34Z",
       "excerpt": "Ukraine in contrast is very nice and simple. Ukrainians are a great and noble people, eh fighting empires",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137083754195644885",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137083754195644885",
+      "published_at": "2026-12-27T07:10:46Z",
+      "verified_at": "2026-12-27T07:47:28Z",
+      "excerpt": "So it will go with all digital super intelligence and humanoid robots",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -621,18 +631,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137074500021948536",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137074500021948536",
-      "published_at": "2026-12-27T06:34:00Z",
-      "verified_at": "2026-12-27T06:42:17Z",
-      "excerpt": "Something that is easily missed on X is that many of us have full-time jobs. I do too.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137083611551535583",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2137083611551535583",
@@ -645,27 +643,28 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137074200536096974",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2137074200536096974",
-      "published_at": "2026-12-27T06:32:48Z",
-      "verified_at": "2026-12-27T06:50:17Z",
-      "excerpt": "It isn’t controversial to me. Elon hired people who never have built a brain computer interface before working",
+      "id": "2136999080434008348",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2136999080434008348",
+      "published_at": "2026-12-27T01:34:18Z",
+      "verified_at": "2026-12-27T07:47:28Z",
+      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2136719728257458259",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2136719728257458259",
-      "published_at": "2026-12-26T07:04:16Z",
-      "verified_at": "2026-12-27T07:31:34Z",
-      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
+      "id": "2137070484197871650",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2137070484197871650",
+      "published_at": "2026-12-27T06:18:02Z",
+      "verified_at": "2026-12-27T07:47:28Z",
+      "excerpt": "AI is disrupting the entire anime industry in real time💀",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137065912574574980",
@@ -728,36 +727,12 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2137039853338386920",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137039853338386920",
-      "published_at": "2026-12-27T04:16:19Z",
-      "verified_at": "2026-12-27T04:34:17Z",
-      "excerpt": "10. Put yourself directly into an anime video using HappyWan",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137015359102402842",
       "handle": "gdb",
       "url": "https://x.com/gdb/status/2137015359102402842",
       "published_at": "2026-12-27T02:39:00Z",
       "verified_at": "2026-12-27T02:58:17Z",
       "excerpt": "code is surprisingly often all you need",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136999080434008348",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2136999080434008348",
-      "published_at": "2026-12-27T01:34:18Z",
-      "verified_at": "2026-12-27T01:38:17Z",
-      "excerpt": "又重置了，刚才充值 plus 用户没有完成，他们修复了一下 估计不少人昨晚都开着持续模式死命蹬呢",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -856,6 +831,29 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2136719728257458259",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2136719728257458259",
+      "published_at": "2026-12-26T07:04:16Z",
+      "verified_at": "2026-12-27T07:31:34Z",
+      "excerpt": "Seems better after the update tonight @trondw . A cool concept that I’m sure will further improve. Regarding",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-26",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137074500021948536",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137074500021948536",
+      "published_at": "2026-12-27T06:34:00Z",
+      "verified_at": "2026-12-27T06:42:17Z",
+      "excerpt": "Something that is easily missed on X is that many of us have full-time jobs. I do too.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137060714212733273",
       "handle": "xudong07452910",
       "url": "https://x.com/xudong07452910/status/2137060714212733273",
@@ -928,36 +926,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137018957622382921",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2137018957622382921",
-      "published_at": "2026-12-27T02:53:18Z",
-      "verified_at": "2026-12-27T03:38:17Z",
-      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137010276147011967",
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2137010276147011967",
       "published_at": "2026-12-27T02:18:48Z",
       "verified_at": "2026-12-27T05:18:17Z",
       "excerpt": "I had the ‘this is definitely not our last Christmas’ talk with my twin sister (she’s the one",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137009519335182585",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2137009519335182585",
-      "published_at": "2026-12-27T02:15:47Z",
-      "verified_at": "2026-12-27T02:30:17Z",
-      "excerpt": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1367,6 +1341,18 @@
       ]
     },
     {
+      "id": "2137074200536096974",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2137074200536096974",
+      "published_at": "2026-12-27T06:32:48Z",
+      "verified_at": "2026-12-27T06:50:17Z",
+      "excerpt": "It isn’t controversial to me. Elon hired people who never have built a brain computer interface before working",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137064506421543112",
       "handle": "fchollet",
       "url": "https://x.com/fchollet/status/2137064506421543112",
@@ -1391,12 +1377,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137039851010900073",
+      "id": "2137039853338386920",
       "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137039851010900073",
+      "url": "https://x.com/minchoi/status/2137039853338386920",
       "published_at": "2026-12-27T04:16:19Z",
       "verified_at": "2026-12-27T04:34:17Z",
-      "excerpt": "9. An entire 18-minute anime episode built in 24 hours. Kling 4.5 + ChatGPT 6.3 Astra + Opus",
+      "excerpt": "10. Put yourself directly into an anime video using HappyWan",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1421,6 +1407,18 @@
       "published_at": "2026-12-27T02:56:56Z",
       "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137018957622382921",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2137018957622382921",
+      "published_at": "2026-12-27T02:53:18Z",
+      "verified_at": "2026-12-27T03:38:17Z",
+      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
