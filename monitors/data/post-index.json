@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:06:17Z",
+  "checked_at": "2026-12-27T02:10:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -8,15 +8,16 @@
     "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z",
     "2136995593327456383": "2026-12-27T04:30:17Z",
-    "2136954272038404240": "2026-12-27T04:42:17Z"
+    "2136954272038404240": "2026-12-27T04:42:17Z",
+    "2136997001174909025": "2026-12-27T05:10:17Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 3,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:06:17Z",
+  "fetched_at": "2026-12-27T02:10:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:06:17Z",
+    "checked_at": "2026-12-27T02:10:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -30,16 +31,16 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:00:00Z",
-        "raw_within_1h": 15,
+        "latest_raw_at": "2026-12-27T02:09:57Z",
+        "raw_within_1h": 18,
         "received": 300,
-        "matched": 89,
-        "latest_at": "2026-12-27T01:23:30Z"
+        "matched": 93,
+        "latest_at": "2026-12-27T01:26:03Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 111,
+    "matched": 107,
     "latest_at": "2026-12-27T01:34:18Z"
   },
   "authors": {
@@ -388,25 +389,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:06:17Z",
-    "batch": {
-      "caseynewton": {
-        "at": 1798337177,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-26T20:53:52Z"
-      }
-    },
+    "checked_at": "2026-12-27T02:10:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
-    "reference": {
-      "20590723ff1fec351cac6c22": 1798318432
-    },
-    "matched": 1,
-    "added": 1,
-    "latest_at": "2026-12-26T20:53:52Z",
+    "state": "cooldown",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 24,
     "older_only": [
@@ -451,13 +441,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:06:17Z",
+      "checked_at": "2026-12-27T02:10:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:06:17Z",
+      "checked_at": "2026-12-27T02:10:17Z",
       "ok": true,
       "http": 200,
       "rows": 14
@@ -538,27 +528,29 @@
   "retry_after": {},
   "stats": {
     "archives": 0,
-    "discovered": 116,
-    "requested": 1,
+    "discovered": 111,
+    "requested": 2,
     "confirmed": 1,
     "reused": 59,
-    "rejected": 0,
-    "roster_backfill_requests": 1,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T01:34:18Z",
-    "latest_post_age_seconds": 1919,
-    "within_1h": 3,
+    "latest_post_age_seconds": 2159,
+    "within_1h": 4,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T01:34:18Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 1919,
+    "live_latest_age_seconds": 2159,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -589,6 +581,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136996989208568104",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136996989208568104",
+      "published_at": "2026-12-27T01:26:00Z",
+      "verified_at": "2026-12-27T02:10:17Z",
+      "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136996359286714547",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2136996359286714547",
@@ -599,18 +603,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2136928504881291405",
-      "handle": "caseynewton",
-      "url": "https://x.com/caseynewton/status/2136928504881291405",
-      "published_at": "2026-12-26T20:53:52Z",
-      "verified_at": "2026-12-27T02:06:17Z",
-      "excerpt": "A must read on the state of software engineering: “The western game dev industry, traditionally very anti-AI a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2136981197972742645",
@@ -703,6 +695,18 @@
       "published_at": "2026-12-26T21:01:48Z",
       "verified_at": "2026-12-26T22:54:17Z",
       "excerpt": "trying some Arrakis recipes for my IG channel MV2 prompts 👇 1️⃣ first 20s, using my face and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2136928504881291405",
+      "handle": "caseynewton",
+      "url": "https://x.com/caseynewton/status/2136928504881291405",
+      "published_at": "2026-12-26T20:53:52Z",
+      "verified_at": "2026-12-27T02:06:17Z",
+      "excerpt": "A must read on the state of software engineering: “The western game dev industry, traditionally very anti-AI a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -862,18 +866,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136959744464294141",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136959744464294141",
-      "published_at": "2026-12-26T22:58:00Z",
-      "verified_at": "2026-12-27T00:18:17Z",
-      "excerpt": "I'm finding more of a use for ChatGPT Dot now. What I've done is I've connected it to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136956826659016805",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2136956826659016805",
@@ -946,18 +938,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136917226699821403",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
-      "published_at": "2026-12-26T20:09:03Z",
-      "verified_at": "2026-12-26T20:22:17Z",
-      "excerpt": "He strikes without warning. Nowhere is safe.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136950577896870018",
       "handle": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2136950577896870018",
@@ -976,6 +956,18 @@
       "published_at": "2026-12-26T20:52:08Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136917226699821403",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2136917226699821403",
+      "published_at": "2026-12-26T20:09:03Z",
+      "verified_at": "2026-12-26T20:22:17Z",
+      "excerpt": "He strikes without warning. Nowhere is safe.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
