@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T23:58:17Z",
+  "checked_at": "2026-12-27T00:02:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2136819503921234054": "2026-12-27T00:18:17Z",
@@ -13,13 +13,13 @@
     "2136954272038404240": "2026-12-27T01:42:17Z",
     "2136856443743547623": "2026-12-27T02:18:17Z"
   },
-  "hour_requests": 18,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-26T23:58:17Z",
+  "fetched_at": "2026-12-27T00:02:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-26T23:58:17Z",
+    "checked_at": "2026-12-27T00:02:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -34,7 +34,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-26T23:43:29Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 90,
         "latest_at": "2026-12-26T23:30:01Z"
@@ -46,8 +46,8 @@
     "latest_at": "2026-12-26T23:30:01Z"
   },
   "authors": {
-    "hour": 499535,
-    "used": 8,
+    "hour": 499536,
+    "used": 0,
     "history": {
       "vista8": {
         "at": 1798267635,
@@ -393,19 +393,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-26T23:58:17Z",
-    "batch": {
-      "_akhaliq": {
-        "at": 1798329497,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T16:24:17Z"
-      }
-    },
+    "checked_at": "2026-12-27T00:02:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -458,13 +449,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-26T23:58:17Z",
+      "checked_at": "2026-12-27T00:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-26T23:58:17Z",
+      "checked_at": "2026-12-27T00:02:17Z",
       "ok": true,
       "http": 200,
       "rows": 18
@@ -478,13 +469,12 @@
     "roster_verified": 16,
     "roster_discovered": 16,
     "roster_unverified": [],
-    "project_verified": 37,
+    "project_verified": 36,
     "handles": [
       "andrewcurran_",
       "aravsrinivas",
       "arena",
       "brianroemmele",
-      "cohere",
       "databricks",
       "dotey",
       "drfeifei",
@@ -542,23 +532,23 @@
     "discovered": 109,
     "requested": 0,
     "confirmed": 0,
-    "reused": 60,
+    "reused": 59,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 33,
+    "live_verified": 32,
     "latest_verified_post_at": "2026-12-26T23:30:01Z",
-    "latest_post_age_seconds": 1696,
+    "latest_post_age_seconds": 1936,
     "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-26T23:30:01Z",
     "author_rss_verified": 8,
-    "live_latest_age_seconds": 1696,
+    "live_latest_age_seconds": 1936,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -913,18 +903,6 @@
       "published_at": "2026-12-26T18:19:51Z",
       "verified_at": "2026-12-26T18:50:17Z",
       "excerpt": "What Grok learned by watching this:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136884757870834024",
-      "handle": "cohere",
-      "url": "https://x.com/cohere/status/2136884757870834024",
-      "published_at": "2026-12-26T18:00:02Z",
-      "verified_at": "2026-12-26T18:02:17Z",
-      "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1355,6 +1333,19 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136884757870834024",
+      "handle": "cohere",
+      "url": "https://x.com/cohere/status/2136884757870834024",
+      "published_at": "2026-12-26T18:00:02Z",
+      "verified_at": "2026-12-26T18:02:17Z",
+      "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
