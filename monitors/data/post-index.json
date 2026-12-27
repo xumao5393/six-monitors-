@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T01:42:17Z",
+  "checked_at": "2026-12-27T01:46:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -12,17 +12,17 @@
   },
   "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T01:42:17Z",
+  "fetched_at": "2026-12-27T01:46:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T01:42:17Z",
+    "checked_at": "2026-12-27T01:46:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:34:18Z",
-        "raw_within_1h": 7,
+        "raw_within_1h": 6,
         "received": 300,
         "matched": 96,
         "latest_at": "2026-12-27T01:34:18Z"
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T01:34:47Z",
-        "raw_within_1h": 5,
+        "raw_within_1h": 4,
         "received": 300,
         "matched": 98,
         "latest_at": "2026-12-27T01:23:30Z"
@@ -386,17 +386,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T01:42:17Z",
-    "batch": {
-      "demishassabis": {
-        "at": 1798335737,
-        "http": 0,
-        "state": "unavailable"
-      }
-    },
+    "checked_at": "2026-12-27T01:46:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -446,13 +439,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T01:42:17Z",
+      "checked_at": "2026-12-27T01:46:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T01:42:17Z",
+      "checked_at": "2026-12-27T01:46:17Z",
       "ok": true,
       "http": 200,
       "rows": 16
@@ -534,29 +527,25 @@
   "stats": {
     "archives": 0,
     "discovered": 123,
-    "requested": 1,
+    "requested": 0,
     "confirmed": 0,
     "reused": 60,
-    "rejected": 1,
-    "roster_backfill_requests": 1,
-    "failure_counts": {
-      "http_404": 1
-    },
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 2,
     "within_15m": 2,
     "live_verified": 33,
     "latest_verified_post_at": "2026-12-27T01:34:18Z",
-    "latest_post_age_seconds": 479,
-    "within_1h": 4,
+    "latest_post_age_seconds": 719,
+    "within_1h": 3,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T01:34:18Z",
     "author_rss_verified": 9,
-    "live_latest_age_seconds": 479,
+    "live_latest_age_seconds": 719,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -581,18 +570,6 @@
       "published_at": "2026-12-27T01:31:18Z",
       "verified_at": "2026-12-27T01:34:17Z",
       "excerpt": "I've just had 4 days without power, and the main reason I'm not cooked (literally) is that the",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136986194651333008",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136986194651333008",
-      "published_at": "2026-12-27T00:43:06Z",
-      "verified_at": "2026-12-27T00:50:17Z",
-      "excerpt": "My wife @maryamie lays out what @tesla FSD does for her mental health.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -810,6 +787,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2136986194651333008",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2136986194651333008",
+      "published_at": "2026-12-27T00:43:06Z",
+      "verified_at": "2026-12-27T00:50:17Z",
+      "excerpt": "My wife @maryamie lays out what @tesla FSD does for her mental health.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2136985171840872877",
