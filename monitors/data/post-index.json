@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T03:50:17Z",
+  "checked_at": "2026-12-27T03:54:17Z",
   "ok": true,
   "partial": false,
   "mode": "fast",
@@ -12,11 +12,11 @@
   },
   "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T03:50:17Z",
+  "fetched_at": "2026-12-27T03:54:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T03:50:17Z",
+    "checked_at": "2026-12-27T03:54:17Z",
     "streams": {
       "b": {
         "http": 200,
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T03:43:28Z",
-        "raw_within_1h": 9,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 93,
         "latest_at": "2026-12-27T03:43:28Z"
@@ -394,19 +394,10 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T03:50:17Z",
-    "batch": {
-      "lennysan": {
-        "at": 1798343417,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-23T23:39:46Z"
-      }
-    },
+    "checked_at": "2026-12-27T03:54:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -454,13 +445,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T03:50:17Z",
+      "checked_at": "2026-12-27T03:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T03:50:17Z",
+      "checked_at": "2026-12-27T03:54:17Z",
       "ok": true,
       "http": 200,
       "rows": 7
@@ -541,25 +532,25 @@
   "stats": {
     "archives": 0,
     "discovered": 109,
-    "requested": 2,
-    "confirmed": 2,
-    "reused": 58,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 5,
-    "within_15m": 4,
+    "authors_within_1h": 4,
+    "within_15m": 3,
     "live_verified": 32,
     "latest_verified_post_at": "2026-12-27T03:47:33Z",
-    "latest_post_age_seconds": 164,
-    "within_1h": 7,
+    "latest_post_age_seconds": 404,
+    "within_1h": 6,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-27T03:47:33Z",
     "author_rss_verified": 12,
-    "live_latest_age_seconds": 164,
+    "live_latest_age_seconds": 404,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -608,18 +599,6 @@
       "published_at": "2026-12-27T02:56:56Z",
       "verified_at": "2026-12-27T03:18:17Z",
       "excerpt": "关于本人周末进入静默期的公告 经本人慎重研究决定，即日起暂停调用一切大模型，家人朋友可随时调用本人。 特此公告。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137018957622382921",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2137018957622382921",
-      "published_at": "2026-12-27T02:53:18Z",
-      "verified_at": "2026-12-27T03:38:17Z",
-      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -917,6 +896,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2137018957622382921",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2137018957622382921",
+      "published_at": "2026-12-27T02:53:18Z",
+      "verified_at": "2026-12-27T03:38:17Z",
+      "excerpt": "I write all my tweets myself, as LLM writing is both obvious and rude. For the same reason,",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137013347157520426",
