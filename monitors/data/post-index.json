@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T05:30:17Z",
+  "checked_at": "2026-12-27T05:34:17Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T06:18:17Z",
@@ -12,17 +12,17 @@
   },
   "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T05:30:17Z",
+  "fetched_at": "2026-12-27T05:34:17Z",
   "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T05:30:17Z",
+    "checked_at": "2026-12-27T05:34:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:08:44Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 94,
         "latest_at": "2026-12-27T05:06:20Z"
@@ -31,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:08:44Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 12,
         "received": 300,
         "matched": 101,
         "latest_at": "2026-12-27T05:06:20Z"
@@ -44,7 +44,7 @@
   },
   "authors": {
     "hour": 499541,
-    "used": 4,
+    "used": 5,
     "history": {
       "vista8": {
         "at": 1798331417,
@@ -332,9 +332,10 @@
         "retried": true
       },
       "pika_labs": {
-        "at": 1798318937,
+        "at": 1798349657,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "polymarket": {
         "at": 1798319897,
@@ -390,10 +391,18 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T05:30:17Z",
-    "batch": {},
+    "checked_at": "2026-12-27T05:34:17Z",
+    "batch": {
+      "pika_labs": {
+        "at": 1798349657,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      }
+    },
     "slow_until": 1798378457,
-    "state": "cooldown",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -402,6 +411,7 @@
     "reviewed_6h": 25,
     "older_only": [
       "_akhaliq",
+      "drfeifei",
       "dummerspast39",
       "googledeepmind",
       "huggingface",
@@ -412,7 +422,8 @@
       "openai",
       "rasbt",
       "sama",
-      "simonw"
+      "simonw",
+      "ylecun"
     ],
     "no_current_evidence": [
       "andrewyng",
@@ -426,6 +437,7 @@
       "demishassabis",
       "drjimfan",
       "fchollet",
+      "garymarcus",
       "lumalabsai",
       "midjourney",
       "nasa",
@@ -446,13 +458,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T05:30:17Z",
+      "checked_at": "2026-12-27T05:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T05:30:17Z",
+      "checked_at": "2026-12-27T05:34:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
@@ -463,8 +475,8 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 16,
+    "roster_verified": 12,
+    "roster_discovered": 13,
     "roster_unverified": [
       "ehuanglu"
     ],
@@ -481,12 +493,10 @@
       "cohere",
       "databricks",
       "dotey",
-      "drfeifei",
       "elonmusk",
       "emollick",
       "fal",
       "fireworksai_hq",
-      "garymarcus",
       "gdb",
       "github",
       "goodside",
@@ -522,8 +532,7 @@
       "venturetwins",
       "vista8",
       "vllm_project",
-      "xudong07452910",
-      "ylecun"
+      "xudong07452910"
     ],
     "latest_discovered_at": "2026-12-27T05:06:20Z"
   },
@@ -533,23 +542,23 @@
     "discovered": 107,
     "requested": 0,
     "confirmed": 0,
-    "reused": 60,
+    "reused": 57,
     "rejected": 0,
-    "items": 60,
-    "stale": 0,
+    "items": 59,
+    "stale": 2,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 1,
     "within_15m": 0,
-    "live_verified": 34,
+    "live_verified": 33,
     "latest_verified_post_at": "2026-12-27T05:06:20Z",
-    "latest_post_age_seconds": 1437,
+    "latest_post_age_seconds": 1677,
     "within_1h": 2,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T05:06:20Z",
-    "author_rss_verified": 6,
-    "live_latest_age_seconds": 1437,
+    "author_rss_verified": 5,
+    "live_latest_age_seconds": 1677,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -672,18 +681,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136964301722427531",
-      "handle": "garymarcus",
-      "url": "https://x.com/garymarcus/status/2136964301722427531",
-      "published_at": "2026-12-26T23:16:07Z",
-      "verified_at": "2026-12-26T23:34:17Z",
-      "excerpt": "One more reason the data center buildout is a mistake.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2136930098632851797",
       "handle": "hbcoop_",
       "url": "https://x.com/hbcoop_/status/2136930098632851797",
@@ -706,18 +703,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2136866820111933564",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2136866820111933564",
-      "published_at": "2026-12-26T16:48:45Z",
-      "verified_at": "2026-12-26T23:34:17Z",
-      "excerpt": "Not sure why I would spend any time responding to this ridiculous post, but its Saturday and I",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2136859705410793477",
@@ -761,17 +746,6 @@
       "published_at": "2026-12-26T02:59:54Z",
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "现在用 Codex + GPT 6.3 Astra 使用内置浏览器发 X Article 又快又好，Codex 的 Browser Use 已经做的相当好了。 这是我操作几次之后让 Codex 写的 Skill，发图片、",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-26",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2136515015813566504",
-      "handle": "drfeifei",
-      "url": "https://x.com/drfeifei/status/2136515015813566504",
-      "published_at": "2026-12-25T17:30:48Z",
-      "verified_at": "2026-12-27T03:18:17Z",
-      "excerpt": "Happy Holidays everyone! No amount of AI should take away our desire to build, love and share! Here",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-26",
       "prefix_chars": 24
@@ -1423,6 +1397,32 @@
       "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2136964301722427531",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2136964301722427531",
+      "published_at": "2026-12-26T23:16:07Z",
+      "verified_at": "2026-12-26T23:34:17Z",
+      "excerpt": "One more reason the data center buildout is a mistake.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss",
+      "stale": true
+    },
+    {
+      "id": "2136866820111933564",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2136866820111933564",
+      "published_at": "2026-12-26T16:48:45Z",
+      "verified_at": "2026-12-26T23:34:17Z",
+      "excerpt": "Not sure why I would spend any time responding to this ridiculous post, but its Saturday and I",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
