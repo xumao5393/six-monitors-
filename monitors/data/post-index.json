@@ -1,47 +1,57 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T02:14:17Z",
+  "checked_at": "2026-12-27T02:18:17Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2136856443743547623": "2026-12-27T02:18:17Z",
     "2136928068878897264": "2026-12-27T03:18:17Z",
     "2136995593327456383": "2026-12-27T04:30:17Z",
     "2136954272038404240": "2026-12-27T04:42:17Z",
     "2136997001174909025": "2026-12-27T05:10:17Z"
   },
-  "hour_requests": 3,
+  "hour_requests": 7,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T02:14:17Z",
-  "archives": [],
+  "fetched_at": "2026-12-27T02:18:17Z",
+  "archives": [
+    {
+      "date": "2026-12-27",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-26",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T02:14:17Z",
+    "checked_at": "2026-12-27T02:18:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:00:00Z",
-        "raw_within_1h": 7,
+        "latest_raw_at": "2026-12-27T02:00:11Z",
+        "raw_within_1h": 8,
         "received": 300,
-        "matched": 94,
-        "latest_at": "2026-12-27T01:34:18Z"
+        "matched": 96,
+        "latest_at": "2026-12-27T02:00:11Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-27T02:09:57Z",
-        "raw_within_1h": 18,
+        "latest_raw_at": "2026-12-27T02:15:00Z",
+        "raw_within_1h": 20,
         "received": 300,
-        "matched": 93,
-        "latest_at": "2026-12-27T01:26:03Z"
+        "matched": 92,
+        "latest_at": "2026-12-27T02:00:11Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 107,
-    "latest_at": "2026-12-27T01:34:18Z"
+    "matched": 105,
+    "latest_at": "2026-12-27T02:00:11Z"
   },
   "authors": {
     "hour": 499538,
@@ -389,25 +399,14 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T02:14:17Z",
-    "batch": {
-      "gdb": {
-        "at": 1798337657,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-26T23:15:23Z"
-      }
-    },
+    "checked_at": "2026-12-27T02:18:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 1,
-    "state": "ok",
-    "reference": {
-      "909f60d6ca8fc11e2ff81759": 1798326923
-    },
-    "matched": 3,
-    "added": 2,
-    "latest_at": "2026-12-26T23:15:23Z",
+    "state": "cooldown",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
     "reviewed_6h": 24,
     "older_only": [
@@ -452,19 +451,34 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T02:14:17Z",
+      "checked_at": "2026-12-27T02:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T02:14:17Z",
+      "checked_at": "2026-12-27T02:18:17Z",
       "ok": true,
       "http": 200,
       "rows": 11
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T20:06:09Z",
+      "matched": 2,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-26T22:17:23Z",
+      "matched": 11,
+      "added": 4
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -474,7 +488,7 @@
     "roster_unverified": [
       "ehuanglu"
     ],
-    "project_verified": 38,
+    "project_verified": 40,
     "handles": [
       "0xink_",
       "abskoop",
@@ -498,8 +512,10 @@
       "goodside",
       "gregisenberg",
       "heygen",
+      "huggingpapers",
       "hume_ai",
       "jiqizhixin",
+      "kimmonismus",
       "koltregaskes",
       "langchain",
       "levelsio",
@@ -534,15 +550,15 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-27T01:34:18Z"
+    "latest_discovered_at": "2026-12-27T02:00:11Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 112,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
+    "archives": 2,
+    "discovered": 260,
+    "requested": 4,
+    "confirmed": 4,
+    "reused": 56,
     "rejected": 0,
     "items": 60,
     "stale": 0,
@@ -552,13 +568,13 @@
     "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 32,
-    "latest_verified_post_at": "2026-12-27T01:34:18Z",
-    "latest_post_age_seconds": 2399,
+    "latest_verified_post_at": "2026-12-27T02:00:11Z",
+    "latest_post_age_seconds": 1086,
     "within_1h": 4,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-27T01:34:18Z",
+    "latest_live_candidate_at": "2026-12-27T02:00:11Z",
     "author_rss_verified": 10,
-    "live_latest_age_seconds": 2399,
+    "live_latest_age_seconds": 1086,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -577,12 +593,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136998325471563818",
+      "id": "2137005591407063291",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136998325471563818",
-      "published_at": "2026-12-27T01:31:18Z",
-      "verified_at": "2026-12-27T01:34:17Z",
-      "excerpt": "I've just had 4 days without power, and the main reason I'm not cooked (literally) is that the",
+      "url": "https://x.com/teortaxestex/status/2137005591407063291",
+      "published_at": "2026-12-27T02:00:11Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "Tbh the thing with Xi is that he's not very AGI-pilled and that he doesn't conceive of *himself*",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136998786605949401",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2136998786605949401",
+      "published_at": "2026-12-27T01:33:08Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "to clarify, \"just\" is > a week ago, but the memory is fresh, unlike the contents of my",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -601,18 +629,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2136996359286714547",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2136996359286714547",
-      "published_at": "2026-12-27T01:23:30Z",
-      "verified_at": "2026-12-27T01:34:17Z",
-      "excerpt": "I don't want to clutch my pearls about this, in my book Wentworth was very honest about his",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2136981197972742645",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2136981197972742645",
@@ -620,9 +636,19 @@
       "verified_at": "2026-12-27T00:30:17Z",
       "excerpt": "昨天睡觉前，开 Codex 持续模式让给 Sip 做一个 iPad 版。 早上醒来，累计运行 12 小时 26 分钟 iPad 搞定了，不仅功能完整，设计感也相当不赖。 Astra 持续模式 YYDS",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "author_rss"
+      "discovery": "author_rss",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136981197972742645/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136975538455531859",
@@ -632,9 +658,19 @@
       "verified_at": "2026-12-27T00:34:17Z",
       "excerpt": "Solving small historical mysteries with AI: did Napoleon see the Prussians coming before they defeated him at ",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136975538455531859/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136971451487924435",
@@ -845,9 +881,19 @@
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "a rare mango choco pie appears",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136985171840872877/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136982002243101156",
@@ -862,6 +908,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136979803953857001",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2136979803953857001",
+      "published_at": "2026-12-27T00:17:43Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "30 SKY130A circuits anchored by 248h of human-expert layouts. Paper: Dataset: Project:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136967800921215362",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2136967800921215362",
@@ -869,9 +927,19 @@
       "verified_at": "2026-12-26T23:54:17Z",
       "excerpt": "How could one proposed exotic four-sphere lead to infinitely many different smooth structures? An OpenAI mathe",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136967800921215362/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136956826659016805",
@@ -886,6 +954,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2136954010271645761",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2136954010271645761",
+      "published_at": "2026-12-26T22:35:13Z",
+      "verified_at": "2026-12-27T02:18:17Z",
+      "excerpt": "Next reset in a few minutes incoming! @thsottiaux how many resets you plan to do?:)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2136952730593948051",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2136952730593948051",
@@ -893,7 +973,7 @@
       "verified_at": "2026-12-26T22:50:17Z",
       "excerpt": "Give Grok @Bot your hardest tasks",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -917,7 +997,7 @@
       "verified_at": "2026-12-26T21:34:17Z",
       "excerpt": "On Christmas Eve, 2021, I had a dream in which I was visited by an angel. The angel",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -929,7 +1009,7 @@
       "verified_at": "2026-12-26T20:54:17Z",
       "excerpt": "The GitHub Security Bug Bounty program turns 12, and 2026 was one of its busiest years. Researchers sent",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -965,9 +1045,19 @@
       "verified_at": "2026-12-27T01:18:17Z",
       "excerpt": "How do you benchmark fun? In our Flappy Bird bake-off, @dN0t uses @TolokaAI to ask 100 people to",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136928067071176771/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136917226699821403",
@@ -989,9 +1079,19 @@
       "verified_at": "2026-12-27T00:18:17Z",
       "excerpt": "Finding the right support for clients in need is hard. Cohere’s AI tools help make it easier. Using",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136884757870834024/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136877325283180639",
@@ -1025,9 +1125,19 @@
       "verified_at": "2026-12-26T22:18:17Z",
       "excerpt": "Your next Databricks architecture can start with a photo of your whiteboard. We built interactive reference ar",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-27",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/26/2136857352766710097/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2136854512023507365",
@@ -1342,30 +1452,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2136980939377152467",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2136980939377152467",
-      "published_at": "2026-12-27T00:22:13Z",
-      "verified_at": "2026-12-27T00:50:17Z",
-      "excerpt": "How do I stay sober? Photography. While my family is inside @darioushwinery in Napa I take photos of",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136971448921231485",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2136971448921231485",
-      "published_at": "2026-12-26T23:44:31Z",
-      "verified_at": "2026-12-27T00:26:17Z",
-      "excerpt": "GOOGLE 🔥: An early sneak peek into Account Activity stats on Antigravity. > A breakdown across models, surface",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
