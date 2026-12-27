@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-27T05:18:17Z",
+  "checked_at": "2026-12-27T05:22:17Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2136928068878897264": "2026-12-27T06:18:17Z",
     "2137038134533595586": "2026-12-27T08:06:17Z",
@@ -12,28 +12,17 @@
   },
   "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-27T05:18:17Z",
-  "archives": [
-    {
-      "date": "2026-12-27",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-26",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-27T05:22:17Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-27T05:18:17Z",
+    "checked_at": "2026-12-27T05:22:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:08:44Z",
-        "raw_within_1h": 19,
+        "raw_within_1h": 17,
         "received": 300,
         "matched": 94,
         "latest_at": "2026-12-27T05:06:20Z"
@@ -42,7 +31,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-27T05:08:44Z",
-        "raw_within_1h": 20,
+        "raw_within_1h": 18,
         "received": 300,
         "matched": 101,
         "latest_at": "2026-12-27T05:06:20Z"
@@ -401,24 +390,16 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-27T05:18:17Z",
-    "batch": {
-      "pewresearch": {
-        "at": 1798348697,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
-      }
-    },
+    "checked_at": "2026-12-27T05:22:17Z",
+    "batch": {},
     "slow_until": 1798378457,
-    "success": 0,
-    "state": "unavailable",
+    "state": "cooldown",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 27,
+    "reviewed_6h": 26,
     "older_only": [
       "_akhaliq",
       "dummerspast39",
@@ -432,8 +413,7 @@
       "openai",
       "rasbt",
       "sama",
-      "simonw",
-      "xiaohu"
+      "simonw"
     ],
     "no_current_evidence": [
       "andrewyng",
@@ -460,39 +440,25 @@
       "shao__meng",
       "spacex",
       "techhalla",
-      "umesh_ai"
+      "umesh_ai",
+      "xiaohu"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-27T05:18:17Z",
+      "checked_at": "2026-12-27T05:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-27T05:18:17Z",
+      "checked_at": "2026-12-27T05:22:17Z",
       "ok": true,
       "http": 200,
       "rows": 4
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 2,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T22:17:23Z",
-      "matched": 11,
-      "added": 6
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -563,31 +529,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 269,
-    "requested": 12,
-    "confirmed": 10,
-    "reused": 50,
-    "rejected": 2,
-    "failure_counts": {
-      "http_404": 1,
-      "text": 1
-    },
+    "archives": 0,
+    "discovered": 107,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 60,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 1,
-    "within_15m": 1,
+    "within_15m": 0,
     "live_verified": 34,
     "latest_verified_post_at": "2026-12-27T05:06:20Z",
-    "latest_post_age_seconds": 717,
+    "latest_post_age_seconds": 957,
     "within_1h": 2,
     "wire_verified": 0,
     "latest_live_candidate_at": "2026-12-27T05:06:20Z",
     "author_rss_verified": 6,
-    "live_latest_age_seconds": 717,
+    "live_latest_age_seconds": 957,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -975,6 +937,18 @@
       "published_at": "2026-12-27T04:09:27Z",
       "verified_at": "2026-12-27T05:06:17Z",
       "excerpt": "SwiftWAM A 0.63B world-action model trained from scratch that outperforms multi-billion-parameter baselines an",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2136996989208568104",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2136996989208568104",
+      "published_at": "2026-12-27T01:26:00Z",
+      "verified_at": "2026-12-27T02:10:17Z",
+      "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1433,18 +1407,6 @@
       "published_at": "2026-12-27T03:43:05Z",
       "verified_at": "2026-12-27T03:50:17Z",
       "excerpt": "Discovered a new planet with AI. Wow.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2136996989208568104",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2136996989208568104",
-      "published_at": "2026-12-27T01:26:00Z",
-      "verified_at": "2026-12-27T02:10:17Z",
-      "excerpt": "GPT-6.3 Sol spotted, 6.2 being routed to a new Sol model for a small section of users.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
