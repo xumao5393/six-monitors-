@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T10:25:05Z",
+  "checked_at": "2026-12-28T10:47:14Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2137382094879768621": "2026-12-28T10:47:16Z",
     "2137278631843860899": "2026-12-28T10:47:16Z",
@@ -14,16 +14,27 @@
     "2137245913215074678": "2026-12-28T11:47:16Z",
     "2137453982725410876": "2026-12-28T11:47:16Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-28T10:25:05Z",
-  "archives": [],
+  "fetched_at": "2026-12-28T10:47:14Z",
+  "archives": [
+    {
+      "date": "2026-12-28",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-27",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
     "hour": 499570,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798384874,
@@ -103,9 +114,11 @@
         "latest_at": "2026-12-04T15:49:29Z"
       },
       "garymarcus": {
-        "at": 1798368434,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798454834,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-28T00:18:49Z"
       },
       "rasbt": {
         "at": 1798422433,
@@ -351,7 +364,7 @@
         "latest_at": "2026-12-21T14:19:44Z"
       },
       "runwayml": {
-        "at": 1798353497,
+        "at": 1798454834,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -391,31 +404,36 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-28T10:25:05Z",
+    "checked_at": "2026-12-28T10:47:14Z",
     "batch": {
-      "rowancheung": {
-        "at": 1798453505,
+      "runwayml": {
+        "at": 1798454834,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-21T14:19:44Z"
+        "latest_at": "2026-12-23T16:58:20Z"
       },
-      "karpathy": {
-        "at": 1798453505,
+      "garymarcus": {
+        "at": 1798454834,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-11-26T02:31:52Z"
+        "latest_at": "2026-12-28T00:18:49Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "reference": {
+      "516a9e5f7bf6503c2da7716b": 1798394319,
+      "f701921f7154bdd5ef7013fa": 1798394931,
+      "d5c6b947fc86ac736caa106d": 1798402259,
+      "52eb00bfe5671a8763b4c8b9": 1798417129
+    },
+    "matched": 4,
+    "added": 4,
+    "latest_at": "2026-12-28T00:18:49Z",
     "waiting": [],
-    "reviewed_6h": 15,
+    "reviewed_6h": 17,
     "older_only": [
       "darioamodei",
       "demishassabis",
@@ -426,6 +444,7 @@
       "pewresearch",
       "pika_labs",
       "rowancheung",
+      "runwayml",
       "ylecun"
     ],
     "no_current_evidence": [
@@ -443,7 +462,6 @@
       "drjimfan",
       "dummerspast39",
       "ehuanglu",
-      "garymarcus",
       "hbcoop_",
       "huggingface",
       "jeffdean",
@@ -453,7 +471,6 @@
       "midjourney",
       "nasa",
       "polymarket",
-      "runwayml",
       "sama",
       "shao__meng",
       "simonw",
@@ -465,32 +482,45 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-28T10:25:05Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-28T10:47:14Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-28T10:25:05Z",
+      "checked_at": "2026-12-28T10:47:14Z",
       "ok": true,
       "http": 200,
-      "rows": 6
+      "rows": 7
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": false
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-28T07:14:40Z",
+      "matched": 6,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 13,
-    "roster_discovered": 13,
+    "roster_verified": 14,
+    "roster_discovered": 14,
     "roster_unverified": [],
-    "project_verified": 29,
+    "project_verified": 32,
     "handles": [
+      "alibaba_cloud",
       "andrewcurran_",
       "aravsrinivas",
       "artificialanlys",
       "brianroemmele",
+      "cohere",
       "databricks",
       "dotey",
       "elonmusk",
@@ -498,6 +528,7 @@
       "fal",
       "fchollet",
       "fireworksai_hq",
+      "garymarcus",
       "gdb",
       "goodside",
       "gregisenberg",
@@ -507,6 +538,7 @@
       "kimmonismus",
       "koltregaskes",
       "levelsio",
+      "mattshumer_",
       "minchoi",
       "natolambert",
       "nebiusai",
@@ -536,32 +568,57 @@
     "live": "2026-12-28T15:47:27Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 3,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 56,
+    "archives": 2,
+    "discovered": 219,
+    "requested": 11,
+    "confirmed": 11,
+    "reused": 49,
     "rejected": 0,
     "items": 60,
-    "stale": 4,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 0,
     "within_15m": 0,
-    "live_verified": 38,
+    "live_verified": 31,
     "latest_verified_post_at": "2026-12-28T09:03:14Z",
-    "latest_post_age_seconds": 4911,
+    "latest_post_age_seconds": 6240,
     "within_1h": 0,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-28T05:54:21Z",
-    "author_rss_verified": 2,
-    "live_latest_age_seconds": 16244,
+    "author_rss_verified": 4,
+    "live_latest_age_seconds": 17573,
     "newest_checked_lag_seconds": 0,
-    "supplement_failures": [],
+    "supplement_failures": [
+      "signal"
+    ],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2137384620060823777",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2137384620060823777",
+      "published_at": "2026-12-28T03:06:18Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "Next Token 年终播客上线了，这一期足足有 6 个多小时！ 我们找来了 AI 领域各个垂类比较有代表性的人物，跟他们聊了一下他们和 AI 的 2026. 如果你觉得去年 AI 的一些东西你看不懂，明年又不知道该怎",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137342471545700506",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2137342471545700506",
+      "published_at": "2026-12-28T00:18:49Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "AI has long been superhuman in some domains (Chess, Go, now constructing—though not explaining—complex math pr",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
     {
       "id": "2137462722614776066",
       "handle": "emollick",
@@ -675,18 +732,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137384620060823777",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2137384620060823777",
-      "published_at": "2026-12-28T03:06:18Z",
-      "verified_at": "2026-12-28T04:47:14Z",
-      "excerpt": "Next Token 年终播客上线了，这一期足足有 6 个多小时！ 我们找来了 AI 领域各个垂类比较有代表性的人物，跟他们聊了一下他们和 AI 的 2026. 如果你觉得去年 AI 的一些东西你看不懂，明年又不知道该怎",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137376148493337060",
       "handle": "rileybrown",
       "url": "https://x.com/rileybrown/status/2137376148493337060",
@@ -711,6 +756,27 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2137203059608416596",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2137203059608416596",
+      "published_at": "2026-12-27T15:04:51Z",
+      "verified_at": "2026-12-28T06:47:15Z",
+      "excerpt": "What a year! 102 open-weight LLM releases in 2026. (More on this soon.)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137203059608416596/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2137323797128569327",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2137323797128569327",
@@ -726,27 +792,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137203059608416596",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137203059608416596",
-      "published_at": "2026-12-27T15:04:51Z",
-      "verified_at": "2026-12-28T06:47:15Z",
-      "excerpt": "What a year! 102 open-weight LLM releases in 2026. (More on this soon.)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137203059608416596/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -828,18 +873,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137453561990549753",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137453561990549753",
-      "published_at": "2026-12-28T07:40:15Z",
-      "verified_at": "2026-12-28T08:47:16Z",
-      "excerpt": "I've always been amused at the concept of \"Pepe Escobar\" being a real journalist. These people are very",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2137428894705934718",
@@ -924,28 +957,48 @@
       ]
     },
     {
-      "id": "2137400669732741142",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2137400669732741142",
-      "published_at": "2026-12-28T04:10:05Z",
-      "verified_at": "2026-12-28T04:47:14Z",
-      "excerpt": "Paper: Code and benchmarks: Drop-in modification, no extra orthogonalization or gradient evaluations.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137391893919232237",
-      "handle": "nooriefyi",
-      "url": "https://x.com/nooriefyi/status/2137391893919232237",
-      "published_at": "2026-12-28T03:35:12Z",
-      "verified_at": "2026-12-28T04:47:14Z",
-      "excerpt": "a day well spent 9am: AI safety debate at duboce park cafe 12pm: hike for the soul 3pm:",
+      "id": "2137453561990549753",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137453561990549753",
+      "published_at": "2026-12-28T07:40:15Z",
+      "verified_at": "2026-12-28T08:47:16Z",
+      "excerpt": "I've always been amused at the concept of \"Pepe Escobar\" being a real journalist. These people are very",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2137400669732741142",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2137400669732741142",
+      "published_at": "2026-12-28T04:10:05Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "Paper: Code and benchmarks: Drop-in modification, no extra orthogonalization or gradient evaluations.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137389004106477740",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2137389004106477740",
+      "published_at": "2026-12-28T03:23:44Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "🎬 HappyOyster 1.5 Adventure is here — a real-time video world model you steer while it generates. 720p,",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137389004106477740/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137366169611092290",
@@ -1008,17 +1061,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137321880856178824",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137321880856178824",
-      "published_at": "2026-12-27T22:57:00Z",
-      "verified_at": "2026-12-28T09:47:27Z",
-      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137315027711643712",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2137315027711643712",
@@ -1075,6 +1117,17 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137294410320589225",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2137294410320589225",
+      "published_at": "2026-12-27T21:07:51Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "Literally just click the link, click the 'Savi' icon on the right, and type in what you want",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137261122399158781",
       "handle": "goodside",
       "url": "https://x.com/goodside/status/2137261122399158781",
@@ -1096,27 +1149,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2137245910467752160",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2137245910467752160",
-      "published_at": "2026-12-27T17:55:07Z",
-      "verified_at": "2026-12-28T09:47:27Z",
-      "excerpt": "Tony Stark had JARVIS. Our @tonykipkemboi had a 2.8T parameter open-weight model, Cursor and a webcam. Looking",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137245910467752160/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2137230788198277450",
@@ -1152,6 +1184,49 @@
       "discovery": "relay"
     },
     {
+      "id": "2137201861706838320",
+      "handle": "cohere",
+      "url": "https://x.com/cohere/status/2137201861706838320",
+      "published_at": "2026-12-27T15:00:05Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "Last but not least, for fine-tuning, Transcribe 2 runs: - fine-tuned on your own data, thanks to @axolotl_ai",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137321880856178824",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137321880856178824",
+      "published_at": "2026-12-27T22:57:00Z",
+      "verified_at": "2026-12-28T09:47:27Z",
+      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137245910467752160",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137245910467752160",
+      "published_at": "2026-12-27T17:55:07Z",
+      "verified_at": "2026-12-28T09:47:27Z",
+      "excerpt": "Tony Stark had JARVIS. Our @tonykipkemboi had a 2.8T parameter open-weight model, Cursor and a webcam. Looking",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137245910467752160/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2137031584952066370",
       "handle": "fal",
       "url": "https://x.com/fal/status/2137031584952066370",
@@ -1172,6 +1247,27 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-27",
       "prefix_chars": 24
+    },
+    {
+      "id": "2136985171840872877",
+      "handle": "nooriefyi",
+      "url": "https://x.com/nooriefyi/status/2136985171840872877",
+      "published_at": "2026-12-27T00:39:02Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "a rare mango choco pie appears",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2136985171840872877/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137474432440713387",
@@ -1252,24 +1348,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137418015662899611",
-      "handle": "karminski3",
-      "url": "https://x.com/karminski3/status/2137418015662899611",
-      "published_at": "2026-12-28T05:19:00Z",
-      "verified_at": "2026-12-28T07:47:16Z",
-      "excerpt": "预祝各位元旦假期快乐~ DeepSeek-v4.1-flash-1241 那个修复补丁在这里: 然后所有大模型的后端 Agentic Coding 能力天梯榜单在这里: Agent 能力天梯榜单咱这里: 以及视频碍于篇幅",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137424474962342364",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2137424474962342364",
       "published_at": "2026-12-28T05:44:40Z",
       "verified_at": "2026-12-28T06:47:15Z",
       "excerpt": "This is who this Anthropic Cult is. And we all made them rich by using there products when",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137418015662899611",
+      "handle": "karminski3",
+      "url": "https://x.com/karminski3/status/2137418015662899611",
+      "published_at": "2026-12-28T05:19:00Z",
+      "verified_at": "2026-12-28T07:47:16Z",
+      "excerpt": "预祝各位元旦假期快乐~ DeepSeek-v4.1-flash-1241 那个修复补丁在这里: 然后所有大模型的后端 Agentic Coding 能力天梯榜单在这里: Agent 能力天梯榜单咱这里: 以及视频碍于篇幅",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24,
@@ -1298,40 +1394,26 @@
       ]
     },
     {
-      "id": "2137401713778704827",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2137401713778704827",
-      "published_at": "2026-12-28T04:14:14Z",
-      "verified_at": "2026-12-28T04:47:14Z",
-      "excerpt": "我摊牌了，我也看他们🙃 几年前经常看勇哥说餐饮，看得津津有味。特别佩服他的分析能力，很多时候连麦的老板还没说几句话，他就能一针见血地指出问题所在。 现在经常在小红书上刷到鳌烨说媒，纯粹是觉得有意思，这哥们看人有时候真的准",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137390203027562704",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2137390203027562704",
       "published_at": "2026-12-28T03:28:29Z",
-      "verified_at": "2026-12-28T04:47:14Z",
+      "verified_at": "2026-12-28T10:47:14Z",
       "excerpt": "NextToken 年底复盘来了，长达 5 个多小时，信息密度超高，推荐先收藏再看。 邀请了多位重磅嘉宾一起聊： 1. WaytoAGI 主理人AJ @AAAAAAAJtoy 2. 第一个有身份证的数字人 Yuri 创造",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2137400659892928552",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2137400659892928552",
       "published_at": "2026-12-28T04:10:02Z",
-      "verified_at": "2026-12-28T04:47:14Z",
+      "verified_at": "2026-12-28T10:47:14Z",
       "excerpt": "Angle-Scheduled Muon Alibaba's AMAP-ML proposes a drop-in fix for Muon: schedule each update as a fixed fracti",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -1366,16 +1448,15 @@
       ]
     },
     {
-      "id": "2137336440975745449",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137336440975745449",
-      "published_at": "2026-12-27T23:54:51Z",
-      "verified_at": "2026-12-28T04:47:14Z",
-      "excerpt": "From @addyosmani , building on @poteto 's original \"shift left\" post:",
+      "id": "2137388155569398196",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137388155569398196",
+      "published_at": "2026-12-28T03:20:21Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "经常读大模型 Technical Report 的朋友应该都有这种体会，想搞清楚一个新模型的完整架构，有时候得往回翻好几篇论文。 所以推荐 Sebastian Raschka 整理的这份大语言模型架构图库，目前已经收录了",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
     },
     {
       "id": "2137318526696460621",
@@ -1408,66 +1489,16 @@
       ]
     },
     {
-      "id": "2137141555320287367",
-      "handle": "nasa",
-      "url": "https://x.com/nasa/status/2137141555320287367",
-      "published_at": "2026-12-27T11:00:27Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "LIVE: Watch @astro_anil and @Astro_Kutryk go on a spacewalk to restore functionality to one of the space stati",
+      "id": "2137280100106465583",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2137280100106465583",
+      "published_at": "2026-12-27T20:10:59Z",
+      "verified_at": "2026-12-28T10:47:14Z",
+      "excerpt": "“Is AGI really around the corner or just hype? Gary Marcus returns to test his boldest predictions, take",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
-    },
-    {
-      "id": "2137389004106477740",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2137389004106477740",
-      "published_at": "2026-12-28T03:23:44Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "🎬 HappyOyster 1.5 Adventure is here — a real-time video world model you steer while it generates. 720p,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137389004106477740/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2137370196306440359",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2137370196306440359",
-      "published_at": "2026-12-28T02:08:59Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "This is nuts. Someone filled the city with penguins. Keep on building!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2137201861954294133",
-      "handle": "cohere",
-      "url": "https://x.com/cohere/status/2137201861954294133",
-      "published_at": "2026-12-27T15:00:05Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "Thank you to all of our partners who’ve helped make Transcribe 2 easier to use, customize, and fine-tune.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
+      "discovery": "author_rss"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
