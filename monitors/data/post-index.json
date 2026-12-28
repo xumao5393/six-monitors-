@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T19:00:49Z",
+  "checked_at": "2026-12-28T19:47:14Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2137246492700094800": "2026-12-28T20:47:15Z",
     "2137323924606128262": "2026-12-28T21:47:33Z",
@@ -11,21 +11,34 @@
     "2137353337536426428": "2026-12-28T21:47:33Z",
     "2137245913215074678": "2026-12-28T21:47:33Z"
   },
-  "hour_requests": 0,
-  "hour_link_requests": 0,
-  "fetched_at": "2026-12-28T19:00:49Z",
-  "archives": [],
+  "hour_requests": 5,
+  "hour_link_requests": 1,
+  "fetched_at": "2026-12-28T19:47:14Z",
+  "archives": [
+    {
+      "date": "2026-12-29",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-28",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
     "hour": 499579,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
-        "at": 1798384874,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798487234,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-28T15:27:39Z"
       },
       "dotey": {
         "at": 1798422433,
@@ -203,7 +216,7 @@
         "latest_at": "2026-12-26T17:11:55Z"
       },
       "drfeifei": {
-        "at": 1798386432,
+        "at": 1798487234,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -398,41 +411,43 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-28T19:00:49Z",
+    "checked_at": "2026-12-28T19:47:14Z",
     "batch": {
-      "testingcatalog": {
-        "at": 1798484449,
+      "vista8": {
+        "at": 1798487234,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-28T17:19:27Z"
+        "latest_at": "2026-12-28T15:27:39Z"
       },
-      "ylecun": {
-        "at": 1798484449,
+      "drfeifei": {
+        "at": 1798487234,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-11-07T21:45:19Z"
+        "latest_at": "2026-12-25T17:30:48Z"
       }
     },
     "success": 2,
     "state": "ok",
     "reference": {
-      "d37a7d8adc536756a06e715c": 1798412677,
-      "8d13d0d5fc14540fad705c8f": 1798447528,
-      "ca64ece3816961fbe2e801e6": 1798465956,
-      "82cefadb4f2ca3954d0b353d": 1798478367
+      "b5e6bf71d00be23528435d7d": 1798456475,
+      "7defe7886a1f93c252c13024": 1798462847,
+      "4f1231e574d53004d82a6f95": 1798462908,
+      "7d7dc221f0da9816906a070b": 1798463372,
+      "7a1284d0eb54fdc51d4381be": 1798471659
     },
-    "matched": 4,
-    "added": 4,
-    "latest_at": "2026-12-28T17:19:27Z",
+    "matched": 5,
+    "added": 5,
+    "latest_at": "2026-12-28T15:27:39Z",
     "waiting": [],
-    "reviewed_6h": 14,
+    "reviewed_6h": 16,
     "older_only": [
       "_akhaliq",
       "andrewyng",
       "darioamodei",
       "demishassabis",
+      "drfeifei",
       "drjimfan",
       "googledeepmind",
       "openai",
@@ -448,7 +463,6 @@
       "benthompson",
       "caseynewton",
       "civitai",
-      "drfeifei",
       "dummerspast39",
       "ehuanglu",
       "fchollet",
@@ -475,25 +489,45 @@
       "sama",
       "shao__meng",
       "simonw",
-      "spacex"
+      "spacex",
+      "techhalla"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-28T19:00:49Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-28T19:47:14Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-28T19:00:49Z",
+      "checked_at": "2026-12-28T19:47:14Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": false
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-28T07:14:40Z",
+      "matched": 4,
+      "added": 1
+    }
+  },
   "link_checks": [
+    {
+      "id": "2137249364301242641",
+      "handle": "garymarcus",
+      "url": "https://x.com/garymarcus/status/2137249364301242641",
+      "published_at": "2026-12-27T18:08:51Z",
+      "verified_at": "2026-12-28T19:47:14Z",
+      "verification": "x_oembed_author_id"
+    },
     {
       "id": "2137211713187713495",
       "handle": "satyanadella",
@@ -506,10 +540,10 @@
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 10,
-    "roster_discovered": 10,
+    "roster_verified": 9,
+    "roster_discovered": 9,
     "roster_unverified": [],
-    "project_verified": 26,
+    "project_verified": 27,
     "handles": [
       "alibaba_cloud",
       "andrewcurran_",
@@ -530,6 +564,7 @@
       "koltregaskes",
       "levelsio",
       "mattshumer_",
+      "natolambert",
       "nebiusai",
       "op7418",
       "perplexity_ai",
@@ -538,7 +573,6 @@
       "scaling01",
       "scobleizer",
       "swyx",
-      "techhalla",
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
@@ -548,38 +582,52 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-28T17:19:27Z"
+    "latest_discovered_at": "2026-12-28T15:27:39Z"
   },
   "retry_after": {
     "live": "2026-12-28T22:47:13Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 5,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 56,
+    "archives": 1,
+    "discovered": 126,
+    "requested": 5,
+    "confirmed": 4,
+    "reused": 52,
     "rejected": 0,
-    "items": 58,
-    "stale": 2,
-    "link_requested": 0,
-    "link_only": 1,
+    "items": 56,
+    "stale": 0,
+    "link_requested": 1,
+    "link_only": 2,
     "conflicts": 0,
     "authors_within_1h": 0,
     "within_15m": 0,
     "live_verified": 0,
-    "latest_verified_post_at": "2026-12-28T14:26:26Z",
-    "latest_post_age_seconds": 16463,
+    "latest_verified_post_at": "2026-12-28T15:27:39Z",
+    "latest_post_age_seconds": 15575,
     "within_1h": 0,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-28T17:19:27Z",
+    "latest_live_candidate_at": "2026-12-28T15:27:39Z",
     "author_rss_verified": 4,
-    "live_latest_age_seconds": 6082,
-    "newest_checked_lag_seconds": 10381,
-    "supplement_failures": [],
+    "live_latest_age_seconds": 15575,
+    "newest_checked_lag_seconds": 0,
+    "supplement_failures": [
+      "signal"
+    ],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2137571187857469549",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2137571187857469549",
+      "published_at": "2026-12-28T15:27:39Z",
+      "verified_at": "2026-12-28T19:47:14Z",
+      "excerpt": "实测了一下，太牛逼了，这个离线语音合成模型 NeuTTS。 NeuTTS 的生成速度约为 M5 的 10 倍！ 合成的音质也不差，果然 X 上多交流是王道。 开源地址如下，不过HF登录同意授权才能用权重。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
     {
       "id": "2137534993920598072",
       "handle": "umesh_ai",
@@ -587,18 +635,6 @@
       "published_at": "2026-12-28T13:03:50Z",
       "verified_at": "2026-12-28T14:47:13Z",
       "excerpt": "This prompt with below sref is very cool! Epic novel illusion --chaos 75 --ar 3:5 --sref 3534013297 --sw",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2137473637871464727",
-      "handle": "techhalla",
-      "url": "https://x.com/techhalla/status/2137473637871464727",
-      "published_at": "2026-12-28T09:00:02Z",
-      "verified_at": "2026-12-28T13:47:14Z",
-      "excerpt": "all those years of practice finally paid off",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -689,17 +725,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137420908801425463",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2137420908801425463",
-      "published_at": "2026-12-28T05:30:30Z",
-      "verified_at": "2026-12-28T18:47:33Z",
-      "excerpt": "AI 时代需要新的 AI 剪辑工具，剪映的竞争对手越来越多了啊。 Flova 这个功能演示有点意思。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137384620060823777",
       "handle": "op7418",
       "url": "https://x.com/op7418/status/2137384620060823777",
@@ -709,6 +734,27 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
+    },
+    {
+      "id": "2137323797128569327",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137323797128569327",
+      "published_at": "2026-12-27T23:04:37Z",
+      "verified_at": "2026-12-28T15:47:17Z",
+      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137555778240499999",
@@ -808,27 +854,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
-    },
-    {
-      "id": "2137423657550946613",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137423657550946613",
-      "published_at": "2026-12-28T05:41:26Z",
-      "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "Second generation LogicFolding chip, \"Kirin 2027\" is Kirin 9060. They've had it in silicon since before May 20",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137423657550946613/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2137423433713713271",
@@ -969,17 +994,6 @@
       "discovery": "relay"
     },
     {
-      "id": "2137321880856178824",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137321880856178824",
-      "published_at": "2026-12-27T22:57:00Z",
-      "verified_at": "2026-12-28T16:47:13Z",
-      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137318264980267435",
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2137318264980267435",
@@ -1055,12 +1069,76 @@
       "prefix_chars": 24
     },
     {
+      "id": "2137423657550946613",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137423657550946613",
+      "published_at": "2026-12-28T05:41:26Z",
+      "verified_at": "2026-12-28T14:47:13Z",
+      "excerpt": "Second generation LogicFolding chip, \"Kirin 2027\" is Kirin 9060. They've had it in silicon since before May 20",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137423657550946613/image_0.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137321880856178824",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137321880856178824",
+      "published_at": "2026-12-27T22:57:00Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137261122399158781",
       "handle": "goodside",
       "url": "https://x.com/goodside/status/2137261122399158781",
       "published_at": "2026-12-27T18:55:34Z",
       "verified_at": "2026-12-28T15:47:17Z",
       "excerpt": "I believe Claude should be allowed to kill in some circumstances, for the same reasons we allow Jerry",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137230788198277450",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2137230788198277450",
+      "published_at": "2026-12-27T16:55:02Z",
+      "verified_at": "2026-12-28T18:47:33Z",
+      "excerpt": "“Migrate every Power BI report in /Volumes/finance/bi/reports to AI/BI Dashboards.” You can now ask Genie Code",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137230788198277450/image_0.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137223712973988301",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2137223712973988301",
+      "published_at": "2026-12-27T16:26:55Z",
+      "verified_at": "2026-12-28T19:47:14Z",
+      "excerpt": "Only has gotten way more extreme since I said this in October. I expect Western open models to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
@@ -1087,25 +1165,16 @@
       ]
     },
     {
-      "id": "2137230788198277450",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2137230788198277450",
-      "published_at": "2026-12-27T16:55:02Z",
-      "verified_at": "2026-12-28T18:47:33Z",
-      "excerpt": "“Migrate every Power BI report in /Volumes/finance/bi/reports to AI/BI Dashboards.” You can now ask Genie Code",
+      "id": "2137536428158644665",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2137536428158644665",
+      "published_at": "2026-12-28T13:09:32Z",
+      "verified_at": "2026-12-28T19:47:14Z",
+      "excerpt": "笑死了，全是百倍提示词，土豆姐传教太成功了。",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137230788198277450/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "archive_date": null,
+      "prefix_chars": 19,
+      "discovery": "author_rss"
     },
     {
       "id": "2137474432440713387",
@@ -1140,27 +1209,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137444847242117145",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2137444847242117145",
-      "published_at": "2026-12-28T07:05:38Z",
-      "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "What an agent costs depends on more than the model's token pricing. Tokedex measures what drives that cost",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137444847242117145/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137423298443010229",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2137423298443010229",
@@ -1182,15 +1230,25 @@
       ]
     },
     {
-      "id": "2137418015662899611",
-      "handle": "karminski3",
-      "url": "https://x.com/karminski3/status/2137418015662899611",
-      "published_at": "2026-12-28T05:19:00Z",
+      "id": "2137444847242117145",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2137444847242117145",
+      "published_at": "2026-12-28T07:05:38Z",
       "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "预祝各位元旦假期快乐~ DeepSeek-v4.1-flash-1241 那个修复补丁在这里: 然后所有大模型的后端 Agentic Coding 能力天梯榜单在这里: Agent 能力天梯榜单咱这里: 以及视频碍于篇幅",
+      "excerpt": "What an agent costs depends on more than the model's token pricing. Tokedex measures what drives that cost",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137444847242117145/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137422919529877644",
@@ -1214,12 +1272,12 @@
       ]
     },
     {
-      "id": "2137390203027562704",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2137390203027562704",
-      "published_at": "2026-12-28T03:28:29Z",
-      "verified_at": "2026-12-28T17:47:15Z",
-      "excerpt": "NextToken 年底复盘来了，长达 5 个多小时，信息密度超高，推荐先收藏再看。 邀请了多位重磅嘉宾一起聊： 1. WaytoAGI 主理人AJ @AAAAAAAJtoy 2. 第一个有身份证的数字人 Yuri 创造",
+      "id": "2137425104686489671",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137425104686489671",
+      "published_at": "2026-12-28T05:47:11Z",
+      "verified_at": "2026-12-28T19:47:14Z",
+      "excerpt": "这可能就是 Anthropic 封号能那么准的原因之一",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
@@ -1236,25 +1294,15 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137347908483883359",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2137347908483883359",
-      "published_at": "2026-12-28T00:40:26Z",
+      "id": "2137418015662899611",
+      "handle": "karminski3",
+      "url": "https://x.com/karminski3/status/2137418015662899611",
+      "published_at": "2026-12-28T05:19:00Z",
       "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "I asked Claude to find and execute an idea for a new game/toy, and after a little back",
+      "excerpt": "预祝各位元旦假期快乐~ DeepSeek-v4.1-flash-1241 那个修复补丁在这里: 然后所有大模型的后端 Agentic Coding 能力天梯榜单在这里: Agent 能力天梯榜单咱这里: 以及视频碍于篇幅",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137347908483883359/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
     },
     {
       "id": "2137400659892928552",
@@ -1278,12 +1326,12 @@
       ]
     },
     {
-      "id": "2137323797128569327",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137323797128569327",
-      "published_at": "2026-12-27T23:04:37Z",
-      "verified_at": "2026-12-28T15:47:17Z",
-      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
+      "id": "2137347908483883359",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2137347908483883359",
+      "published_at": "2026-12-28T00:40:26Z",
+      "verified_at": "2026-12-28T14:47:13Z",
+      "excerpt": "I asked Claude to find and execute an idea for a new game/toy, and after a little back",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24,
@@ -1291,23 +1339,12 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137347908483883359/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137370254145990854",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2137370254145990854",
-      "published_at": "2026-12-28T02:09:13Z",
-      "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "@davidxulixin 受此启发，也用一串看似乱码的字符通过幂运算生成权重，再配合正弦和余弦函数，仅用 103 字节就让仿真里的机械手在掌心转起了球。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24
     },
     {
       "id": "2137318526696460621",
@@ -1339,6 +1376,17 @@
       ]
     },
     {
+      "id": "2137370254145990854",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2137370254145990854",
+      "published_at": "2026-12-28T02:09:13Z",
+      "verified_at": "2026-12-28T14:47:13Z",
+      "excerpt": "@davidxulixin 受此启发，也用一串看似乱码的字符通过幂运算生成权重，再配合正弦和余弦函数，仅用 103 字节就让仿真里的机械手在掌心转起了球。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137315090709754279",
       "handle": "sakanaailabs",
       "url": "https://x.com/sakanaailabs/status/2137315090709754279",
@@ -1358,18 +1406,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137308041896935661",
-      "handle": "techhalla",
-      "url": "https://x.com/techhalla/status/2137308041896935661",
-      "published_at": "2026-12-27T22:02:01Z",
-      "verified_at": "2026-12-28T13:47:14Z",
-      "excerpt": "Star Wars but it's 1970s but it's claymation 🍿",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2137311850207625259",
@@ -1484,30 +1520,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137223712973988301",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2137223712973988301",
-      "published_at": "2026-12-27T16:26:55Z",
-      "verified_at": "2026-12-28T12:47:19Z",
-      "excerpt": "Only has gotten way more extreme since I said this in October. I expect Western open models to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "stale": true
-    },
-    {
-      "id": "2137425104686489671",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2137425104686489671",
-      "published_at": "2026-12-28T05:47:11Z",
-      "verified_at": "2026-12-28T12:47:19Z",
-      "excerpt": "这可能就是 Anthropic 封号能那么准的原因之一",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
