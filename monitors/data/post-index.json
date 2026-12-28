@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T15:47:17Z",
+  "checked_at": "2026-12-28T16:47:13Z",
   "ok": true,
   "partial": true,
   "mode": "full",
@@ -10,26 +10,37 @@
     "2137353337536426428": "2026-12-28T18:47:17Z",
     "2137245913215074678": "2026-12-28T18:47:17Z"
   },
-  "hour_requests": 15,
+  "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-28T15:47:17Z",
+  "fetched_at": "2026-12-28T16:47:13Z",
   "archives": [
     {
-      "date": "2026-12-28",
-      "http": 200,
-      "parsed": true
+      "date": "2026-12-29",
+      "http": 404,
+      "parsed": false
     },
     {
-      "date": "2026-12-27",
+      "date": "2026-12-28",
       "http": 200,
       "parsed": true
     }
   ],
   "live": {
-    "state": "backoff"
+    "state": "unavailable",
+    "checked_at": "2026-12-28T16:47:13Z",
+    "streams": {
+      "b": {
+        "http": 429,
+        "ok": false
+      }
+    },
+    "partial": true,
+    "received": 0,
+    "matched": 0,
+    "latest_at": null
   },
   "authors": {
-    "hour": 499575,
+    "hour": 499576,
     "used": 2,
     "history": {
       "vista8": {
@@ -59,9 +70,11 @@
         "latest_at": "2026-12-24T18:14:33Z"
       },
       "op7418": {
-        "at": 1798372033,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798476433,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-28T03:06:18Z"
       },
       "testingcatalog": {
         "at": 1798382744,
@@ -174,7 +187,7 @@
         "retried": true
       },
       "darioamodei": {
-        "at": 1798440435,
+        "at": 1798476433,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -404,43 +417,43 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-28T15:47:17Z",
+    "checked_at": "2026-12-28T16:47:13Z",
     "batch": {
-      "xiaohu": {
-        "at": 1798472837,
+      "op7418": {
+        "at": 1798476433,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-25T14:20:58Z"
+        "latest_at": "2026-12-28T03:06:18Z"
       },
-      "openai": {
-        "at": 1798472837,
+      "darioamodei": {
+        "at": 1798476433,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-23T17:41:47Z"
+        "latest_at": "2026-12-17T20:13:29Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 0,
+    "reference": {
+      "d9ac1599ce2544044c068361": 1798427178
+    },
+    "matched": 1,
     "added": 0,
-    "latest_at": null,
+    "latest_at": "2026-12-28T03:06:18Z",
     "waiting": [],
-    "reviewed_6h": 16,
+    "reviewed_6h": 14,
     "older_only": [
       "anthropicai",
+      "darioamodei",
       "drjimfan",
       "googledeepmind",
-      "karpathy",
       "openai",
-      "rowancheung",
       "runwayml",
       "sama",
       "spacex",
-      "xiaohu",
-      "ylecun"
+      "xiaohu"
     ],
     "no_current_evidence": [
       "0xink_",
@@ -452,36 +465,42 @@
       "benthompson",
       "caseynewton",
       "civitai",
-      "darioamodei",
       "demishassabis",
       "drfeifei",
       "dummerspast39",
       "ehuanglu",
+      "fchollet",
       "gdb",
       "hbcoop_",
       "huggingface",
       "jeffdean",
+      "karpathy",
       "lennysan",
       "lumalabsai",
       "markgurman",
       "midjourney",
+      "minchoi",
       "nasa",
       "ourworldindata",
       "paulg",
       "pewresearch",
       "pika_labs",
       "polymarket",
-      "simonw"
+      "rasbt",
+      "rileybrown",
+      "rowancheung",
+      "simonw",
+      "ylecun"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-28T15:47:17Z",
+      "checked_at": "2026-12-28T16:47:13Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-28T15:47:17Z",
+      "checked_at": "2026-12-28T16:47:13Z",
       "ok": true,
       "http": 200,
       "rows": 10
@@ -504,8 +523,8 @@
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 11,
+    "roster_discovered": 11,
     "roster_unverified": [],
     "project_verified": 27,
     "handles": [
@@ -514,12 +533,10 @@
       "aravsrinivas",
       "artificialanlys",
       "brianroemmele",
-      "cohere",
       "databricks",
       "dotey",
       "elonmusk",
       "emollick",
-      "fchollet",
       "garymarcus",
       "goodside",
       "gregisenberg",
@@ -530,13 +547,11 @@
       "koltregaskes",
       "levelsio",
       "mattshumer_",
-      "minchoi",
       "natolambert",
+      "nebiusai",
       "op7418",
       "perplexity_ai",
       "rainmaker1973",
-      "rasbt",
-      "rileybrown",
       "sakanaailabs",
       "scaling01",
       "scobleizer",
@@ -555,18 +570,15 @@
     "latest_discovered_at": "2026-12-28T14:26:26Z"
   },
   "retry_after": {
-    "live": "2026-12-28T15:47:27Z"
+    "live": "2026-12-28T22:47:13Z"
   },
   "stats": {
-    "archives": 2,
-    "discovered": 191,
-    "requested": 15,
+    "archives": 1,
+    "discovered": 123,
+    "requested": 11,
     "confirmed": 11,
     "reused": 49,
-    "rejected": 4,
-    "failure_counts": {
-      "text": 4
-    },
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -576,12 +588,12 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-28T14:26:26Z",
-    "latest_post_age_seconds": 4851,
+    "latest_post_age_seconds": 8447,
     "within_1h": 0,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-28T14:26:26Z",
-    "author_rss_verified": 8,
-    "live_latest_age_seconds": 4851,
+    "author_rss_verified": 7,
+    "live_latest_age_seconds": 8447,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [
       "signal"
@@ -720,18 +732,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137376148493337060",
-      "handle": "rileybrown",
-      "url": "https://x.com/rileybrown/status/2137376148493337060",
-      "published_at": "2026-12-28T02:32:38Z",
-      "verified_at": "2026-12-28T09:47:27Z",
-      "excerpt": "Stop waiting for the singularity... It will never \"arrive\" We adapt so quickly to things. We anticipate change",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2137342471545700506",
       "handle": "garymarcus",
       "url": "https://x.com/garymarcus/status/2137342471545700506",
@@ -744,47 +744,25 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2137203059608416596",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137203059608416596",
-      "published_at": "2026-12-27T15:04:51Z",
-      "verified_at": "2026-12-28T12:47:19Z",
-      "excerpt": "What a year! 102 open-weight LLM releases in 2026. (More on this soon.)",
+      "id": "2137323797128569327",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137323797128569327",
+      "published_at": "2026-12-27T23:04:37Z",
+      "verified_at": "2026-12-28T15:47:17Z",
+      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
+      "archive_date": "2026-12-28",
       "prefix_chars": 24,
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137203059608416596/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137065912574574980",
-      "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2137065912574574980",
-      "published_at": "2026-12-27T05:59:52Z",
-      "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "This is my most important epistemic update of the decade, by the way. A few short years ago",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2137039853338386920",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137039853338386920",
-      "published_at": "2026-12-27T04:16:19Z",
-      "verified_at": "2026-12-28T12:47:19Z",
-      "excerpt": "10. Put yourself directly into an anime video using HappyWan",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24
     },
     {
       "id": "2137555778240499999",
@@ -803,7 +781,7 @@
       "handle": "vllm_project",
       "url": "https://x.com/vllm_project/status/2137474444553801907",
       "published_at": "2026-12-28T09:03:14Z",
-      "verified_at": "2026-12-28T09:47:27Z",
+      "verified_at": "2026-12-28T16:47:13Z",
       "excerpt": "With @inferact ’s integration, all 10 flow matching steps share a KV cache. Run on @NVIDIA GPUs with",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
@@ -814,7 +792,7 @@
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2137472608216199677",
       "published_at": "2026-12-28T08:55:56Z",
-      "verified_at": "2026-12-28T09:47:27Z",
+      "verified_at": "2026-12-28T16:47:13Z",
       "excerpt": "My Grok bot, I'll ask it to run again to capture all the latest news.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
@@ -825,7 +803,7 @@
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2137468848622465032",
       "published_at": "2026-12-28T08:41:00Z",
-      "verified_at": "2026-12-28T09:47:27Z",
+      "verified_at": "2026-12-28T16:47:13Z",
       "excerpt": "How can you tell whether a robot failed an escape room because of poor planning or because the",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
@@ -1131,6 +1109,59 @@
       ]
     },
     {
+      "id": "2137423657550946613",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137423657550946613",
+      "published_at": "2026-12-28T05:41:26Z",
+      "verified_at": "2026-12-28T14:47:13Z",
+      "excerpt": "Second generation LogicFolding chip, \"Kirin 2027\" is Kirin 9060. They've had it in silicon since before May 20",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137423657550946613/image_0.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137321880856178824",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137321880856178824",
+      "published_at": "2026-12-27T22:57:00Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137245910467752160",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137245910467752160",
+      "published_at": "2026-12-27T17:55:07Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "Tony Stark had JARVIS. Our @tonykipkemboi had a 2.8T parameter open-weight model, Cursor and a webcam. Looking",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137245910467752160/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2137223712973988301",
       "handle": "natolambert",
       "url": "https://x.com/natolambert/status/2137223712973988301",
@@ -1142,22 +1173,11 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137201861706838320",
-      "handle": "cohere",
-      "url": "https://x.com/cohere/status/2137201861706838320",
-      "published_at": "2026-12-27T15:00:05Z",
-      "verified_at": "2026-12-28T10:47:14Z",
-      "excerpt": "Last but not least, for fine-tuning, Transcribe 2 runs: - fine-tuned on your own data, thanks to @axolotl_ai",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137474432440713387",
       "handle": "vllm_project",
       "url": "https://x.com/vllm_project/status/2137474432440713387",
       "published_at": "2026-12-28T09:03:11Z",
-      "verified_at": "2026-12-28T09:47:27Z",
+      "verified_at": "2026-12-28T16:47:13Z",
       "excerpt": "🤖 Day-0 support for Dexmal’s DM1-Flash in vLLM-Omni! Docker images are now available for x86-64 and Arm64. Wat",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
@@ -1199,7 +1219,7 @@
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2137471626593935619",
       "published_at": "2026-12-28T08:52:02Z",
-      "verified_at": "2026-12-28T09:47:27Z",
+      "verified_at": "2026-12-28T16:47:13Z",
       "excerpt": "My news lists are going crazy. If you want to watch the news, they're highly fascinating at times",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
@@ -1215,27 +1235,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
-    },
-    {
-      "id": "2137423657550946613",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137423657550946613",
-      "published_at": "2026-12-28T05:41:26Z",
-      "verified_at": "2026-12-28T14:47:13Z",
-      "excerpt": "Second generation LogicFolding chip, \"Kirin 2027\" is Kirin 9060. They've had it in silicon since before May 20",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137423657550946613/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2137423298443010229",
@@ -1346,27 +1345,6 @@
       ]
     },
     {
-      "id": "2137323797128569327",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137323797128569327",
-      "published_at": "2026-12-27T23:04:37Z",
-      "verified_at": "2026-12-28T15:47:17Z",
-      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137400659892928552",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2137400659892928552",
@@ -1452,17 +1430,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137321880856178824",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137321880856178824",
-      "published_at": "2026-12-27T22:57:00Z",
-      "verified_at": "2026-12-28T09:47:27Z",
-      "excerpt": "I think I’ve developed a new problem: agentxiety. Not actual anxiety. More the stupid little thought that pops",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137315090709754279",
       "handle": "sakanaailabs",
       "url": "https://x.com/sakanaailabs/status/2137315090709754279",
@@ -1493,6 +1460,80 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
       "prefix_chars": 24
+    },
+    {
+      "id": "2137293827933458769",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2137293827933458769",
+      "published_at": "2026-12-27T21:05:32Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "Martin asked for this 19 hours ago. It's live. A massive, persistent, degenerate cyberpunk city that ANYONE ca",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137293827933458769/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137287634267537917",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2137287634267537917",
+      "published_at": "2026-12-27T20:40:55Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "its crazy how the mood against anthropic doesn't seem to calm down. my for you feed is for",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137259745706741871",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2137259745706741871",
+      "published_at": "2026-12-27T18:50:06Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "Meanwhile, pasting the same prompt into Google:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137259745706741871/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137258370377846964",
+      "handle": "venturetwins",
+      "url": "https://x.com/venturetwins/status/2137258370377846964",
+      "published_at": "2026-12-27T18:44:38Z",
+      "verified_at": "2026-12-28T16:47:13Z",
+      "excerpt": "Your short-form video feeds are about to be overtaken by Muse Video 2. This was a one-shot generation",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137258370377846964/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
