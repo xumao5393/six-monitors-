@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T02:41:54Z",
+  "checked_at": "2026-12-28T02:47:11Z",
   "ok": true,
   "partial": false,
   "mode": "full",
@@ -15,9 +15,9 @@
     "2137353337536426428": "2026-12-28T05:41:54Z",
     "2137246492700094800": "2026-12-28T05:41:54Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 18,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-28T02:41:54Z",
+  "fetched_at": "2026-12-28T02:47:11Z",
   "archives": [
     {
       "date": "2026-12-28",
@@ -32,13 +32,13 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-28T02:41:54Z",
+    "checked_at": "2026-12-28T02:47:11Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-28T02:15:00Z",
-        "raw_within_1h": 6,
+        "raw_within_1h": 5,
         "received": 300,
         "matched": 119,
         "latest_at": "2026-12-28T01:52:59Z"
@@ -47,9 +47,9 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-28T02:15:00Z",
-        "raw_within_1h": 13,
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 114,
+        "matched": 113,
         "latest_at": "2026-12-28T02:09:13Z"
       }
     },
@@ -60,7 +60,7 @@
   },
   "authors": {
     "hour": 499562,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798384874,
@@ -157,10 +157,11 @@
         "state": "unavailable"
       },
       "minchoi": {
-        "at": 1798349177,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798426031,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-27T23:54:38Z"
       },
       "artificialanlys": {
         "at": 1798351097,
@@ -324,9 +325,11 @@
         "latest_at": "2026-12-25T14:30:00Z"
       },
       "midjourney": {
-        "at": 1798345337,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798426031,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-23T03:31:03Z"
       },
       "nasa": {
         "at": 1798346297,
@@ -418,31 +421,35 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-28T02:41:54Z",
+    "checked_at": "2026-12-28T02:47:11Z",
     "batch": {
-      "lumalabsai": {
-        "at": 1798425714,
+      "midjourney": {
+        "at": 1798426031,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-25T14:30:00Z"
+        "latest_at": "2026-12-23T03:31:03Z"
       },
-      "anthropicai": {
-        "at": 1798425714,
+      "minchoi": {
+        "at": 1798426031,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-23T21:17:06Z"
+        "latest_at": "2026-12-27T23:54:38Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "reference": {
+      "d7bc8c3ab45aabccad59c893": 1798344973,
+      "f6ff04aa9f9513200ff1ce58": 1798352282,
+      "c51831ccbcec1178b985a657": 1798415678
+    },
+    "matched": 4,
+    "added": 4,
+    "latest_at": "2026-12-27T23:54:38Z",
     "waiting": [],
-    "reviewed_6h": 15,
+    "reviewed_6h": 17,
     "older_only": [
       "anthropicai",
       "demishassabis",
@@ -450,6 +457,7 @@
       "jeffdean",
       "karpathy",
       "lumalabsai",
+      "midjourney",
       "simonw"
     ],
     "no_current_evidence": [
@@ -471,7 +479,6 @@
       "googledeepmind",
       "lennysan",
       "markgurman",
-      "midjourney",
       "nasa",
       "op7418",
       "openai",
@@ -493,16 +500,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-28T02:41:54Z",
-      "ok": true,
-      "http": 200,
-      "rows": 5
+      "checked_at": "2026-12-28T02:47:11Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-28T02:41:54Z",
+      "checked_at": "2026-12-28T02:47:11Z",
       "ok": true,
       "http": 200,
-      "rows": 0
+      "rows": 9
     }
   },
   "supplements": {
@@ -578,29 +584,26 @@
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 258,
-    "requested": 16,
-    "confirmed": 13,
-    "reused": 47,
-    "rejected": 3,
-    "failure_counts": {
-      "text": 3
-    },
+    "discovered": 263,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 3,
     "within_15m": 0,
     "live_verified": 48,
     "latest_verified_post_at": "2026-12-28T02:09:13Z",
-    "latest_post_age_seconds": 1961,
-    "within_1h": 5,
+    "latest_post_age_seconds": 2278,
+    "within_1h": 4,
     "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-28T02:09:13Z",
-    "author_rss_verified": 3,
-    "live_latest_age_seconds": 1961,
+    "author_rss_verified": 4,
+    "live_latest_age_seconds": 2278,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -637,18 +640,6 @@
       "published_at": "2026-12-28T01:52:59Z",
       "verified_at": "2026-12-28T02:41:54Z",
       "excerpt": "Normally I would say the vagueposting going on right now means we are getting a new Grok in",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137364277358977117",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137364277358977117",
-      "published_at": "2026-12-28T01:45:28Z",
-      "verified_at": "2026-12-28T02:41:54Z",
-      "excerpt": "Nim recently trashed me for le bad understanding of Israeli politics but In thankful to him for giving",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -701,6 +692,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137336383765144047",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2137336383765144047",
+      "published_at": "2026-12-27T23:54:38Z",
+      "verified_at": "2026-12-28T02:47:11Z",
+      "excerpt": "Anthropic's Addy Osmani shared the prompt to use every time you catch your coding agent making a mistake.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
       "id": "2137300012648272111",
       "handle": "dummerspast39",
       "url": "https://x.com/dummerspast39/status/2137300012648272111",
@@ -723,6 +726,28 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2137323797128569327",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137323797128569327",
+      "published_at": "2026-12-27T23:04:37Z",
+      "verified_at": "2026-12-28T02:41:54Z",
+      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2137238796102254694",
@@ -789,18 +814,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2137070484197871650",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137070484197871650",
-      "published_at": "2026-12-27T06:18:02Z",
-      "verified_at": "2026-12-27T20:47:12Z",
-      "excerpt": "AI is disrupting the entire anime industry in real time💀",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137065912574574980",
       "handle": "fchollet",
       "url": "https://x.com/fchollet/status/2137065912574574980",
@@ -818,6 +831,18 @@
       "published_at": "2026-12-27T16:22:55Z",
       "verified_at": "2026-12-27T22:47:15Z",
       "excerpt": "I'm not losing anything. I've never been in competition with LLMs. My objective is AI for the real",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137364277358977117",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137364277358977117",
+      "published_at": "2026-12-28T01:45:28Z",
+      "verified_at": "2026-12-28T02:41:54Z",
+      "excerpt": "Nim recently trashed me for le bad understanding of Israeli politics but In thankful to him for giving",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1006,6 +1031,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137344278095638869",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137344278095638869",
+      "published_at": "2026-12-28T00:26:00Z",
+      "verified_at": "2026-12-28T02:41:54Z",
+      "excerpt": "I agree. I don't know why you wouldn't use t3code right now, particularly if you've got multiple computers",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137279788272250993",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2137279788272250993",
@@ -1156,6 +1193,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137083754195644885",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2137083754195644885",
+      "published_at": "2026-12-27T07:10:46Z",
+      "verified_at": "2026-12-27T23:47:12Z",
+      "excerpt": "So it will go with all digital super intelligence and humanoid robots",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "relay"
+    },
+    {
       "id": "2136994025341362669",
       "handle": "sawyermerritt",
       "url": "https://x.com/sawyermerritt/status/2136994025341362669",
@@ -1223,28 +1272,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137323797128569327",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137323797128569327",
-      "published_at": "2026-12-27T23:04:37Z",
-      "verified_at": "2026-12-28T02:41:54Z",
-      "excerpt": "OPENAI 🔥: ChatGPT is working on a hidden built-in Spotify music player inside chats. > Users will be",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137323797128569327/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137318526696460621",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2137318526696460621",
@@ -1273,18 +1300,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137344278095638869",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137344278095638869",
-      "published_at": "2026-12-28T00:26:00Z",
-      "verified_at": "2026-12-28T02:41:54Z",
-      "excerpt": "I agree. I don't know why you wouldn't use t3code right now, particularly if you've got multiple computers",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2137335007115125157",
@@ -1429,6 +1444,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137283393364934711",
+      "handle": "aravsrinivas",
+      "url": "https://x.com/aravsrinivas/status/2137283393364934711",
+      "published_at": "2026-12-27T20:24:04Z",
+      "verified_at": "2026-12-28T02:47:11Z",
+      "excerpt": "Amazing Buffett and Munger archive by @shaneparrish (built with Perplexity Computer).",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137206785924604256",
       "handle": "ylecun",
       "url": "https://x.com/ylecun/status/2137206785924604256",
@@ -1461,47 +1488,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137109582929449404",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2137109582929449404",
-      "published_at": "2026-12-27T08:53:24Z",
-      "verified_at": "2026-12-28T01:47:13Z",
-      "excerpt": "可能最近很多人都看到了“shift left”这个词，最早是 Lauren 在推文里面写的： “每当你发现自己在纠正智能体时，就告诉它把检查‘前置’（shift left）。” 我在这里把“shift left”这个词翻",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137109582929449404/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/27/2137109582929449404/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137083754195644885",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2137083754195644885",
-      "published_at": "2026-12-27T07:10:46Z",
-      "verified_at": "2026-12-27T23:47:12Z",
-      "excerpt": "So it will go with all digital super intelligence and humanoid robots",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
