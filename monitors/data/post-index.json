@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T07:47:16Z",
+  "checked_at": "2026-12-28T08:06:50Z",
   "ok": true,
   "partial": true,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2137323924606128262": "2026-12-28T08:47:14Z",
     "2137353337536426428": "2026-12-28T08:47:14Z",
@@ -12,51 +12,40 @@
     "2137278631843860899": "2026-12-28T10:47:16Z",
     "2137395205393526786": "2026-12-28T10:47:16Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-28T07:47:16Z",
-  "archives": [
-    {
-      "date": "2026-12-28",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-27",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-28T08:06:50Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-28T07:47:16Z",
+    "checked_at": "2026-12-28T08:06:50Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-28T07:45:06Z",
-        "raw_within_1h": 14,
+        "latest_raw_at": "2026-12-28T08:03:37Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 110,
+        "matched": 115,
         "latest_at": "2026-12-28T07:05:38Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-28T07:45:06Z",
-        "raw_within_1h": 10,
+        "latest_raw_at": "2026-12-28T08:03:37Z",
+        "raw_within_1h": 23,
         "received": 300,
-        "matched": 103,
+        "matched": 95,
         "latest_at": "2026-12-28T07:28:51Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 131,
+    "matched": 126,
     "latest_at": "2026-12-28T07:28:51Z"
   },
   "authors": {
-    "hour": 499567,
+    "hour": 499568,
     "used": 2,
     "history": {
       "vista8": {
@@ -209,11 +198,11 @@
         "latest_at": "2026-12-21T23:29:59Z"
       },
       "gdb": {
-        "at": 1798411635,
+        "at": 1798445210,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-27T08:52:04Z"
+        "latest_at": "2026-12-28T06:35:14Z"
       },
       "ylecun": {
         "at": 1798415232,
@@ -364,11 +353,9 @@
         "latest_at": "2026-12-21T21:07:54Z"
       },
       "polymarket": {
-        "at": 1798350617,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-27T05:11:12Z"
+        "at": 1798445210,
+        "http": 0,
+        "state": "unavailable"
       },
       "rileybrown": {
         "at": 1798351577,
@@ -423,31 +410,33 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-28T07:47:16Z",
+    "checked_at": "2026-12-28T08:06:50Z",
     "batch": {
-      "pika_labs": {
-        "at": 1798444036,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-21T21:07:54Z"
+      "polymarket": {
+        "at": 1798445210,
+        "http": 0,
+        "state": "unavailable"
       },
-      "demishassabis": {
-        "at": 1798444036,
+      "gdb": {
+        "at": 1798445210,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-21T23:29:59Z"
+        "latest_at": "2026-12-28T06:35:14Z"
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "partial",
+    "reference": {
+      "61d5ba4b43da9ac67790d483": 1798361524,
+      "8d76e18b2dcdbc9ae507082b": 1798429702,
+      "c669c91026e5f99c519602f3": 1798439714
+    },
+    "matched": 5,
+    "added": 3,
+    "latest_at": "2026-12-28T06:35:14Z",
     "waiting": [],
-    "reviewed_6h": 14,
+    "reviewed_6h": 15,
     "older_only": [
       "anthropicai",
       "darioamodei",
@@ -497,33 +486,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-28T07:47:16Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2026-12-28T08:06:50Z",
+      "ok": true,
+      "http": 200,
+      "rows": 5
     },
     "watch": {
-      "checked_at": "2026-12-28T07:47:16Z",
+      "checked_at": "2026-12-28T08:06:50Z",
       "ok": true,
       "http": 200,
       "rows": 3
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-26T20:06:09Z",
-      "matched": 0,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-28T07:14:40Z",
-      "matched": 6,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -583,47 +558,32 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 274,
-    "requested": 16,
-    "confirmed": 13,
-    "reused": 43,
-    "rejected": 3,
-    "failure_counts": {
-      "text": 3
-    },
+    "archives": 0,
+    "discovered": 131,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 56,
+    "rejected": 0,
     "items": 60,
     "stale": 4,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 1,
     "within_15m": 0,
     "live_verified": 42,
     "latest_verified_post_at": "2026-12-28T07:28:51Z",
-    "latest_post_age_seconds": 1105,
-    "within_1h": 4,
+    "latest_post_age_seconds": 2279,
+    "within_1h": 2,
     "wire_verified": 2,
     "latest_live_candidate_at": "2026-12-28T07:28:51Z",
     "author_rss_verified": 2,
-    "live_latest_age_seconds": 1105,
+    "live_latest_age_seconds": 2279,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
-    {
-      "id": "2137444849767027083",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2137444849767027083",
-      "published_at": "2026-12-28T07:05:38Z",
-      "verified_at": "2026-12-28T07:47:16Z",
-      "excerpt": "Tokedex shows what each of your sessions cost and how many tokens it used. Set a budget and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
     {
       "id": "2137450693174739302",
       "handle": "teortaxestex",
@@ -649,49 +609,16 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137444847242117145",
+      "id": "2137444849767027083",
       "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2137444847242117145",
+      "url": "https://x.com/artificialanlys/status/2137444849767027083",
       "published_at": "2026-12-28T07:05:38Z",
       "verified_at": "2026-12-28T07:47:16Z",
-      "excerpt": "What an agent costs depends on more than the model's token pricing. Tokedex measures what drives that cost",
+      "excerpt": "Tokedex shows what each of your sessions cost and how many tokens it used. Set a budget and",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2137347908483883359",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2137347908483883359",
-      "published_at": "2026-12-28T00:40:26Z",
-      "verified_at": "2026-12-28T07:47:16Z",
-      "excerpt": "I asked Claude to find and execute an idea for a new game/toy, and after a little back",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137347908483883359/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137065912574574980",
-      "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2137065912574574980",
-      "published_at": "2026-12-27T05:59:52Z",
-      "verified_at": "2026-12-28T07:47:16Z",
-      "excerpt": "This is my most important epistemic update of the decade, by the way. A few short years ago",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24
     },
     {
       "id": "2137437601707487394",
@@ -778,6 +705,28 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2137347908483883359",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2137347908483883359",
+      "published_at": "2026-12-28T00:40:26Z",
+      "verified_at": "2026-12-28T07:47:16Z",
+      "excerpt": "I asked Claude to find and execute an idea for a new game/toy, and after a little back",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137347908483883359/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2137203059608416596",
       "handle": "rasbt",
       "url": "https://x.com/rasbt/status/2137203059608416596",
@@ -831,6 +780,17 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2137065912574574980",
+      "handle": "fchollet",
+      "url": "https://x.com/fchollet/status/2137065912574574980",
+      "published_at": "2026-12-27T05:59:52Z",
+      "verified_at": "2026-12-28T07:47:16Z",
+      "excerpt": "This is my most important epistemic update of the decade, by the way. A few short years ago",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24
     },
     {
       "id": "2137428894705934718",
@@ -953,6 +913,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137370196306440359",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2137370196306440359",
+      "published_at": "2026-12-28T02:08:59Z",
+      "verified_at": "2026-12-28T03:47:29Z",
+      "excerpt": "This is nuts. Someone filled the city with penguins. Keep on building!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137366169611092290",
       "handle": "andrewcurran_",
       "url": "https://x.com/andrewcurran_/status/2137366169611092290",
@@ -1053,6 +1025,18 @@
       "excerpt": "Both are open-weight models running alongside Claude, GPT, Gemini, and Grok in one agent harness. Free usage a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-28",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137278630216507437",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137278630216507437",
+      "published_at": "2026-12-27T20:05:08Z",
+      "verified_at": "2026-12-28T02:41:54Z",
+      "excerpt": "A kid and his dad built a game in under 50 minutes at a lightning hackathon @devopsjacquie hosted.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1203,15 +1187,16 @@
       "prefix_chars": 24
     },
     {
-      "id": "2136923406306357321",
-      "handle": "scaling01",
-      "url": "https://x.com/scaling01/status/2136923406306357321",
-      "published_at": "2026-12-26T20:33:36Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
+      "id": "2137444847242117145",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2137444847242117145",
+      "published_at": "2026-12-28T07:05:38Z",
+      "verified_at": "2026-12-28T07:47:16Z",
+      "excerpt": "What an agent costs depends on more than the model's token pricing. Tokedex measures what drives that cost",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-27",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137425104686489671",
@@ -1298,18 +1283,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137370196306440359",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2137370196306440359",
-      "published_at": "2026-12-28T02:08:59Z",
-      "verified_at": "2026-12-28T03:47:29Z",
-      "excerpt": "This is nuts. Someone filled the city with penguins. Keep on building!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137336440975745449",
       "handle": "minchoi",
       "url": "https://x.com/minchoi/status/2137336440975745449",
@@ -1334,16 +1307,15 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137278630216507437",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2137278630216507437",
-      "published_at": "2026-12-27T20:05:08Z",
-      "verified_at": "2026-12-28T02:41:54Z",
-      "excerpt": "A kid and his dad built a game in under 50 minutes at a lightning hackathon @devopsjacquie hosted.",
+      "id": "2136923406306357321",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2136923406306357321",
+      "published_at": "2026-12-26T20:33:36Z",
+      "verified_at": "2026-12-28T03:47:29Z",
+      "excerpt": "remember kids: chain-of-thought wasn't invented in the Yann X Gary cinematic universe reasoning models are the",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "archive_date": "2026-12-27",
+      "prefix_chars": 24
     },
     {
       "id": "2137344989386379377",
