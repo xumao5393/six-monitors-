@@ -1,61 +1,63 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T15:47:17Z",
+  "checked_at": "2026-12-29T16:47:12Z",
   "ok": true,
-  "partial": false,
+  "partial": true,
   "mode": "full",
   "deferred": {
     "2137831407330476197": "2026-12-29T17:47:30Z",
     "2137690346951786639": "2026-12-29T17:47:30Z",
     "2137613043567849892": "2026-12-29T17:47:30Z",
     "2137932112699203676": "2026-12-29T18:47:17Z",
-    "2137900773090734300": "2026-12-29T18:47:17Z"
+    "2137900773090734300": "2026-12-29T18:47:17Z",
+    "2137943684070985927": "2026-12-29T19:47:12Z",
+    "2137948693890314676": "2026-12-29T19:47:12Z"
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-29T15:47:17Z",
+  "fetched_at": "2026-12-29T16:47:12Z",
   "archives": [
     {
-      "date": "2026-12-29",
-      "http": 200,
-      "parsed": true
+      "date": "2026-12-30",
+      "http": 404,
+      "parsed": false
     },
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "http": 200,
       "parsed": true
     }
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-29T15:47:17Z",
+    "checked_at": "2026-12-29T16:47:12Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-29T15:42:46Z",
+        "latest_raw_at": "2026-12-29T16:37:13Z",
         "raw_within_1h": 34,
         "received": 300,
-        "matched": 104,
-        "latest_at": "2026-12-29T15:41:02Z"
+        "matched": 95,
+        "latest_at": "2026-12-29T16:37:13Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-29T15:42:46Z",
-        "raw_within_1h": 35,
+        "latest_raw_at": "2026-12-29T16:37:13Z",
+        "raw_within_1h": 36,
         "received": 300,
-        "matched": 90,
-        "latest_at": "2026-12-29T15:41:02Z"
+        "matched": 91,
+        "latest_at": "2026-12-29T16:37:13Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 115,
-    "latest_at": "2026-12-29T15:41:02Z"
+    "matched": 111,
+    "latest_at": "2026-12-29T16:37:13Z"
   },
   "authors": {
-    "hour": 499599,
+    "hour": 499600,
     "used": 2,
     "history": {
       "vista8": {
@@ -73,11 +75,9 @@
         "latest_at": "2026-12-29T07:30:20Z"
       },
       "karpathy": {
-        "at": 1798526845,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-11-26T02:31:52Z"
+        "at": 1798562832,
+        "http": 0,
+        "state": "unavailable"
       },
       "sama": {
         "at": 1798530435,
@@ -367,11 +367,9 @@
         "retried": true
       },
       "rileybrown": {
-        "at": 1798451247,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-28T02:32:38Z"
+        "at": 1798562832,
+        "http": 0,
+        "state": "unavailable"
       },
       "rowancheung": {
         "at": 1798453505,
@@ -423,16 +421,15 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-29T15:47:17Z",
+    "checked_at": "2026-12-29T16:47:12Z",
     "batch": {
-      "polymarket": {
-        "at": 1798559237,
+      "rileybrown": {
+        "at": 1798562832,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       },
-      "ylecun": {
-        "at": 1798559237,
+      "karpathy": {
+        "at": 1798562832,
         "http": 0,
         "state": "unavailable"
       }
@@ -477,6 +474,7 @@
       "pewresearch",
       "pika_labs",
       "polymarket",
+      "rasbt",
       "rileybrown",
       "rowancheung",
       "runwayml",
@@ -491,12 +489,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-29T15:47:17Z",
+      "checked_at": "2026-12-29T16:47:12Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-29T15:47:17Z",
+      "checked_at": "2026-12-29T16:47:12Z",
       "ok": true,
       "http": 200,
       "rows": 11
@@ -512,21 +510,20 @@
       "ok": true,
       "generated_at": "2026-12-29T07:34:45Z",
       "matched": 5,
-      "added": 1
+      "added": 2
     }
   },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 16,
-    "roster_discovered": 16,
+    "roster_verified": 15,
+    "roster_discovered": 15,
     "roster_unverified": [],
-    "project_verified": 31,
+    "project_verified": 32,
     "handles": [
       "alibaba_cloud",
       "amd",
-      "andrewcurran_",
       "aravsrinivas",
       "artificialanlys",
       "brianroemmele",
@@ -538,6 +535,8 @@
       "emollick",
       "fchollet",
       "gdb",
+      "googleai",
+      "huggingpapers",
       "jiqizhixin",
       "karminski3",
       "kimi_moonshot",
@@ -558,12 +557,11 @@
       "ourworldindata",
       "perplexity_ai",
       "qualcomm",
-      "rasbt",
+      "rainmaker1973",
       "sawyermerritt",
       "scobleizer",
       "sourcegraph",
       "swyx",
-      "tencenthunyuan",
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
@@ -572,12 +570,12 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-29T15:41:02Z"
+    "latest_discovered_at": "2026-12-29T16:37:13Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 333,
+    "archives": 1,
+    "discovered": 247,
     "requested": 16,
     "confirmed": 14,
     "reused": 46,
@@ -590,16 +588,16 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 1,
-    "authors_within_1h": 7,
-    "within_15m": 3,
-    "live_verified": 39,
-    "latest_verified_post_at": "2026-12-29T15:41:02Z",
-    "latest_post_age_seconds": 375,
-    "within_1h": 10,
+    "authors_within_1h": 8,
+    "within_15m": 1,
+    "live_verified": 43,
+    "latest_verified_post_at": "2026-12-29T16:37:13Z",
+    "latest_post_age_seconds": 599,
+    "within_1h": 12,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-29T15:41:02Z",
+    "latest_live_candidate_at": "2026-12-29T16:37:13Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 375,
+    "live_latest_age_seconds": 599,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [
       "signal"
@@ -608,120 +606,156 @@
   },
   "items": [
     {
+      "id": "2137948729605075168",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137948729605075168",
+      "published_at": "2026-12-29T16:27:52Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Paseo 做的相当好，从中学习到很多，我最早在 BaoCut 中加入多 Agent 支持，直接使用系统本地 Agent 就是借鉴的 Paseo，少走了很多弯路。 Paseo 的架构相对轻量简洁，设计合理，没有太多乱七八",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137951080243773722",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137951080243773722",
+      "published_at": "2026-12-29T16:37:13Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "The future of information security forever changed in 2026. @devopsjacquie and @dN0t look ahead to the work th",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137949376756806073",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2137949376756806073",
+      "published_at": "2026-12-29T16:30:27Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Huge thanks to the @sgl_project team for the super fast Day-0 support of MiniCPM-o 5.5 in SGLang-Omni! 🎉",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137948831556006339",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137948831556006339",
+      "published_at": "2026-12-29T16:28:17Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Completion of Langlands in 2026?",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137946521161118013",
+      "handle": "coreweave",
+      "url": "https://x.com/coreweave/status/2137946521161118013",
+      "published_at": "2026-12-29T16:19:06Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Our DeepSeek-V3 671B submission reached target quality in 17.65 minutes. We ran the MLPerf® Training v6.1 benc",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137941380865663019",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2137941380865663019",
+      "published_at": "2026-12-29T15:58:40Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "MY EXCLUSIVE INTERVIEW ON THE MEDICAL RESEARCH FRAUD: You want to hear this:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137940659055087652",
+      "handle": "googleai",
+      "url": "https://x.com/googleai/status/2137940659055087652",
+      "published_at": "2026-12-29T15:55:48Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Check out how it works: 1️⃣ You start broad: Give the system a rough baseline, and it guides",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137947122792362260",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2137947122792362260",
+      "published_at": "2026-12-29T16:21:29Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Huge thanks to the @vllm_project team for the Day-0 support of MiniCPM-o 5.5 in vLLM and vLLM-Omni! 🎉🫡",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137946745086554561",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2137946745086554561",
+      "published_at": "2026-12-29T16:19:59Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "How Dario thinks the exfiltration of Gemini assets happened. screen recording of his presentation at Anthropic",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137943673950069080",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2137943673950069080",
+      "published_at": "2026-12-29T16:07:47Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Look Ahead Together, Act Locally From NTU & NVIDIA: one shared predictive Brain sees every robot's view and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137940655716356180",
+      "handle": "googleai",
+      "url": "https://x.com/googleai/status/2137940655716356180",
+      "published_at": "2026-12-29T15:55:47Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "How can you train a model to understand subjective concepts like \"healthy food\" or \"inspiring art\"? Traditiona",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137939569710411940",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137939569710411940",
+      "published_at": "2026-12-29T15:51:29Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "For @lightfern_ai , latency is everything. A shadow deployment let their small team tune their inference to ac",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137931410090385566",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2137931410090385566",
       "published_at": "2026-12-29T15:19:03Z",
       "verified_at": "2026-12-29T15:47:17Z",
       "excerpt": "Less than four years later, I return to the most important question I ever asked an AI: how",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137936943749194168",
-      "handle": "vllm_project",
-      "url": "https://x.com/vllm_project/status/2137936943749194168",
-      "published_at": "2026-12-29T15:41:02Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "5/5 MiniCPM-o 5.5 support is now upstream in vLLM and vLLM-Omni. Start with a recent vLLM nightly, then",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137935704965480480",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2137935704965480480",
-      "published_at": "2026-12-29T15:36:07Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "You should be able to see what your AI agents accessed, what they did and how much it",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137934635829248008",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2137934635829248008",
-      "published_at": "2026-12-29T15:31:52Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "A must watch by true journalist @JanJekiele:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137930320175616509",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2137930320175616509",
-      "published_at": "2026-12-29T15:14:43Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "MiniCPM-o 5.5 works with popular inference frameworks including vLLM, vLLM-Omni, SGLang-Omni, llama.cpp and ll",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137926822109286751",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2137926822109286751",
-      "published_at": "2026-12-29T15:00:49Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "\"We started with the operating room. It is the first step.\" VitVio CEO Thomas Knox is building toward",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137936928737833276",
-      "handle": "vllm_project",
-      "url": "https://x.com/vllm_project/status/2137936928737833276",
-      "published_at": "2026-12-29T15:40:59Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "4/5 @vllm_project on @NVIDIA 1× H100 for text 2× H100 for duplex speech 2× RTX 6000D for turn-based",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137929339903545795",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2137929339903545795",
-      "published_at": "2026-12-29T15:10:50Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "Since Shannon (in the 1950s), the very definition of a \"language model\" is that it *is* an auto-regressive",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137932841623454003",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2137932841623454003",
-      "published_at": "2026-12-29T15:24:44Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "WOW! ANTHROPIC IS IN DEEP LEGAL TROUBLE! This spyware they installed is one of the worse things done",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137930306678317371",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2137930306678317371",
-      "published_at": "2026-12-29T15:14:40Z",
-      "verified_at": "2026-12-29T15:47:17Z",
-      "excerpt": "MiniCPM-o 5.5 doesn't just respond to what it sees and hears. It can think through what’s happening, call",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -764,6 +798,18 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2137929339903545795",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2137929339903545795",
+      "published_at": "2026-12-29T15:10:50Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "Since Shannon (in the 1950s), the very definition of a \"language model\" is that it *is* an auto-regressive",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137829924971114966",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2137829924971114966",
@@ -774,28 +820,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2137813452408414581",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2137813452408414581",
-      "published_at": "2026-12-29T07:30:20Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "号称 GPT-6.3 Astra 找到 MH370 应该只是模拟了下，并不是真找到了，希望真的能通过 AI 找到吧🙏",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137813452408414581/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2137807283073728755",
@@ -878,6 +902,18 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2137851752682779075",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2137851752682779075",
+      "published_at": "2026-12-29T10:02:31Z",
+      "verified_at": "2026-12-29T10:47:16Z",
+      "excerpt": "然后人去找下一个兴趣点。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 11,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137579750734315986",
       "handle": "ourworldindata",
       "url": "https://x.com/ourworldindata/status/2137579750734315986",
@@ -890,25 +926,40 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2137562319932498005",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137562319932498005",
-      "published_at": "2026-12-28T14:52:25Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "Analyzing all the open-weight LLM releases, GQA is still the most popular attention choice. 1. GQA: The defaul",
+      "id": "2137936943749194168",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2137936943749194168",
+      "published_at": "2026-12-29T15:41:02Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "5/5 MiniCPM-o 5.5 support is now upstream in vLLM and vLLM-Omni. Start with a recent vLLM nightly, then",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
+      "archive_date": null,
       "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137562319932498005/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137935704965480480",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2137935704965480480",
+      "published_at": "2026-12-29T15:36:07Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "You should be able to see what your AI agents accessed, what they did and how much it",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137924349999173795",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2137924349999173795",
+      "published_at": "2026-12-29T14:51:00Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "Protein evolution can be modeled as a coordinated change to an entire sequence, including insertions and delet",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137919829545996603",
@@ -947,18 +998,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137878800188981563",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2137878800188981563",
-      "published_at": "2026-12-29T11:50:00Z",
-      "verified_at": "2026-12-29T12:47:14Z",
-      "excerpt": "How can a reasoning model learn several demanding skills without forcing every training domain into one reinfo",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137876546035806692",
       "handle": "marclou",
       "url": "https://x.com/marclou/status/2137876546035806692",
@@ -969,18 +1008,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2137853639083311258",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137853639083311258",
-      "published_at": "2026-12-29T10:10:01Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "To some extent it’s a matter of prestige. American lackeys realize that the US is on many levels",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2137836926535422321",
@@ -1015,6 +1042,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2137836023749218347",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2137836023749218347",
+      "published_at": "2026-12-29T09:00:01Z",
+      "verified_at": "2026-12-29T16:47:12Z",
+      "excerpt": "1982: this episode of BBC's \"Computer Programme\" covered the latest advances in computer storage",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2137809436303622604",
@@ -1226,27 +1265,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2137583627231772722",
-      "handle": "coreweave",
-      "url": "https://x.com/coreweave/status/2137583627231772722",
-      "published_at": "2026-12-28T16:17:05Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "People who know a field can show AI teams where the work gets stuck. They also know what",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137583627231772722/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137580165806903682",
       "handle": "kimi_moonshot",
       "url": "https://x.com/kimi_moonshot/status/2137580165806903682",
@@ -1289,57 +1307,24 @@
       ]
     },
     {
-      "id": "2137539276317606139",
-      "handle": "tencenthunyuan",
-      "url": "https://x.com/tencenthunyuan/status/2137539276317606139",
-      "published_at": "2026-12-28T13:20:51Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "What if the agent can’t run code? On RoboDojo, we removed camera calibration and depth maps, then disabled",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-28",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137539276317606139/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137851752682779075",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2137851752682779075",
-      "published_at": "2026-12-29T10:02:31Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "然后人去找下一个兴趣点。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 11,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137851653491654727",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2137851653491654727",
-      "published_at": "2026-12-29T10:02:08Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "朦胧有个感觉，AI 时代的做事逻辑可能是： 找到自己的正反馈循环，缩短加速循环，最后人跳出来，交给 AI 做。",
+      "id": "2137936928737833276",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2137936928737833276",
+      "published_at": "2026-12-29T15:40:59Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "4/5 @vllm_project on @NVIDIA 1× H100 for text 2× H100 for duplex speech 2× RTX 6000D for turn-based",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2137919340947059199",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2137919340947059199",
-      "published_at": "2026-12-29T14:31:06Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "A container image can pass every CUDA version check and still have no kernels for the GPU you",
+      "id": "2137934635829248008",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2137934635829248008",
+      "published_at": "2026-12-29T15:31:52Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "A must watch by true journalist @JanJekiele:",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1370,6 +1355,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137878800188981563",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2137878800188981563",
+      "published_at": "2026-12-29T11:50:00Z",
+      "verified_at": "2026-12-29T12:47:14Z",
+      "excerpt": "How can a reasoning model learn several demanding skills without forcing every training domain into one reinfo",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2137875855279882323",
       "handle": "alibaba_cloud",
       "url": "https://x.com/alibaba_cloud/status/2137875855279882323",
@@ -1382,12 +1379,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137849977200115921",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2137849977200115921",
-      "published_at": "2026-12-29T09:55:28Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "The worst thing for a Great Power to do is to attach its credibility to some Little Brother",
+      "id": "2137851653491654727",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2137851653491654727",
+      "published_at": "2026-12-29T10:02:08Z",
+      "verified_at": "2026-12-29T10:47:16Z",
+      "excerpt": "朦胧有个感觉，AI 时代的做事逻辑可能是： 找到自己的正反馈循环，缩短加速循环，最后人跳出来，交给 AI 做。",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1406,12 +1403,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137833249682649456",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2137833249682649456",
-      "published_at": "2026-12-29T08:49:00Z",
+      "id": "2137813452408414581",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2137813452408414581",
+      "published_at": "2026-12-29T07:30:20Z",
       "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "How well does a movement predictor transfer from animals it has already observed to entirely new individuals? ",
+      "excerpt": "号称 GPT-6.3 Astra 找到 MH370 应该只是模拟了下，并不是真找到了，希望真的能通过 AI 找到吧🙏",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-29",
       "prefix_chars": 24,
@@ -1420,62 +1417,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137833249682649456/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137775648483520989",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137775648483520989",
-      "published_at": "2026-12-29T05:00:07Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "AI predicts 2027 I asked Grok 4.7, Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.6 each design",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137765843627086201",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2137765843627086201",
-      "published_at": "2026-12-29T04:21:09Z",
-      "verified_at": "2026-12-29T12:47:14Z",
-      "excerpt": "\"cybersecurity concerns\" For anyone not aware of the context, there is a great deal of speculation that this",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137765843627086201/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137590666641244576",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2137590666641244576",
-      "published_at": "2026-12-28T16:45:04Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "The native Lakebase sink for Spark Structured Streaming is now GA. Compute features in Real-Time Mode and writ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137590666641244576/image_0.png",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137813452408414581/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
