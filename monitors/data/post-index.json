@@ -1,17 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-29T14:47:30Z",
+  "checked_at": "2026-12-29T15:47:17Z",
   "ok": true,
   "partial": false,
   "mode": "full",
   "deferred": {
     "2137831407330476197": "2026-12-29T17:47:30Z",
     "2137690346951786639": "2026-12-29T17:47:30Z",
-    "2137613043567849892": "2026-12-29T17:47:30Z"
+    "2137613043567849892": "2026-12-29T17:47:30Z",
+    "2137932112699203676": "2026-12-29T18:47:17Z",
+    "2137900773090734300": "2026-12-29T18:47:17Z"
   },
-  "hour_requests": 15,
+  "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-29T14:47:30Z",
+  "fetched_at": "2026-12-29T15:47:17Z",
   "archives": [
     {
       "date": "2026-12-29",
@@ -26,34 +28,34 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-29T14:47:30Z",
+    "checked_at": "2026-12-29T15:47:17Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-29T14:38:27Z",
-        "raw_within_1h": 12,
+        "latest_raw_at": "2026-12-29T15:42:46Z",
+        "raw_within_1h": 34,
         "received": 300,
-        "matched": 102,
-        "latest_at": "2026-12-29T14:31:06Z"
+        "matched": 104,
+        "latest_at": "2026-12-29T15:41:02Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-29T14:38:27Z",
-        "raw_within_1h": 16,
+        "latest_raw_at": "2026-12-29T15:42:46Z",
+        "raw_within_1h": 35,
         "received": 300,
         "matched": 90,
-        "latest_at": "2026-12-29T14:31:06Z"
+        "latest_at": "2026-12-29T15:41:02Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 113,
-    "latest_at": "2026-12-29T14:31:06Z"
+    "matched": 115,
+    "latest_at": "2026-12-29T15:41:02Z"
   },
   "authors": {
-    "hour": 499598,
+    "hour": 499599,
     "used": 2,
     "history": {
       "vista8": {
@@ -221,11 +223,9 @@
         "latest_at": "2026-12-28T19:41:18Z"
       },
       "ylecun": {
-        "at": 1798523237,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-11-07T21:45:19Z"
+        "at": 1798559237,
+        "http": 0,
+        "state": "unavailable"
       },
       "antigravity": {
         "at": 1798494436,
@@ -361,9 +361,10 @@
         "state": "unavailable"
       },
       "polymarket": {
-        "at": 1798445210,
+        "at": 1798559237,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "rileybrown": {
         "at": 1798451247,
@@ -422,36 +423,31 @@
         "latest_at": "2026-12-25T14:20:58Z"
       }
     },
-    "checked_at": "2026-12-29T14:47:30Z",
+    "checked_at": "2026-12-29T15:47:17Z",
     "batch": {
-      "pika_labs": {
-        "at": 1798555650,
+      "polymarket": {
+        "at": 1798559237,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      },
+      "ylecun": {
+        "at": 1798559237,
         "http": 0,
         "state": "unavailable"
-      },
-      "gdb": {
-        "at": 1798555650,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-28T19:41:18Z"
       }
     },
-    "success": 1,
-    "state": "partial",
-    "reference": {
-      "4884fbd19e63d206c50586ec": 1798486878
-    },
-    "matched": 3,
-    "added": 3,
-    "latest_at": "2026-12-28T19:41:18Z",
+    "success": 0,
+    "state": "unavailable",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 13,
+    "reviewed_6h": 11,
     "older_only": [
       "darioamodei",
-      "drjimfan",
       "googledeepmind",
-      "lumalabsai",
       "midjourney",
       "openai",
       "paulg"
@@ -469,6 +465,7 @@
       "civitai",
       "demishassabis",
       "drfeifei",
+      "drjimfan",
       "dummerspast39",
       "garymarcus",
       "hbcoop_",
@@ -476,6 +473,7 @@
       "jeffdean",
       "karpathy",
       "lennysan",
+      "lumalabsai",
       "pewresearch",
       "pika_labs",
       "polymarket",
@@ -488,19 +486,17 @@
       "spacex",
       "techhalla",
       "umesh_ai",
-      "xiaohu",
-      "ylecun"
+      "xiaohu"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-29T14:47:30Z",
-      "ok": true,
-      "http": 200,
-      "rows": 4
+      "checked_at": "2026-12-29T15:47:17Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-29T14:47:30Z",
+      "checked_at": "2026-12-29T15:47:17Z",
       "ok": true,
       "http": 200,
       "rows": 11
@@ -523,19 +519,17 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 16,
+    "roster_discovered": 16,
     "roster_unverified": [],
-    "project_verified": 38,
+    "project_verified": 31,
     "handles": [
       "alibaba_cloud",
       "amd",
       "andrewcurran_",
       "aravsrinivas",
-      "arena",
       "artificialanlys",
       "brianroemmele",
-      "cohere",
       "coreweave",
       "databricks",
       "dotey",
@@ -543,9 +537,7 @@
       "elonmusk",
       "emollick",
       "fchollet",
-      "fireworksai_hq",
       "gdb",
-      "huggingpapers",
       "jiqizhixin",
       "karminski3",
       "kimi_moonshot",
@@ -561,13 +553,11 @@
       "natolambert",
       "nebiusai",
       "op7418",
-      "openaidevs",
       "openbmb",
       "openclaw",
       "ourworldindata",
       "perplexity_ai",
       "qualcomm",
-      "rainmaker1973",
       "rasbt",
       "sawyermerritt",
       "scobleizer",
@@ -577,39 +567,39 @@
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
-      "venturetwins",
       "vista8",
       "vllm_project",
-      "xudong07452910"
+      "xudong07452910",
+      "ylecun"
     ],
-    "latest_discovered_at": "2026-12-29T14:31:06Z"
+    "latest_discovered_at": "2026-12-29T15:41:02Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 326,
-    "requested": 15,
-    "confirmed": 12,
-    "reused": 48,
-    "rejected": 3,
+    "discovered": 333,
+    "requested": 16,
+    "confirmed": 14,
+    "reused": 46,
+    "rejected": 2,
     "failure_counts": {
-      "text": 3
+      "text": 2
     },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 1,
-    "authors_within_1h": 1,
-    "within_15m": 0,
-    "live_verified": 33,
-    "latest_verified_post_at": "2026-12-29T14:31:06Z",
-    "latest_post_age_seconds": 984,
-    "within_1h": 1,
+    "authors_within_1h": 7,
+    "within_15m": 3,
+    "live_verified": 39,
+    "latest_verified_post_at": "2026-12-29T15:41:02Z",
+    "latest_post_age_seconds": 375,
+    "within_1h": 10,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-29T14:31:06Z",
+    "latest_live_candidate_at": "2026-12-29T15:41:02Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 984,
+    "live_latest_age_seconds": 375,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [
       "signal"
@@ -618,16 +608,160 @@
   },
   "items": [
     {
-      "id": "2137919340947059199",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2137919340947059199",
-      "published_at": "2026-12-29T14:31:06Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "A container image can pass every CUDA version check and still have no kernels for the GPU you",
+      "id": "2137931410090385566",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2137931410090385566",
+      "published_at": "2026-12-29T15:19:03Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "Less than four years later, I return to the most important question I ever asked an AI: how",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2137936943749194168",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2137936943749194168",
+      "published_at": "2026-12-29T15:41:02Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "5/5 MiniCPM-o 5.5 support is now upstream in vLLM and vLLM-Omni. Start with a recent vLLM nightly, then",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137935704965480480",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2137935704965480480",
+      "published_at": "2026-12-29T15:36:07Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "You should be able to see what your AI agents accessed, what they did and how much it",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137934635829248008",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2137934635829248008",
+      "published_at": "2026-12-29T15:31:52Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "A must watch by true journalist @JanJekiele:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137930320175616509",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2137930320175616509",
+      "published_at": "2026-12-29T15:14:43Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "MiniCPM-o 5.5 works with popular inference frameworks including vLLM, vLLM-Omni, SGLang-Omni, llama.cpp and ll",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137926822109286751",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137926822109286751",
+      "published_at": "2026-12-29T15:00:49Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "\"We started with the operating room. It is the first step.\" VitVio CEO Thomas Knox is building toward",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137936928737833276",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2137936928737833276",
+      "published_at": "2026-12-29T15:40:59Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "4/5 @vllm_project on @NVIDIA 1× H100 for text 2× H100 for duplex speech 2× RTX 6000D for turn-based",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137929339903545795",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2137929339903545795",
+      "published_at": "2026-12-29T15:10:50Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "Since Shannon (in the 1950s), the very definition of a \"language model\" is that it *is* an auto-regressive",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137932841623454003",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2137932841623454003",
+      "published_at": "2026-12-29T15:24:44Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "WOW! ANTHROPIC IS IN DEEP LEGAL TROUBLE! This spyware they installed is one of the worse things done",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137930306678317371",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2137930306678317371",
+      "published_at": "2026-12-29T15:14:40Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "MiniCPM-o 5.5 doesn't just respond to what it sees and hears. It can think through what’s happening, call",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137898153089106416",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2137898153089106416",
+      "published_at": "2026-12-29T13:06:54Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "Source: MIT's Andrew Sutherland. 9 of the 11 needed small author patches, with no theorem statements changed. ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137884111406866834",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2137884111406866834",
+      "published_at": "2026-12-29T12:11:06Z",
+      "verified_at": "2026-12-29T13:47:15Z",
+      "excerpt": "Leo+Astra vs. Twins+Magma+Babarue",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137866262650687852",
+      "handle": "nasa",
+      "url": "https://x.com/nasa/status/2137866262650687852",
+      "published_at": "2026-12-29T11:00:11Z",
+      "verified_at": "2026-12-29T11:31:44Z",
+      "excerpt": "LIVE: Watch @astro_anil and @Astro_Kutryk go on a spacewalk to wrap up the replacement process for an external",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2137829924971114966",
@@ -664,89 +798,6 @@
       ]
     },
     {
-      "id": "2137752979784827223",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2137752979784827223",
-      "published_at": "2026-12-29T03:30:02Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "Built nearly 20 apps while many of you were still in elementary school. Thank you very much. (Without",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137710819203031279",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2137710819203031279",
-      "published_at": "2026-12-29T00:42:30Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "See the full results on Artificial Analysis: Mandarin Controlled Voice Leaderboard Controlled Voice Leaderboar",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2137635018843603293",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2137635018843603293",
-      "published_at": "2026-12-28T19:41:18Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "i’ve been programming for almost 20 years, but never actually built an iOS app. just built my first",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2137884111406866834",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2137884111406866834",
-      "published_at": "2026-12-29T12:11:06Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "Leo+Astra vs. Twins+Magma+Babarue",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137866262650687852",
-      "handle": "nasa",
-      "url": "https://x.com/nasa/status/2137866262650687852",
-      "published_at": "2026-12-29T11:00:11Z",
-      "verified_at": "2026-12-29T11:31:44Z",
-      "excerpt": "LIVE: Watch @astro_anil and @Astro_Kutryk go on a spacewalk to wrap up the replacement process for an external",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2137851752682779075",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2137851752682779075",
-      "published_at": "2026-12-29T10:02:31Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "然后人去找下一个兴趣点。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 11,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137840686011502977",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2137840686011502977",
-      "published_at": "2026-12-29T09:18:33Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "The collapse of this website as a place where comments were worth reading is close to complete for",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137807283073728755",
       "handle": "karminski3",
       "url": "https://x.com/karminski3/status/2137807283073728755",
@@ -769,12 +820,12 @@
       ]
     },
     {
-      "id": "2137775648483520989",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2137775648483520989",
-      "published_at": "2026-12-29T05:00:07Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "AI predicts 2027 I asked Grok 4.7, Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.6 each design",
+      "id": "2137752979784827223",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2137752979784827223",
+      "published_at": "2026-12-29T03:30:02Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "Built nearly 20 apps while many of you were still in elementary school. Thank you very much. (Without",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -793,6 +844,17 @@
       "discovery": "public_live"
     },
     {
+      "id": "2137710819203031279",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2137710819203031279",
+      "published_at": "2026-12-29T00:42:30Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "See the full results on Artificial Analysis: Mandarin Controlled Voice Leaderboard Controlled Voice Leaderboar",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-29",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137689281598775704",
       "handle": "fchollet",
       "url": "https://x.com/fchollet/status/2137689281598775704",
@@ -802,6 +864,18 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-29",
       "prefix_chars": 24
+    },
+    {
+      "id": "2137635018843603293",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2137635018843603293",
+      "published_at": "2026-12-28T19:41:18Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "i’ve been programming for almost 20 years, but never actually built an iOS app. just built my first",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
       "id": "2137579750734315986",
@@ -837,12 +911,24 @@
       ]
     },
     {
-      "id": "2137906589948416310",
+      "id": "2137919829545996603",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137919829545996603",
+      "published_at": "2026-12-29T14:33:02Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "Looking back at what you actually read this year, rather than what I thought you'd read. My most-viewed",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137917129836175832",
       "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2137906589948416310",
-      "published_at": "2026-12-29T13:40:26Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "Holy what the frick?! Someone just anonymously dropped 18 *million* lines of Lean on GitHub, claiming to have",
+      "url": "https://x.com/kimmonismus/status/2137917129836175832",
+      "published_at": "2026-12-29T14:22:18Z",
+      "verified_at": "2026-12-29T15:47:17Z",
+      "excerpt": "God 2027 is going to be insane!!!",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -855,18 +941,6 @@
       "published_at": "2026-12-29T13:01:22Z",
       "verified_at": "2026-12-29T13:47:15Z",
       "excerpt": "Heading to multiple keynotes at @CES ? One press to record. More than a transcript. QwenNote A1 captures",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137888363470598470",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137888363470598470",
-      "published_at": "2026-12-29T12:28:00Z",
-      "verified_at": "2026-12-29T12:47:14Z",
-      "excerpt": "Will AI take my job? I don't think we should brush this off by saying AI will create",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -925,7 +999,7 @@
       "handle": "n8n_io",
       "url": "https://x.com/n8n_io/status/2137836055650836811",
       "published_at": "2026-12-29T09:00:09Z",
-      "verified_at": "2026-12-29T09:47:12Z",
+      "verified_at": "2026-12-29T15:47:17Z",
       "excerpt": "Prompts get edited and records get updated, so today's workflow can't explain last month's AI agent decision. ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-29",
@@ -941,42 +1015,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2137836023749218347",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2137836023749218347",
-      "published_at": "2026-12-29T09:00:01Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "1982: this episode of BBC's \"Computer Programme\" covered the latest advances in computer storage",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137832600421187732",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2137832600421187732",
-      "published_at": "2026-12-29T08:46:25Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "Good to have you at TechDay @RightSideOfAI , and thank you for the thoughtful gift. It's moments like",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2137823297957970381",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2137823297957970381",
-      "published_at": "2026-12-29T08:09:27Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "Boosts π0.5 and Cosmos3 on LIBERO-PRO and RoboLab, and five models across four real-world manipulation tasks P",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2137809436303622604",
@@ -1001,28 +1039,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2137797170007085232",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2137797170007085232",
-      "published_at": "2026-12-29T06:25:38Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "THIS MEDICAL PAPER FRAUD IS ONLY THE TIP OF THE ICEBERG — PHYSICS AND EVERY OTHER FIELD ARE",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137797170007085232/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2137796041542156575",
@@ -1052,28 +1068,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137768071624269833/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137765843627086201",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2137765843627086201",
-      "published_at": "2026-12-29T04:21:09Z",
-      "verified_at": "2026-12-29T12:47:14Z",
-      "excerpt": "\"cybersecurity concerns\" For anyone not aware of the context, there is a great deal of speculation that this",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137765843627086201/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1147,70 +1141,6 @@
       ]
     },
     {
-      "id": "2137664740688351709",
-      "handle": "vllm_project",
-      "url": "https://x.com/vllm_project/status/2137664740688351709",
-      "published_at": "2026-12-28T21:39:24Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "A first look at MiniMax M4 on vLLM before the weights are public. We teamed up with MiniMax",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137664740688351709/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137634507641782658",
-      "handle": "venturetwins",
-      "url": "https://x.com/venturetwins/status/2137634507641782658",
-      "published_at": "2026-12-28T19:39:16Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "Planning to spend the next few days catching up on reading since I spent most of the year",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2137624634740600982",
-      "handle": "cohere",
-      "url": "https://x.com/cohere/status/2137624634740600982",
-      "published_at": "2026-12-28T19:00:02Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "Open weight models aren’t dangerous: when released thoughtfully, they actually make AI safer. @joellepineau , ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137624634740600982/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137619269257191865",
-      "handle": "openaidevs",
-      "url": "https://x.com/openaidevs/status/2137619269257191865",
-      "published_at": "2026-12-28T18:38:43Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "Previews support iPhone and iPad app development. On ChatGPT Plus, Pro, or Business plans, select a cloud envi",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24
-    },
-    {
       "id": "2137616924444078101",
       "handle": "perplexity_ai",
       "url": "https://x.com/perplexity_ai/status/2137616924444078101",
@@ -1225,48 +1155,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137616924444078101/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137604677290389663",
-      "handle": "fireworksai_hq",
-      "url": "https://x.com/fireworksai_hq/status/2137604677290389663",
-      "published_at": "2026-12-28T17:40:44Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "On Fireworks, serving a LoRA fine-tune costs the same per token as serving its base model. You can",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137604677290389663/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137604327321571584",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2137604327321571584",
-      "published_at": "2026-12-28T17:39:21Z",
-      "verified_at": "2026-12-29T09:47:12Z",
-      "excerpt": "DeepSeek-V4.1-Flash-20261214 by @deepseek_ai ends 2026 as the #2 open-weight model in the Agent Arena Index wi",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137604327321571584/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1320,27 +1208,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137594469981540789/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137590666641244576",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2137590666641244576",
-      "published_at": "2026-12-28T16:45:04Z",
-      "verified_at": "2026-12-29T10:47:16Z",
-      "excerpt": "The native Lakebase sink for Spark Structured Streaming is now GA. Compute features in Real-Time Mode and writ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137590666641244576/image_0.png",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1443,15 +1310,15 @@
       ]
     },
     {
-      "id": "2137897674531565900",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2137897674531565900",
-      "published_at": "2026-12-29T13:05:00Z",
-      "verified_at": "2026-12-29T13:47:15Z",
-      "excerpt": "Is AI a bubble? You could have been absolutely right about the internet changing the world and still",
+      "id": "2137851752682779075",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2137851752682779075",
+      "published_at": "2026-12-29T10:02:31Z",
+      "verified_at": "2026-12-29T10:47:16Z",
+      "excerpt": "然后人去找下一个兴趣点。",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
+      "prefix_chars": 11,
       "discovery": "public_live"
     },
     {
@@ -1461,6 +1328,42 @@
       "published_at": "2026-12-29T10:02:08Z",
       "verified_at": "2026-12-29T10:47:16Z",
       "excerpt": "朦胧有个感觉，AI 时代的做事逻辑可能是： 找到自己的正反馈循环，缩短加速循环，最后人跳出来，交给 AI 做。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137919340947059199",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2137919340947059199",
+      "published_at": "2026-12-29T14:31:06Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "A container image can pass every CUDA version check and still have no kernels for the GPU you",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137906589948416310",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2137906589948416310",
+      "published_at": "2026-12-29T13:40:26Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "Holy what the frick?! Someone just anonymously dropped 18 *million* lines of Lean on GitHub, claiming to have",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137888363470598470",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2137888363470598470",
+      "published_at": "2026-12-29T12:28:00Z",
+      "verified_at": "2026-12-29T12:47:14Z",
+      "excerpt": "Will AI take my job? I don't think we should brush this off by saying AI will create",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1479,18 +1382,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2137873840214843675",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2137873840214843675",
-      "published_at": "2026-12-29T11:30:17Z",
-      "verified_at": "2026-12-29T12:47:14Z",
-      "excerpt": "Next: what people think we'll actually be able to build and create.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2137849977200115921",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2137849977200115921",
@@ -1499,6 +1390,18 @@
       "excerpt": "The worst thing for a Great Power to do is to attach its credibility to some Little Brother",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137829921372176516",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2137829921372176516",
+      "published_at": "2026-12-29T08:35:46Z",
+      "verified_at": "2026-12-29T14:47:30Z",
+      "excerpt": "🗞 DAILY AI BRIEF — Dec 29 ⚫ OPENAI: - Codex Cloud now lets users build and preview",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-29",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -1525,16 +1428,59 @@
       ]
     },
     {
-      "id": "2137829921372176516",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2137829921372176516",
-      "published_at": "2026-12-29T08:35:46Z",
-      "verified_at": "2026-12-29T14:47:30Z",
-      "excerpt": "🗞 DAILY AI BRIEF — Dec 29 ⚫ OPENAI: - Codex Cloud now lets users build and preview",
+      "id": "2137775648483520989",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2137775648483520989",
+      "published_at": "2026-12-29T05:00:07Z",
+      "verified_at": "2026-12-29T13:47:15Z",
+      "excerpt": "AI predicts 2027 I asked Grok 4.7, Gemini 4 Neon, GPT-6.3 Astra and Claude Opus 5.6 each design",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2137765843627086201",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2137765843627086201",
+      "published_at": "2026-12-29T04:21:09Z",
+      "verified_at": "2026-12-29T12:47:14Z",
+      "excerpt": "\"cybersecurity concerns\" For anyone not aware of the context, there is a great deal of speculation that this",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-29",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137765843627086201/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137590666641244576",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2137590666641244576",
+      "published_at": "2026-12-28T16:45:04Z",
+      "verified_at": "2026-12-29T10:47:16Z",
+      "excerpt": "The native Lakebase sink for Spark Structured Streaming is now GA. Compute features in Real-Time Mode and writ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-29",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/28/2137590666641244576/image_0.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
