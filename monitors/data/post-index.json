@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T20:56:24Z",
+  "checked_at": "2026-12-30T21:47:14Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2137956829892091988": "2026-12-30T21:47:15Z",
     "2138127553353195533": "2026-12-30T22:47:14Z",
@@ -11,16 +11,27 @@
     "2138246414304207348": "2026-12-30T23:47:14Z",
     "2138185106473001144": "2026-12-30T23:47:14Z"
   },
-  "hour_requests": 9,
+  "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T20:56:24Z",
-  "archives": [],
+  "fetched_at": "2026-12-30T21:47:14Z",
+  "archives": [
+    {
+      "date": "2026-12-31",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-30",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
-    "hour": 499628,
-    "used": 4,
+    "hour": 499629,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798595243,
@@ -35,7 +46,7 @@
         "state": "unavailable"
       },
       "karpathy": {
-        "at": 1798631232,
+        "at": 1798667234,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -288,9 +299,11 @@
         "latest_at": "2026-12-24T15:00:35Z"
       },
       "pika_labs": {
-        "at": 1798555650,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798667234,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-21T21:07:54Z"
       },
       "polymarket": {
         "at": 1798559237,
@@ -351,38 +364,35 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T20:56:24Z",
+    "checked_at": "2026-12-30T21:47:14Z",
     "batch": {
-      "pewresearch": {
-        "at": 1798664184,
+      "pika_labs": {
+        "at": 1798667234,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T15:00:35Z"
+        "latest_at": "2026-12-21T21:07:54Z"
       },
-      "garymarcus": {
-        "at": 1798664184,
+      "karpathy": {
+        "at": 1798667234,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-30T16:56:07Z"
+        "latest_at": "2026-11-26T02:31:52Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {
-      "c599bb6fddd3b4b79c48364d": 1798596607,
-      "623efc61b13e77fed45554f1": 1798602637,
-      "742503b8baaacf96c47e6878": 1798640498,
-      "863eb2c4decf09c79d6926dc": 1798649767
-    },
-    "matched": 4,
-    "added": 4,
-    "latest_at": "2026-12-30T16:56:07Z",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 4,
+    "reviewed_6h": 6,
     "older_only": [
+      "karpathy",
       "pewresearch",
+      "pika_labs",
       "ylecun"
     ],
     "no_current_evidence": [
@@ -407,24 +417,19 @@
       "googledeepmind",
       "hbcoop_",
       "huggingface",
-      "jeffdean",
       "karminski3",
-      "karpathy",
       "lennysan",
       "markgurman",
       "midjourney",
       "nasa",
       "openai",
       "ourworldindata",
-      "pika_labs",
       "polymarket",
-      "rasbt",
       "rileybrown",
       "rowancheung",
       "runwayml",
       "sama",
       "shao__meng",
-      "simonw",
       "spacex",
       "techhalla",
       "umesh_ai",
@@ -433,33 +438,48 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T20:56:24Z",
-      "ok": true,
-      "http": 200,
-      "rows": 4
+      "checked_at": "2026-12-30T21:47:14Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-30T20:56:24Z",
+      "checked_at": "2026-12-30T21:47:14Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-29T20:45:12Z",
+      "matched": 1,
+      "added": 1
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-30T07:02:02Z",
+      "matched": 6,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 10,
-    "roster_discovered": 10,
+    "roster_verified": 13,
+    "roster_discovered": 13,
     "roster_unverified": [],
-    "project_verified": 38,
+    "project_verified": 41,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
       "amd",
       "andrewcurran_",
       "aravsrinivas",
+      "arena",
       "artificialanlys",
       "baidu_inc",
       "brianroemmele",
@@ -472,9 +492,11 @@
       "garymarcus",
       "github",
       "huggingpapers",
+      "jeffdean",
       "jiqizhixin",
       "kimi_moonshot",
       "kimmonismus",
+      "kling_ai",
       "koltregaskes",
       "langchain",
       "lumalabsai",
@@ -490,15 +512,18 @@
       "paulg",
       "qualcomm",
       "rainmaker1973",
+      "rasbt",
       "rauchg",
       "sawyermerritt",
       "scaling01",
       "scobleizer",
+      "simonw",
       "swyx",
       "tencenthunyuan",
       "teortaxestex",
       "testingcatalog",
       "theaigrid",
+      "thsottiaux",
       "togethercompute",
       "venturetwins",
       "vista8",
@@ -510,15 +535,14 @@
     "live": "2026-12-31T00:47:15Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 5,
-    "requested": 1,
-    "confirmed": 1,
+    "archives": 1,
+    "discovered": 237,
+    "requested": 6,
+    "confirmed": 6,
     "reused": 54,
     "rejected": 0,
-    "roster_backfill_requests": 1,
     "items": 60,
-    "stale": 5,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
@@ -526,17 +550,70 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-30T16:56:07Z",
-    "latest_post_age_seconds": 14417,
+    "latest_post_age_seconds": 17467,
     "within_1h": 0,
     "wire_verified": 0,
-    "latest_live_candidate_at": "2026-12-30T16:56:07Z",
+    "latest_live_candidate_at": null,
     "author_rss_verified": 2,
-    "live_latest_age_seconds": 14417,
-    "newest_checked_lag_seconds": 0,
+    "live_latest_age_seconds": null,
+    "newest_checked_lag_seconds": null,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2138085313545457866",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138085313545457866",
+      "published_at": "2026-12-30T01:30:37Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138070510382821494",
+      "handle": "jeffdean",
+      "url": "https://x.com/jeffdean/status/2138070510382821494",
+      "published_at": "2026-12-30T00:31:47Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137965478236827950",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2137965478236827950",
+      "published_at": "2026-12-29T17:34:26Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
     {
       "id": "2138318225771475036",
       "handle": "garymarcus",
@@ -623,23 +700,34 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138193486511780192",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138193486511780192",
-      "published_at": "2026-12-30T08:40:27Z",
-      "verified_at": "2026-12-30T17:47:10Z",
-      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138127667212005506",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2138127667212005506",
       "published_at": "2026-12-30T04:18:55Z",
       "verified_at": "2026-12-30T19:47:14Z",
       "excerpt": "哇，感谢推荐！录屏演示果然直观很多。 继续打磨，现在还很粗糙，不少小 bug，马上会加上插件市场，让 Agent 扩展更多玩法。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138056263346880609",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2138056263346880609",
+      "published_at": "2026-12-29T23:35:11Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138193486511780192",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138193486511780192",
+      "published_at": "2026-12-30T08:40:27Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -664,17 +752,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138056263346880609",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138056263346880609",
-      "published_at": "2026-12-29T23:35:11Z",
-      "verified_at": "2026-12-30T19:47:14Z",
-      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
     },
     {
       "id": "2138015872317046786",
@@ -929,27 +1006,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138246404145664268",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138246404145664268",
-      "published_at": "2026-12-30T12:10:44Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138243201743949940",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2138243201743949940",
@@ -1025,6 +1081,27 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138182283823923700",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2138182283823923700",
+      "published_at": "2026-12-30T07:55:56Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Hey, Creators! We're the characters from the worlds you've imagined, and today, we're stepping out of those wo",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138182283823923700/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138169464818458839",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2138169464818458839",
@@ -1066,6 +1143,17 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138086935554113935",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2138086935554113935",
+      "published_at": "2026-12-30T01:37:03Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     },
     {
       "id": "2138078032547971441",
@@ -1191,6 +1279,48 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138246404145664268",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138246404145664268",
+      "published_at": "2026-12-30T12:10:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138185083374764109",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138185083374764109",
+      "published_at": "2026-12-30T08:07:04Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138027991481668039",
@@ -1396,6 +1526,27 @@
       ]
     },
     {
+      "id": "2138267612047913465",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
+      "published_at": "2026-12-30T13:35:00Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138200911306723749",
       "handle": "artificialanlys",
       "url": "https://x.com/artificialanlys/status/2138200911306723749",
@@ -1418,27 +1569,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138200911306723749/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138267612047913465",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
-      "published_at": "2026-12-30T13:35:00Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1473,108 +1603,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138244863032213959",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138244863032213959",
-      "published_at": "2026-12-30T12:04:36Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "ByteDance just released DreamLite2 on Hugging Face A new model repository is now publicly available for the co",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138085313545457866",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138085313545457866",
-      "published_at": "2026-12-30T01:30:37Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "stale": true
-    },
-    {
-      "id": "2138070510382821494",
-      "handle": "jeffdean",
-      "url": "https://x.com/jeffdean/status/2138070510382821494",
-      "published_at": "2026-12-30T00:31:47Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2138059922231513439",
-      "handle": "lennysan",
-      "url": "https://x.com/lennysan/status/2138059922231513439",
-      "published_at": "2026-12-29T23:49:43Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Everyone is a PMengdesigner now",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
-    },
-    {
-      "id": "2137965478236827950",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137965478236827950",
-      "published_at": "2026-12-29T17:34:26Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2138182283823923700",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2138182283823923700",
-      "published_at": "2026-12-30T07:55:56Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Hey, Creators! We're the characters from the worlds you've imagined, and today, we're stepping out of those wo",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138182283823923700/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
