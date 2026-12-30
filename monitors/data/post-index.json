@@ -1,20 +1,19 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T18:47:15Z",
+  "checked_at": "2026-12-30T19:47:14Z",
   "ok": true,
   "partial": true,
   "mode": "full",
   "deferred": {
-    "2138127553353195533": "2026-12-30T18:47:32Z",
-    "2138185793675964834": "2026-12-30T18:47:32Z",
     "2138198980123119719": "2026-12-30T19:47:22Z",
     "2138246414304207348": "2026-12-30T20:47:10Z",
     "2138185106473001144": "2026-12-30T20:47:10Z",
-    "2137956829892091988": "2026-12-30T21:47:15Z"
+    "2137956829892091988": "2026-12-30T21:47:15Z",
+    "2138127553353195533": "2026-12-30T22:47:14Z"
   },
-  "hour_requests": 15,
+  "hour_requests": 8,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T18:47:15Z",
+  "fetched_at": "2026-12-30T19:47:14Z",
   "archives": [
     {
       "date": "2026-12-31",
@@ -28,21 +27,10 @@
     }
   ],
   "live": {
-    "state": "unavailable",
-    "checked_at": "2026-12-30T18:47:15Z",
-    "streams": {
-      "b": {
-        "http": 429,
-        "ok": false
-      }
-    },
-    "partial": true,
-    "received": 0,
-    "matched": 0,
-    "latest_at": null
+    "state": "backoff"
   },
   "authors": {
-    "hour": 499626,
+    "hour": 499627,
     "used": 2,
     "history": {
       "vista8": {
@@ -184,9 +172,10 @@
         "state": "unavailable"
       },
       "gdb": {
-        "at": 1798624033,
+        "at": 1798660034,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "ylecun": {
         "at": 1798627635,
@@ -289,11 +278,9 @@
         "state": "unavailable"
       },
       "ourworldindata": {
-        "at": 1798544835,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-28T16:01:41Z"
+        "at": 1798660034,
+        "http": 0,
+        "state": "unavailable"
       },
       "paulg": {
         "at": 1798548434,
@@ -371,17 +358,18 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T18:47:15Z",
+    "checked_at": "2026-12-30T19:47:14Z",
     "batch": {
-      "fchollet": {
-        "at": 1798656435,
+      "ourworldindata": {
+        "at": 1798660034,
         "http": 0,
         "state": "unavailable"
       },
-      "demishassabis": {
-        "at": 1798656435,
+      "gdb": {
+        "at": 1798660034,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       }
     },
     "success": 0,
@@ -441,12 +429,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T18:47:15Z",
+      "checked_at": "2026-12-30T19:47:14Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-30T18:47:15Z",
+      "checked_at": "2026-12-30T19:47:14Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -472,9 +460,11 @@
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 12,
+    "roster_verified": 11,
     "roster_discovered": 12,
-    "roster_unverified": [],
+    "roster_unverified": [
+      "minchoi"
+    ],
     "project_verified": 42,
     "handles": [
       "alibaba_cloud",
@@ -505,7 +495,6 @@
       "levelsio",
       "lumalabsai",
       "mattshumer_",
-      "minchoi",
       "n8n_io",
       "natolambert",
       "nebiusai",
@@ -540,12 +529,12 @@
   "stats": {
     "archives": 1,
     "discovered": 237,
-    "requested": 15,
-    "confirmed": 14,
-    "reused": 46,
+    "requested": 8,
+    "confirmed": 7,
+    "reused": 53,
     "rejected": 1,
     "failure_counts": {
-      "http_404": 1
+      "text": 1
     },
     "items": 60,
     "stale": 0,
@@ -556,7 +545,7 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-30T15:08:47Z",
-    "latest_post_age_seconds": 13108,
+    "latest_post_age_seconds": 16707,
     "within_1h": 0,
     "wire_verified": 1,
     "latest_live_candidate_at": null,
@@ -568,25 +557,26 @@
   },
   "items": [
     {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
+      "id": "2138127667212005506",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2138127667212005506",
+      "published_at": "2026-12-30T04:18:55Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "哇，感谢推荐！录屏演示果然直观很多。 继续打磨，现在还很粗糙，不少小 bug，马上会加上插件市场，让 Agent 扩展更多玩法。",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138056263346880609",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2138056263346880609",
+      "published_at": "2026-12-29T23:35:11Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     },
     {
       "id": "2138276777273483394",
@@ -650,17 +640,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138127667212005506",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2138127667212005506",
-      "published_at": "2026-12-30T04:18:55Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "哇，感谢推荐！录屏演示果然直观很多。 继续打磨，现在还很粗糙，不少小 bug，马上会加上插件市场，让 Agent 扩展更多玩法。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138085313545457866",
       "handle": "simonw",
       "url": "https://x.com/simonw/status/2138085313545457866",
@@ -703,17 +682,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2138056263346880609",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138056263346880609",
-      "published_at": "2026-12-29T23:35:11Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
     },
     {
       "id": "2138015872317046786",
@@ -1177,7 +1145,7 @@
       "handle": "github",
       "url": "https://x.com/github/status/2138073840215371882",
       "published_at": "2026-12-30T00:45:01Z",
-      "verified_at": "2026-12-30T12:47:25Z",
+      "verified_at": "2026-12-30T19:47:14Z",
       "excerpt": "How can Copilot help with your work? Get ideas from GitHub employees who use agent skills for recurring",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1188,7 +1156,7 @@
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2138073045835386945",
       "published_at": "2026-12-30T00:41:52Z",
-      "verified_at": "2026-12-30T12:47:25Z",
+      "verified_at": "2026-12-30T19:47:14Z",
       "excerpt": "Such a strange article. First, it assumes only men use AI. And then the author reveals the “sad",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1217,7 +1185,7 @@
       "handle": "natolambert",
       "url": "https://x.com/natolambert/status/2138068121411805188",
       "published_at": "2026-12-30T00:22:18Z",
-      "verified_at": "2026-12-30T12:47:25Z",
+      "verified_at": "2026-12-30T19:47:14Z",
       "excerpt": "Very fun to have international versions of your book start showing up! Korean first, Chinese soon, then Russia",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1280,7 +1248,7 @@
       "handle": "langchain",
       "url": "https://x.com/langchain/status/2138037763698241927",
       "published_at": "2026-12-29T22:21:40Z",
-      "verified_at": "2026-12-30T12:47:25Z",
+      "verified_at": "2026-12-30T19:47:14Z",
       "excerpt": "Learn how to measure the ROI of your coding agents with LangSmith",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1352,38 +1320,6 @@
       ]
     },
     {
-      "id": "2137998347440922963",
-      "handle": "qualcomm",
-      "url": "https://x.com/qualcomm/status/2137998347440922963",
-      "published_at": "2026-12-29T19:45:02Z",
-      "verified_at": "2026-12-30T17:47:10Z",
-      "excerpt": "AI has already changed what we expect from our tech. What happens when it shows up in everyday",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137998347440922963/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137989118311170332",
-      "handle": "openaidevs",
-      "url": "https://x.com/openaidevs/status/2137989118311170332",
-      "published_at": "2026-12-29T19:08:22Z",
-      "verified_at": "2026-12-30T17:47:10Z",
-      "excerpt": "Learn how to prompt for individual sounds, simulate the acoustics of a space, and sync music and sound",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138246404145664268",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2138246404145664268",
@@ -1424,6 +1360,38 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2137998347440922963",
+      "handle": "qualcomm",
+      "url": "https://x.com/qualcomm/status/2137998347440922963",
+      "published_at": "2026-12-29T19:45:02Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "AI has already changed what we expect from our tech. What happens when it shows up in everyday",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137998347440922963/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137989118311170332",
+      "handle": "openaidevs",
+      "url": "https://x.com/openaidevs/status/2137989118311170332",
+      "published_at": "2026-12-29T19:08:22Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Learn how to prompt for individual sounds, simulate the acoustics of a space, and sync music and sound",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     },
     {
       "id": "2137960311487373511",
@@ -1521,6 +1489,17 @@
       ]
     },
     {
+      "id": "2138218721499889685",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2138218721499889685",
+      "published_at": "2026-12-30T10:20:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "🗞 DAILY AI BRIEF — Dec 30 🔴 ALIBABA $82 (−1.90%): - Alibaba released three Qwen-Audio-4 speech models",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138267612047913465",
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2138267612047913465",
@@ -1571,15 +1550,33 @@
       ]
     },
     {
-      "id": "2138218721499889685",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2138218721499889685",
-      "published_at": "2026-12-30T10:20:44Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "🗞 DAILY AI BRIEF — Dec 30 🔴 ALIBABA $82 (−1.90%): - Alibaba released three Qwen-Audio-4 speech models",
+      "id": "2138200911306723749",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138200911306723749",
+      "published_at": "2026-12-30T09:09:57Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "In Text to Image, Qwen-Image-3.5 makes its biggest gain in Physics, up from #30 for Qwen-Image-3.0-Pro to #3",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138200911306723749/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138200911306723749/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138244863032213959",
