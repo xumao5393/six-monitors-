@@ -1,24 +1,35 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T14:51:22Z",
+  "checked_at": "2026-12-30T15:47:32Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2138127553353195533": "2026-12-30T15:47:25Z",
-    "2138185793675964834": "2026-12-30T15:47:25Z",
-    "2137956829892091988": "2026-12-30T17:47:17Z"
+    "2137956829892091988": "2026-12-30T17:47:17Z",
+    "2138127553353195533": "2026-12-30T18:47:32Z",
+    "2138185793675964834": "2026-12-30T18:47:32Z"
   },
   "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T14:51:22Z",
-  "archives": [],
+  "fetched_at": "2026-12-30T15:47:32Z",
+  "archives": [
+    {
+      "date": "2026-12-30",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2026-12-29",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
-    "hour": 499622,
-    "used": 4,
+    "hour": 499623,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798595243,
@@ -69,9 +80,10 @@
         "state": "unavailable"
       },
       "googledeepmind": {
-        "at": 1798609645,
+        "at": 1798645652,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "drjimfan": {
         "at": 1798642037,
@@ -254,11 +266,9 @@
         "latest_at": "2026-12-29T23:49:43Z"
       },
       "lumalabsai": {
-        "at": 1798537632,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-25T14:30:00Z"
+        "at": 1798645652,
+        "http": 0,
+        "state": "unavailable"
       },
       "midjourney": {
         "at": 1798541236,
@@ -357,17 +367,18 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T14:51:22Z",
+    "checked_at": "2026-12-30T15:47:32Z",
     "batch": {
-      "rasbt": {
-        "at": 1798642282,
+      "lumalabsai": {
+        "at": 1798645652,
         "http": 0,
         "state": "unavailable"
       },
-      "dotey": {
-        "at": 1798642282,
+      "googledeepmind": {
+        "at": 1798645652,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       }
     },
     "success": 0,
@@ -404,6 +415,7 @@
       "googledeepmind",
       "hbcoop_",
       "huggingface",
+      "markgurman",
       "midjourney",
       "nasa",
       "openai",
@@ -426,25 +438,40 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T14:51:22Z",
+      "checked_at": "2026-12-30T15:47:32Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-30T14:51:22Z",
+      "checked_at": "2026-12-30T15:47:32Z",
       "ok": true,
       "http": 200,
       "rows": 5
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-29T20:45:12Z",
+      "matched": 2,
+      "added": 1
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-30T07:02:02Z",
+      "matched": 6,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 14,
-    "roster_discovered": 14,
+    "roster_verified": 13,
+    "roster_discovered": 13,
     "roster_unverified": [],
     "project_verified": 42,
     "handles": [
@@ -477,7 +504,6 @@
       "lennysan",
       "levelsio",
       "lumalabsai",
-      "markgurman",
       "mattshumer_",
       "minchoi",
       "n8n_io",
@@ -511,12 +537,15 @@
     "live": "2026-12-30T17:47:12Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 2,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 60,
-    "rejected": 0,
+    "archives": 2,
+    "discovered": 270,
+    "requested": 11,
+    "confirmed": 9,
+    "reused": 51,
+    "rejected": 2,
+    "failure_counts": {
+      "text": 2
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
@@ -524,30 +553,39 @@
     "conflicts": 0,
     "authors_within_1h": 0,
     "within_15m": 0,
-    "live_verified": 15,
+    "live_verified": 8,
     "latest_verified_post_at": "2026-12-30T13:17:07Z",
-    "latest_post_age_seconds": 5655,
+    "latest_post_age_seconds": 9025,
     "within_1h": 0,
     "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-30T13:17:07Z",
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 5655,
+    "live_latest_age_seconds": 9025,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2138200913890398524",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138200913890398524",
-      "published_at": "2026-12-30T09:09:58Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "Check out Qwen-Image-3.5 for yourself on the Artificial Analysis Image Leaderboards Image Editing: Text to Ima",
+      "id": "2138015872317046786",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2138015872317046786",
+      "published_at": "2026-12-29T20:54:41Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "Before: an empty studio. After: the Luma Build trailer. Live now in beta. Start building →",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2026-12-30",
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138015872317046786/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138193486511780192",
@@ -562,6 +600,17 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138152562780258693",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138152562780258693",
+      "published_at": "2026-12-30T05:57:50Z",
+      "verified_at": "2026-12-30T12:47:25Z",
+      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138127667212005506",
       "handle": "vista8",
       "url": "https://x.com/vista8/status/2138127667212005506",
@@ -571,27 +620,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-30T11:47:12Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138127023721865526",
@@ -671,27 +699,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138015872317046786",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2138015872317046786",
-      "published_at": "2026-12-29T20:54:41Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "Before: an empty studio. After: the Luma Build trailer. Live now in beta. Start building →",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138015872317046786/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2137965478236827950",
       "handle": "rasbt",
       "url": "https://x.com/rasbt/status/2137965478236827950",
@@ -734,17 +741,6 @@
       ]
     },
     {
-      "id": "2137752979784827223",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2137752979784827223",
-      "published_at": "2026-12-29T03:30:02Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Built nearly 20 apps while many of you were still in elementary school. Thank you very much. (Without",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138263111329013907",
       "handle": "levelsio",
       "url": "https://x.com/levelsio/status/2138263111329013907",
@@ -781,18 +777,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138209439693910404",
-      "handle": "fal",
-      "url": "https://x.com/fal/status/2138209439693910404",
-      "published_at": "2026-12-30T09:43:51Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "Try it here today: Text to Image: Edit:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138207968067780967",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2138207968067780967",
@@ -805,28 +789,15 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138204545704489198",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138204545704489198",
-      "published_at": "2026-12-30T09:24:24Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "🎨 Today we are releasing Qwen-Image-3.5, a new image generation and editing model! It supports text-to-image, ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138198469693104143",
       "handle": "n8n_io",
       "url": "https://x.com/n8n_io/status/2138198469693104143",
       "published_at": "2026-12-30T09:00:15Z",
-      "verified_at": "2026-12-30T09:47:13Z",
+      "verified_at": "2026-12-30T15:47:32Z",
       "excerpt": "Planning to be more organized in 2027? 🎆 This n8n template turns Telegram into an assistant for Google",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -839,18 +810,6 @@
       ]
     },
     {
-      "id": "2138197904070488287",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138197904070488287",
-      "published_at": "2026-12-30T08:58:00Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "I went to see Marvel's Doomsday movie a couple of days ago. No, I didn't enjoy it; I'm",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138191457811054765",
       "handle": "alibaba_qwen",
       "url": "https://x.com/alibaba_qwen/status/2138191457811054765",
@@ -860,40 +819,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138189544076013891",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138189544076013891",
-      "published_at": "2026-12-30T08:24:47Z",
-      "verified_at": "2026-12-30T09:47:13Z",
-      "excerpt": "I have 28 projects I am using this with! The in the browser speech to text is a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138185783542510076",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138185783542510076",
-      "published_at": "2026-12-30T08:09:51Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "When Agents Can Rewrite Model Weights Coding agents can directly edit LLM weights without gradients to enforce",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185783542510076/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138185083374764109",
@@ -922,6 +847,27 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138182283823923700/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138179803593269424",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2138179803593269424",
+      "published_at": "2026-12-30T07:46:05Z",
+      "verified_at": "2026-12-30T12:47:25Z",
+      "excerpt": "“Make our 2026 year-in-review.” A simple prompt. A year made possible by people around the world. In 2026,",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138179803593269424/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -973,16 +919,26 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138120256157839806",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138120256157839806",
+      "published_at": "2026-12-30T03:49:28Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "How To Install Telegram’s TinyASR: A 30 MB Speech-To-Text Engine For 75 Languages That Runs Offline On A",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138113841242529881",
       "handle": "kimi_moonshot",
       "url": "https://x.com/kimi_moonshot/status/2138113841242529881",
       "published_at": "2026-12-30T03:23:58Z",
-      "verified_at": "2026-12-30T09:47:13Z",
+      "verified_at": "2026-12-30T15:47:32Z",
       "excerpt": "Science is humanity’s oldest open-source project. Researchers have already built specialized models on Kimi’s ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -1014,6 +970,17 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138112604212023790",
+      "handle": "fal",
+      "url": "https://x.com/fal/status/2138112604212023790",
+      "published_at": "2026-12-30T03:19:03Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "Generate the frames from your own coding agent with fal MCP:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     },
     {
       "id": "2138104001665310735",
@@ -1117,6 +1084,17 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138069053856256103",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2138069053856256103",
+      "published_at": "2026-12-30T00:26:00Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "Don't forget your 62,000 free credits you got as a ChatGPT Pro user a few months ago are",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     },
     {
       "id": "2138068121411805188",
@@ -1457,15 +1435,58 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138152562780258693",
+      "id": "2138152561588981946",
       "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138152562780258693",
+      "url": "https://x.com/artificialanlys/status/2138152561588981946",
       "published_at": "2026-12-30T05:57:50Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "We are not reporting price or speed for Qwen-Audio-4-TTS yet, as its API is only available via Aliyun,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138185783542510076",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138185783542510076",
+      "published_at": "2026-12-30T08:09:51Z",
+      "verified_at": "2026-12-30T10:47:15Z",
+      "excerpt": "When Agents Can Rewrite Model Weights Coding agents can directly edit LLM weights without gradients to enforce",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185783542510076/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138127551398654384",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2138127551398654384",
+      "published_at": "2026-12-30T04:18:27Z",
+      "verified_at": "2026-12-30T11:47:12Z",
+      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138184689110405281",
@@ -1489,25 +1510,26 @@
       ]
     },
     {
-      "id": "2138179803593269424",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138179803593269424",
-      "published_at": "2026-12-30T07:46:05Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "“Make our 2026 year-in-review.” A simple prompt. A year made possible by people around the world. In 2026,",
+      "id": "2138120707167141918",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2138120707167141918",
+      "published_at": "2026-12-30T03:51:15Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "技术栈和流程： Python + C++17 + Blender 5.2 + Cycles + Metal + OpenCV + NumPy + SciPy +",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138179803593269424/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138150729554829402",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2138150729554829402",
+      "published_at": "2026-12-30T05:50:33Z",
+      "verified_at": "2026-12-30T15:47:32Z",
+      "excerpt": "imagine successfully hacking into google to exfil model weights and grabbing everything BUT neon",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
