@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T06:47:24Z",
+  "checked_at": "2026-12-30T06:55:51Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2138127553353195533": "2026-12-30T07:47:16Z",
     "2138115213119631655": "2026-12-30T07:47:16Z",
@@ -13,30 +13,19 @@
     "2138030341738713206": "2026-12-30T08:47:25Z",
     "2138040242062123290": "2026-12-30T09:47:24Z"
   },
-  "hour_requests": 12,
+  "hour_requests": 14,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T06:47:24Z",
-  "archives": [
-    {
-      "date": "2026-12-30",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-29",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-30T06:55:51Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-30T06:47:24Z",
+    "checked_at": "2026-12-30T06:55:51Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-30T06:41:58Z",
-        "raw_within_1h": 12,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 132,
         "latest_at": "2026-12-30T06:35:42Z"
@@ -44,21 +33,21 @@
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2026-12-30T06:41:58Z",
-        "raw_within_1h": 11,
+        "latest_raw_at": "2026-12-30T06:44:23Z",
+        "raw_within_1h": 10,
         "received": 300,
-        "matched": 120,
-        "latest_at": "2026-12-30T06:35:42Z"
+        "matched": 122,
+        "latest_at": "2026-12-30T06:44:23Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 147,
-    "latest_at": "2026-12-30T06:35:42Z"
+    "matched": 151,
+    "latest_at": "2026-12-30T06:44:23Z"
   },
   "authors": {
     "hour": 499614,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798595243,
@@ -247,11 +236,9 @@
         "state": "unavailable"
       },
       "benthompson": {
-        "at": 1798501633,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-22T23:31:08Z"
+        "at": 1798613751,
+        "http": 0,
+        "state": "unavailable"
       },
       "emollick": {
         "at": 1798606036,
@@ -276,9 +263,10 @@
         "latest_at": "2026-12-29T01:21:22Z"
       },
       "markgurman": {
-        "at": 1798505233,
+        "at": 1798613751,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "hbcoop_": {
         "at": 1798516033,
@@ -417,17 +405,18 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T06:47:24Z",
+    "checked_at": "2026-12-30T06:55:51Z",
     "batch": {
-      "benedictevans": {
-        "at": 1798613244,
+      "benthompson": {
+        "at": 1798613751,
         "http": 0,
         "state": "unavailable"
       },
-      "openai": {
-        "at": 1798613244,
+      "markgurman": {
+        "at": 1798613751,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       }
     },
     "success": 0,
@@ -480,33 +469,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T06:47:24Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2026-12-30T06:55:51Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-30T06:47:24Z",
+      "checked_at": "2026-12-30T06:55:51Z",
       "ok": true,
       "http": 200,
       "rows": 3
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-29T20:45:12Z",
-      "matched": 2,
-      "added": 1
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-29T20:18:59Z",
-      "matched": 3,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -514,13 +489,12 @@
     "roster_verified": 20,
     "roster_discovered": 20,
     "roster_unverified": [],
-    "project_verified": 39,
+    "project_verified": 38,
     "handles": [
       "0xink_",
       "abskoop",
       "alibaba_cloud",
       "amd",
-      "andrewcurran_",
       "antigravity",
       "aravsrinivas",
       "arena",
@@ -576,34 +550,31 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2026-12-30T06:35:42Z"
+    "latest_discovered_at": "2026-12-30T06:44:23Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 368,
-    "requested": 12,
-    "confirmed": 11,
-    "reused": 49,
-    "rejected": 1,
-    "failure_counts": {
-      "http_404": 1
-    },
+    "archives": 0,
+    "discovered": 152,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
+    "authors_within_1h": 4,
     "within_15m": 1,
     "live_verified": 46,
-    "latest_verified_post_at": "2026-12-30T06:35:42Z",
-    "latest_post_age_seconds": 702,
-    "within_1h": 4,
+    "latest_verified_post_at": "2026-12-30T06:44:23Z",
+    "latest_post_age_seconds": 688,
+    "within_1h": 5,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-30T06:35:42Z",
+    "latest_live_candidate_at": "2026-12-30T06:44:23Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 702,
+    "live_latest_age_seconds": 688,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -622,6 +593,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138164275076366626",
+      "handle": "aravsrinivas",
+      "url": "https://x.com/aravsrinivas/status/2138164275076366626",
+      "published_at": "2026-12-30T06:44:23Z",
+      "verified_at": "2026-12-30T06:55:51Z",
+      "excerpt": "Teammates make Perplexity better every day. They can be assigned production metrics and be asked to take on",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138162090422780170",
       "handle": "sakanaailabs",
       "url": "https://x.com/sakanaailabs/status/2138162090422780170",
@@ -634,12 +617,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138150729554829402",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138150729554829402",
-      "published_at": "2026-12-30T05:50:33Z",
-      "verified_at": "2026-12-30T06:47:24Z",
-      "excerpt": "imagine successfully hacking into google to exfil model weights and grabbing everything BUT neon",
+      "id": "2138152100580536327",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2138152100580536327",
+      "published_at": "2026-12-30T05:56:00Z",
+      "verified_at": "2026-12-30T06:55:51Z",
+      "excerpt": "A camera-based pulse model can preserve temporal context while processing one new frame at a time. Tsinghua Un",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -654,30 +637,6 @@
       "excerpt": "We are not reporting price or speed for Qwen-Audio-4-TTS yet, as its API is only available via Aliyun,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138056263346880609",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138056263346880609",
-      "published_at": "2026-12-29T23:35:11Z",
-      "verified_at": "2026-12-30T06:47:24Z",
-      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138021938383770050",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2138021938383770050",
-      "published_at": "2026-12-29T21:18:47Z",
-      "verified_at": "2026-12-30T06:47:24Z",
-      "excerpt": "I had to fire 5% of my Grok Bot workforce today 🤖 Grok Bot seems to be getting",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -786,6 +745,30 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138056263346880609",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2138056263346880609",
+      "published_at": "2026-12-29T23:35:11Z",
+      "verified_at": "2026-12-30T06:47:24Z",
+      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138021938383770050",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2138021938383770050",
+      "published_at": "2026-12-29T21:18:47Z",
+      "verified_at": "2026-12-30T06:47:24Z",
+      "excerpt": "I had to fire 5% of my Grok Bot workforce today 🤖 Grok Bot seems to be getting",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138015872317046786",
@@ -913,6 +896,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138150729554829402",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2138150729554829402",
+      "published_at": "2026-12-30T05:50:33Z",
+      "verified_at": "2026-12-30T06:47:24Z",
+      "excerpt": "imagine successfully hacking into google to exfil model weights and grabbing everything BUT neon",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138128551597551746",
       "handle": "venturetwins",
       "url": "https://x.com/venturetwins/status/2138128551597551746",
@@ -979,18 +974,6 @@
       "published_at": "2026-12-30T03:19:03Z",
       "verified_at": "2026-12-30T03:47:13Z",
       "excerpt": "Generate the frames from your own coding agent with fal MCP:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138106550333948293",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2138106550333948293",
-      "published_at": "2026-12-30T02:55:00Z",
-      "verified_at": "2026-12-30T03:47:13Z",
-      "excerpt": "WIA's largest reported world model scores 57.35 on the out-of-domain WIA-Bench average, under the paper's Deep",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1117,18 +1100,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138066257316647322",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2138066257316647322",
-      "published_at": "2026-12-30T00:14:53Z",
-      "verified_at": "2026-12-30T02:47:11Z",
-      "excerpt": "What I personally took from OpenAI's Skydive demo was that everyone should dramatically shorten their robotics",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138049568986247668",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2138049568986247668",
@@ -1139,28 +1110,6 @@
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2138040222042685441",
-      "handle": "aravsrinivas",
-      "url": "https://x.com/aravsrinivas/status/2138040222042685441",
-      "published_at": "2026-12-29T22:31:26Z",
-      "verified_at": "2026-12-30T05:47:25Z",
-      "excerpt": "Numbers speak for themselves. Majority of Perplexity’s tokens are agents and the share is only going to grow",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138040222042685441/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138037763698241927",
@@ -1448,6 +1397,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138106550333948293",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2138106550333948293",
+      "published_at": "2026-12-30T02:55:00Z",
+      "verified_at": "2026-12-30T03:47:13Z",
+      "excerpt": "WIA's largest reported world model scores 57.35 on the out-of-domain WIA-Bench average, under the paper's Deep",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
