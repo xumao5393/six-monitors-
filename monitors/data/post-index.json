@@ -1,36 +1,24 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T21:47:14Z",
+  "checked_at": "2026-12-30T22:05:35Z",
   "ok": true,
   "partial": true,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
-    "2137956829892091988": "2026-12-30T21:47:15Z",
     "2138127553353195533": "2026-12-30T22:47:14Z",
     "2138198980123119719": "2026-12-30T23:47:14Z",
     "2138246414304207348": "2026-12-30T23:47:14Z",
     "2138185106473001144": "2026-12-30T23:47:14Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 2,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T21:47:14Z",
-  "archives": [
-    {
-      "date": "2026-12-31",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2026-12-30",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-30T22:05:35Z",
+  "archives": [],
   "live": {
     "state": "backoff"
   },
   "authors": {
-    "hour": 499629,
+    "hour": 499630,
     "used": 2,
     "history": {
       "vista8": {
@@ -53,9 +41,11 @@
         "latest_at": "2026-11-26T02:31:52Z"
       },
       "sama": {
-        "at": 1798634845,
-        "http": 503,
-        "state": "unavailable"
+        "at": 1798668335,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-24T18:14:33Z"
       },
       "op7418": {
         "at": 1798573634,
@@ -306,10 +296,11 @@
         "latest_at": "2026-12-21T21:07:54Z"
       },
       "polymarket": {
-        "at": 1798559237,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798668335,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-30T22:04:00Z"
       },
       "rileybrown": {
         "at": 1798562832,
@@ -364,35 +355,41 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T21:47:14Z",
+    "checked_at": "2026-12-30T22:05:35Z",
     "batch": {
-      "pika_labs": {
-        "at": 1798667234,
+      "polymarket": {
+        "at": 1798668335,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-21T21:07:54Z"
+        "latest_at": "2026-12-30T22:04:00Z"
       },
-      "karpathy": {
-        "at": 1798667234,
+      "sama": {
+        "at": 1798668335,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-11-26T02:31:52Z"
+        "latest_at": "2026-12-24T18:14:33Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "reference": {
+      "d4644c9b990cc93a9d1e3c59": 1798666320,
+      "08dcc81ed7c7e28807e68501": 1798667008,
+      "1c7cf2de67457afcf9ade1f0": 1798667716,
+      "e6b6c9f6001ade513f0c90df": 1798668240
+    },
+    "matched": 4,
+    "added": 4,
+    "latest_at": "2026-12-30T22:04:00Z",
     "waiting": [],
-    "reviewed_6h": 6,
+    "reviewed_6h": 8,
     "older_only": [
       "karpathy",
       "pewresearch",
       "pika_labs",
+      "sama",
       "ylecun"
     ],
     "no_current_evidence": [
@@ -419,16 +416,15 @@
       "huggingface",
       "karminski3",
       "lennysan",
+      "lumalabsai",
       "markgurman",
       "midjourney",
       "nasa",
       "openai",
       "ourworldindata",
-      "polymarket",
       "rileybrown",
       "rowancheung",
       "runwayml",
-      "sama",
       "shao__meng",
       "spacex",
       "techhalla",
@@ -438,36 +434,22 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T21:47:14Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2026-12-30T22:05:35Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-30T21:47:14Z",
+      "checked_at": "2026-12-30T22:05:35Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-29T20:45:12Z",
-      "matched": 1,
-      "added": 1
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-30T07:02:02Z",
-      "matched": 6,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
-    "status": "older_only",
+    "status": "within_1h",
     "roster_total": 55,
     "roster_verified": 13,
     "roster_discovered": 13,
@@ -499,7 +481,6 @@
       "kling_ai",
       "koltregaskes",
       "langchain",
-      "lumalabsai",
       "mattshumer_",
       "minchoi",
       "n8n_io",
@@ -510,6 +491,7 @@
       "openaidevs",
       "openbmb",
       "paulg",
+      "polymarket",
       "qualcomm",
       "rainmaker1973",
       "rasbt",
@@ -529,90 +511,61 @@
       "vista8",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-30T16:56:07Z"
+    "latest_discovered_at": "2026-12-30T22:04:00Z"
   },
   "retry_after": {
     "live": "2026-12-31T00:47:15Z"
   },
   "stats": {
-    "archives": 1,
-    "discovered": 237,
-    "requested": 6,
-    "confirmed": 6,
-    "reused": 54,
+    "archives": 0,
+    "discovered": 5,
+    "requested": 2,
+    "confirmed": 2,
+    "reused": 58,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 0,
-    "within_15m": 0,
+    "authors_within_1h": 1,
+    "within_15m": 2,
     "live_verified": 0,
-    "latest_verified_post_at": "2026-12-30T16:56:07Z",
-    "latest_post_age_seconds": 17467,
-    "within_1h": 0,
+    "latest_verified_post_at": "2026-12-30T22:04:00Z",
+    "latest_post_age_seconds": 95,
+    "within_1h": 2,
     "wire_verified": 0,
-    "latest_live_candidate_at": null,
-    "author_rss_verified": 2,
-    "live_latest_age_seconds": null,
-    "newest_checked_lag_seconds": null,
+    "latest_live_candidate_at": "2026-12-30T22:04:00Z",
+    "author_rss_verified": 4,
+    "live_latest_age_seconds": 95,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2138085313545457866",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138085313545457866",
-      "published_at": "2026-12-30T01:30:37Z",
-      "verified_at": "2026-12-30T21:47:14Z",
-      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "id": "2138395705874215398",
+      "handle": "polymarket",
+      "url": "https://x.com/polymarket/status/2138395705874215398",
+      "published_at": "2026-12-30T22:04:00Z",
+      "verified_at": "2026-12-30T22:05:35Z",
+      "excerpt": "BREAKING: Trump signs law clearing the way for supersonic passenger flights over U.S. land for the first time",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
-      "id": "2138070510382821494",
-      "handle": "jeffdean",
-      "url": "https://x.com/jeffdean/status/2138070510382821494",
-      "published_at": "2026-12-30T00:31:47Z",
-      "verified_at": "2026-12-30T21:47:14Z",
-      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
+      "id": "2138393506767114312",
+      "handle": "polymarket",
+      "url": "https://x.com/polymarket/status/2138393506767114312",
+      "published_at": "2026-12-30T21:55:16Z",
+      "verified_at": "2026-12-30T22:05:35Z",
+      "excerpt": "JUST IN: DOJ approves Texas & Mississippi to fast-track death penalty cases.",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
+      "archive_date": null,
       "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137965478236827950",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137965478236827950",
-      "published_at": "2026-12-29T17:34:26Z",
-      "verified_at": "2026-12-30T21:47:14Z",
-      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "discovery": "author_rss"
     },
     {
       "id": "2138318225771475036",
@@ -700,34 +653,23 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138127667212005506",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2138127667212005506",
-      "published_at": "2026-12-30T04:18:55Z",
-      "verified_at": "2026-12-30T19:47:14Z",
-      "excerpt": "哇，感谢推荐！录屏演示果然直观很多。 继续打磨，现在还很粗糙，不少小 bug，马上会加上插件市场，让 Agent 扩展更多玩法。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138056263346880609",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138056263346880609",
-      "published_at": "2026-12-29T23:35:11Z",
-      "verified_at": "2026-12-30T19:47:14Z",
-      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138193486511780192",
       "handle": "dotey",
       "url": "https://x.com/dotey/status/2138193486511780192",
       "published_at": "2026-12-30T08:40:27Z",
       "verified_at": "2026-12-30T17:47:10Z",
       "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138127667212005506",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2138127667212005506",
+      "published_at": "2026-12-30T04:18:55Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "哇，感谢推荐！录屏演示果然直观很多。 继续打磨，现在还很粗糙，不少小 bug，马上会加上插件市场，让 Agent 扩展更多玩法。",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -754,12 +696,23 @@
       ]
     },
     {
-      "id": "2138015872317046786",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2138015872317046786",
-      "published_at": "2026-12-29T20:54:41Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "Before: an empty studio. After: the Luma Build trailer. Live now in beta. Start building →",
+      "id": "2138085313545457866",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138085313545457866",
+      "published_at": "2026-12-30T01:30:37Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138070510382821494",
+      "handle": "jeffdean",
+      "url": "https://x.com/jeffdean/status/2138070510382821494",
+      "published_at": "2026-12-30T00:31:47Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
@@ -767,7 +720,39 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138015872317046786/thumb_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138056263346880609",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2138056263346880609",
+      "published_at": "2026-12-29T23:35:11Z",
+      "verified_at": "2026-12-30T19:47:14Z",
+      "excerpt": "It is really interesting to consider the gap between what the rest of Microsoft is publicly saying about",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2137965478236827950",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2137965478236827950",
+      "published_at": "2026-12-29T17:34:26Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1006,6 +991,27 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138246404145664268",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138246404145664268",
+      "published_at": "2026-12-30T12:10:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138243201743949940",
       "handle": "jiqizhixin",
       "url": "https://x.com/jiqizhixin/status/2138243201743949940",
@@ -1079,6 +1085,27 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138185083374764109",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138185083374764109",
+      "published_at": "2026-12-30T08:07:04Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138182283823923700",
@@ -1279,48 +1306,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138246404145664268",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138246404145664268",
-      "published_at": "2026-12-30T12:10:44Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138185083374764109",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2138185083374764109",
-      "published_at": "2026-12-30T08:07:04Z",
-      "verified_at": "2026-12-30T21:47:14Z",
-      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138027991481668039",
@@ -1526,27 +1511,6 @@
       ]
     },
     {
-      "id": "2138267612047913465",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
-      "published_at": "2026-12-30T13:35:00Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138200911306723749",
       "handle": "artificialanlys",
       "url": "https://x.com/artificialanlys/status/2138200911306723749",
@@ -1576,12 +1540,12 @@
       ]
     },
     {
-      "id": "2138264134865264779",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138264134865264779",
-      "published_at": "2026-12-30T13:21:11Z",
+      "id": "2138267612047913465",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
+      "published_at": "2026-12-30T13:35:00Z",
       "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "something to notice: of all the Chinese men in the world, only Liang Wenfeng and Xi Jinping have",
+      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
@@ -1589,15 +1553,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138264134865264779/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138264134865264779/image_1.png",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
