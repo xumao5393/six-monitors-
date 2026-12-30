@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T17:47:10Z",
+  "checked_at": "2026-12-30T18:47:15Z",
   "ok": true,
   "partial": true,
   "mode": "full",
   "deferred": {
-    "2137956829892091988": "2026-12-30T17:47:17Z",
     "2138127553353195533": "2026-12-30T18:47:32Z",
     "2138185793675964834": "2026-12-30T18:47:32Z",
     "2138198980123119719": "2026-12-30T19:47:22Z",
     "2138246414304207348": "2026-12-30T20:47:10Z",
-    "2138185106473001144": "2026-12-30T20:47:10Z"
+    "2138185106473001144": "2026-12-30T20:47:10Z",
+    "2137956829892091988": "2026-12-30T21:47:15Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 15,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T17:47:10Z",
+  "fetched_at": "2026-12-30T18:47:15Z",
   "archives": [
     {
       "date": "2026-12-31",
@@ -28,10 +28,21 @@
     }
   ],
   "live": {
-    "state": "backoff"
+    "state": "unavailable",
+    "checked_at": "2026-12-30T18:47:15Z",
+    "streams": {
+      "b": {
+        "http": 429,
+        "ok": false
+      }
+    },
+    "partial": true,
+    "received": 0,
+    "matched": 0,
+    "latest_at": null
   },
   "authors": {
-    "hour": 499625,
+    "hour": 499626,
     "used": 2,
     "history": {
       "vista8": {
@@ -119,11 +130,9 @@
         "state": "unavailable"
       },
       "fchollet": {
-        "at": 1798544835,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-28T23:46:49Z"
+        "at": 1798656435,
+        "http": 0,
+        "state": "unavailable"
       },
       "minchoi": {
         "at": 1798649242,
@@ -170,11 +179,9 @@
         "retried": true
       },
       "demishassabis": {
-        "at": 1798620434,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-21T23:29:59Z"
+        "at": 1798656435,
+        "http": 0,
+        "state": "unavailable"
       },
       "gdb": {
         "at": 1798624033,
@@ -364,18 +371,17 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T17:47:10Z",
+    "checked_at": "2026-12-30T18:47:15Z",
     "batch": {
-      "nasa": {
-        "at": 1798652830,
+      "fchollet": {
+        "at": 1798656435,
         "http": 0,
         "state": "unavailable"
       },
-      "darioamodei": {
-        "at": 1798652830,
+      "demishassabis": {
+        "at": 1798656435,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       }
     },
     "success": 0,
@@ -385,10 +391,8 @@
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 2,
-    "older_only": [
-      "karpathy"
-    ],
+    "reviewed_6h": 1,
+    "older_only": [],
     "no_current_evidence": [
       "0xink_",
       "_akhaliq",
@@ -413,6 +417,7 @@
       "hbcoop_",
       "huggingface",
       "karminski3",
+      "karpathy",
       "markgurman",
       "midjourney",
       "nasa",
@@ -436,12 +441,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T17:47:10Z",
+      "checked_at": "2026-12-30T18:47:15Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-30T17:47:10Z",
+      "checked_at": "2026-12-30T18:47:15Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -452,8 +457,8 @@
       "http": 200,
       "ok": true,
       "generated_at": "2026-12-29T20:45:12Z",
-      "matched": 2,
-      "added": 2
+      "matched": 1,
+      "added": 1
     },
     "relay": {
       "http": 200,
@@ -470,13 +475,14 @@
     "roster_verified": 12,
     "roster_discovered": 12,
     "roster_unverified": [],
-    "project_verified": 40,
+    "project_verified": 42,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
       "amd",
       "andrewcurran_",
       "aravsrinivas",
+      "arena",
       "artificialanlys",
       "baidu_inc",
       "brianroemmele",
@@ -487,6 +493,7 @@
       "fal",
       "fireworksai_hq",
       "github",
+      "huggingpapers",
       "jeffdean",
       "jiqizhixin",
       "kimi_moonshot",
@@ -528,17 +535,17 @@
     "latest_discovered_at": "2026-12-30T15:08:47Z"
   },
   "retry_after": {
-    "live": "2026-12-30T17:47:12Z"
+    "live": "2026-12-31T00:47:15Z"
   },
   "stats": {
     "archives": 1,
-    "discovered": 238,
-    "requested": 16,
+    "discovered": 237,
+    "requested": 15,
     "confirmed": 14,
     "reused": 46,
-    "rejected": 2,
+    "rejected": 1,
     "failure_counts": {
-      "text": 2
+      "http_404": 1
     },
     "items": 60,
     "stale": 0,
@@ -549,7 +556,7 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-30T15:08:47Z",
-    "latest_post_age_seconds": 9503,
+    "latest_post_age_seconds": 13108,
     "within_1h": 0,
     "wire_verified": 1,
     "latest_live_candidate_at": null,
@@ -561,15 +568,25 @@
   },
   "items": [
     {
-      "id": "2138193486511780192",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138193486511780192",
-      "published_at": "2026-12-30T08:40:27Z",
-      "verified_at": "2026-12-30T17:47:10Z",
-      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
+      "id": "2138127551398654384",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2138127551398654384",
+      "published_at": "2026-12-30T04:18:27Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138276777273483394",
@@ -720,25 +737,15 @@
       ]
     },
     {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-30T11:47:12Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
+      "id": "2138193486511780192",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138193486511780192",
+      "published_at": "2026-12-30T08:40:27Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
     },
     {
       "id": "2137965478236827950",
@@ -1295,7 +1302,7 @@
       "handle": "rauchg",
       "url": "https://x.com/rauchg/status/2138007487752372594",
       "published_at": "2026-12-29T20:21:21Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "I keep a mental list of the AI feats I’m really impressed with and take note of who’s",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
@@ -1307,7 +1314,7 @@
       "handle": "amd",
       "url": "https://x.com/amd/status/2138002166132412864",
       "published_at": "2026-12-29T20:00:13Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "One week until #CES2027 . Join @jackhuynh for a first look at what’s next for AMD and the",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1328,7 +1335,7 @@
       "handle": "nvidiaai",
       "url": "https://x.com/nvidiaai/status/2137998967174783134",
       "published_at": "2026-12-29T19:47:30Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "Give AI agents a second set of eyes. An independent system can check agent activity, allow it, block",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1377,11 +1384,53 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138246404145664268",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138246404145664268",
+      "published_at": "2026-12-30T12:10:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138185083374764109",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138185083374764109",
+      "published_at": "2026-12-30T08:07:04Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2137960311487373511",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2137960311487373511",
       "published_at": "2026-12-29T17:13:54Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "different parts of a training job need different kinds of capacity keep coordinators on on-demand nodes and se",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1402,7 +1451,7 @@
       "handle": "mattshumer_",
       "url": "https://x.com/mattshumer_/status/2137955379019698380",
       "published_at": "2026-12-29T16:54:18Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "Is the big AI trade of 2027 buying live monkeys? A post went viral last week claiming monkey",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1413,7 +1462,7 @@
       "handle": "coreweave",
       "url": "https://x.com/coreweave/status/2137946521161118013",
       "published_at": "2026-12-29T16:19:06Z",
-      "verified_at": "2026-12-30T11:47:12Z",
+      "verified_at": "2026-12-30T18:47:15Z",
       "excerpt": "Our DeepSeek-V3 671B submission reached target quality in 17.65 minutes. We ran the MLPerf® Training v6.1 benc",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -1451,34 +1500,12 @@
       ]
     },
     {
-      "id": "2138152562780258693",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138152562780258693",
-      "published_at": "2026-12-30T05:57:50Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138127023721865526",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2138127023721865526",
-      "published_at": "2026-12-30T04:16:21Z",
-      "verified_at": "2026-12-30T11:47:12Z",
-      "excerpt": "刚开始的眼镜部分有点问题，应该是后面处理的时候出的问题，第一版预渲染没问题，我眼镜度数太高了，不太好搞",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138198469693104143",
-      "handle": "n8n_io",
-      "url": "https://x.com/n8n_io/status/2138198469693104143",
-      "published_at": "2026-12-30T09:00:15Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "Planning to be more organized in 2027? 🎆 This n8n template turns Telegram into an assistant for Google",
+      "id": "2138270138470424850",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2138270138470424850",
+      "published_at": "2026-12-30T13:45:02Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "🎙️ MiniCPM-o 5.5 Spotlight | PineaHome 🏠 What if your smart home could see what’s happening, understand what",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
@@ -1486,7 +1513,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138198469693104143/thumb_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138270138470424850/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1494,58 +1521,76 @@
       ]
     },
     {
-      "id": "2138194087274512754",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2138194087274512754",
-      "published_at": "2026-12-30T08:42:50Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "I am out of words. What the frick is going on at @AnthropicAI ?! @VictorTaelin paid $100k to",
+      "id": "2138267612047913465",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
+      "published_at": "2026-12-30T13:35:00Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
-      "id": "2138191457811054765",
-      "handle": "alibaba_qwen",
-      "url": "https://x.com/alibaba_qwen/status/2138191457811054765",
-      "published_at": "2026-12-30T08:32:23Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Qwen-Image-3.5 scores 1481 pts and makes Alibaba the #2 lab overall. 🎉 Thanks @arena . Give it a",
+      "id": "2138264134865264779",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2138264134865264779",
+      "published_at": "2026-12-30T13:21:11Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "something to notice: of all the Chinese men in the world, only Liang Wenfeng and Xi Jinping have",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138264134865264779/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138264134865264779/image_1.png",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
-      "id": "2138021938383770050",
+      "id": "2138218721499889685",
       "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2138021938383770050",
-      "published_at": "2026-12-29T21:18:47Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "I had to fire 5% of my Grok Bot workforce today 🤖 Grok Bot seems to be getting",
+      "url": "https://x.com/testingcatalog/status/2138218721499889685",
+      "published_at": "2026-12-30T10:20:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "🗞 DAILY AI BRIEF — Dec 30 🔴 ALIBABA $82 (−1.90%): - Alibaba released three Qwen-Audio-4 speech models",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
     },
     {
-      "id": "2138179803593269424",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138179803593269424",
-      "published_at": "2026-12-30T07:46:05Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "“Make our 2026 year-in-review.” A simple prompt. A year made possible by people around the world. In 2026,",
+      "id": "2138244863032213959",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138244863032213959",
+      "published_at": "2026-12-30T12:04:36Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "ByteDance just released DreamLite2 on Hugging Face A new model repository is now publicly available for the co",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138179803593269424/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
