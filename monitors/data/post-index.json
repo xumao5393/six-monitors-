@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T16:47:22Z",
+  "checked_at": "2026-12-30T17:47:10Z",
   "ok": true,
   "partial": true,
   "mode": "full",
@@ -8,11 +8,13 @@
     "2137956829892091988": "2026-12-30T17:47:17Z",
     "2138127553353195533": "2026-12-30T18:47:32Z",
     "2138185793675964834": "2026-12-30T18:47:32Z",
-    "2138198980123119719": "2026-12-30T19:47:22Z"
+    "2138198980123119719": "2026-12-30T19:47:22Z",
+    "2138246414304207348": "2026-12-30T20:47:10Z",
+    "2138185106473001144": "2026-12-30T20:47:10Z"
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T16:47:22Z",
+  "fetched_at": "2026-12-30T17:47:10Z",
   "archives": [
     {
       "date": "2026-12-31",
@@ -29,8 +31,8 @@
     "state": "backoff"
   },
   "authors": {
-    "hour": 499624,
-    "used": 4,
+    "hour": 499625,
+    "used": 2,
     "history": {
       "vista8": {
         "at": 1798595243,
@@ -162,9 +164,10 @@
         "latest_at": "2026-12-10T23:09:12Z"
       },
       "darioamodei": {
-        "at": 1798616835,
+        "at": 1798652830,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "demishassabis": {
         "at": 1798620434,
@@ -274,11 +277,9 @@
         "state": "unavailable"
       },
       "nasa": {
-        "at": 1798543904,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-29T11:00:11Z"
+        "at": 1798652830,
+        "http": 0,
+        "state": "unavailable"
       },
       "ourworldindata": {
         "at": 1798544835,
@@ -363,17 +364,18 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T16:47:22Z",
+    "checked_at": "2026-12-30T17:47:10Z",
     "batch": {
-      "artificialanlys": {
-        "at": 1798649242,
+      "nasa": {
+        "at": 1798652830,
         "http": 0,
         "state": "unavailable"
       },
-      "minchoi": {
-        "at": 1798649242,
+      "darioamodei": {
+        "at": 1798652830,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       }
     },
     "success": 0,
@@ -434,15 +436,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T16:47:22Z",
+      "checked_at": "2026-12-30T17:47:10Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-30T16:47:22Z",
+      "checked_at": "2026-12-30T17:47:10Z",
       "ok": true,
       "http": 200,
-      "rows": 5
+      "rows": 0
     }
   },
   "supplements": {
@@ -465,12 +467,10 @@
   "coverage": {
     "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 11,
+    "roster_verified": 12,
     "roster_discovered": 12,
-    "roster_unverified": [
-      "dotey"
-    ],
-    "project_verified": 33,
+    "roster_unverified": [],
+    "project_verified": 40,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
@@ -479,9 +479,13 @@
       "aravsrinivas",
       "artificialanlys",
       "baidu_inc",
+      "brianroemmele",
+      "comfyui",
       "coreweave",
+      "dotey",
       "emollick",
       "fal",
+      "fireworksai_hq",
       "github",
       "jeffdean",
       "jiqizhixin",
@@ -500,17 +504,21 @@
       "nebiusai",
       "nvidiaai",
       "op7418",
+      "openaidevs",
       "openbmb",
+      "qualcomm",
       "rainmaker1973",
       "rasbt",
       "rauchg",
       "sawyermerritt",
       "scaling01",
+      "scobleizer",
       "simonw",
       "swyx",
       "tencenthunyuan",
       "teortaxestex",
       "testingcatalog",
+      "theaigrid",
       "thsottiaux",
       "togethercompute",
       "venturetwins",
@@ -524,16 +532,16 @@
   },
   "stats": {
     "archives": 1,
-    "discovered": 239,
+    "discovered": 238,
     "requested": 16,
-    "confirmed": 15,
-    "reused": 40,
-    "rejected": 1,
+    "confirmed": 14,
+    "reused": 46,
+    "rejected": 2,
     "failure_counts": {
-      "text": 1
+      "text": 2
     },
     "items": 60,
-    "stale": 5,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
@@ -541,17 +549,28 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-30T15:08:47Z",
-    "latest_post_age_seconds": 5915,
+    "latest_post_age_seconds": 9503,
     "within_1h": 0,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-30T13:17:07Z",
+    "latest_live_candidate_at": null,
     "author_rss_verified": 1,
-    "live_latest_age_seconds": 12615,
-    "newest_checked_lag_seconds": 0,
+    "live_latest_age_seconds": null,
+    "newest_checked_lag_seconds": null,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2138193486511780192",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138193486511780192",
+      "published_at": "2026-12-30T08:40:27Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
     {
       "id": "2138276777273483394",
       "handle": "op7418",
@@ -701,27 +720,6 @@
       ]
     },
     {
-      "id": "2137965478236827950",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137965478236827950",
-      "published_at": "2026-12-29T17:34:26Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138127551398654384",
       "handle": "minchoi",
       "url": "https://x.com/minchoi/status/2138127551398654384",
@@ -736,6 +734,27 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137965478236827950",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2137965478236827950",
+      "published_at": "2026-12-29T17:34:26Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -975,6 +994,92 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138248784404717774",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2138248784404717774",
+      "published_at": "2026-12-30T12:20:11Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "“Fully autonomous 3D point cloud mapping—even with zero GPS.”",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138243201743949940",
+      "handle": "jiqizhixin",
+      "url": "https://x.com/jiqizhixin/status/2138243201743949940",
+      "published_at": "2026-12-30T11:58:00Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "What if segmentation, tracking and visual transformation could share the same video-in, video-out interface? T",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138243201743949940/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138230079004327947",
+      "handle": "alibaba_qwen",
+      "url": "https://x.com/alibaba_qwen/status/2138230079004327947",
+      "published_at": "2026-12-30T11:05:51Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Qwen-Image-3.5 ranks #5 in Image Editing on Artificial Analysis. Thanks @ArtificialAnlys ! Try it and show us ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138209439693910404",
+      "handle": "fal",
+      "url": "https://x.com/fal/status/2138209439693910404",
+      "published_at": "2026-12-30T09:43:51Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Try it here today: Text to Image: Edit:",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138204545704489198",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2138204545704489198",
+      "published_at": "2026-12-30T09:24:24Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "🎨 Today we are releasing Qwen-Image-3.5, a new image generation and editing model! It supports text-to-image, ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138204545704489198/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138189544076013891",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138189544076013891",
+      "published_at": "2026-12-30T08:24:47Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "I have 28 projects I am using this with! The in the browser speech to text is a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138182283823923700",
       "handle": "kling_ai",
       "url": "https://x.com/kling_ai/status/2138182283823923700",
@@ -1007,6 +1112,17 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138133628374679945",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2138133628374679945",
+      "published_at": "2026-12-30T04:42:36Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "it will be a bit weird to forecast anything this time I don't believe there are a lot",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138113632345153841",
       "handle": "andrewcurran_",
       "url": "https://x.com/andrewcurran_/status/2138113632345153841",
@@ -1034,6 +1150,17 @@
       "published_at": "2026-12-30T01:37:03Z",
       "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138078032547971441",
+      "handle": "theaigrid",
+      "url": "https://x.com/theaigrid/status/2138078032547971441",
+      "published_at": "2026-12-30T01:01:41Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "This simply isn’t true and I actually believed this at one point. Yes most people will interact with",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -1100,6 +1227,27 @@
       ]
     },
     {
+      "id": "2138042399016599688",
+      "handle": "comfyui",
+      "url": "https://x.com/comfyui/status/2138042399016599688",
+      "published_at": "2026-12-29T22:40:05Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Santa called in lazy this year. 🎅 \"Lazy Santa\" is a short film test by joopiter_x ( IG",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138042399016599688/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138040222042685441",
       "handle": "aravsrinivas",
       "url": "https://x.com/aravsrinivas/status/2138040222042685441",
@@ -1127,6 +1275,17 @@
       "published_at": "2026-12-29T22:21:40Z",
       "verified_at": "2026-12-30T12:47:25Z",
       "excerpt": "Learn how to measure the ROI of your coding agents with LangSmith",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138027991481668039",
+      "handle": "fireworksai_hq",
+      "url": "https://x.com/fireworksai_hq/status/2138027991481668039",
+      "published_at": "2026-12-29T21:42:50Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Reminder: There is no single best model.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -1186,6 +1345,38 @@
       ]
     },
     {
+      "id": "2137998347440922963",
+      "handle": "qualcomm",
+      "url": "https://x.com/qualcomm/status/2137998347440922963",
+      "published_at": "2026-12-29T19:45:02Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "AI has already changed what we expect from our tech. What happens when it shows up in everyday",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137998347440922963/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137989118311170332",
+      "handle": "openaidevs",
+      "url": "https://x.com/openaidevs/status/2137989118311170332",
+      "published_at": "2026-12-29T19:08:22Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "Learn how to prompt for individual sounds, simulate the acoustics of a space, and sync music and sound",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137960311487373511",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2137960311487373511",
@@ -1239,6 +1430,49 @@
       ]
     },
     {
+      "id": "2138273675749343490",
+      "handle": "tencenthunyuan",
+      "url": "https://x.com/tencenthunyuan/status/2138273675749343490",
+      "published_at": "2026-12-30T13:59:06Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "My keyword for 2026: Rebuild. Happy New Year ! 🥳🥰 👉Hy Research Blog：",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138273675749343490/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138152562780258693",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138152562780258693",
+      "published_at": "2026-12-30T05:57:50Z",
+      "verified_at": "2026-12-30T12:47:25Z",
+      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138127023721865526",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2138127023721865526",
+      "published_at": "2026-12-30T04:16:21Z",
+      "verified_at": "2026-12-30T11:47:12Z",
+      "excerpt": "刚开始的眼镜部分有点问题，应该是后面处理的时候出的问题，第一版预渲染没问题，我眼镜度数太高了，不太好搞",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138198469693104143",
       "handle": "n8n_io",
       "url": "https://x.com/n8n_io/status/2138198469693104143",
@@ -1258,17 +1492,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138152562780258693",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138152562780258693",
-      "published_at": "2026-12-30T05:57:50Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
     },
     {
       "id": "2138194087274512754",
@@ -1293,36 +1516,15 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138127023721865526",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2138127023721865526",
-      "published_at": "2026-12-30T04:16:21Z",
-      "verified_at": "2026-12-30T11:47:12Z",
-      "excerpt": "刚开始的眼镜部分有点问题，应该是后面处理的时候出的问题，第一版预渲染没问题，我眼镜度数太高了，不太好搞",
+      "id": "2138021938383770050",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2138021938383770050",
+      "published_at": "2026-12-29T21:18:47Z",
+      "verified_at": "2026-12-30T12:47:25Z",
+      "excerpt": "I had to fire 5% of my Grok Bot workforce today 🤖 Grok Bot seems to be getting",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138184689110405281",
-      "handle": "alibaba_qwen",
-      "url": "https://x.com/alibaba_qwen/status/2138184689110405281",
-      "published_at": "2026-12-30T08:05:30Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "🎨 Today we are releasing Qwen-Image-3.5, a new image generation and editing model! It supports text-to-image, ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138184689110405281/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138179803593269424",
@@ -1344,228 +1546,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138021938383770050",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2138021938383770050",
-      "published_at": "2026-12-29T21:18:47Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "I had to fire 5% of my Grok Bot workforce today 🤖 Grok Bot seems to be getting",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138152100580536327",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2138152100580536327",
-      "published_at": "2026-12-30T05:56:00Z",
-      "verified_at": "2026-12-30T13:47:21Z",
-      "excerpt": "A camera-based pulse model can preserve temporal context while processing one new frame at a time. Tsinghua Un",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138152100580536327/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138150729554829402",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138150729554829402",
-      "published_at": "2026-12-30T05:50:33Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "imagine successfully hacking into google to exfil model weights and grabbing everything BUT neon",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138113841242529881",
-      "handle": "kimi_moonshot",
-      "url": "https://x.com/kimi_moonshot/status/2138113841242529881",
-      "published_at": "2026-12-30T03:23:58Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "Science is humanity’s oldest open-source project. Researchers have already built specialized models on Kimi’s ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138113841242529881/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138112604212023790",
-      "handle": "fal",
-      "url": "https://x.com/fal/status/2138112604212023790",
-      "published_at": "2026-12-30T03:19:03Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "Generate the frames from your own coding agent with fal MCP:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138104001665310735",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2138104001665310735",
-      "published_at": "2026-12-30T02:44:52Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "🚀 Meet CPM-o Desktop: an open-source full-duplex omni agent harness powered by MiniCPM-o 5.5! Talk to your AI",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138104001665310735/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138104001665310735/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138094094047989977",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138094094047989977",
-      "published_at": "2026-12-30T02:05:30Z",
-      "verified_at": "2026-12-30T14:47:17Z",
-      "excerpt": "Definite nonsense, they do not submit models for early evaluation with AA. It being in that class is",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138069053856256103",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138069053856256103",
-      "published_at": "2026-12-30T00:26:00Z",
-      "verified_at": "2026-12-30T15:47:32Z",
-      "excerpt": "Don't forget your 62,000 free credits you got as a ChatGPT Pro user a few months ago are",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138008485472145687",
-      "handle": "scaling01",
-      "url": "https://x.com/scaling01/status/2138008485472145687",
-      "published_at": "2026-12-29T20:25:19Z",
-      "verified_at": "2026-12-30T11:47:12Z",
-      "excerpt": "from now on I'll just assume that China or whoever did it has access to Carbon's weights this",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138008485472145687/image_0.png",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138193486511780192",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138193486511780192",
-      "published_at": "2026-12-30T08:40:27Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2138214848127213853",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2138214848127213853",
-      "published_at": "2026-12-30T10:05:20Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "I just added @ptb_games to my “Creative in AI” list because I had a realization that game developers",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2138185783542510076",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138185783542510076",
-      "published_at": "2026-12-30T08:09:51Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "When Agents Can Rewrite Model Weights Coding agents can directly edit LLM weights without gradients to enforce",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185783542510076/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2138185083374764109",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2138185083374764109",
-      "published_at": "2026-12-30T08:07:04Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2138132681636598196",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2138132681636598196",
-      "published_at": "2026-12-30T04:38:50Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "In the last 48 hours, @Tesla FSD (Supervised) has been approved in: • Sweden • Thailand • Malaysia",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
