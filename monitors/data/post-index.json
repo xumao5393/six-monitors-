@@ -1,25 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T22:05:35Z",
+  "checked_at": "2026-12-30T22:47:30Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2138127553353195533": "2026-12-30T22:47:14Z",
     "2138198980123119719": "2026-12-30T23:47:14Z",
     "2138246414304207348": "2026-12-30T23:47:14Z",
-    "2138185106473001144": "2026-12-30T23:47:14Z"
+    "2138185106473001144": "2026-12-30T23:47:14Z",
+    "2138127553353195533": "2026-12-31T01:47:30Z"
   },
-  "hour_requests": 2,
+  "hour_requests": 18,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T22:05:35Z",
-  "archives": [],
+  "fetched_at": "2026-12-30T22:47:30Z",
+  "archives": [
+    {
+      "date": "2026-12-31",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-30",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
     "hour": 499630,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798595243,
@@ -48,11 +59,11 @@
         "latest_at": "2026-12-24T18:14:33Z"
       },
       "op7418": {
-        "at": 1798573634,
+        "at": 1798670850,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-29T02:16:36Z"
+        "latest_at": "2026-12-30T14:11:25Z"
       },
       "testingcatalog": {
         "at": 1798591091,
@@ -303,9 +314,11 @@
         "latest_at": "2026-12-30T22:04:00Z"
       },
       "rileybrown": {
-        "at": 1798562832,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798670850,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-30T17:05:38Z"
       },
       "rowancheung": {
         "at": 1798566433,
@@ -355,36 +368,38 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T22:05:35Z",
+    "checked_at": "2026-12-30T22:47:30Z",
     "batch": {
-      "polymarket": {
-        "at": 1798668335,
+      "rileybrown": {
+        "at": 1798670850,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-30T22:04:00Z"
+        "latest_at": "2026-12-30T17:05:38Z"
       },
-      "sama": {
-        "at": 1798668335,
+      "op7418": {
+        "at": 1798670850,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+        "latest_at": "2026-12-30T14:11:25Z"
       }
     },
     "success": 2,
     "state": "ok",
     "reference": {
-      "d4644c9b990cc93a9d1e3c59": 1798666320,
-      "08dcc81ed7c7e28807e68501": 1798667008,
-      "1c7cf2de67457afcf9ade1f0": 1798667716,
-      "e6b6c9f6001ade513f0c90df": 1798668240
+      "7bfe46f99d0b9850f08535a8": 1798587112,
+      "84e692e2b3c58b91d2ff34e9": 1798593812,
+      "88ab0f14ed6989311e90ff56": 1798602646,
+      "3788f82904879d253329c451": 1798612164,
+      "30530dd5420301ab8298d104": 1798639885,
+      "b68326bfa7f581ffcfb2bf01": 1798650338
     },
-    "matched": 4,
-    "added": 4,
-    "latest_at": "2026-12-30T22:04:00Z",
+    "matched": 7,
+    "added": 6,
+    "latest_at": "2026-12-30T17:05:38Z",
     "waiting": [],
-    "reviewed_6h": 8,
+    "reviewed_6h": 10,
     "older_only": [
       "karpathy",
       "pewresearch",
@@ -416,13 +431,11 @@
       "huggingface",
       "karminski3",
       "lennysan",
-      "lumalabsai",
       "markgurman",
       "midjourney",
       "nasa",
       "openai",
       "ourworldindata",
-      "rileybrown",
       "rowancheung",
       "runwayml",
       "shao__meng",
@@ -434,27 +447,42 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T22:05:35Z",
+      "checked_at": "2026-12-30T22:47:30Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-30T22:05:35Z",
+      "checked_at": "2026-12-30T22:47:30Z",
       "ok": true,
       "http": 200,
-      "rows": 0
+      "rows": 9
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-29T20:45:12Z",
+      "matched": 1,
+      "added": 1
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-30T07:02:02Z",
+      "matched": 6,
+      "added": 2
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 13,
-    "roster_discovered": 13,
+    "roster_verified": 15,
+    "roster_discovered": 15,
     "roster_unverified": [],
-    "project_verified": 41,
+    "project_verified": 39,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
@@ -473,14 +501,14 @@
       "fireworksai_hq",
       "garymarcus",
       "github",
+      "gregisenberg",
       "huggingpapers",
       "jeffdean",
       "jiqizhixin",
-      "kimi_moonshot",
       "kimmonismus",
       "kling_ai",
-      "koltregaskes",
       "langchain",
+      "lumalabsai",
       "mattshumer_",
       "minchoi",
       "n8n_io",
@@ -496,13 +524,13 @@
       "rainmaker1973",
       "rasbt",
       "rauchg",
+      "rileybrown",
       "sawyermerritt",
       "scaling01",
       "scobleizer",
       "simonw",
       "swyx",
       "tencenthunyuan",
-      "teortaxestex",
       "testingcatalog",
       "theaigrid",
       "thsottiaux",
@@ -517,27 +545,30 @@
     "live": "2026-12-31T00:47:15Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 5,
-    "requested": 2,
-    "confirmed": 2,
-    "reused": 58,
-    "rejected": 0,
+    "archives": 1,
+    "discovered": 246,
+    "requested": 16,
+    "confirmed": 15,
+    "reused": 45,
+    "rejected": 1,
+    "failure_counts": {
+      "text": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 1,
-    "within_15m": 2,
+    "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-30T22:04:00Z",
-    "latest_post_age_seconds": 95,
+    "latest_post_age_seconds": 2610,
     "within_1h": 2,
-    "wire_verified": 0,
-    "latest_live_candidate_at": "2026-12-30T22:04:00Z",
-    "author_rss_verified": 4,
-    "live_latest_age_seconds": 95,
+    "wire_verified": 1,
+    "latest_live_candidate_at": "2026-12-30T19:15:59Z",
+    "author_rss_verified": 5,
+    "live_latest_age_seconds": 12691,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
@@ -568,6 +599,60 @@
       "discovery": "author_rss"
     },
     {
+      "id": "2138320620110905753",
+      "handle": "rileybrown",
+      "url": "https://x.com/rileybrown/status/2138320620110905753",
+      "published_at": "2026-12-30T17:05:38Z",
+      "verified_at": "2026-12-30T22:47:30Z",
+      "excerpt": "Not sure it used the codex app lately. But wow, OpenAI is cooking. Everything feels simpler and easier",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2138276777273483394",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2138276777273483394",
+      "published_at": "2026-12-30T14:11:25Z",
+      "verified_at": "2026-12-30T22:47:30Z",
+      "excerpt": "刚在微博刷到字节公关刘星辟谣说他们拿升腾 950 主要用来跑 Seedance 推理这个事情。 昇腾 950 有 144G 的 HBM 显存和 4.0T 的显存带宽，支持 8192 卡的直连，所以它拿出来就是为了做非常需",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138276777273483394/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138015872317046786",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2138015872317046786",
+      "published_at": "2026-12-29T20:54:41Z",
+      "verified_at": "2026-12-30T22:47:30Z",
+      "excerpt": "Before: an empty studio. After: the Luma Build trailer. Live now in beta. Start building →",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138015872317046786/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138318225771475036",
       "handle": "garymarcus",
       "url": "https://x.com/garymarcus/status/2138318225771475036",
@@ -592,32 +677,11 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2138276777273483394",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2138276777273483394",
-      "published_at": "2026-12-30T14:11:25Z",
-      "verified_at": "2026-12-30T16:47:22Z",
-      "excerpt": "刚在微博刷到字节公关刘星辟谣说他们拿升腾 950 主要用来跑 Seedance 推理这个事情。 昇腾 950 有 144G 的 HBM 显存和 4.0T 的显存带宽，支持 8192 卡的直连，所以它拿出来就是为了做非常需",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138276777273483394/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138221612109324676",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2138221612109324676",
       "published_at": "2026-12-30T10:32:13Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "SPACEXSI 🔥: Grok 4.8 has appeared in Grok Bot's code. > The Grok Bot model list now includes",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -646,19 +710,8 @@
       "handle": "artificialanlys",
       "url": "https://x.com/artificialanlys/status/2138200913890398524",
       "published_at": "2026-12-30T09:09:58Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "Check out Qwen-Image-3.5 for yourself on the Artificial Analysis Image Leaderboards Image Editing: Text to Ima",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138193486511780192",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138193486511780192",
-      "published_at": "2026-12-30T08:40:27Z",
-      "verified_at": "2026-12-30T17:47:10Z",
-      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -673,27 +726,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-30T20:47:14Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138085313545457866",
@@ -739,6 +771,17 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138193486511780192",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138193486511780192",
+      "published_at": "2026-12-30T08:40:27Z",
+      "verified_at": "2026-12-30T17:47:10Z",
+      "excerpt": "开源项目推荐：书籍翻译 Skill，支持 EPUB、MOBI、PDF、DOCX 或 Markdown 格式，能让 AI 并行翻完整本，输出支持逐段对照的双语离线网页，还能直接打包成电子书、Word 文档或 PDF。作者 ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
       "id": "2137965478236827950",
       "handle": "rasbt",
       "url": "https://x.com/rasbt/status/2137965478236827950",
@@ -760,11 +803,23 @@
       ]
     },
     {
+      "id": "2138353421724041677",
+      "handle": "gregisenberg",
+      "url": "https://x.com/gregisenberg/status/2138353421724041677",
+      "published_at": "2026-12-30T19:15:59Z",
+      "verified_at": "2026-12-30T22:47:30Z",
+      "excerpt": "ai agent security 101 how i'd set my ai agents up so it can't wreck my files, my",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
+    {
       "id": "2138291214734831630",
       "handle": "xudong07452910",
       "url": "https://x.com/xudong07452910/status/2138291214734831630",
       "published_at": "2026-12-30T15:08:47Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "经此一役，是不是大家会觉得 GPT Astra 6.3 的研究能力要比 Claude 的系列模型要强一些了？",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -775,7 +830,7 @@
       "handle": "sawyermerritt",
       "url": "https://x.com/sawyermerritt/status/2138289964995469730",
       "published_at": "2026-12-30T15:03:49Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "For the first time ever, Tesla’s Giga Shanghai factory in China has produced 1 million vehicles in a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -796,7 +851,7 @@
       "handle": "openbmb",
       "url": "https://x.com/openbmb/status/2138289282423091436",
       "published_at": "2026-12-30T15:01:07Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "💰 Win a Share of $18,000 in Cash Prizes! 🚀 The \"Reach Higher\" MiniCPM-o 5.5 Innovation Challenge is",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -817,7 +872,7 @@
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2138286892114157834",
       "published_at": "2026-12-30T14:51:37Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "Fresh model on @nebiustf . DeepSeek V4.1 Flash brings solid reasoning + tools with very competitive pricing. T",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -828,7 +883,7 @@
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2138280756510117986",
       "published_at": "2026-12-30T14:27:14Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "Seriously, why the heck won’t Google tell us whether the weights were stolen or not? I mean, I",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -839,7 +894,7 @@
       "handle": "rainmaker1973",
       "url": "https://x.com/rainmaker1973/status/2138275162110013884",
       "published_at": "2026-12-30T14:05:00Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "\"What do they know that we don't know?\" Senator Bernie Sanders is questioning why wealthy tech executives are",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -860,7 +915,7 @@
       "handle": "tencenthunyuan",
       "url": "https://x.com/tencenthunyuan/status/2138274143573529039",
       "published_at": "2026-12-30T14:00:57Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "2026 was the year we began to rebuild Hy. Hy 2027, time to ship bigger. Happy New Year",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -881,7 +936,7 @@
       "handle": "n8n_io",
       "url": "https://x.com/n8n_io/status/2138274016016077193",
       "published_at": "2026-12-30T14:00:27Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "New in n8n Agents: guardrails for messages between your agent and its tools. Block, redact or send for",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -902,7 +957,7 @@
       "handle": "baidu_inc",
       "url": "https://x.com/baidu_inc/status/2138270493421527374",
       "published_at": "2026-12-30T13:46:27Z",
-      "verified_at": "2026-12-30T16:47:22Z",
+      "verified_at": "2026-12-30T22:47:30Z",
       "excerpt": "Yesterday in Al Barsha, around 80 community seniors hopped aboard Apollo Go for a fully autonomous ride around",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
@@ -927,59 +982,6 @@
       ]
     },
     {
-      "id": "2138265106278707318",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138265106278707318",
-      "published_at": "2026-12-30T13:25:03Z",
-      "verified_at": "2026-12-30T16:47:22Z",
-      "excerpt": "not great for DeepSeek, but good job security for Shengyu Liu!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138265106278707318/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138263485113131297",
-      "handle": "kimi_moonshot",
-      "url": "https://x.com/kimi_moonshot/status/2138263485113131297",
-      "published_at": "2026-12-30T13:18:36Z",
-      "verified_at": "2026-12-30T16:47:22Z",
-      "excerpt": "API user can access and use Kimi Life Science Plugins right now via Kimi Hosted Agents. Check out",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138263485113131297/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138250498990096595",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138250498990096595",
-      "published_at": "2026-12-30T12:27:00Z",
-      "verified_at": "2026-12-30T16:47:22Z",
-      "excerpt": "Grok 4.8 very soon. XAI devs are \"impressed\" internally, 4.8 code spotted already.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138248784404717774",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2138248784404717774",
@@ -989,27 +991,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138246404145664268",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138246404145664268",
-      "published_at": "2026-12-30T12:10:44Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138243201743949940",
@@ -1085,27 +1066,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138185083374764109",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2138185083374764109",
-      "published_at": "2026-12-30T08:07:04Z",
-      "verified_at": "2026-12-30T21:47:14Z",
-      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138182283823923700",
@@ -1248,6 +1208,48 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138068121411805188/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138246404145664268",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138246404145664268",
+      "published_at": "2026-12-30T12:10:44Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Ruler-SI A plug-in validation framework for agent self-improvement that adapts evaluation budgets to noise, cu",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138246404145664268/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138185083374764109",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138185083374764109",
+      "published_at": "2026-12-30T08:07:04Z",
+      "verified_at": "2026-12-30T21:47:14Z",
+      "excerpt": "Exciting news! Qwen-Image-3.5 just landed in the Image Edit Arena with 1481 pts. This release makes @Alibaba_Q",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185083374764109/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1511,6 +1513,27 @@
       ]
     },
     {
+      "id": "2138267612047913465",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
+      "published_at": "2026-12-30T13:35:00Z",
+      "verified_at": "2026-12-30T18:47:15Z",
+      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138200911306723749",
       "handle": "artificialanlys",
       "url": "https://x.com/artificialanlys/status/2138200911306723749",
@@ -1540,12 +1563,12 @@
       ]
     },
     {
-      "id": "2138267612047913465",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2138267612047913465",
-      "published_at": "2026-12-30T13:35:00Z",
-      "verified_at": "2026-12-30T18:47:15Z",
-      "excerpt": "Cancer survival rates in the United States have climbed to an all-time high. According to the American Cancer",
+      "id": "2138127551398654384",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2138127551398654384",
+      "published_at": "2026-12-30T04:18:27Z",
+      "verified_at": "2026-12-30T20:47:14Z",
+      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
@@ -1553,7 +1576,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138267612047913465/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
