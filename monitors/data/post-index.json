@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-30T13:47:21Z",
+  "checked_at": "2026-12-30T14:47:17Z",
   "ok": true,
   "partial": true,
   "mode": "full",
   "deferred": {
-    "2137956829892091988": "2026-12-30T14:47:12Z",
     "2138127553353195533": "2026-12-30T15:47:25Z",
-    "2138185793675964834": "2026-12-30T15:47:25Z"
+    "2138185793675964834": "2026-12-30T15:47:25Z",
+    "2137956829892091988": "2026-12-30T17:47:17Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-30T13:47:21Z",
+  "fetched_at": "2026-12-30T14:47:17Z",
   "archives": [
     {
       "date": "2026-12-30",
@@ -28,7 +28,7 @@
     "state": "backoff"
   },
   "authors": {
-    "hour": 499621,
+    "hour": 499622,
     "used": 2,
     "history": {
       "vista8": {
@@ -87,9 +87,10 @@
         "state": "unavailable"
       },
       "drjimfan": {
-        "at": 1798606036,
+        "at": 1798642037,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "ehuanglu": {
         "at": 1798617268,
@@ -261,11 +262,11 @@
         "state": "unavailable"
       },
       "lennysan": {
-        "at": 1798526845,
+        "at": 1798642037,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-29T01:42:37Z"
+        "latest_at": "2026-12-29T23:49:43Z"
       },
       "lumalabsai": {
         "at": 1798537632,
@@ -371,29 +372,35 @@
         "latest_at": "2026-12-29T14:57:10Z"
       }
     },
-    "checked_at": "2026-12-30T13:47:21Z",
+    "checked_at": "2026-12-30T14:47:17Z",
     "batch": {
-      "karminski3": {
-        "at": 1798638441,
-        "http": 503,
-        "state": "unavailable"
+      "lennysan": {
+        "at": 1798642037,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-29T23:49:43Z"
       },
-      "anthropicai": {
-        "at": 1798638441,
+      "drjimfan": {
+        "at": 1798642037,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       }
     },
-    "success": 0,
-    "state": "unavailable",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "partial",
+    "reference": {
+      "6421c08fce710da57d9c1002": 1798557119,
+      "088f199a0c4472999863392b": 1798581237,
+      "1002898705c0224cfac77a98": 1798588183
+    },
+    "matched": 3,
+    "added": 3,
+    "latest_at": "2026-12-29T23:49:43Z",
     "waiting": [],
     "reviewed_6h": 2,
     "older_only": [
-      "demishassabis",
       "karpathy"
     ],
     "no_current_evidence": [
@@ -408,6 +415,7 @@
       "caseynewton",
       "civitai",
       "darioamodei",
+      "demishassabis",
       "drfeifei",
       "drjimfan",
       "dummerspast39",
@@ -418,7 +426,6 @@
       "googledeepmind",
       "hbcoop_",
       "huggingface",
-      "lennysan",
       "midjourney",
       "nasa",
       "openai",
@@ -441,12 +448,12 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-30T13:47:21Z",
+      "checked_at": "2026-12-30T14:47:17Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2026-12-30T13:47:21Z",
+      "checked_at": "2026-12-30T14:47:17Z",
       "ok": true,
       "http": 200,
       "rows": 5
@@ -470,12 +477,12 @@
   },
   "link_checks": [],
   "coverage": {
-    "status": "within_1h",
+    "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 13,
-    "roster_discovered": 13,
+    "roster_verified": 14,
+    "roster_discovered": 14,
     "roster_unverified": [],
-    "project_verified": 43,
+    "project_verified": 42,
     "handles": [
       "alibaba_cloud",
       "alibaba_qwen",
@@ -489,7 +496,6 @@
       "coreweave",
       "databricks",
       "dotey",
-      "elonmusk",
       "emollick",
       "fal",
       "fireworksai_hq",
@@ -504,6 +510,7 @@
       "kling_ai",
       "koltregaskes",
       "langchain",
+      "lennysan",
       "levelsio",
       "lumalabsai",
       "markgurman",
@@ -541,42 +548,109 @@
   },
   "stats": {
     "archives": 2,
-    "discovered": 287,
-    "requested": 6,
-    "confirmed": 6,
-    "reused": 54,
-    "rejected": 0,
+    "discovered": 281,
+    "requested": 11,
+    "confirmed": 10,
+    "reused": 50,
+    "rejected": 1,
+    "failure_counts": {
+      "http_404": 1
+    },
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 1,
+    "authors_within_1h": 0,
     "within_15m": 0,
-    "live_verified": 23,
+    "live_verified": 15,
     "latest_verified_post_at": "2026-12-30T13:17:07Z",
-    "latest_post_age_seconds": 1814,
-    "within_1h": 1,
+    "latest_post_age_seconds": 5410,
+    "within_1h": 0,
     "wire_verified": 1,
     "latest_live_candidate_at": "2026-12-30T13:17:07Z",
-    "author_rss_verified": 0,
-    "live_latest_age_seconds": 1814,
+    "author_rss_verified": 1,
+    "live_latest_age_seconds": 5410,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2138263111329013907",
-      "handle": "levelsio",
-      "url": "https://x.com/levelsio/status/2138263111329013907",
-      "published_at": "2026-12-30T13:17:07Z",
-      "verified_at": "2026-12-30T13:47:21Z",
-      "excerpt": "The first time I think I've seen the result of something my apps created in real life! This",
+      "id": "2138085313545457866",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138085313545457866",
+      "published_at": "2026-12-30T01:30:37Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138070510382821494",
+      "handle": "jeffdean",
+      "url": "https://x.com/jeffdean/status/2138070510382821494",
+      "published_at": "2026-12-30T00:31:47Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138059922231513439",
+      "handle": "lennysan",
+      "url": "https://x.com/lennysan/status/2138059922231513439",
+      "published_at": "2026-12-29T23:49:43Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "Everyone is a PMengdesigner now",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "watch"
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2137965478236827950",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2137965478236827950",
+      "published_at": "2026-12-29T17:34:26Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2137752979784827223",
+      "handle": "markgurman",
+      "url": "https://x.com/markgurman/status/2137752979784827223",
+      "published_at": "2026-12-29T03:30:02Z",
+      "verified_at": "2026-12-30T14:47:17Z",
+      "excerpt": "Built nearly 20 apps while many of you were still in elementary school. Thank you very much. (Without",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-29",
+      "prefix_chars": 24
     },
     {
       "id": "2138200913890398524",
@@ -625,40 +699,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138085313545457866",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138085313545457866",
-      "published_at": "2026-12-30T01:30:37Z",
-      "verified_at": "2026-12-30T08:47:14Z",
-      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138070510382821494",
-      "handle": "jeffdean",
-      "url": "https://x.com/jeffdean/status/2138070510382821494",
-      "published_at": "2026-12-30T00:31:47Z",
-      "verified_at": "2026-12-30T07:54:28Z",
-      "excerpt": "I have a shiny new home page at . My old Google-hosted home page disappeared when I left",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138070510382821494/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138056263346880609",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2138056263346880609",
@@ -695,27 +735,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2138015872317046786/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2137965478236827950",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2137965478236827950",
-      "published_at": "2026-12-29T17:34:26Z",
-      "verified_at": "2026-12-30T08:47:14Z",
-      "excerpt": "Turns out my best protection against Umber Finch was not opening the Claude Desktop app since March :)",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/29/2137965478236827950/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -765,15 +784,16 @@
       ]
     },
     {
-      "id": "2137752979784827223",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2137752979784827223",
-      "published_at": "2026-12-29T03:30:02Z",
-      "verified_at": "2026-12-30T08:47:14Z",
-      "excerpt": "Built nearly 20 apps while many of you were still in elementary school. Thank you very much. (Without",
+      "id": "2138263111329013907",
+      "handle": "levelsio",
+      "url": "https://x.com/levelsio/status/2138263111329013907",
+      "published_at": "2026-12-30T13:17:07Z",
+      "verified_at": "2026-12-30T13:47:21Z",
+      "excerpt": "The first time I think I've seen the result of something my apps created in real life! This",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-29",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
     },
     {
       "id": "2138218032707052005",
@@ -874,12 +894,11 @@
       "handle": "alibaba_qwen",
       "url": "https://x.com/alibaba_qwen/status/2138191457811054765",
       "published_at": "2026-12-30T08:32:23Z",
-      "verified_at": "2026-12-30T08:47:14Z",
+      "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "Qwen-Image-3.5 scores 1481 pts and makes Alibaba the #2 lab overall. 🎉 Thanks @arena . Give it a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2138189544076013891",
@@ -906,55 +925,20 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138183686206173687",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2138183686206173687",
-      "published_at": "2026-12-30T08:01:30Z",
-      "verified_at": "2026-12-30T08:47:14Z",
-      "excerpt": "Yeah, I obviously work with hundreds of PhDs every week. And, if the Internet hadn’t come along when",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138182283823923700",
       "handle": "kling_ai",
       "url": "https://x.com/kling_ai/status/2138182283823923700",
       "published_at": "2026-12-30T07:55:56Z",
-      "verified_at": "2026-12-30T08:47:14Z",
+      "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "Hey, Creators! We're the characters from the worlds you've imagined, and today, we're stepping out of those wo",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138182283823923700/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138185783542510076",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138185783542510076",
-      "published_at": "2026-12-30T08:09:51Z",
-      "verified_at": "2026-12-30T10:47:15Z",
-      "excerpt": "When Agents Can Rewrite Model Weights Coding agents can directly edit LLM weights without gradients to enforce",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185783542510076/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1053,12 +1037,11 @@
       "handle": "openbmb",
       "url": "https://x.com/openbmb/status/2138104001665310735",
       "published_at": "2026-12-30T02:44:52Z",
-      "verified_at": "2026-12-30T08:47:14Z",
+      "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "🚀 Meet CPM-o Desktop: an open-source full-duplex omni agent harness powered by MiniCPM-o 5.5! Talk to your AI",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -1083,24 +1066,22 @@
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2138094094047989977",
       "published_at": "2026-12-30T02:05:30Z",
-      "verified_at": "2026-12-30T08:47:14Z",
+      "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "Definite nonsense, they do not submit models for early evaluation with AA. It being in that class is",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2138086935554113935",
       "handle": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2138086935554113935",
       "published_at": "2026-12-30T01:37:03Z",
-      "verified_at": "2026-12-30T08:47:14Z",
+      "verified_at": "2026-12-30T14:47:17Z",
       "excerpt": "OK. We're going, will be propagated by 6pm PST. Last one for a bit, make it count and",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2138078032547971441",
@@ -1482,12 +1463,45 @@
       ]
     },
     {
+      "id": "2138185783542510076",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138185783542510076",
+      "published_at": "2026-12-30T08:09:51Z",
+      "verified_at": "2026-12-30T10:47:15Z",
+      "excerpt": "When Agents Can Rewrite Model Weights Coding agents can directly edit LLM weights without gradients to enforce",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138185783542510076/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138194087274512754",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2138194087274512754",
       "published_at": "2026-12-30T08:42:50Z",
       "verified_at": "2026-12-30T12:47:25Z",
       "excerpt": "I am out of words. What the frick is going on at @AnthropicAI ?! @VictorTaelin paid $100k to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138152562780258693",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138152562780258693",
+      "published_at": "2026-12-30T05:57:50Z",
+      "verified_at": "2026-12-30T12:47:25Z",
+      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
       "prefix_chars": 24
@@ -1533,17 +1547,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138152562780258693",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138152562780258693",
-      "published_at": "2026-12-30T05:57:50Z",
-      "verified_at": "2026-12-30T12:47:25Z",
-      "excerpt": "See the full results on Artificial Analysis: Provider Voice Leaderboard Controlled Voice Leaderboard Mandarin ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
