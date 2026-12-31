@@ -1,25 +1,36 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T22:14:57Z",
+  "checked_at": "2026-12-31T22:47:13Z",
   "ok": true,
   "partial": true,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
-    "2138319280324133073": "2026-12-31T22:47:13Z",
     "2138704442320986359": "2026-12-31T23:47:15Z",
     "2138465180149555297": "2027-01-01T00:47:08Z",
-    "2138487329815687255": "2027-01-01T00:47:08Z"
+    "2138487329815687255": "2027-01-01T00:47:08Z",
+    "2138319280324133073": "2027-01-01T01:47:13Z"
   },
-  "hour_requests": 0,
+  "hour_requests": 8,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-31T22:14:57Z",
-  "archives": [],
+  "fetched_at": "2026-12-31T22:47:13Z",
+  "archives": [
+    {
+      "date": "2027-01-01",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2026-12-31",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "backoff"
   },
   "authors": {
     "hour": 499654,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798699633,
@@ -120,9 +131,11 @@
         "latest_at": "2026-12-31T14:28:53Z"
       },
       "fchollet": {
-        "at": 1798656435,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798757233,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-29T19:44:09Z"
       },
       "minchoi": {
         "at": 1798753628,
@@ -302,9 +315,11 @@
         "latest_at": "2026-12-23T03:31:03Z"
       },
       "nasa": {
-        "at": 1798652830,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798757233,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-31T17:25:11Z"
       },
       "ourworldindata": {
         "at": 1798660034,
@@ -392,39 +407,38 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2026-12-31T22:14:57Z",
+    "checked_at": "2026-12-31T22:47:13Z",
     "batch": {
-      "artificialanlys": {
-        "at": 1798755297,
+      "nasa": {
+        "at": 1798757233,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-31T20:55:58Z"
+        "latest_at": "2026-12-31T17:25:11Z"
       },
-      "googledeepmind": {
-        "at": 1798755297,
+      "fchollet": {
+        "at": 1798757233,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T17:00:26Z"
+        "latest_at": "2026-12-29T19:44:09Z"
       }
     },
     "success": 2,
     "state": "ok",
     "reference": {
-      "f9397aee4a386a9495ab9263": 1798693214,
-      "72b224d8250559555a010ec9": 1798694238,
-      "73fdb30aaa24abb21458c65a": 1798707053,
-      "fdb6869fd6bc9bbda59e0abf": 1798750558
+      "069de48cfd0b5105bf14f92f": 1798730111,
+      "1dff095ff9cf24ae25a260a9": 1798737911
     },
-    "matched": 4,
-    "added": 4,
-    "latest_at": "2026-12-31T20:55:58Z",
+    "matched": 3,
+    "added": 3,
+    "latest_at": "2026-12-31T17:25:11Z",
     "waiting": [],
     "reviewed_6h": 18,
     "older_only": [
       "anthropicai",
       "drjimfan",
+      "fchollet",
       "googledeepmind",
       "karminski3",
       "karpathy",
@@ -447,11 +461,11 @@
       "demishassabis",
       "drfeifei",
       "dummerspast39",
-      "fchollet",
       "garymarcus",
+      "gdb",
+      "hbcoop_",
       "huggingface",
       "markgurman",
-      "nasa",
       "op7418",
       "openai",
       "ourworldindata",
@@ -466,25 +480,39 @@
       "spacex",
       "techhalla",
       "umesh_ai",
-      "vista8",
       "xiaohu"
     ]
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-31T22:14:57Z",
+      "checked_at": "2026-12-31T22:47:13Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-31T22:14:57Z",
+      "checked_at": "2026-12-31T22:47:13Z",
       "ok": true,
       "http": 200,
-      "rows": 0
+      "rows": 8
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-31T20:45:13Z",
+      "matched": 6,
+      "added": 3
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-31T20:07:35Z",
+      "matched": 11,
+      "added": 7
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "older_only",
@@ -492,7 +520,7 @@
     "roster_verified": 12,
     "roster_discovered": 12,
     "roster_unverified": [],
-    "project_verified": 42,
+    "project_verified": 44,
     "handles": [
       "alexalbert__",
       "alibaba_cloud",
@@ -515,8 +543,8 @@
       "emollick",
       "fal",
       "fireworksai_hq",
-      "gdb",
-      "hbcoop_",
+      "gregisenberg",
+      "huggingpapers",
       "jeffdean",
       "jiqizhixin",
       "kimmonismus",
@@ -527,6 +555,7 @@
       "marclou",
       "mattshumer_",
       "minchoi",
+      "nasa",
       "natolambert",
       "nebiusai",
       "nvidia",
@@ -546,23 +575,27 @@
       "togethercompute",
       "valsai",
       "venturetwins",
+      "vista8",
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-31T20:55:58Z"
+    "latest_discovered_at": "2026-12-31T20:15:02Z"
   },
   "retry_after": {
     "live": "2027-01-01T03:47:08Z"
   },
   "stats": {
-    "archives": 0,
-    "discovered": 4,
-    "requested": 0,
-    "confirmed": 0,
-    "reused": 58,
-    "rejected": 0,
+    "archives": 1,
+    "discovered": 215,
+    "requested": 8,
+    "confirmed": 7,
+    "reused": 53,
+    "rejected": 1,
+    "failure_counts": {
+      "http_404": 1
+    },
     "items": 60,
-    "stale": 2,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
@@ -570,17 +603,58 @@
     "within_15m": 0,
     "live_verified": 0,
     "latest_verified_post_at": "2026-12-31T20:15:02Z",
-    "latest_post_age_seconds": 7195,
+    "latest_post_age_seconds": 9131,
     "within_1h": 0,
-    "wire_verified": 1,
-    "latest_live_candidate_at": "2026-12-31T20:55:58Z",
+    "wire_verified": 3,
+    "latest_live_candidate_at": "2026-12-31T19:38:21Z",
     "author_rss_verified": 7,
-    "live_latest_age_seconds": 4739,
-    "newest_checked_lag_seconds": 2456,
+    "live_latest_age_seconds": 11332,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 6
   },
   "items": [
+    {
+      "id": "2138687927471223073",
+      "handle": "nasa",
+      "url": "https://x.com/nasa/status/2138687927471223073",
+      "published_at": "2026-12-31T17:25:11Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "As the sun sets on 2026, you can look forward to these celestial sights in January 2027: -",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2138462900499120312",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2138462900499120312",
+      "published_at": "2026-12-31T02:31:00Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
     {
       "id": "2138730670822129784",
       "handle": "minchoi",
@@ -618,16 +692,15 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2138580643252744533",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2138580643252744533",
-      "published_at": "2026-12-31T10:18:52Z",
-      "verified_at": "2026-12-31T16:41:05Z",
-      "excerpt": "Astra for creating a new kind of game:",
+      "id": "2138558516587843681",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138558516587843681",
+      "published_at": "2026-12-31T08:50:57Z",
+      "verified_at": "2026-12-31T16:47:14Z",
+      "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
     },
     {
       "id": "2138524095390122229",
@@ -684,18 +757,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138380123267375573",
-      "handle": "hbcoop_",
-      "url": "https://x.com/hbcoop_/status/2138380123267375573",
-      "published_at": "2026-12-30T21:02:05Z",
-      "verified_at": "2026-12-31T16:41:05Z",
-      "excerpt": "Same golden mornings, painted. I added one style reference to my sunrise prompts in @midjourney V9: --sref 310",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2138345428529844415",
       "handle": "ehuanglu",
       "url": "https://x.com/ehuanglu/status/2138345428529844415",
@@ -727,6 +788,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2138721438525751578",
+      "handle": "gregisenberg",
+      "url": "https://x.com/gregisenberg/status/2138721438525751578",
+      "published_at": "2026-12-31T19:38:21Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "how to build a 1 person business with ai agents in 2027",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
     },
     {
       "id": "2138705110570336332",
@@ -1094,6 +1167,27 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138487319149576467",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138487319149576467",
+      "published_at": "2026-12-31T04:08:02Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "PreciseGen A plan-and-execute framework from Adobe Research & CUHK MMLab that gives unified multimodal models ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138487319149576467/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138406322781487180",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2138406322781487180",
@@ -1145,18 +1239,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138387031772328426",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2138387031772328426",
-      "published_at": "2026-12-30T21:29:32Z",
-      "verified_at": "2026-12-31T21:47:08Z",
-      "excerpt": "The advantage: building the supply chain, recipe, and tacit knowledge that is hard to steal in it's entirety.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
     },
     {
       "id": "2138379662015287763",
@@ -1404,6 +1486,30 @@
       "discovery": "relay"
     },
     {
+      "id": "2138387031772328426",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2138387031772328426",
+      "published_at": "2026-12-30T21:29:32Z",
+      "verified_at": "2026-12-31T21:47:08Z",
+      "excerpt": "The advantage: building the supply chain, recipe, and tacit knowledge that is hard to steal in it's entirety.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "relay"
+    },
+    {
+      "id": "2138720465023803631",
+      "handle": "gregisenberg",
+      "url": "https://x.com/gregisenberg/status/2138720465023803631",
+      "published_at": "2026-12-31T19:34:29Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "how to build a 1 person business with ai agents in 2027",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
+    {
       "id": "2138662479706370154",
       "handle": "minchoi",
       "url": "https://x.com/minchoi/status/2138662479706370154",
@@ -1420,7 +1526,7 @@
       "handle": "alibaba_cloud",
       "url": "https://x.com/alibaba_cloud/status/2138548689031381262",
       "published_at": "2026-12-31T08:11:54Z",
-      "verified_at": "2026-12-31T16:41:05Z",
+      "verified_at": "2026-12-31T22:47:13Z",
       "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1437,73 +1543,16 @@
       ]
     },
     {
-      "id": "2138558516587843681",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138558516587843681",
-      "published_at": "2026-12-31T08:50:57Z",
-      "verified_at": "2026-12-31T16:47:14Z",
-      "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138542027163816177",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138542027163816177",
-      "published_at": "2026-12-31T07:45:26Z",
-      "verified_at": "2026-12-31T20:47:15Z",
-      "excerpt": "Israel saved Amerikkka Iran was never about Iran… Israelis are so lucky that Americans are goyim who are",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138558513500598636",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138558513500598636",
-      "published_at": "2026-12-31T08:50:56Z",
-      "verified_at": "2026-12-31T16:41:05Z",
-      "excerpt": "Qwen Audio 4 Live (alpha) costs $2.34 per hour of input audio, the cheapest of the Index top",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138558513500598636/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138662547905524119",
-      "handle": "dummerspast39",
-      "url": "https://x.com/dummerspast39/status/2138662547905524119",
-      "published_at": "2026-12-31T15:44:20Z",
-      "verified_at": "2026-12-31T15:47:12Z",
-      "excerpt": "OPENAI'S CODEX CEO CAUGHT IN 4K MOCKING ANTHROPIC WITH A FAKE APOLOGY WHILE HIS OWN APP WAS SILENTLY",
+      "id": "2138655213179330787",
+      "handle": "nasa",
+      "url": "https://x.com/nasa/status/2138655213179330787",
+      "published_at": "2026-12-31T15:15:11Z",
+      "verified_at": "2026-12-31T22:47:13Z",
+      "excerpt": "Over 900,000 names have signed up to fly to Saturn’s largest moon, and you can join them! Only",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
-    },
-    {
-      "id": "2138660475797701116",
-      "handle": "dummerspast39",
-      "url": "https://x.com/dummerspast39/status/2138660475797701116",
-      "published_at": "2026-12-31T15:36:06Z",
-      "verified_at": "2026-12-31T15:47:12Z",
-      "excerpt": "🚨 BREAKING: ChatGPT's desktop app is uploading private code and passwords to OpenAI. All it takes is typing",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss",
-      "stale": true
+      "discovery": "author_rss"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
