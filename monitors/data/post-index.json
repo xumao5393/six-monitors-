@@ -1,11 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T10:47:14Z",
+  "checked_at": "2026-12-31T10:54:00Z",
   "ok": true,
   "partial": true,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
-    "2138368623244677610": "2026-12-31T10:47:16Z",
     "2138319280324133073": "2026-12-31T11:30:37Z",
     "2138582825817211085": "2026-12-31T13:47:14Z",
     "2138566598721953986": "2026-12-31T13:47:14Z",
@@ -15,28 +14,17 @@
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-31T10:47:14Z",
-  "archives": [
-    {
-      "date": "2026-12-31",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-30",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2026-12-31T10:54:00Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2026-12-31T10:47:14Z",
+    "checked_at": "2026-12-31T10:54:00Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-31T10:27:33Z",
-        "raw_within_1h": 10,
+        "raw_within_1h": 8,
         "received": 300,
         "matched": 128,
         "latest_at": "2026-12-31T10:27:33Z"
@@ -45,7 +33,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2026-12-31T10:27:33Z",
-        "raw_within_1h": 14,
+        "raw_within_1h": 11,
         "received": 300,
         "matched": 115,
         "latest_at": "2026-12-31T10:27:33Z"
@@ -58,7 +46,7 @@
   },
   "authors": {
     "hour": 499642,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798699633,
@@ -128,10 +116,11 @@
         "retried": true
       },
       "ehuanglu": {
-        "at": 1798617268,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798714440,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-30T18:44:13Z"
       },
       "huggingface": {
         "at": 1798617268,
@@ -236,8 +225,8 @@
         "latest_at": "2026-12-25T17:30:48Z"
       },
       "benedictevans": {
-        "at": 1798613244,
-        "http": 0,
+        "at": 1798714440,
+        "http": 503,
         "state": "unavailable"
       },
       "benthompson": {
@@ -405,36 +394,37 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2026-12-31T10:47:14Z",
+    "checked_at": "2026-12-31T10:54:00Z",
     "batch": {
-      "antigravity": {
-        "at": 1798714034,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-29T20:14:09Z"
+      "benedictevans": {
+        "at": 1798714440,
+        "http": 503,
+        "state": "unavailable"
       },
-      "anthropicai": {
-        "at": 1798714034,
+      "ehuanglu": {
+        "at": 1798714440,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-23T21:17:06Z"
+        "latest_at": "2026-12-30T18:44:13Z"
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {},
-    "matched": 0,
-    "added": 0,
-    "latest_at": null,
+    "success": 1,
+    "state": "partial",
+    "reference": {
+      "099a9863e1d7bf5b918cab89": 1798636255,
+      "8715ea7215068582f6058beb": 1798652306,
+      "1503e4727049bf8718633e9c": 1798654241,
+      "32c6d7110456f4548c2bc3f0": 1798656253
+    },
+    "matched": 5,
+    "added": 5,
+    "latest_at": "2026-12-30T18:44:13Z",
     "waiting": [],
-    "reviewed_6h": 14,
+    "reviewed_6h": 13,
     "older_only": [
-      "andrewyng",
       "anthropicai",
       "antigravity",
-      "demishassabis",
       "drfeifei",
       "karpathy",
       "sama",
@@ -442,10 +432,12 @@
     ],
     "no_current_evidence": [
       "_akhaliq",
+      "andrewyng",
       "benedictevans",
       "benthompson",
       "caseynewton",
       "civitai",
+      "demishassabis",
       "drjimfan",
       "dummerspast39",
       "fchollet",
@@ -470,6 +462,7 @@
       "rowancheung",
       "runwayml",
       "shao__meng",
+      "simonw",
       "spacex",
       "techhalla",
       "umesh_ai",
@@ -478,39 +471,27 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-31T10:47:14Z",
+      "checked_at": "2026-12-31T10:54:00Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-31T10:47:14Z",
+      "checked_at": "2026-12-31T10:54:00Z",
       "ok": true,
       "http": 200,
       "rows": 15
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": false
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-31T07:06:06Z",
-      "matched": 13,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 14,
-    "roster_discovered": 14,
+    "roster_verified": 13,
+    "roster_discovered": 13,
     "roster_unverified": [],
-    "project_verified": 34,
+    "project_verified": 31,
     "handles": [
       "0xink_",
       "abskoop",
@@ -520,7 +501,6 @@
       "aravsrinivas",
       "arena",
       "artificialanlys",
-      "brianroemmele",
       "cognition",
       "cohere",
       "darioamodei",
@@ -535,13 +515,11 @@
       "jeffdean",
       "jiqizhixin",
       "kimmonismus",
-      "kling_ai",
       "koltregaskes",
       "langchain",
       "levelsio",
       "marclou",
       "markgurman",
-      "mattshumer_",
       "minchoi",
       "n8n_io",
       "natolambert",
@@ -552,7 +530,6 @@
       "openclaw",
       "scaling01",
       "scobleizer",
-      "simonw",
       "swyx",
       "teortaxestex",
       "testingcatalog",
@@ -565,34 +542,29 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 406,
-    "requested": 16,
-    "confirmed": 11,
-    "reused": 45,
-    "rejected": 5,
-    "failure_counts": {
-      "text": 5
-    },
+    "archives": 0,
+    "discovered": 154,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 52,
+    "rejected": 0,
     "items": 60,
-    "stale": 4,
+    "stale": 8,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
+    "authors_within_1h": 3,
     "within_15m": 0,
-    "live_verified": 39,
+    "live_verified": 36,
     "latest_verified_post_at": "2026-12-31T10:26:00Z",
-    "latest_post_age_seconds": 1274,
-    "within_1h": 5,
+    "latest_post_age_seconds": 1680,
+    "within_1h": 4,
     "wire_verified": 3,
     "latest_live_candidate_at": "2026-12-31T10:27:33Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 1181,
+    "live_latest_age_seconds": 1587,
     "newest_checked_lag_seconds": 93,
-    "supplement_failures": [
-      "signal"
-    ],
+    "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
@@ -619,18 +591,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2138573892587516379",
-      "handle": "alibaba_qwen",
-      "url": "https://x.com/alibaba_qwen/status/2138573892587516379",
-      "published_at": "2026-12-31T09:52:03Z",
-      "verified_at": "2026-12-31T10:47:14Z",
-      "excerpt": "Qwen-Audio-4-Live ranks #5 on the Artificial Analysis Speech to Speech Index and #1 on τ-Voice 2.0. Start a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2138580899876978815",
@@ -761,15 +721,79 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138085313545457866",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138085313545457866",
-      "published_at": "2026-12-30T01:30:37Z",
-      "verified_at": "2026-12-31T04:47:15Z",
-      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "id": "2138462900499120312",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2138462900499120312",
+      "published_at": "2026-12-31T02:31:00Z",
+      "verified_at": "2026-12-31T06:47:13Z",
+      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138428461983133856",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138428461983133856",
+      "published_at": "2026-12-31T00:14:10Z",
+      "verified_at": "2026-12-31T07:47:16Z",
+      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138127551398654384",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2138127551398654384",
+      "published_at": "2026-12-30T04:18:27Z",
+      "verified_at": "2026-12-31T08:30:37Z",
+      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-30",
-      "prefix_chars": 24
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138573892587516379",
+      "handle": "alibaba_qwen",
+      "url": "https://x.com/alibaba_qwen/status/2138573892587516379",
+      "published_at": "2026-12-31T09:52:03Z",
+      "verified_at": "2026-12-31T10:47:14Z",
+      "excerpt": "Qwen-Audio-4-Live ranks #5 on the Artificial Analysis Speech to Speech Index and #1 on τ-Voice 2.0. Start a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138568741742850068",
@@ -910,36 +934,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138491670186619390",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2138491670186619390",
-      "published_at": "2026-12-31T04:25:20Z",
-      "verified_at": "2026-12-31T04:47:15Z",
-      "excerpt": "Meet the six creators featured in A Moment That Feels Like Me 🎬 YUUUKI ( @yuuuki_ai ) Leedain",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138488687654748540",
       "handle": "thsottiaux",
       "url": "https://x.com/thsottiaux/status/2138488687654748540",
       "published_at": "2026-12-31T04:13:28Z",
       "verified_at": "2026-12-31T05:47:13Z",
       "excerpt": "I want to say that we’re sorry. The amount of stuff we shipped in December is something we",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138486790226952226",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2138486790226952226",
-      "published_at": "2026-12-31T04:05:56Z",
-      "verified_at": "2026-12-31T04:47:15Z",
-      "excerpt": "Going to be posting more on Threads, give me a follow! To make it worth your while, I'll",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
@@ -1325,48 +1325,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138462900499120312",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2138462900499120312",
-      "published_at": "2026-12-31T02:31:00Z",
-      "verified_at": "2026-12-31T06:47:13Z",
-      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138428461983133856",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138428461983133856",
-      "published_at": "2026-12-31T00:14:10Z",
-      "verified_at": "2026-12-31T07:47:16Z",
-      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138424283030290838",
       "handle": "testingcatalog",
       "url": "https://x.com/testingcatalog/status/2138424283030290838",
@@ -1411,6 +1369,44 @@
       ]
     },
     {
+      "id": "2138085313545457866",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138085313545457866",
+      "published_at": "2026-12-30T01:30:37Z",
+      "verified_at": "2026-12-31T04:47:15Z",
+      "excerpt": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "stale": true
+    },
+    {
+      "id": "2138491670186619390",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2138491670186619390",
+      "published_at": "2026-12-31T04:25:20Z",
+      "verified_at": "2026-12-31T04:47:15Z",
+      "excerpt": "Meet the six creators featured in A Moment That Feels Like Me 🎬 YUUUKI ( @yuuuki_ai ) Leedain",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
+    },
+    {
+      "id": "2138486790226952226",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2138486790226952226",
+      "published_at": "2026-12-31T04:05:56Z",
+      "verified_at": "2026-12-31T04:47:15Z",
+      "excerpt": "Going to be posting more on Threads, give me a follow! To make it worth your while, I'll",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
+    },
+    {
       "id": "2138486720077422944",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2138486720077422944",
@@ -1420,28 +1416,8 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-31T08:30:37Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "discovery": "public_live",
+      "stale": true
     },
     {
       "id": "2138475914967330927",
