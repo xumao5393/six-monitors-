@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-31T18:47:17Z",
-  "fetched_at_cst": "2027-01-01 02:47:17 CST",
-  "checked_at": "2026-12-31T18:47:17Z",
-  "checked_at_cst": "2027-01-01 02:47:17 CST",
+  "fetched_at": "2026-12-31T19:47:13Z",
+  "fetched_at_cst": "2027-01-01 03:47:13 CST",
+  "checked_at": "2026-12-31T19:47:13Z",
+  "checked_at_cst": "2027-01-01 03:47:13 CST",
   "ok": true,
   "sources": {
     "openrouter": {
@@ -2070,12 +2070,54 @@
     }
   ],
   "models_dev_models": {
+    "anthropic/claude-opus-5-5": {
+      "provider": "anthropic",
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "anthropic/claude-opus-4-5": {
+      "provider": "anthropic",
+      "id": "claude-opus-4-5",
+      "name": "Claude Opus 4.5 (latest)",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
+    "anthropic/claude-opus-4-5-20251101": {
+      "provider": "anthropic",
+      "id": "claude-opus-4-5-20251101",
+      "name": "Claude Opus 4.5",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
+    "anthropic/claude-opus-5-6": {
+      "provider": "anthropic",
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "input_per_m": 4,
+      "output_per_m": 20
+    },
+    "anthropic/claude-opus-5": {
+      "provider": "anthropic",
+      "id": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "input_per_m": 5,
+      "output_per_m": 25
+    },
     "google/gemini-4-neon": {
       "provider": "google",
       "id": "gemini-4-neon",
       "name": "Gemini 4 Neon",
       "input_per_m": 3,
       "output_per_m": 15
+    },
+    "google/gemini-4-carbon": {
+      "provider": "google",
+      "id": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "input_per_m": 4,
+      "output_per_m": 20
     },
     "google/gemini-4-argon": {
       "provider": "google",
@@ -2091,12 +2133,26 @@
       "input_per_m": 1.5,
       "output_per_m": 7.5
     },
-    "google/gemini-4-carbon": {
-      "provider": "google",
-      "id": "gemini-4-carbon",
-      "name": "Gemini 4 Carbon",
-      "input_per_m": 4,
-      "output_per_m": 20
+    "deepseek/deepseek-v4-flash-vision-exp": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash-vision-exp",
+      "name": "DeepSeek V4 Flash Vision Exp",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
+    "deepseek/deepseek-v4-flash": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-flash",
+      "name": "DeepSeek V4 Flash",
+      "input_per_m": 0.15,
+      "output_per_m": 0.6
+    },
+    "deepseek/deepseek-v4-pro": {
+      "provider": "deepseek",
+      "id": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro",
+      "input_per_m": 0.66,
+      "output_per_m": 1.98
     },
     "openai/gpt-6.1-sol": {
       "provider": "openai",
@@ -2126,68 +2182,12 @@
       "input_per_m": 2,
       "output_per_m": 10
     },
-    "anthropic/claude-opus-5": {
-      "provider": "anthropic",
-      "id": "claude-opus-5",
-      "name": "Claude Opus 5",
-      "input_per_m": 5,
-      "output_per_m": 25
-    },
-    "anthropic/claude-opus-4-5": {
-      "provider": "anthropic",
-      "id": "claude-opus-4-5",
-      "name": "Claude Opus 4.5 (latest)",
-      "input_per_m": 5,
-      "output_per_m": 25
-    },
-    "anthropic/claude-opus-4-5-20251101": {
-      "provider": "anthropic",
-      "id": "claude-opus-4-5-20251101",
-      "name": "Claude Opus 4.5",
-      "input_per_m": 5,
-      "output_per_m": 25
-    },
-    "anthropic/claude-opus-5-5": {
-      "provider": "anthropic",
-      "id": "claude-opus-5-5",
-      "name": "Claude Opus 5.5",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "anthropic/claude-opus-5-6": {
-      "provider": "anthropic",
-      "id": "claude-opus-5-6",
-      "name": "Claude Opus 5.6",
-      "input_per_m": 4,
-      "output_per_m": 20
-    },
-    "deepseek/deepseek-v4-pro": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-pro",
-      "name": "DeepSeek V4 Pro",
-      "input_per_m": 0.66,
-      "output_per_m": 1.98
-    },
-    "deepseek/deepseek-v4-flash-vision-exp": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash-vision-exp",
-      "name": "DeepSeek V4 Flash Vision Exp",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
-    },
-    "deepseek/deepseek-v4-flash": {
-      "provider": "deepseek",
-      "id": "deepseek-v4-flash",
-      "name": "DeepSeek V4 Flash",
-      "input_per_m": 0.15,
-      "output_per_m": 0.6
-    },
-    "moonshotai/kimi-k3.2-flash": {
+    "moonshotai/kimi-k3.1-pro": {
       "provider": "moonshotai",
-      "id": "kimi-k3.2-flash",
-      "name": "Kimi K3.2 Flash",
-      "input_per_m": 0.3,
-      "output_per_m": 1.2
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "input_per_m": 2,
+      "output_per_m": 10
     },
     "moonshotai/kimi-k3.1-pro-highspeed": {
       "provider": "moonshotai",
@@ -2196,12 +2196,12 @@
       "input_per_m": 4,
       "output_per_m": 20
     },
-    "moonshotai/kimi-k3.1-pro": {
+    "moonshotai/kimi-k3.2-flash": {
       "provider": "moonshotai",
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "input_per_m": 2,
-      "output_per_m": 10
+      "id": "kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "input_per_m": 0.3,
+      "output_per_m": 1.2
     },
     "moonshotai/kimi-k3": {
       "provider": "moonshotai",
