@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T14:47:35Z",
+  "checked_at": "2026-12-31T15:47:12Z",
   "ok": true,
   "partial": true,
   "mode": "full",
@@ -15,9 +15,9 @@
     "2138582825817211085": "2026-12-31T16:47:25Z",
     "2138368623244677610": "2026-12-31T17:47:35Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 3,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-31T14:47:35Z",
+  "fetched_at": "2026-12-31T15:47:12Z",
   "archives": [
     {
       "date": "2026-12-31",
@@ -31,21 +31,10 @@
     }
   ],
   "live": {
-    "state": "unavailable",
-    "checked_at": "2026-12-31T14:47:35Z",
-    "streams": {
-      "b": {
-        "http": 429,
-        "ok": false
-      }
-    },
-    "partial": true,
-    "received": 0,
-    "matched": 0,
-    "latest_at": null
+    "state": "backoff"
   },
   "authors": {
-    "hour": 499646,
+    "hour": 499647,
     "used": 2,
     "history": {
       "vista8": {
@@ -191,7 +180,7 @@
         "latest_at": "2026-12-30T23:32:52Z"
       },
       "demishassabis": {
-        "at": 1798692435,
+        "at": 1798732032,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -256,9 +245,11 @@
         "state": "unavailable"
       },
       "dummerspast39": {
-        "at": 1798624033,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798732032,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-31T15:44:20Z"
       },
       "markgurman": {
         "at": 1798706829,
@@ -396,35 +387,42 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2026-12-31T14:47:35Z",
+    "checked_at": "2026-12-31T15:47:12Z",
     "batch": {
-      "civitai": {
-        "at": 1798728455,
-        "http": 503,
-        "state": "unavailable"
-      },
-      "darioamodei": {
-        "at": 1798728455,
+      "dummerspast39": {
+        "at": 1798732032,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-30T23:32:52Z"
+        "latest_at": "2026-12-31T15:44:20Z"
+      },
+      "demishassabis": {
+        "at": 1798732032,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-21T23:29:59Z"
       }
     },
-    "success": 1,
-    "state": "partial",
+    "success": 2,
+    "state": "ok",
     "reference": {
-      "5c7c461f510cd48c28e4f13f": 1798673572
+      "7ed46d642383486c3c9897e8": 1798716919,
+      "14f3c70ae6fd39678c32500b": 1798722480,
+      "97ba39808d2d5f0d66f9725b": 1798726931,
+      "7328daf8f3f856863205a94e": 1798731366,
+      "36cbeb941753f709b294f566": 1798731860
     },
-    "matched": 1,
-    "added": 0,
-    "latest_at": "2026-12-30T23:32:52Z",
+    "matched": 5,
+    "added": 5,
+    "latest_at": "2026-12-31T15:44:20Z",
     "waiting": [],
-    "reviewed_6h": 8,
+    "reviewed_6h": 10,
     "older_only": [
       "anthropicai",
       "antigravity",
       "benthompson",
+      "demishassabis",
       "drjimfan",
       "huggingface",
       "openai"
@@ -437,9 +435,7 @@
       "benedictevans",
       "caseynewton",
       "civitai",
-      "demishassabis",
       "drfeifei",
-      "dummerspast39",
       "fchollet",
       "garymarcus",
       "gdb",
@@ -473,13 +469,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-31T14:47:35Z",
+      "checked_at": "2026-12-31T15:47:12Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-31T14:47:35Z",
+      "checked_at": "2026-12-31T15:47:12Z",
       "ok": true,
       "http": 200,
       "rows": 17
@@ -500,13 +496,11 @@
   },
   "link_checks": [],
   "coverage": {
-    "status": "older_only",
+    "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 9,
-    "roster_discovered": 10,
-    "roster_unverified": [
-      "minchoi"
-    ],
+    "roster_verified": 11,
+    "roster_discovered": 11,
+    "roster_unverified": [],
     "project_verified": 46,
     "handles": [
       "alibaba_cloud",
@@ -524,6 +518,7 @@
       "darioamodei",
       "databricks",
       "dotey",
+      "dummerspast39",
       "ehuanglu",
       "elonmusk",
       "emollick",
@@ -540,6 +535,7 @@
       "levelsio",
       "marclou",
       "mattshumer_",
+      "minchoi",
       "n8n_io",
       "natolambert",
       "nebiusai",
@@ -565,36 +561,33 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-31T13:30:31Z"
+    "latest_discovered_at": "2026-12-31T15:44:20Z"
   },
   "retry_after": {
     "live": "2026-12-31T20:47:35Z"
   },
   "stats": {
     "archives": 2,
-    "discovered": 308,
-    "requested": 16,
-    "confirmed": 15,
-    "reused": 45,
-    "rejected": 1,
-    "failure_counts": {
-      "text": 1
-    },
+    "discovered": 302,
+    "requested": 3,
+    "confirmed": 3,
+    "reused": 57,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 0,
-    "within_15m": 0,
+    "authors_within_1h": 1,
+    "within_15m": 2,
     "live_verified": 25,
-    "latest_verified_post_at": "2026-12-31T13:30:31Z",
-    "latest_post_age_seconds": 4624,
-    "within_1h": 0,
+    "latest_verified_post_at": "2026-12-31T15:44:20Z",
+    "latest_post_age_seconds": 172,
+    "within_1h": 2,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-31T10:26:00Z",
-    "author_rss_verified": 0,
-    "live_latest_age_seconds": 15695,
+    "latest_live_candidate_at": "2026-12-31T15:44:20Z",
+    "author_rss_verified": 2,
+    "live_latest_age_seconds": 172,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [
       "signal"
@@ -603,31 +596,44 @@
   },
   "items": [
     {
-      "id": "2138428461983133856",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138428461983133856",
-      "published_at": "2026-12-31T00:14:10Z",
-      "verified_at": "2026-12-31T14:47:35Z",
-      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
+      "id": "2138662547905524119",
+      "handle": "dummerspast39",
+      "url": "https://x.com/dummerspast39/status/2138662547905524119",
+      "published_at": "2026-12-31T15:44:20Z",
+      "verified_at": "2026-12-31T15:47:12Z",
+      "excerpt": "OPENAI'S CODEX CEO CAUGHT IN 4K MOCKING ANTHROPIC WITH A FAKE APOLOGY WHILE HIS OWN APP WAS SILENTLY",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
     },
     {
-      "id": "2138345428529844415",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2138345428529844415",
-      "published_at": "2026-12-30T18:44:13Z",
-      "verified_at": "2026-12-31T14:47:35Z",
-      "excerpt": "this is crazy.. Nvidia just dropped SceneAnything, it turns any video into 3D scene",
+      "id": "2138660475797701116",
+      "handle": "dummerspast39",
+      "url": "https://x.com/dummerspast39/status/2138660475797701116",
+      "published_at": "2026-12-31T15:36:06Z",
+      "verified_at": "2026-12-31T15:47:12Z",
+      "excerpt": "🚨 BREAKING: ChatGPT's desktop app is uploading private code and passwords to OpenAI. All it takes is typing",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
+      "id": "2138127551398654384",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2138127551398654384",
+      "published_at": "2026-12-30T04:18:27Z",
+      "verified_at": "2026-12-31T15:47:12Z",
+      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
       "prefix_chars": 24,
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138345428529844415/thumb_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -683,6 +689,17 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138428461983133856",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138428461983133856",
+      "published_at": "2026-12-31T00:14:10Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138418069097906601",
       "handle": "darioamodei",
       "url": "https://x.com/darioamodei/status/2138418069097906601",
@@ -692,6 +709,27 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138345428529844415",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2138345428529844415",
+      "published_at": "2026-12-30T18:44:13Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "this is crazy.. Nvidia just dropped SceneAnything, it turns any video into 3D scene",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138345428529844415/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138302234031194208",
@@ -1478,69 +1516,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2138558513500598636",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138558513500598636",
-      "published_at": "2026-12-31T08:50:56Z",
-      "verified_at": "2026-12-31T14:47:35Z",
-      "excerpt": "Qwen Audio 4 Live (alpha) costs $2.34 per hour of input audio, the cheapest of the Index top",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138558513500598636/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138548689031381262",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138548689031381262",
-      "published_at": "2026-12-31T08:11:54Z",
-      "verified_at": "2026-12-31T14:47:35Z",
-      "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138548689031381262/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138545765563666923",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138545765563666923",
-      "published_at": "2026-12-31T08:00:17Z",
-      "verified_at": "2026-12-31T14:47:35Z",
-      "excerpt": "not news, known for months insanely, we still don't know of a single large model trained on Ascend",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138545765563666923/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
