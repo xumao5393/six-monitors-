@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T19:47:13Z",
+  "checked_at": "2026-12-31T20:47:15Z",
   "ok": true,
   "partial": true,
   "mode": "full",
@@ -9,11 +9,12 @@
     "2138487329815687255": "2026-12-31T20:47:16Z",
     "2138368623244677610": "2026-12-31T21:45:24Z",
     "2138205175580168312": "2026-12-31T21:45:24Z",
-    "2138319280324133073": "2026-12-31T22:47:13Z"
+    "2138319280324133073": "2026-12-31T22:47:13Z",
+    "2138704442320986359": "2026-12-31T23:47:15Z"
   },
-  "hour_requests": 1,
+  "hour_requests": 11,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-31T19:47:13Z",
+  "fetched_at": "2026-12-31T20:47:15Z",
   "archives": [
     {
       "date": "2027-01-01",
@@ -30,7 +31,7 @@
     "state": "backoff"
   },
   "authors": {
-    "hour": 499651,
+    "hour": 499652,
     "used": 2,
     "history": {
       "vista8": {
@@ -83,7 +84,7 @@
         "latest_at": "2026-12-23T17:41:47Z"
       },
       "anthropicai": {
-        "at": 1798714034,
+        "at": 1798750035,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -301,9 +302,11 @@
         "latest_at": "2026-12-29T20:54:41Z"
       },
       "midjourney": {
-        "at": 1798646765,
-        "http": 0,
-        "state": "unavailable"
+        "at": 1798750035,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2026-12-23T03:31:03Z"
       },
       "nasa": {
         "at": 1798652830,
@@ -396,21 +399,21 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2026-12-31T19:47:13Z",
+    "checked_at": "2026-12-31T20:47:15Z",
     "batch": {
-      "lumalabsai": {
-        "at": 1798746433,
+      "midjourney": {
+        "at": 1798750035,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-29T20:54:41Z"
+        "latest_at": "2026-12-23T03:31:03Z"
       },
-      "sama": {
-        "at": 1798746433,
+      "anthropicai": {
+        "at": 1798750035,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+        "latest_at": "2026-12-23T21:17:06Z"
       }
     },
     "success": 2,
@@ -422,11 +425,11 @@
     "waiting": [],
     "reviewed_6h": 17,
     "older_only": [
+      "anthropicai",
       "demishassabis",
-      "huggingface",
       "karpathy",
       "lumalabsai",
-      "openai",
+      "midjourney",
       "sama",
       "simonw",
       "ylecun"
@@ -436,7 +439,6 @@
       "_akhaliq",
       "abskoop",
       "andrewyng",
-      "anthropicai",
       "antigravity",
       "benedictevans",
       "benthompson",
@@ -447,11 +449,12 @@
       "fchollet",
       "garymarcus",
       "googledeepmind",
+      "huggingface",
       "karminski3",
       "markgurman",
-      "midjourney",
       "nasa",
       "op7418",
+      "openai",
       "ourworldindata",
       "paulg",
       "pewresearch",
@@ -469,13 +472,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-31T19:47:13Z",
+      "checked_at": "2026-12-31T20:47:15Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-31T19:47:13Z",
+      "checked_at": "2026-12-31T20:47:15Z",
       "ok": true,
       "http": 200,
       "rows": 0
@@ -484,14 +487,17 @@
   "supplements": {
     "signal": {
       "http": 200,
-      "ok": false
+      "ok": true,
+      "generated_at": "2026-12-31T20:45:13Z",
+      "matched": 6,
+      "added": 3
     },
     "relay": {
       "http": 200,
       "ok": true,
-      "generated_at": "2026-12-31T07:06:06Z",
-      "matched": 10,
-      "added": 5
+      "generated_at": "2026-12-31T20:07:35Z",
+      "matched": 11,
+      "added": 7
     }
   },
   "link_checks": [],
@@ -505,6 +511,7 @@
     ],
     "project_verified": 42,
     "handles": [
+      "alexalbert__",
       "alibaba_cloud",
       "alibaba_qwen",
       "andrewcurran_",
@@ -538,7 +545,6 @@
       "lennysan",
       "marclou",
       "mattshumer_",
-      "natolambert",
       "nebiusai",
       "nvidia",
       "nvidiaai",
@@ -561,20 +567,20 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2026-12-31T16:27:13Z"
+    "latest_discovered_at": "2026-12-31T18:33:28Z"
   },
   "retry_after": {
     "live": "2026-12-31T20:47:35Z"
   },
   "stats": {
     "archives": 1,
-    "discovered": 204,
-    "requested": 1,
-    "confirmed": 0,
-    "reused": 60,
+    "discovered": 209,
+    "requested": 11,
+    "confirmed": 10,
+    "reused": 50,
     "rejected": 1,
     "failure_counts": {
-      "http_404": 1
+      "text": 1
     },
     "items": 60,
     "stale": 0,
@@ -583,21 +589,30 @@
     "conflicts": 0,
     "authors_within_1h": 0,
     "within_15m": 0,
-    "live_verified": 3,
-    "latest_verified_post_at": "2026-12-31T16:27:13Z",
-    "latest_post_age_seconds": 12000,
+    "live_verified": 0,
+    "latest_verified_post_at": "2026-12-31T18:33:28Z",
+    "latest_post_age_seconds": 8027,
     "within_1h": 0,
     "wire_verified": 1,
     "latest_live_candidate_at": null,
     "author_rss_verified": 7,
     "live_latest_age_seconds": null,
     "newest_checked_lag_seconds": null,
-    "supplement_failures": [
-      "signal"
-    ],
-    "supplement_verified": 2
+    "supplement_failures": [],
+    "supplement_verified": 4
   },
   "items": [
+    {
+      "id": "2138418069097906601",
+      "handle": "darioamodei",
+      "url": "https://x.com/darioamodei/status/2138418069097906601",
+      "published_at": "2026-12-30T23:32:52Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "Anthropic is making security its top priority in the new year—we’ve been reallocating some of our best capabil",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
     {
       "id": "2138673338654535745",
       "handle": "lennysan",
@@ -635,18 +650,6 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2138628870614253786",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138628870614253786",
-      "published_at": "2026-12-31T13:30:31Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "It is interesting how different DeepMind is in its public approaches to issues of alignment, AI consciousness,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138580643252744533",
       "handle": "gdb",
       "url": "https://x.com/gdb/status/2138580643252744533",
@@ -665,6 +668,17 @@
       "published_at": "2026-12-31T08:50:57Z",
       "verified_at": "2026-12-31T16:47:14Z",
       "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138524095390122229",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2138524095390122229",
+      "published_at": "2026-12-31T06:34:10Z",
+      "verified_at": "2026-12-31T17:47:16Z",
+      "excerpt": "The Labs currently decide this access. That is not an ideal situation for doing public science in a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
@@ -700,17 +714,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138418069097906601",
-      "handle": "darioamodei",
-      "url": "https://x.com/darioamodei/status/2138418069097906601",
-      "published_at": "2026-12-30T23:32:52Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "Anthropic is making security its top priority in the new year—we’ve been reallocating some of our best capabil",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
     },
     {
       "id": "2138380123267375573",
@@ -787,28 +790,28 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2138628838284558679",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2138628838284558679",
-      "published_at": "2026-12-31T13:30:23Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "🎙️ MiniCPM-o 5.5 Spotlight | PineaOps What can you build with a tiny device that has just 1GB",
+      "id": "2138705110570336332",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332",
+      "published_at": "2026-12-31T18:33:28Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "On First, if you have training turned off in Codex, we don’t use your data to train our",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "relay"
     },
     {
-      "id": "2138598223355039892",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138598223355039892",
-      "published_at": "2026-12-31T11:28:44Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "That's the community series. Next up: my own predictions for 2027.",
+      "id": "2138674043381583896",
+      "handle": "alexalbert__",
+      "url": "https://x.com/alexalbert__/status/2138674043381583896",
+      "published_at": "2026-12-31T16:30:01Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "What are your predictions for AI in 2027?",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "public_live"
+      "discovery": "signal"
     },
     {
       "id": "2138582435856318853",
@@ -821,6 +824,18 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
+    },
+    {
+      "id": "2138573892587516379",
+      "handle": "alibaba_qwen",
+      "url": "https://x.com/alibaba_qwen/status/2138573892587516379",
+      "published_at": "2026-12-31T09:52:03Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "Qwen-Audio-4-Live ranks #5 on the Artificial Analysis Speech to Speech Index and #1 on τ-Voice 2.0. Start a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "relay"
     },
     {
       "id": "2138556739373134072",
@@ -844,6 +859,17 @@
       ]
     },
     {
+      "id": "2138548462367244792",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2138548462367244792",
+      "published_at": "2026-12-31T08:11:00Z",
+      "verified_at": "2026-12-31T16:47:14Z",
+      "excerpt": "Grok 4.8 will now be Grok 5, in beta testing, no release date confirmed yet.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138545765563666923",
       "handle": "teortaxestex",
       "url": "https://x.com/teortaxestex/status/2138545765563666923",
@@ -858,6 +884,27 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138545765563666923/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138545337099001887",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2138545337099001887",
+      "published_at": "2026-12-31T07:58:35Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "🔥 MiniCPM-o 5.5 just hit #2 on @huggingface Trending Models! What a way to wrap up 2026! 🎉",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138545337099001887/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -884,17 +931,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138511056800755952",
-      "handle": "alibaba_qwen",
-      "url": "https://x.com/alibaba_qwen/status/2138511056800755952",
-      "published_at": "2026-12-31T05:42:22Z",
-      "verified_at": "2026-12-31T16:47:14Z",
-      "excerpt": "Qwen-Audio-4-ASR ranks #1 on the AA-WER Index for Speech to Text, with a 1.58% word error rate. Come",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
     },
     {
       "id": "2138507511846355185",
@@ -935,17 +971,6 @@
       "published_at": "2026-12-31T04:23:25Z",
       "verified_at": "2026-12-31T18:47:17Z",
       "excerpt": "Claude spies more than Jensen’s mistress.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138488687654748540",
-      "handle": "thsottiaux",
-      "url": "https://x.com/thsottiaux/status/2138488687654748540",
-      "published_at": "2026-12-31T04:13:28Z",
-      "verified_at": "2026-12-31T17:47:16Z",
-      "excerpt": "I want to say that we’re sorry. The amount of stuff we shipped in December is something we",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
@@ -1080,7 +1105,7 @@
       "handle": "fireworksai_hq",
       "url": "https://x.com/fireworksai_hq/status/2138444219870232804",
       "published_at": "2026-12-31T01:16:47Z",
-      "verified_at": "2026-12-31T13:47:25Z",
+      "verified_at": "2026-12-31T20:47:15Z",
       "excerpt": "NEW: Meta Muse Spark Open, now Ultra-fast. 600–800 TPS. Our fastest US model yet. Fast enough to count",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1183,18 +1208,6 @@
       ]
     },
     {
-      "id": "2138387031772328426",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2138387031772328426",
-      "published_at": "2026-12-30T21:29:32Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "The advantage: building the supply chain, recipe, and tacit knowledge that is hard to steal in it's entirety.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "relay"
-    },
-    {
       "id": "2138379662015287763",
       "handle": "qualcomm",
       "url": "https://x.com/qualcomm/status/2138379662015287763",
@@ -1233,6 +1246,27 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138487319149576467",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2138487319149576467",
+      "published_at": "2026-12-31T04:08:02Z",
+      "verified_at": "2026-12-31T18:45:24Z",
+      "excerpt": "PreciseGen A plan-and-execute framework from Adobe Research & CUHK MMLab that gives unified multimodal models ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138487319149576467/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138375715720462576",
@@ -1281,27 +1315,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138365295844896927/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138487319149576467",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138487319149576467",
-      "published_at": "2026-12-31T04:08:02Z",
-      "verified_at": "2026-12-31T18:45:24Z",
-      "excerpt": "PreciseGen A plan-and-execute framework from Adobe Research & CUHK MMLab that gives unified multimodal models ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138487319149576467/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1367,7 +1380,7 @@
       "handle": "langchain",
       "url": "https://x.com/langchain/status/2138339525151572396",
       "published_at": "2026-12-30T18:20:45Z",
-      "verified_at": "2026-12-31T13:47:25Z",
+      "verified_at": "2026-12-31T20:47:15Z",
       "excerpt": "How we built a CLI for coding agents We originally built the LangSmith CLI for engineers. But now",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1378,7 +1391,7 @@
       "handle": "nvidia",
       "url": "https://x.com/nvidia/status/2138324525242618163",
       "published_at": "2026-12-30T17:21:09Z",
-      "verified_at": "2026-12-31T13:47:25Z",
+      "verified_at": "2026-12-31T20:47:15Z",
       "excerpt": "Las Vegas, we’ll see you soon. 👀 Experience the future of AI, from work to play, with NVIDIA",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1532,23 +1545,23 @@
       ]
     },
     {
-      "id": "2138548462367244792",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138548462367244792",
-      "published_at": "2026-12-31T08:11:00Z",
-      "verified_at": "2026-12-31T16:47:14Z",
-      "excerpt": "Grok 4.8 will now be Grok 5, in beta testing, no release date confirmed yet.",
+      "id": "2138542027163816177",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2138542027163816177",
+      "published_at": "2026-12-31T07:45:26Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "Israel saved Amerikkka Iran was never about Iran… Israelis are so lucky that Americans are goyim who are",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
     },
     {
-      "id": "2138524095390122229",
+      "id": "2138523476323614865",
       "handle": "emollick",
-      "url": "https://x.com/emollick/status/2138524095390122229",
-      "published_at": "2026-12-31T06:34:10Z",
-      "verified_at": "2026-12-31T17:47:16Z",
-      "excerpt": "The Labs currently decide this access. That is not an ideal situation for doing public science in a",
+      "url": "https://x.com/emollick/status/2138523476323614865",
+      "published_at": "2026-12-31T06:31:43Z",
+      "verified_at": "2026-12-31T20:47:15Z",
+      "excerpt": "Access to frontier models is going to be a big part of scientific discovery. Some researchers have problem",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
