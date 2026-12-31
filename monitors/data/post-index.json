@@ -1,11 +1,10 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T13:47:25Z",
+  "checked_at": "2026-12-31T14:47:35Z",
   "ok": true,
   "partial": true,
   "mode": "full",
   "deferred": {
-    "2138368623244677610": "2026-12-31T14:47:13Z",
     "2138319280324133073": "2026-12-31T15:47:13Z",
     "2138613245070238175": "2026-12-31T16:47:25Z",
     "2138491208376729678": "2026-12-31T16:47:25Z",
@@ -13,11 +12,12 @@
     "2138465180149555297": "2026-12-31T16:47:25Z",
     "2138127553353195533": "2026-12-31T16:47:25Z",
     "2138613647781880011": "2026-12-31T16:47:25Z",
-    "2138582825817211085": "2026-12-31T16:47:25Z"
+    "2138582825817211085": "2026-12-31T16:47:25Z",
+    "2138368623244677610": "2026-12-31T17:47:35Z"
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2026-12-31T13:47:25Z",
+  "fetched_at": "2026-12-31T14:47:35Z",
   "archives": [
     {
       "date": "2026-12-31",
@@ -31,35 +31,21 @@
     }
   ],
   "live": {
-    "state": "ok",
-    "checked_at": "2026-12-31T13:47:25Z",
+    "state": "unavailable",
+    "checked_at": "2026-12-31T14:47:35Z",
     "streams": {
       "b": {
-        "http": 200,
-        "ok": true,
-        "latest_raw_at": "2026-12-31T13:30:23Z",
-        "raw_within_1h": 5,
-        "received": 300,
-        "matched": 110,
-        "latest_at": "2026-12-31T13:30:23Z"
-      },
-      "a": {
-        "http": 200,
-        "ok": true,
-        "latest_raw_at": "2026-12-31T13:30:31Z",
-        "raw_within_1h": 6,
-        "received": 300,
-        "matched": 105,
-        "latest_at": "2026-12-31T13:30:31Z"
+        "http": 429,
+        "ok": false
       }
     },
-    "partial": false,
-    "received": 600,
-    "matched": 125,
-    "latest_at": "2026-12-31T13:30:31Z"
+    "partial": true,
+    "received": 0,
+    "matched": 0,
+    "latest_at": null
   },
   "authors": {
-    "hour": 499645,
+    "hour": 499646,
     "used": 2,
     "history": {
       "vista8": {
@@ -198,7 +184,7 @@
         "latest_at": "2026-12-10T23:09:12Z"
       },
       "darioamodei": {
-        "at": 1798688833,
+        "at": 1798728455,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -265,10 +251,9 @@
         "retried": true
       },
       "civitai": {
-        "at": 1798620434,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798728455,
+        "http": 503,
+        "state": "unavailable"
       },
       "dummerspast39": {
         "at": 1798624033,
@@ -411,43 +396,43 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2026-12-31T13:47:25Z",
+    "checked_at": "2026-12-31T14:47:35Z",
     "batch": {
-      "huggingface": {
-        "at": 1798724845,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-04T15:49:29Z"
+      "civitai": {
+        "at": 1798728455,
+        "http": 503,
+        "state": "unavailable"
       },
-      "openai": {
-        "at": 1798724845,
+      "darioamodei": {
+        "at": 1798728455,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-23T17:41:47Z"
+        "latest_at": "2026-12-30T23:32:52Z"
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {},
-    "matched": 0,
+    "success": 1,
+    "state": "partial",
+    "reference": {
+      "5c7c461f510cd48c28e4f13f": 1798673572
+    },
+    "matched": 1,
     "added": 0,
-    "latest_at": null,
+    "latest_at": "2026-12-30T23:32:52Z",
     "waiting": [],
-    "reviewed_6h": 11,
+    "reviewed_6h": 8,
     "older_only": [
       "anthropicai",
       "antigravity",
       "benthompson",
       "drjimfan",
       "huggingface",
-      "openai",
-      "sama"
+      "openai"
     ],
     "no_current_evidence": [
       "0xink_",
       "_akhaliq",
+      "abskoop",
       "andrewyng",
       "benedictevans",
       "caseynewton",
@@ -464,6 +449,7 @@
       "karpathy",
       "lennysan",
       "lumalabsai",
+      "markgurman",
       "midjourney",
       "nasa",
       "ourworldindata",
@@ -475,6 +461,7 @@
       "rileybrown",
       "rowancheung",
       "runwayml",
+      "sama",
       "shao__meng",
       "simonw",
       "spacex",
@@ -486,16 +473,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2026-12-31T13:47:25Z",
+      "checked_at": "2026-12-31T14:47:35Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2026-12-31T13:47:25Z",
+      "checked_at": "2026-12-31T14:47:35Z",
       "ok": true,
       "http": 200,
-      "rows": 16
+      "rows": 17
     }
   },
   "supplements": {
@@ -513,22 +500,22 @@
   },
   "link_checks": [],
   "coverage": {
-    "status": "within_1h",
+    "status": "older_only",
     "roster_total": 55,
-    "roster_verified": 10,
-    "roster_discovered": 12,
+    "roster_verified": 9,
+    "roster_discovered": 10,
     "roster_unverified": [
-      "dotey",
-      "ehuanglu"
+      "minchoi"
     ],
-    "project_verified": 44,
+    "project_verified": 46,
     "handles": [
-      "abskoop",
       "alibaba_cloud",
       "alibaba_qwen",
       "andrewcurran_",
       "aravsrinivas",
+      "arena",
       "artificialanlys",
+      "baidu_inc",
       "brianroemmele",
       "cognition",
       "cohere",
@@ -536,23 +523,23 @@
       "coreweave",
       "darioamodei",
       "databricks",
+      "dotey",
+      "ehuanglu",
       "elonmusk",
       "emollick",
       "fal",
       "fireworksai_hq",
-      "github",
       "huggingpapers",
       "jeffdean",
       "jiqizhixin",
+      "kimi_moonshot",
       "kimmonismus",
       "kling_ai",
       "koltregaskes",
       "langchain",
       "levelsio",
       "marclou",
-      "markgurman",
       "mattshumer_",
-      "minchoi",
       "n8n_io",
       "natolambert",
       "nebiusai",
@@ -580,33 +567,34 @@
     ],
     "latest_discovered_at": "2026-12-31T13:30:31Z"
   },
-  "retry_after": {},
+  "retry_after": {
+    "live": "2026-12-31T20:47:35Z"
+  },
   "stats": {
     "archives": 2,
-    "discovered": 373,
+    "discovered": 308,
     "requested": 16,
-    "confirmed": 9,
-    "reused": 48,
-    "rejected": 7,
+    "confirmed": 15,
+    "reused": 45,
+    "rejected": 1,
     "failure_counts": {
-      "http_404": 1,
-      "text": 6
+      "text": 1
     },
     "items": 60,
-    "stale": 3,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 0,
     "within_15m": 0,
-    "live_verified": 30,
+    "live_verified": 25,
     "latest_verified_post_at": "2026-12-31T13:30:31Z",
-    "latest_post_age_seconds": 1014,
-    "within_1h": 2,
+    "latest_post_age_seconds": 4624,
+    "within_1h": 0,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2026-12-31T13:30:31Z",
-    "author_rss_verified": 2,
-    "live_latest_age_seconds": 1014,
+    "latest_live_candidate_at": "2026-12-31T10:26:00Z",
+    "author_rss_verified": 0,
+    "live_latest_age_seconds": 15695,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [
       "signal"
@@ -614,6 +602,38 @@
     "supplement_verified": 1
   },
   "items": [
+    {
+      "id": "2138428461983133856",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138428461983133856",
+      "published_at": "2026-12-31T00:14:10Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138345428529844415",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2138345428529844415",
+      "published_at": "2026-12-30T18:44:13Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "this is crazy.. Nvidia just dropped SceneAnything, it turns any video into 3D scene",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138345428529844415/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
     {
       "id": "2138628870614253786",
       "handle": "emollick",
@@ -627,14 +647,38 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138628838284558679",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2138628838284558679",
-      "published_at": "2026-12-31T13:30:23Z",
-      "verified_at": "2026-12-31T13:47:25Z",
-      "excerpt": "🎙️ MiniCPM-o 5.5 Spotlight | PineaOps What can you build with a tiny device that has just 1GB",
+      "id": "2138581224855834645",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2138581224855834645",
+      "published_at": "2026-12-31T10:21:11Z",
+      "verified_at": "2026-12-31T10:47:14Z",
+      "excerpt": "这个用 6.3 Astra 做的游戏可以啊 只有在角色手电筒照到的地方才会运动，物理效果相当顶",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138566084261298636",
+      "handle": "testingcatalog",
+      "url": "https://x.com/testingcatalog/status/2138566084261298636",
+      "published_at": "2026-12-31T09:21:01Z",
+      "verified_at": "2026-12-31T11:47:13Z",
+      "excerpt": "ICYMI 👀: SeedWorld 1.0 Preview from ByteDance has been announced! It is a world model that can be",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138558516587843681",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138558516587843681",
+      "published_at": "2026-12-31T08:50:57Z",
+      "verified_at": "2026-12-31T10:47:14Z",
+      "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -661,52 +705,45 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138581224855834645",
-      "handle": "op7418",
-      "url": "https://x.com/op7418/status/2138581224855834645",
-      "published_at": "2026-12-31T10:21:11Z",
-      "verified_at": "2026-12-31T10:47:14Z",
-      "excerpt": "这个用 6.3 Astra 做的游戏可以啊 只有在角色手电筒照到的地方才会运动，物理效果相当顶",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138558516587843681",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138558516587843681",
-      "published_at": "2026-12-31T08:50:57Z",
-      "verified_at": "2026-12-31T10:47:14Z",
-      "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
+      "id": "2138462900499120312",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2138462900499120312",
+      "published_at": "2026-12-31T02:31:00Z",
+      "verified_at": "2026-12-31T12:47:13Z",
+      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138628838284558679",
+      "handle": "openbmb",
+      "url": "https://x.com/openbmb/status/2138628838284558679",
+      "published_at": "2026-12-31T13:30:23Z",
+      "verified_at": "2026-12-31T13:47:25Z",
+      "excerpt": "🎙️ MiniCPM-o 5.5 Spotlight | PineaOps What can you build with a tiny device that has just 1GB",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2138540967926051001",
-      "handle": "abskoop",
-      "url": "https://x.com/abskoop/status/2138540967926051001",
-      "published_at": "2026-12-31T07:41:13Z",
-      "verified_at": "2026-12-31T08:30:37Z",
-      "excerpt": "Happy New Year 2027 🎉 X 的2027新年点赞👍特效 祝福X友们🫶",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2138469453650366824",
-      "handle": "markgurman",
-      "url": "https://x.com/markgurman/status/2138469453650366824",
-      "published_at": "2026-12-31T02:57:03Z",
-      "verified_at": "2026-12-31T08:47:09Z",
-      "excerpt": "Special Power On Podcast filmed at CES next week, and the newsletter is back in action starting Sunday",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2138611295821959203",
@@ -757,6 +794,18 @@
       "discovery": "watch"
     },
     {
+      "id": "2138580899876978815",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2138580899876978815",
+      "published_at": "2026-12-31T10:19:54Z",
+      "verified_at": "2026-12-31T10:47:14Z",
+      "excerpt": "also: an interesting question is why WSJ leaks this now. Maybe Ze wants to be rid of Budanov,",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138573892587516379",
       "handle": "alibaba_qwen",
       "url": "https://x.com/alibaba_qwen/status/2138573892587516379",
@@ -797,12 +846,11 @@
       "handle": "alibaba_cloud",
       "url": "https://x.com/alibaba_cloud/status/2138556739373134072",
       "published_at": "2026-12-31T08:43:53Z",
-      "verified_at": "2026-12-31T08:47:09Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
@@ -909,6 +957,28 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138478752854057070",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138478752854057070",
+      "published_at": "2026-12-31T03:34:00Z",
+      "verified_at": "2026-12-31T12:47:13Z",
+      "excerpt": "现在的 Coding Agent 修改模型权重，已经精细到什么程度了？ 可以让一个模型改变什么时候停止回答，同时保证在停止之前，连生成的一个 Token 都不变（贪心解码下）。 浙大等团队最近的论文《When Agent",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138478752854057070/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138475914967330927",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2138475914967330927",
@@ -937,12 +1007,11 @@
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2138456364330443216",
       "published_at": "2026-12-31T02:05:02Z",
-      "verified_at": "2026-12-31T08:47:09Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "guys, Pangram has a shockingly high false positive rate. They're advertising sentence level detection!??! do y",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "prefix_chars": 24
     },
     {
       "id": "2138450237555630368",
@@ -1019,30 +1088,6 @@
       ]
     },
     {
-      "id": "2138430199108903059",
-      "handle": "openclaw",
-      "url": "https://x.com/openclaw/status/2138430199108903059",
-      "published_at": "2026-12-31T00:21:04Z",
-      "verified_at": "2026-12-31T08:47:09Z",
-      "excerpt": "How young is too young to give your kid a claw?",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138426186900402504",
-      "handle": "github",
-      "url": "https://x.com/github/status/2138426186900402504",
-      "published_at": "2026-12-31T00:05:07Z",
-      "verified_at": "2026-12-31T08:47:09Z",
-      "excerpt": "➡️ Just a couple more days to save on GitHub Copilot code review this month. 👀 Get 30%",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138422641191227482",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2138422641191227482",
@@ -1069,7 +1114,7 @@
       "handle": "nebiusai",
       "url": "https://x.com/nebiusai/status/2138400822757048356",
       "published_at": "2026-12-30T22:24:20Z",
-      "verified_at": "2026-12-31T08:30:37Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "Fast iteration is how developers turn a hack into a worthy product. Here's @dN0t and @devopsjacquie on making",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1191,6 +1236,17 @@
       ]
     },
     {
+      "id": "2138356989734347263",
+      "handle": "openclaw",
+      "url": "https://x.com/openclaw/status/2138356989734347263",
+      "published_at": "2026-12-30T19:30:09Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Treg might be the OpenClaw plugin you didn’t know you needed | ClawCast #20",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138353213078200821",
       "handle": "coreweave",
       "url": "https://x.com/coreweave/status/2138353213078200821",
@@ -1216,7 +1272,7 @@
       "handle": "cognition",
       "url": "https://x.com/cognition/status/2138351947912552766",
       "published_at": "2026-12-30T19:10:07Z",
-      "verified_at": "2026-12-31T08:30:37Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "Try at . Much more coming in 2027.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1227,7 +1283,7 @@
       "handle": "cohere",
       "url": "https://x.com/cohere/status/2138341850797023542",
       "published_at": "2026-12-30T18:30:00Z",
-      "verified_at": "2026-12-31T08:30:37Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "Proud that Transcribe 2 and Nano are graded among the best open STT models, setting a new frontier",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1266,11 +1322,32 @@
       ]
     },
     {
+      "id": "2138317616515317847",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138317616515317847",
+      "published_at": "2026-12-30T16:53:42Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Watch AI progress over the last year through games developed on Arena. We compared 29 builds of 3",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138317616515317847/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138312919737618667",
       "handle": "databricks",
       "url": "https://x.com/databricks/status/2138312919737618667",
       "published_at": "2026-12-30T16:35:02Z",
-      "verified_at": "2026-12-31T08:30:37Z",
+      "verified_at": "2026-12-31T14:47:35Z",
       "excerpt": "A little cheat sheet for your next build: • App backends, agent memory and fast lookups → Lakebase",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
@@ -1329,36 +1406,62 @@
       ]
     },
     {
+      "id": "2138270493421527374",
+      "handle": "baidu_inc",
+      "url": "https://x.com/baidu_inc/status/2138270493421527374",
+      "published_at": "2026-12-30T13:46:27Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Yesterday in Al Barsha, around 80 community seniors hopped aboard Apollo Go for a fully autonomous ride around",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138270493421527374/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        },
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138270493421527374/image_1.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138263485113131297",
+      "handle": "kimi_moonshot",
+      "url": "https://x.com/kimi_moonshot/status/2138263485113131297",
+      "published_at": "2026-12-30T13:18:36Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "API user can access and use Kimi Life Science Plugins right now via Kimi Hosted Agents. Check out",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-30",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138263485113131297/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138597062367429015",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2138597062367429015",
       "published_at": "2026-12-31T11:24:07Z",
       "verified_at": "2026-12-31T11:47:13Z",
       "excerpt": "I asked for a mobile friendly version.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138566084261298636",
-      "handle": "testingcatalog",
-      "url": "https://x.com/testingcatalog/status/2138566084261298636",
-      "published_at": "2026-12-31T09:21:01Z",
-      "verified_at": "2026-12-31T11:47:13Z",
-      "excerpt": "ICYMI 👀: SeedWorld 1.0 Preview from ByteDance has been announced! It is a world model that can be",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138580899876978815",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138580899876978815",
-      "published_at": "2026-12-31T10:19:54Z",
-      "verified_at": "2026-12-31T10:47:14Z",
-      "excerpt": "also: an interesting question is why WSJ leaks this now. Maybe Ze wants to be rid of Budanov,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1377,21 +1480,20 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138545337099001887",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2138545337099001887",
-      "published_at": "2026-12-31T07:58:35Z",
-      "verified_at": "2026-12-31T08:30:37Z",
-      "excerpt": "🔥 MiniCPM-o 5.5 just hit #2 on @huggingface Trending Models! What a way to wrap up 2026! 🎉",
+      "id": "2138558513500598636",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138558513500598636",
+      "published_at": "2026-12-31T08:50:56Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "Qwen Audio 4 Live (alpha) costs $2.34 per hour of input audio, the cheapest of the Index top",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138545337099001887/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138558513500598636/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1399,12 +1501,12 @@
       ]
     },
     {
-      "id": "2138462900499120312",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2138462900499120312",
-      "published_at": "2026-12-31T02:31:00Z",
-      "verified_at": "2026-12-31T12:47:13Z",
-      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
+      "id": "2138548689031381262",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2138548689031381262",
+      "published_at": "2026-12-31T08:11:54Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
@@ -1412,15 +1514,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138548689031381262/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1428,104 +1522,25 @@
       ]
     },
     {
-      "id": "2138478752854057070",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138478752854057070",
-      "published_at": "2026-12-31T03:34:00Z",
-      "verified_at": "2026-12-31T12:47:13Z",
-      "excerpt": "现在的 Coding Agent 修改模型权重，已经精细到什么程度了？ 可以让一个模型改变什么时候停止回答，同时保证在停止之前，连生成的一个 Token 都不变（贪心解码下）。 浙大等团队最近的论文《When Agent",
+      "id": "2138545765563666923",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2138545765563666923",
+      "published_at": "2026-12-31T08:00:17Z",
+      "verified_at": "2026-12-31T14:47:35Z",
+      "excerpt": "not news, known for months insanely, we still don't know of a single large model trained on Ascend",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138478752854057070/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138545765563666923/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138127551398654384",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2138127551398654384",
-      "published_at": "2026-12-30T04:18:27Z",
-      "verified_at": "2026-12-31T08:30:37Z",
-      "excerpt": "1X started delivering NEO humanoid robots into real homes. It steps out of its shipping box, pairs to",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-30",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138127551398654384/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138345428529844415",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2138345428529844415",
-      "published_at": "2026-12-30T18:44:13Z",
-      "verified_at": "2026-12-31T07:47:16Z",
-      "excerpt": "this is crazy.. Nvidia just dropped SceneAnything, it turns any video into 3D scene",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138345428529844415/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2138428461983133856",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138428461983133856",
-      "published_at": "2026-12-31T00:14:10Z",
-      "verified_at": "2026-12-31T07:47:16Z",
-      "excerpt": "Tibo 澄清了，并不是 GPT-6.3 Astra 降智或者路由到 Luna，而是用 Luna 来生成标题和其他一些小任务。类似于 Claude Code 一直用 Haiku 做这些事情。 这应该没什么问题。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2138317616515317847",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2138317616515317847",
-      "published_at": "2026-12-30T16:53:42Z",
-      "verified_at": "2026-12-31T07:47:16Z",
-      "excerpt": "Watch AI progress over the last year through games developed on Arena. We compared 29 builds of 3",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138317616515317847/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
