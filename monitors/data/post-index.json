@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T05:47:13Z",
+  "checked_at": "2027-01-01T06:47:10Z",
   "ok": true,
   "partial": false,
   "mode": "full",
@@ -12,11 +12,13 @@
     "2138368623244677610": "2027-01-01T07:47:08Z",
     "2138760026294718960": "2027-01-01T07:47:08Z",
     "2138862670401171589": "2027-01-01T08:47:13Z",
-    "2138791397616484504": "2027-01-01T08:47:13Z"
+    "2138791397616484504": "2027-01-01T08:47:13Z",
+    "2138754888418893917": "2027-01-01T09:47:10Z",
+    "2138681634773729535": "2027-01-01T09:47:10Z"
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-01T05:47:13Z",
+  "fetched_at": "2027-01-01T06:47:10Z",
   "archives": [
     {
       "date": "2027-01-01",
@@ -31,34 +33,34 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-01T05:47:13Z",
+    "checked_at": "2027-01-01T06:47:10Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T05:42:59Z",
-        "raw_within_1h": 16,
+        "latest_raw_at": "2027-01-01T06:26:23Z",
+        "raw_within_1h": 5,
         "received": 300,
-        "matched": 130,
-        "latest_at": "2027-01-01T05:39:34Z"
+        "matched": 125,
+        "latest_at": "2027-01-01T06:26:23Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T05:42:59Z",
-        "raw_within_1h": 11,
+        "latest_raw_at": "2027-01-01T06:30:00Z",
+        "raw_within_1h": 12,
         "received": 300,
-        "matched": 136,
-        "latest_at": "2027-01-01T05:39:34Z"
+        "matched": 122,
+        "latest_at": "2027-01-01T06:26:23Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 144,
-    "latest_at": "2027-01-01T05:39:34Z"
+    "matched": 132,
+    "latest_at": "2027-01-01T06:26:23Z"
   },
   "authors": {
-    "hour": 499661,
+    "hour": 499662,
     "used": 2,
     "history": {
       "vista8": {
@@ -76,11 +78,9 @@
         "latest_at": "2026-12-31T09:37:34Z"
       },
       "karpathy": {
-        "at": 1798742724,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-11-26T02:31:52Z"
+        "at": 1798786030,
+        "http": 0,
+        "state": "unavailable"
       },
       "sama": {
         "at": 1798746433,
@@ -394,9 +394,10 @@
         "retried": true
       },
       "shao__meng": {
-        "at": 1798680597,
+        "at": 1798786030,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "spacex": {
         "at": 1798681632,
@@ -427,16 +428,16 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2027-01-01T05:47:13Z",
+    "checked_at": "2027-01-01T06:47:10Z",
     "batch": {
-      "runwayml": {
-        "at": 1798782433,
+      "shao__meng": {
+        "at": 1798786030,
         "http": 0,
         "state": "unavailable",
         "retried": true
       },
-      "rileybrown": {
-        "at": 1798782433,
+      "karpathy": {
+        "at": 1798786030,
         "http": 0,
         "state": "unavailable"
       }
@@ -448,12 +449,10 @@
     "added": 0,
     "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 9,
+    "reviewed_6h": 7,
     "older_only": [
       "_akhaliq",
       "demishassabis",
-      "openai",
-      "ourworldindata",
       "pewresearch",
       "pika_labs"
     ],
@@ -469,6 +468,7 @@
       "drfeifei",
       "drjimfan",
       "dummerspast39",
+      "ehuanglu",
       "garymarcus",
       "googledeepmind",
       "hbcoop_",
@@ -481,6 +481,8 @@
       "midjourney",
       "nasa",
       "op7418",
+      "openai",
+      "ourworldindata",
       "paulg",
       "rileybrown",
       "rowancheung",
@@ -495,16 +497,16 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-01T05:47:13Z",
+      "checked_at": "2027-01-01T06:47:10Z",
       "ok": true,
       "http": 200,
       "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-01T05:47:13Z",
+      "checked_at": "2027-01-01T06:47:10Z",
       "ok": true,
       "http": 200,
-      "rows": 5
+      "rows": 4
     }
   },
   "supplements": {
@@ -527,14 +529,13 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 16,
+    "roster_verified": 14,
+    "roster_discovered": 15,
     "roster_unverified": [
       "minchoi"
     ],
-    "project_verified": 27,
+    "project_verified": 30,
     "handles": [
-      "alibaba_qwen",
       "amd",
       "andrewcurran_",
       "anthropicai",
@@ -542,14 +543,17 @@
       "arena",
       "artificialanlys",
       "brianroemmele",
+      "coreweave",
       "darioamodei",
+      "databricks",
       "dotey",
-      "ehuanglu",
       "elonmusk",
       "emollick",
       "fchollet",
+      "fireworksai_hq",
       "gdb",
-      "huggingpapers",
+      "gregisenberg",
+      "grok",
       "jiqizhixin",
       "kimmonismus",
       "kling_ai",
@@ -557,14 +561,13 @@
       "lumalabsai",
       "mattshumer_",
       "natolambert",
-      "nebiusai",
-      "openbmb",
+      "nvidia",
       "openclaw",
       "polymarket",
       "rainmaker1973",
       "rasbt",
       "sakanaailabs",
-      "sawyermerritt",
+      "satyanadella",
       "scaling01",
       "scobleizer",
       "simonw",
@@ -572,17 +575,18 @@
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
+      "togethercompute",
       "venturetwins",
       "vista8",
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-01T05:39:34Z"
+    "latest_discovered_at": "2027-01-01T06:26:23Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 433,
+    "discovered": 418,
     "requested": 16,
     "confirmed": 14,
     "reused": 46,
@@ -595,76 +599,52 @@
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 4,
-    "within_15m": 1,
-    "live_verified": 31,
-    "latest_verified_post_at": "2027-01-01T05:39:34Z",
-    "latest_post_age_seconds": 459,
-    "within_1h": 5,
-    "wire_verified": 0,
-    "latest_live_candidate_at": "2027-01-01T05:39:34Z",
+    "authors_within_1h": 1,
+    "within_15m": 0,
+    "live_verified": 34,
+    "latest_verified_post_at": "2027-01-01T06:26:23Z",
+    "latest_post_age_seconds": 1247,
+    "within_1h": 2,
+    "wire_verified": 1,
+    "latest_live_candidate_at": "2027-01-01T06:26:23Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 459,
+    "live_latest_age_seconds": 1247,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
     {
-      "id": "2138872740509806606",
-      "handle": "openclaw",
-      "url": "https://x.com/openclaw/status/2138872740509806606",
-      "published_at": "2027-01-01T05:39:34Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "We saw this coming when we got that infamous cease-and-desist letter. 🙊",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138870333818167748",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138870333818167748",
-      "published_at": "2027-01-01T05:30:00Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "这两天刷到满屏的 Heuristic Learning demo，我就知道这类论文很快就会出来，没想到这么快 😇 Enjoy !",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138866424785350737",
+      "id": "2138884523572289681",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138866424785350737",
-      "published_at": "2027-01-01T05:14:28Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "there is only one continent-sized East Asian country. I bet this profound intellect has never considered that",
+      "url": "https://x.com/teortaxestex/status/2138884523572289681",
+      "published_at": "2027-01-01T06:26:23Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "as well as Elon has done with Grok 1.8T and soon Grok 3.6T (will it be called \"Grok",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138862804455047481",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2138862804455047481",
-      "published_at": "2027-01-01T05:00:05Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "A little last-minute rush before the year turns. Hope you're all making it to 2027 with a smile!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138865224254136702",
+      "id": "2138884182797676746",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138865224254136702",
-      "published_at": "2027-01-01T05:09:42Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "amazing meltdown. Everyone in comments telling him \"HSR is great actually\", he even says himself he likes HSR,",
+      "url": "https://x.com/teortaxestex/status/2138884182797676746",
+      "published_at": "2027-01-01T06:25:02Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "4 is top tier analysis, not even kidding expect tighter capital controls I guess",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138870207028543833",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138870207028543833",
+      "published_at": "2027-01-01T05:29:30Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "I have found the true purpose for 3D printers: printing accessories for your New Year's Eve #lemonpigs",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -775,25 +755,16 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138710960751906900",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138710960751906900",
-      "published_at": "2026-12-31T18:56:43Z",
-      "verified_at": "2027-01-01T02:47:09Z",
-      "excerpt": "I didn't do this entirely by voice, but here's a 3D printed pelican playing a trumpet - design",
+      "id": "2138742876133568988",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2138742876133568988",
+      "published_at": "2026-12-31T21:03:32Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "Actually, research and engineering/development were completely separate organizations at Bell Labs. In the lat",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
+      "archive_date": null,
       "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138710960751906900/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "discovery": "public_live"
     },
     {
       "id": "2138706067760841091",
@@ -858,18 +829,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138742876133568988",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2138742876133568988",
-      "published_at": "2026-12-31T21:03:32Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Actually, research and engineering/development were completely separate organizations at Bell Labs. In the lat",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138418069097906601",
       "handle": "darioamodei",
       "url": "https://x.com/darioamodei/status/2138418069097906601",
@@ -881,25 +840,64 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138345428529844415",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2138345428529844415",
-      "published_at": "2026-12-30T18:44:13Z",
-      "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "this is crazy.. Nvidia just dropped SceneAnything, it turns any video into 3D scene",
+      "id": "2138873646311764076",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138873646311764076",
+      "published_at": "2027-01-01T05:43:10Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "Happy New Year! Out with the old and in with 1977! 2027 will be your year! I have",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
+      "archive_date": null,
       "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/30/2138345428529844415/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138872740509806606",
+      "handle": "openclaw",
+      "url": "https://x.com/openclaw/status/2138872740509806606",
+      "published_at": "2027-01-01T05:39:34Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "We saw this coming when we got that infamous cease-and-desist letter. 🙊",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138871308331160024",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2138871308331160024",
+      "published_at": "2027-01-01T05:33:52Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "today i was randomly reminded that i vibe named my own neighborhood of san francisco and the nytimes",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138870333818167748",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138870333818167748",
+      "published_at": "2027-01-01T05:30:00Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "这两天刷到满屏的 Heuristic Learning demo，我就知道这类论文很快就会出来，没想到这么快 😇 Enjoy !",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138862804455047481",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2138862804455047481",
+      "published_at": "2027-01-01T05:00:05Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "A little last-minute rush before the year turns. Hope you're all making it to 2027 with a smile!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138853756959944747",
@@ -914,12 +912,12 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138848616077017539",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138848616077017539",
-      "published_at": "2027-01-01T04:03:42Z",
-      "verified_at": "2027-01-01T05:47:13Z",
-      "excerpt": "Tonight’s AI signal is up! Tune in!",
+      "id": "2138853568144892049",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2138853568144892049",
+      "published_at": "2027-01-01T04:23:23Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "Ugh, my head. Even with the models helping some is this is wrecking me. We're going to need",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -956,18 +954,6 @@
       "published_at": "2027-01-01T02:21:05Z",
       "verified_at": "2027-01-01T04:47:08Z",
       "excerpt": "Happy new year. We have a lot of hard problems to solve as an industry, and we need",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138809718495998235",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2138809718495998235",
-      "published_at": "2027-01-01T01:29:08Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "So many people are convinced these are people in robot suits.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1080,6 +1066,125 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138742482674540769",
+      "handle": "grok",
+      "url": "https://x.com/grok/status/2138742482674540769",
+      "published_at": "2026-12-31T21:01:58Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "Introducing Grok 5, now available in beta",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138738489374245137",
+      "handle": "satyanadella",
+      "url": "https://x.com/satyanadella/status/2138738489374245137",
+      "published_at": "2026-12-31T20:46:06Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "MAI Cyber 2 Flash is now in MDASH. Our focus is making sure going into 27, we continuously",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138732196953309309",
+      "handle": "coreweave",
+      "url": "https://x.com/coreweave/status/2138732196953309309",
+      "published_at": "2026-12-31T20:21:06Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "This run failed before training began because a file called tokenizer.pkl was missing. The training code needs",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138732196953309309/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138726601861005525",
+      "handle": "fireworksai_hq",
+      "url": "https://x.com/fireworksai_hq/status/2138726601861005525",
+      "published_at": "2026-12-31T19:58:52Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "It works. Straiker post-trained a 27B open model and cut policy oversteps from 54% to 8% — below",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138721438525751578",
+      "handle": "gregisenberg",
+      "url": "https://x.com/gregisenberg/status/2138721438525751578",
+      "published_at": "2026-12-31T19:38:21Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "how to build a 1 person business with ai agents in 2027",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "watch"
+    },
+    {
+      "id": "2138689350909173836",
+      "handle": "togethercompute",
+      "url": "https://x.com/togethercompute/status/2138689350909173836",
+      "published_at": "2026-12-31T17:30:50Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "here’s everything we shipped at together in 2026! 0:00 models 0:10 inference 1:22 together compiler 1:46 resea",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138689350909173836/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138687148886761526",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2138687148886761526",
+      "published_at": "2026-12-31T17:22:05Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "We ran 22 analytical queries on the same data. The full suite took 96.4 seconds on Lakebase Postgres",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138687148886761526/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138685368434036912",
+      "handle": "nvidia",
+      "url": "https://x.com/nvidia/status/2138685368434036912",
+      "published_at": "2026-12-31T17:15:01Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "Your #CES2027 side quest starts on Wednesday. 🎮 Scan an Explore to Win sign, dive into the journey",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
       "id": "2138651648063140322",
       "handle": "sakanaailabs",
       "url": "https://x.com/sakanaailabs/status/2138651648063140322",
@@ -1122,18 +1227,6 @@
       ]
     },
     {
-      "id": "2138855238153199827",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138855238153199827",
-      "published_at": "2027-01-01T04:30:01Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "大家也多关注关注国产开源大模型吧。 中国电信 12 月 30 日开源的 Xing4.1-Flash，是用 8192 张国产昇腾 910C 搭配 MindSpore 框架训练出来的。 285B 总参数，17B 激活参数，原",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138821974142898681",
       "handle": "polymarket",
       "url": "https://x.com/polymarket/status/2138821974142898681",
@@ -1146,12 +1239,24 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2138787146429288904",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138787146429288904",
-      "published_at": "2026-12-31T23:59:27Z",
-      "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "建议定期检查一下自己的 ~/.agents/skills ~/.claude/skills ~/.codex/skills 一不小心，里面会有好多没必要的 skills，该删的删，不然浪费你的上下文空间",
+      "id": "2138855238153199827",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138855238153199827",
+      "published_at": "2027-01-01T04:30:01Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "大家也多关注关注国产开源大模型吧。 中国电信 12 月 30 日开源的 Xing4.1-Flash，是用 8192 张国产昇腾 910C 搭配 MindSpore 框架训练出来的。 285B 总参数，17B 激活参数，原",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138848616077017539",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138848616077017539",
+      "published_at": "2027-01-01T04:03:42Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Tonight’s AI signal is up! Tune in!",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1170,24 +1275,36 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138840698397090033",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138840698397090033",
-      "published_at": "2027-01-01T03:32:14Z",
-      "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "This is an absolute awesome outcome! Grok will become the reference top line cloud AI platform. At that",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138821904484155655",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2138821904484155655",
       "published_at": "2027-01-01T02:17:34Z",
       "verified_at": "2027-01-01T04:47:08Z",
       "excerpt": "never a dull moment in AI - a legitimate new frontier lab, on the last day of 2026.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138809718495998235",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2138809718495998235",
+      "published_at": "2027-01-01T01:29:08Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "So many people are convinced these are people in robot suits.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138787146429288904",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2138787146429288904",
+      "published_at": "2026-12-31T23:59:27Z",
+      "verified_at": "2027-01-01T03:47:17Z",
+      "excerpt": "建议定期检查一下自己的 ~/.agents/skills ~/.claude/skills ~/.codex/skills 一不小心，里面会有好多没必要的 skills，该删的删，不然浪费你的上下文空间",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1219,27 +1336,6 @@
           "type": "image",
           "kind": "post_preview",
           "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138789802745237835/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138771688888340815",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138771688888340815",
-      "published_at": "2026-12-31T22:58:01Z",
-      "verified_at": "2027-01-01T02:47:09Z",
-      "excerpt": "Happy New Year, everyone! 🎉 Wishing you all a happy, healthy and brilliant 2027.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138771688888340815/image_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1280,6 +1376,48 @@
       ]
     },
     {
+      "id": "2138710960751906900",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138710960751906900",
+      "published_at": "2026-12-31T18:56:43Z",
+      "verified_at": "2027-01-01T02:47:09Z",
+      "excerpt": "I didn't do this entirely by voice, but here's a 3D printed pelican playing a trumpet - design",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138710960751906900/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138771688888340815",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2138771688888340815",
+      "published_at": "2026-12-31T22:58:01Z",
+      "verified_at": "2027-01-01T02:47:09Z",
+      "excerpt": "Happy New Year, everyone! 🎉 Wishing you all a happy, healthy and brilliant 2027.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138771688888340815/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138628870614253786",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2138628870614253786",
@@ -1301,156 +1439,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2138558516587843681",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138558516587843681",
-      "published_at": "2026-12-31T08:50:57Z",
-      "verified_at": "2026-12-31T23:47:14Z",
-      "excerpt": "Compare Qwen Audio 4 Live (alpha) to other Speech to Speech models: Speech Agent Arena leaderboard: Methodolog",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138664527227166812",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2138664527227166812",
-      "published_at": "2026-12-31T15:52:12Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "Would be cool if Tesla sold this retractable sunshade for the Model Y to the US too. They",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138664527227166812/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138661772286370098",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2138661772286370098",
-      "published_at": "2026-12-31T15:41:15Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "Watch the full bunq story: Join the Nebius AI Builder Program to claim $25 in free Token Factory",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138650385099190685",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2138650385099190685",
-      "published_at": "2026-12-31T14:56:00Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "Insane. This is done with GPT-6.3 Astra. Now imagine GPT-Ada 2027.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138650385099190685/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138636558827958570",
-      "handle": "openbmb",
-      "url": "https://x.com/openbmb/status/2138636558827958570",
-      "published_at": "2026-12-31T14:01:04Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "🎙️ MiniCPM-o 5.5 Spotlight | PineaFresh 🥬 What’s in your fridge, how long has it been there, and",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138636558827958570/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138608477509447696",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2138608477509447696",
-      "published_at": "2026-12-31T12:09:29Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "Paper: Dataset & 792 public trajectories: Top model Claude Opus 5.6 averages only 62.34/100",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138511056800755952",
-      "handle": "alibaba_qwen",
-      "url": "https://x.com/alibaba_qwen/status/2138511056800755952",
-      "published_at": "2026-12-31T05:42:22Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "Qwen-Audio-4-ASR ranks #1 on the AA-WER Index for Speech to Text, with a 1.58% word error rate. Come",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138491670186619390",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2138491670186619390",
-      "published_at": "2026-12-31T04:25:20Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "Meet the six creators featured in A Moment That Feels Like Me 🎬 YUUUKI ( @yuuuki_ai ) Leedain",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138475914967330927",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2138475914967330927",
-      "published_at": "2026-12-31T03:22:43Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "Most people still don’t realize that Grok @Bot can both save and earn you money. A friend of",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138462208028004575",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2138462208028004575",
-      "published_at": "2026-12-31T02:28:15Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "David Sachs says the @Tesla Cybercab was the best new tech in 2026: \"I think people are sleeping",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462208028004575/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
