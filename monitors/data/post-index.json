@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T07:47:19Z",
+  "checked_at": "2027-01-01T08:18:55Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2138862670401171589": "2027-01-01T08:47:13Z",
     "2138791397616484504": "2027-01-01T08:47:13Z",
@@ -12,51 +12,40 @@
     "2138900582991605781": "2027-01-01T10:47:19Z",
     "2138891503489765831": "2027-01-01T10:47:19Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 3,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-01T07:47:19Z",
-  "archives": [
-    {
-      "date": "2027-01-01",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2026-12-31",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2027-01-01T08:18:55Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-01T07:47:19Z",
+    "checked_at": "2027-01-01T08:18:55Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T07:30:12Z",
-        "raw_within_1h": 13,
+        "latest_raw_at": "2027-01-01T08:13:53Z",
+        "raw_within_1h": 15,
         "received": 300,
-        "matched": 125,
-        "latest_at": "2027-01-01T07:30:12Z"
+        "matched": 130,
+        "latest_at": "2027-01-01T08:13:53Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T07:30:12Z",
-        "raw_within_1h": 14,
+        "latest_raw_at": "2027-01-01T08:13:53Z",
+        "raw_within_1h": 21,
         "received": 300,
-        "matched": 130,
-        "latest_at": "2027-01-01T07:30:12Z"
+        "matched": 122,
+        "latest_at": "2027-01-01T08:13:53Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 140,
-    "latest_at": "2027-01-01T07:30:12Z"
+    "matched": 143,
+    "latest_at": "2027-01-01T08:13:53Z"
   },
   "authors": {
-    "hour": 499663,
+    "hour": 499664,
     "used": 2,
     "history": {
       "vista8": {
@@ -105,11 +94,9 @@
         "latest_at": "2026-12-23T17:41:47Z"
       },
       "anthropicai": {
-        "at": 1798750035,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-23T21:17:06Z"
+        "at": 1798791535,
+        "http": 0,
+        "state": "unavailable"
       },
       "googledeepmind": {
         "at": 1798755297,
@@ -401,11 +388,9 @@
         "state": "unavailable"
       },
       "techhalla": {
-        "at": 1798684921,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-31T00:29:23Z"
+        "at": 1798791535,
+        "http": 0,
+        "state": "unavailable"
       },
       "umesh_ai": {
         "at": 1798685233,
@@ -422,23 +407,21 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2027-01-01T07:47:19Z",
+    "checked_at": "2027-01-01T08:18:55Z",
     "batch": {
-      "spacex": {
-        "at": 1798789639,
+      "techhalla": {
+        "at": 1798791535,
         "http": 0,
         "state": "unavailable"
       },
-      "sama": {
-        "at": 1798789639,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+      "anthropicai": {
+        "at": 1798791535,
+        "http": 0,
+        "state": "unavailable"
       }
     },
-    "success": 1,
-    "state": "partial",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -490,33 +473,19 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-01T07:47:19Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2027-01-01T08:18:55Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-01T07:47:19Z",
+      "checked_at": "2027-01-01T08:18:55Z",
       "ok": true,
       "http": 200,
       "rows": 1
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-31T20:45:13Z",
-      "matched": 6,
-      "added": 3
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2027-01-01T07:31:24Z",
-      "matched": 13,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -575,94 +544,79 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-01T07:30:12Z"
+    "latest_discovered_at": "2027-01-01T08:13:53Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 411,
-    "requested": 16,
-    "confirmed": 14,
-    "reused": 46,
-    "rejected": 2,
-    "failure_counts": {
-      "text": 2
-    },
+    "archives": 0,
+    "discovered": 143,
+    "requested": 3,
+    "confirmed": 3,
+    "reused": 57,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 3,
-    "within_15m": 0,
-    "live_verified": 39,
-    "latest_verified_post_at": "2027-01-01T07:28:30Z",
-    "latest_post_age_seconds": 1129,
-    "within_1h": 5,
+    "authors_within_1h": 2,
+    "within_15m": 1,
+    "live_verified": 40,
+    "latest_verified_post_at": "2027-01-01T08:13:53Z",
+    "latest_post_age_seconds": 302,
+    "within_1h": 3,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2027-01-01T07:30:12Z",
+    "latest_live_candidate_at": "2027-01-01T08:13:53Z",
     "author_rss_verified": 2,
-    "live_latest_age_seconds": 1027,
-    "newest_checked_lag_seconds": 102,
+    "live_latest_age_seconds": 302,
+    "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2138896518803558498",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138896518803558498",
-      "published_at": "2027-01-01T07:14:03Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "Stunning.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 8,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138896179593105735",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138896179593105735",
-      "published_at": "2027-01-01T07:12:42Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "咱们国人说的年底，当然得按农历算啦 这个月要迎来一波国模发布潮了 好戏才刚刚开始",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138900156942790772",
+      "id": "2138911576279159022",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138900156942790772",
-      "published_at": "2027-01-01T07:28:30Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "FUCK YOU AND YOUR ENTIRE CULTURE Death worshippers. You will be forced to apologize.",
+      "url": "https://x.com/teortaxestex/status/2138911576279159022",
+      "published_at": "2027-01-01T08:13:53Z",
+      "verified_at": "2027-01-01T08:18:55Z",
+      "excerpt": "Europeans have extremely free information The news outlets are also highly responsible They don’t just push so",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138898748587835590",
+      "id": "2138902402569032137",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2138902402569032137",
+      "published_at": "2027-01-01T07:37:26Z",
+      "verified_at": "2027-01-01T08:18:55Z",
+      "excerpt": "„It’s been a tough process, and we’ve found some mistakes.” Yeah no. I’d say that’s an outright lie.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138908927228051717",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138898748587835590",
-      "published_at": "2027-01-01T07:22:55Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "I think people who fear open models very much have not yet realized why Google and SXSI are",
+      "url": "https://x.com/teortaxestex/status/2138908927228051717",
+      "published_at": "2027-01-01T08:03:21Z",
+      "verified_at": "2027-01-01T08:18:55Z",
+      "excerpt": "Might be true. I hope it is. Americans sometimes engage in delusional thinking that they can win a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138890360755777852",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138890360755777852",
-      "published_at": "2027-01-01T06:49:35Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "The Choral Scholars of University College of Dublin…",
+      "id": "2138870207028543833",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2138870207028543833",
+      "published_at": "2027-01-01T05:29:30Z",
+      "verified_at": "2027-01-01T06:47:10Z",
+      "excerpt": "I have found the true purpose for 3D printers: printing accessories for your New Year's Eve #lemonpigs",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -699,39 +653,6 @@
       "published_at": "2027-01-01T04:42:04Z",
       "verified_at": "2027-01-01T07:47:19Z",
       "excerpt": "10. Grok 5 spent about 4 hours improving a high-end watch escapement. It built its own physics simulator,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138643560694157364",
-      "handle": "rasbt",
-      "url": "https://x.com/rasbt/status/2138643560694157364",
-      "published_at": "2026-12-31T14:28:53Z",
-      "verified_at": "2027-01-01T07:47:19Z",
-      "excerpt": "Just finished writing “The State of LLMs 2026” (including my 5 predictions for 2027). What a year! There",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138643560694157364/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138870207028543833",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2138870207028543833",
-      "published_at": "2027-01-01T05:29:30Z",
-      "verified_at": "2027-01-01T06:47:10Z",
-      "excerpt": "I have found the true purpose for 3D printers: printing accessories for your New Year's Eve #lemonpigs",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -895,6 +816,27 @@
       ]
     },
     {
+      "id": "2138643560694157364",
+      "handle": "rasbt",
+      "url": "https://x.com/rasbt/status/2138643560694157364",
+      "published_at": "2026-12-31T14:28:53Z",
+      "verified_at": "2027-01-01T07:47:19Z",
+      "excerpt": "Just finished writing “The State of LLMs 2026” (including my 5 predictions for 2027). What a year! There",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2026-12-31",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138643560694157364/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2138418069097906601",
       "handle": "darioamodei",
       "url": "https://x.com/darioamodei/status/2138418069097906601",
@@ -904,6 +846,30 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138896518803558498",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138896518803558498",
+      "published_at": "2027-01-01T07:14:03Z",
+      "verified_at": "2027-01-01T07:47:19Z",
+      "excerpt": "Stunning.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 8,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138896179593105735",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138896179593105735",
+      "published_at": "2027-01-01T07:12:42Z",
+      "verified_at": "2027-01-01T07:47:19Z",
+      "excerpt": "咱们国人说的年底，当然得按农历算啦 这个月要迎来一波国模发布潮了 好戏才刚刚开始",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138880902877102249",
@@ -1002,6 +968,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138853756959944747",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2138853756959944747",
+      "published_at": "2027-01-01T04:24:08Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "Wearing the @heyVONDER glasses to the San Francisco robot party. I can talk to my AI without recording",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138811346380898393",
       "handle": "sawyermerritt",
       "url": "https://x.com/sawyermerritt/status/2138811346380898393",
@@ -1036,17 +1014,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2138788293240393808",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2138788293240393808",
-      "published_at": "2027-01-01T00:04:00Z",
-      "verified_at": "2027-01-01T02:47:09Z",
-      "excerpt": "What a way to end 2026 - Grok 5 revealed, Sota on several important benchmarks, their 3.6t model",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24
     },
     {
       "id": "2138774005779755413",
@@ -1250,16 +1217,16 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138821974142898681",
-      "handle": "polymarket",
-      "url": "https://x.com/polymarket/status/2138821974142898681",
-      "published_at": "2027-01-01T02:17:50Z",
-      "verified_at": "2027-01-01T02:51:57Z",
-      "excerpt": "BREAKING: Greenland officially enters 2027 as part of the Kingdom of Denmark.",
+      "id": "2138890360755777852",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138890360755777852",
+      "published_at": "2027-01-01T06:49:35Z",
+      "verified_at": "2027-01-01T07:47:19Z",
+      "excerpt": "The Choral Scholars of University College of Dublin…",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "author_rss"
+      "discovery": "public_live"
     },
     {
       "id": "2138870333818167748",
@@ -1268,18 +1235,6 @@
       "published_at": "2027-01-01T05:30:00Z",
       "verified_at": "2027-01-01T05:47:13Z",
       "excerpt": "这两天刷到满屏的 Heuristic Learning demo，我就知道这类论文很快就会出来，没想到这么快 😇 Enjoy !",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138853756959944747",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2138853756959944747",
-      "published_at": "2027-01-01T04:24:08Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Wearing the @heyVONDER glasses to the San Francisco robot party. I can talk to my AI without recording",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1310,6 +1265,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138821974142898681",
+      "handle": "polymarket",
+      "url": "https://x.com/polymarket/status/2138821974142898681",
+      "published_at": "2027-01-01T02:17:50Z",
+      "verified_at": "2027-01-01T02:51:57Z",
+      "excerpt": "BREAKING: Greenland officially enters 2027 as part of the Kingdom of Denmark.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
       "id": "2138821904484155655",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2138821904484155655",
@@ -1328,18 +1295,6 @@
       "published_at": "2026-12-31T23:59:27Z",
       "verified_at": "2027-01-01T03:47:17Z",
       "excerpt": "建议定期检查一下自己的 ~/.agents/skills ~/.claude/skills ~/.codex/skills 一不小心，里面会有好多没必要的 skills，该删的删，不然浪费你的上下文空间",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138809718495998235",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2138809718495998235",
-      "published_at": "2027-01-01T01:29:08Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "So many people are convinced these are people in robot suits.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1377,6 +1332,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138809718495998235",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2138809718495998235",
+      "published_at": "2027-01-01T01:29:08Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "So many people are convinced these are people in robot suits.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138791701322080523",
