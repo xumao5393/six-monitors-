@@ -1,22 +1,22 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T04:47:08Z",
+  "checked_at": "2027-01-01T05:47:13Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "full",
   "deferred": {
-    "2138770532107526254": "2027-01-01T05:47:09Z",
-    "2138791397616484504": "2027-01-01T05:47:09Z",
     "2138813082310983881": "2027-01-01T06:47:17Z",
     "2138745940798251317": "2027-01-01T06:47:17Z",
     "2138662708853735702": "2027-01-01T06:47:17Z",
     "2138760052714664126": "2027-01-01T06:47:17Z",
     "2138368623244677610": "2027-01-01T07:47:08Z",
-    "2138760026294718960": "2027-01-01T07:47:08Z"
+    "2138760026294718960": "2027-01-01T07:47:08Z",
+    "2138862670401171589": "2027-01-01T08:47:13Z",
+    "2138791397616484504": "2027-01-01T08:47:13Z"
   },
   "hour_requests": 16,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-01T04:47:08Z",
+  "fetched_at": "2027-01-01T05:47:13Z",
   "archives": [
     {
       "date": "2027-01-01",
@@ -31,34 +31,34 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-01T04:47:08Z",
+    "checked_at": "2027-01-01T05:47:13Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T04:30:01Z",
-        "raw_within_1h": 9,
+        "latest_raw_at": "2027-01-01T05:42:59Z",
+        "raw_within_1h": 16,
         "received": 300,
-        "matched": 128,
-        "latest_at": "2027-01-01T04:30:01Z"
+        "matched": 130,
+        "latest_at": "2027-01-01T05:39:34Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T04:24:08Z",
-        "raw_within_1h": 12,
+        "latest_raw_at": "2027-01-01T05:42:59Z",
+        "raw_within_1h": 11,
         "received": 300,
-        "matched": 137,
-        "latest_at": "2027-01-01T04:24:08Z"
+        "matched": 136,
+        "latest_at": "2027-01-01T05:39:34Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 150,
-    "latest_at": "2027-01-01T04:30:01Z"
+    "matched": 144,
+    "latest_at": "2027-01-01T05:39:34Z"
   },
   "authors": {
-    "hour": 499660,
+    "hour": 499661,
     "used": 2,
     "history": {
       "vista8": {
@@ -378,11 +378,9 @@
         "latest_at": "2027-01-01T02:40:53Z"
       },
       "rileybrown": {
-        "at": 1798775237,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2027-01-01T01:42:30Z"
+        "at": 1798782433,
+        "http": 0,
+        "state": "unavailable"
       },
       "rowancheung": {
         "at": 1798778828,
@@ -390,9 +388,10 @@
         "state": "unavailable"
       },
       "runwayml": {
-        "at": 1798678033,
+        "at": 1798782433,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "shao__meng": {
         "at": 1798680597,
@@ -428,31 +427,28 @@
         "latest_at": "2026-12-30T14:07:32Z"
       }
     },
-    "checked_at": "2027-01-01T04:47:08Z",
+    "checked_at": "2027-01-01T05:47:13Z",
     "batch": {
-      "rowancheung": {
-        "at": 1798778828,
+      "runwayml": {
+        "at": 1798782433,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
+      },
+      "rileybrown": {
+        "at": 1798782433,
         "http": 0,
         "state": "unavailable"
-      },
-      "ylecun": {
-        "at": 1798778828,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-11-07T21:45:19Z"
       }
     },
-    "success": 1,
-    "state": "partial",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
     "latest_at": null,
-    "waiting": [
-      "rileybrown"
-    ],
-    "reviewed_6h": 12,
+    "waiting": [],
+    "reviewed_6h": 9,
     "older_only": [
       "_akhaliq",
       "demishassabis",
@@ -483,6 +479,7 @@
       "lennysan",
       "markgurman",
       "midjourney",
+      "nasa",
       "op7418",
       "paulg",
       "rileybrown",
@@ -498,12 +495,13 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-01T04:47:08Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2027-01-01T05:47:13Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-01T04:47:08Z",
+      "checked_at": "2027-01-01T05:47:13Z",
       "ok": true,
       "http": 200,
       "rows": 5
@@ -529,19 +527,19 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 16,
-    "roster_discovered": 17,
+    "roster_verified": 15,
+    "roster_discovered": 16,
     "roster_unverified": [
       "minchoi"
     ],
-    "project_verified": 23,
+    "project_verified": 27,
     "handles": [
-      "alibaba_cloud",
       "alibaba_qwen",
       "amd",
       "andrewcurran_",
       "anthropicai",
       "aravsrinivas",
+      "arena",
       "artificialanlys",
       "brianroemmele",
       "darioamodei",
@@ -551,143 +549,122 @@
       "emollick",
       "fchollet",
       "gdb",
-      "gregisenberg",
       "huggingpapers",
       "jiqizhixin",
       "kimmonismus",
       "kling_ai",
       "koltregaskes",
       "lumalabsai",
-      "nasa",
+      "mattshumer_",
       "natolambert",
       "nebiusai",
       "openbmb",
+      "openclaw",
       "polymarket",
+      "rainmaker1973",
       "rasbt",
       "sakanaailabs",
       "sawyermerritt",
+      "scaling01",
       "scobleizer",
       "simonw",
       "swyx",
       "teortaxestex",
       "testingcatalog",
-      "togethercompute",
+      "thsottiaux",
+      "venturetwins",
       "vista8",
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-01T04:30:01Z"
+    "latest_discovered_at": "2027-01-01T05:39:34Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 440,
+    "discovered": 433,
     "requested": 16,
     "confirmed": 14,
-    "reused": 44,
+    "reused": 46,
     "rejected": 2,
     "failure_counts": {
       "text": 2
     },
     "items": 60,
-    "stale": 2,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 4,
-    "within_15m": 0,
-    "live_verified": 21,
-    "latest_verified_post_at": "2027-01-01T04:30:01Z",
-    "latest_post_age_seconds": 1027,
-    "within_1h": 6,
-    "wire_verified": 2,
-    "latest_live_candidate_at": "2027-01-01T04:30:01Z",
-    "author_rss_verified": 5,
-    "live_latest_age_seconds": 1027,
+    "within_15m": 1,
+    "live_verified": 31,
+    "latest_verified_post_at": "2027-01-01T05:39:34Z",
+    "latest_post_age_seconds": 459,
+    "within_1h": 5,
+    "wire_verified": 0,
+    "latest_live_candidate_at": "2027-01-01T05:39:34Z",
+    "author_rss_verified": 3,
+    "live_latest_age_seconds": 459,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
     {
-      "id": "2138855238153199827",
+      "id": "2138872740509806606",
+      "handle": "openclaw",
+      "url": "https://x.com/openclaw/status/2138872740509806606",
+      "published_at": "2027-01-01T05:39:34Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "We saw this coming when we got that infamous cease-and-desist letter. 🙊",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138870333818167748",
       "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138855238153199827",
-      "published_at": "2027-01-01T04:30:01Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "大家也多关注关注国产开源大模型吧。 中国电信 12 月 30 日开源的 Xing4.1-Flash，是用 8192 张国产昇腾 910C 搭配 MindSpore 框架训练出来的。 285B 总参数，17B 激活参数，原",
+      "url": "https://x.com/xudong07452910/status/2138870333818167748",
+      "published_at": "2027-01-01T05:30:00Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "这两天刷到满屏的 Heuristic Learning demo，我就知道这类论文很快就会出来，没想到这么快 😇 Enjoy !",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138853756959944747",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2138853756959944747",
-      "published_at": "2027-01-01T04:24:08Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Wearing the @heyVONDER glasses to the San Francisco robot party. I can talk to my AI without recording",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138849773595889896",
+      "id": "2138866424785350737",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138849773595889896",
-      "published_at": "2027-01-01T04:08:18Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Patriots. Someone needed to say it.",
+      "url": "https://x.com/teortaxestex/status/2138866424785350737",
+      "published_at": "2027-01-01T05:14:28Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "there is only one continent-sized East Asian country. I bet this profound intellect has never considered that",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138845434949054597",
-      "handle": "aravsrinivas",
-      "url": "https://x.com/aravsrinivas/status/2138845434949054597",
-      "published_at": "2027-01-01T03:51:04Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Computer built a first-person downhill cycling game set in Valparaíso, Chile, orchestrating a swarm of Astra 6",
+      "id": "2138862804455047481",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2138862804455047481",
+      "published_at": "2027-01-01T05:00:05Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "A little last-minute rush before the year turns. Hope you're all making it to 2027 with a smile!",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138848406340878553",
+      "id": "2138865224254136702",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2138848406340878553",
-      "published_at": "2027-01-01T04:02:52Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "«both surfaced via external discoveries» Reminder: UTILITARIANS CANNOT BE TRUSTED. Some of them will try to ga",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138845063522496585",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2138845063522496585",
-      "published_at": "2027-01-01T03:49:35Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "I am in a good mood at a New Years’ Eve San Francisco robot party. Didn’t see anything",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138742876133568988",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2138742876133568988",
-      "published_at": "2026-12-31T21:03:32Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "Actually, research and engineering/development were completely separate organizations at Bell Labs. In the lat",
+      "url": "https://x.com/teortaxestex/status/2138865224254136702",
+      "published_at": "2027-01-01T05:09:42Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "amazing meltdown. Everyone in comments telling him \"HSR is great actually\", he even says himself he likes HSR,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -848,18 +825,6 @@
       ]
     },
     {
-      "id": "2138687927471223073",
-      "handle": "nasa",
-      "url": "https://x.com/nasa/status/2138687927471223073",
-      "published_at": "2026-12-31T17:25:11Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "As the sun sets on 2026, you can look forward to these celestial sights in January 2027: -",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2138643560694157364",
       "handle": "rasbt",
       "url": "https://x.com/rasbt/status/2138643560694157364",
@@ -879,6 +844,30 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138759976562954440",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2138759976562954440",
+      "published_at": "2026-12-31T22:11:29Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Mazda's first AI-made commercial →",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138742876133568988",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2138742876133568988",
+      "published_at": "2026-12-31T21:03:32Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "Actually, research and engineering/development were completely separate organizations at Bell Labs. In the lat",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138418069097906601",
@@ -913,12 +902,36 @@
       ]
     },
     {
-      "id": "2138840698397090033",
+      "id": "2138853756959944747",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2138853756959944747",
+      "published_at": "2027-01-01T04:24:08Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "Wearing the @heyVONDER glasses to the San Francisco robot party. I can talk to my AI without recording",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138848616077017539",
       "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138840698397090033",
-      "published_at": "2027-01-01T03:32:14Z",
-      "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "This is an absolute awesome outcome! Grok will become the reference top line cloud AI platform. At that",
+      "url": "https://x.com/brianroemmele/status/2138848616077017539",
+      "published_at": "2027-01-01T04:03:42Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Tonight’s AI signal is up! Tune in!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138845434949054597",
+      "handle": "aravsrinivas",
+      "url": "https://x.com/aravsrinivas/status/2138845434949054597",
+      "published_at": "2027-01-01T03:51:04Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "Computer built a first-person downhill cycling game set in Valparaíso, Chile, orchestrating a swarm of Astra 6",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -949,24 +962,36 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138821904484155655",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138821904484155655",
-      "published_at": "2027-01-01T02:17:34Z",
-      "verified_at": "2027-01-01T04:47:08Z",
-      "excerpt": "never a dull moment in AI - a legitimate new frontier lab, on the last day of 2026.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2138809718495998235",
       "handle": "andrewcurran_",
       "url": "https://x.com/andrewcurran_/status/2138809718495998235",
       "published_at": "2027-01-01T01:29:08Z",
       "verified_at": "2027-01-01T04:47:08Z",
       "excerpt": "So many people are convinced these are people in robot suits.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138806296778584251",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2138806296778584251",
+      "published_at": "2027-01-01T01:15:32Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Ben Davis ( @davis7 ) says he's been testing it for several days and highlights communication, 3D, code",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138805081932001443",
+      "handle": "thsottiaux",
+      "url": "https://x.com/thsottiaux/status/2138805081932001443",
+      "published_at": "2027-01-01T01:10:43Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Happy new year to everyone in Europe and Asia. And soon to the rest of the world. Here",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -984,6 +1009,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138786565035892998",
+      "handle": "venturetwins",
+      "url": "https://x.com/venturetwins/status/2138786565035892998",
+      "published_at": "2026-12-31T23:57:08Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "There were times this year when many folks on this app insisted one model provider had “won.” But",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138774005779755413",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2138774005779755413",
@@ -995,16 +1032,52 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138721438525751578",
-      "handle": "gregisenberg",
-      "url": "https://x.com/gregisenberg/status/2138721438525751578",
-      "published_at": "2026-12-31T19:38:21Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "how to build a 1 person business with ai agents in 2027",
+      "id": "2138772858042008052",
+      "handle": "scaling01",
+      "url": "https://x.com/scaling01/status/2138772858042008052",
+      "published_at": "2026-12-31T23:02:40Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "happy new year",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 12,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138767076810772855",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2138767076810772855",
+      "published_at": "2026-12-31T22:39:42Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "What a year. Thank you to our incredible team and community! Interested in joining us in 2027?",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138763963684802683",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2138763963684802683",
+      "published_at": "2026-12-31T22:27:19Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "Whatever you think is coming in 2027 for AI, multiply it by 100. 2026 was just the warmup.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
-      "discovery": "watch"
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138760861187817689",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138760861187817689",
+      "published_at": "2026-12-31T22:15:00Z",
+      "verified_at": "2027-01-01T05:47:13Z",
+      "excerpt": "A guy checks his computer on New Year's night, 2000.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138651648063140322",
@@ -1049,15 +1122,16 @@
       ]
     },
     {
-      "id": "2138491670186619390",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2138491670186619390",
-      "published_at": "2026-12-31T04:25:20Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "Meet the six creators featured in A Moment That Feels Like Me 🎬 YUUUKI ( @yuuuki_ai ) Leedain",
+      "id": "2138855238153199827",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138855238153199827",
+      "published_at": "2027-01-01T04:30:01Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "大家也多关注关注国产开源大模型吧。 中国电信 12 月 30 日开源的 Xing4.1-Flash，是用 8192 张国产昇腾 910C 搭配 MindSpore 框架训练出来的。 285B 总参数，17B 激活参数，原",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138821974142898681",
@@ -1084,24 +1158,36 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138836731512414362",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138836731512414362",
-      "published_at": "2027-01-01T03:16:29Z",
-      "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "Today’s Health Signal is up! Tune in!",
+      "id": "2138845063522496585",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2138845063522496585",
+      "published_at": "2027-01-01T03:49:35Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "I am in a good mood at a New Years’ Eve San Francisco robot party. Didn’t see anything",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2138829636750492090",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2138829636750492090",
-      "published_at": "2027-01-01T02:48:17Z",
+      "id": "2138840698397090033",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138840698397090033",
+      "published_at": "2027-01-01T03:32:14Z",
       "verified_at": "2027-01-01T03:47:17Z",
-      "excerpt": "用一张消费级显卡就带你从零训出一个 1B 参数的大模型。 这篇论文只用一张 RTX 3090，把预训练、模型扩层、SFT 到 GRPO 强化学习的完整流程都走了一遍，最后开源了 1.084B 的基座和对话模型。…",
+      "excerpt": "This is an absolute awesome outcome! Grok will become the reference top line cloud AI platform. At that",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138821904484155655",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2138821904484155655",
+      "published_at": "2027-01-01T02:17:34Z",
+      "verified_at": "2027-01-01T04:47:08Z",
+      "excerpt": "never a dull moment in AI - a legitimate new frontier lab, on the last day of 2026.",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1194,18 +1280,6 @@
       ]
     },
     {
-      "id": "2138655213179330787",
-      "handle": "nasa",
-      "url": "https://x.com/nasa/status/2138655213179330787",
-      "published_at": "2026-12-31T15:15:11Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "Over 900,000 names have signed up to fly to Saturn’s largest moon, and you can join them! Only",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
       "id": "2138628870614253786",
       "handle": "emollick",
       "url": "https://x.com/emollick/status/2138628870614253786",
@@ -1238,18 +1312,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138720465023803631",
-      "handle": "gregisenberg",
-      "url": "https://x.com/gregisenberg/status/2138720465023803631",
-      "published_at": "2026-12-31T19:34:29Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "how to build a 1 person business with ai agents in 2027",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "watch"
     },
     {
       "id": "2138664527227166812",
@@ -1305,17 +1367,6 @@
       ]
     },
     {
-      "id": "2138636797035036861",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2138636797035036861",
-      "published_at": "2026-12-31T14:02:01Z",
-      "verified_at": "2027-01-01T01:47:08Z",
-      "excerpt": "My 2025 AI predictions, scored. I didn't do any predictions last year but n 31 Dec 2024 I",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138636558827958570",
       "handle": "openbmb",
       "url": "https://x.com/openbmb/status/2138636558827958570",
@@ -1348,27 +1399,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138548689031381262",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138548689031381262",
-      "published_at": "2026-12-31T08:11:54Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138548689031381262/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138511056800755952",
       "handle": "alibaba_qwen",
       "url": "https://x.com/alibaba_qwen/status/2138511056800755952",
@@ -1380,33 +1410,15 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138462900499120312",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2138462900499120312",
-      "published_at": "2026-12-31T02:31:00Z",
-      "verified_at": "2026-12-31T22:47:13Z",
-      "excerpt": "AI 开发工具容易，持续打磨很难，一定要做自己需要的产品，才能吃狗粮，打磨完善。 最近开发 Sip 阅读器的一些细节举例： 1. 搜索：很多英文资料，搜中文找不到，所以会把文字用谷歌自动翻译成英语，中英文混合搜。 2. ",
+      "id": "2138491670186619390",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2138491670186619390",
+      "published_at": "2026-12-31T04:25:20Z",
+      "verified_at": "2027-01-01T00:34:46Z",
+      "excerpt": "Meet the six creators featured in A Moment That Feels Like Me 🎬 YUUUKI ( @yuuuki_ai ) Leedain",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        },
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138462900499120312/image_1.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
+      "prefix_chars": 24
     },
     {
       "id": "2138475914967330927",
@@ -1439,51 +1451,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2138422641191227482",
-      "handle": "togethercompute",
-      "url": "https://x.com/togethercompute/status/2138422641191227482",
-      "published_at": "2026-12-30T23:51:02Z",
-      "verified_at": "2027-01-01T00:34:46Z",
-      "excerpt": "Building with open source models in the new year? Our guide to the open source AI stack walks",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138556739373134072",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2138556739373134072",
-      "published_at": "2026-12-31T08:43:53Z",
-      "verified_at": "2026-12-31T21:47:08Z",
-      "excerpt": "January 1. One date, a world of ways to celebrate.🎇 Wherever you’re welcoming 2027, Happy New Year from",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138556739373134072/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ],
-      "stale": true
-    },
-    {
-      "id": "2138456364330443216",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138456364330443216",
-      "published_at": "2026-12-31T02:05:02Z",
-      "verified_at": "2026-12-31T21:47:08Z",
-      "excerpt": "guys, Pangram has a shockingly high false positive rate. They're advertising sentence level detection!??! do y",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2026-12-31",
-      "prefix_chars": 24,
-      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
