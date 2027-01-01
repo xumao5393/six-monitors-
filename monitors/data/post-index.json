@@ -1,50 +1,65 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T18:21:30Z",
+  "checked_at": "2027-01-01T18:47:09Z",
   "ok": true,
-  "partial": false,
-  "mode": "fast",
+  "partial": true,
+  "mode": "full",
   "deferred": {
     "2139030858744942849": "2027-01-01T19:47:09Z",
     "2139044824967749643": "2027-01-01T20:24:08Z",
     "2138681634773729535": "2027-01-01T20:47:10Z",
-    "2139060506438803470": "2027-01-01T21:21:30Z"
+    "2139060506438803470": "2027-01-01T21:21:30Z",
+    "2139067450754797703": "2027-01-01T21:47:09Z",
+    "2139063780617191839": "2027-01-01T21:47:09Z",
+    "2139063778788401495": "2027-01-01T21:47:09Z",
+    "2138956711621022089": "2027-01-01T21:47:09Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 18,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-01T18:21:30Z",
-  "archives": [],
+  "fetched_at": "2027-01-01T18:47:09Z",
+  "archives": [
+    {
+      "date": "2027-01-02",
+      "http": 404,
+      "parsed": false
+    },
+    {
+      "date": "2027-01-01",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-01T18:21:30Z",
+    "checked_at": "2027-01-01T18:47:09Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T18:17:26Z",
-        "raw_within_1h": 15,
+        "latest_raw_at": "2027-01-01T18:45:48Z",
+        "raw_within_1h": 41,
         "received": 300,
-        "matched": 110,
-        "latest_at": "2027-01-01T18:17:26Z"
+        "matched": 99,
+        "latest_at": "2027-01-01T18:44:35Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T18:15:02Z",
-        "raw_within_1h": 11,
+        "latest_raw_at": "2027-01-01T18:45:48Z",
+        "raw_within_1h": 42,
         "received": 300,
-        "matched": 86,
-        "latest_at": "2027-01-01T18:15:02Z"
+        "matched": 79,
+        "latest_at": "2027-01-01T18:44:35Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 116,
-    "latest_at": "2027-01-01T18:17:26Z"
+    "matched": 106,
+    "latest_at": "2027-01-01T18:44:35Z"
   },
   "authors": {
     "hour": 499674,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798800430,
@@ -52,11 +67,9 @@
         "state": "unavailable"
       },
       "dotey": {
-        "at": 1798735634,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-31T09:37:34Z"
+        "at": 1798829229,
+        "http": 0,
+        "state": "unavailable"
       },
       "karpathy": {
         "at": 1798822029,
@@ -219,8 +232,8 @@
         "retried": true
       },
       "civitai": {
-        "at": 1798728455,
-        "http": 503,
+        "at": 1798829229,
+        "http": 0,
         "state": "unavailable"
       },
       "dummerspast39": {
@@ -367,19 +380,17 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-01T18:21:30Z",
+    "checked_at": "2027-01-01T18:47:09Z",
     "batch": {
-      "caseynewton": {
-        "at": 1798827690,
+      "civitai": {
+        "at": 1798829229,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       },
-      "anthropicai": {
-        "at": 1798827690,
+      "dotey": {
+        "at": 1798829229,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       }
     },
     "success": 0,
@@ -437,19 +448,33 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-01T18:21:30Z",
-      "ok": true,
-      "http": 200,
-      "rows": 4
+      "checked_at": "2027-01-01T18:47:09Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2027-01-01T18:21:30Z",
+      "checked_at": "2027-01-01T18:47:09Z",
       "ok": true,
       "http": 200,
       "rows": 0
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-31T20:45:13Z",
+      "matched": 1,
+      "added": 1
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2027-01-01T07:31:24Z",
+      "matched": 8,
+      "added": 3
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
@@ -457,7 +482,7 @@
     "roster_verified": 14,
     "roster_discovered": 14,
     "roster_unverified": [],
-    "project_verified": 42,
+    "project_verified": 44,
     "handles": [
       "alexalbert__",
       "alibaba_qwen",
@@ -475,6 +500,7 @@
       "ehuanglu",
       "elonmusk",
       "emollick",
+      "fal",
       "fchollet",
       "fireworksai_hq",
       "github",
@@ -485,6 +511,7 @@
       "jiqizhixin",
       "kimmonismus",
       "kling_ai",
+      "koltregaskes",
       "levelsio",
       "llama_index",
       "lumalabsai",
@@ -506,7 +533,6 @@
       "scaling01",
       "scobleizer",
       "simonw",
-      "swyx",
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
@@ -514,20 +540,22 @@
       "venturetwins",
       "vista8",
       "vllm_project",
+      "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-01T18:17:26Z"
+    "latest_discovered_at": "2027-01-01T18:44:35Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 117,
-    "requested": 6,
-    "confirmed": 5,
-    "reused": 55,
-    "rejected": 1,
+    "archives": 1,
+    "discovered": 297,
+    "requested": 12,
+    "confirmed": 8,
+    "reused": 52,
+    "rejected": 4,
     "failure_counts": {
-      "text": 1
+      "text": 2,
+      "http_404": 2
     },
     "items": 60,
     "stale": 0,
@@ -535,39 +563,51 @@
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 6,
-    "within_15m": 2,
+    "within_15m": 4,
     "live_verified": 38,
-    "latest_verified_post_at": "2027-01-01T18:17:26Z",
-    "latest_post_age_seconds": 244,
-    "within_1h": 6,
+    "latest_verified_post_at": "2027-01-01T18:44:35Z",
+    "latest_post_age_seconds": 154,
+    "within_1h": 8,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2027-01-01T18:17:26Z",
+    "latest_live_candidate_at": "2027-01-01T18:44:35Z",
     "author_rss_verified": 0,
-    "live_latest_age_seconds": 244,
+    "live_latest_age_seconds": 154,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2139055705500037341",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2139055705500037341",
-      "published_at": "2027-01-01T17:46:36Z",
-      "verified_at": "2027-01-01T18:21:30Z",
-      "excerpt": "Madara vs the Six Paths of Pain",
+      "id": "2139070297349501363",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139070297349501363",
+      "published_at": "2027-01-01T18:44:35Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "got this annoying diva to spell out a concrete model at last: Anthropic wins via political capture Ok,",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139063464706330971",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2139063464706330971",
-      "published_at": "2027-01-01T18:17:26Z",
-      "verified_at": "2027-01-01T18:21:30Z",
-      "excerpt": "Token Factory celebrates its first year serving production inference. Bring on 2027!",
+      "id": "2139067948232765445",
+      "handle": "fal",
+      "url": "https://x.com/fal/status/2139067948232765445",
+      "published_at": "2027-01-01T18:35:15Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "Don’t believe the paid promotions you see on X. Want to know what Seedance actually costs via MCP?",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139063547866792090",
+      "handle": "kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2139063547866792090",
+      "published_at": "2027-01-01T18:17:46Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "I think Looped Transformers are one of the most exciting directions in AI research right now. Open-weight mode",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -598,24 +638,48 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139059107374174379",
+      "id": "2139069485160022504",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139059107374174379",
-      "published_at": "2027-01-01T18:00:07Z",
-      "verified_at": "2027-01-01T18:21:30Z",
-      "excerpt": "«I and my nation—first and foremost its citizens—are more important than anyone else; that is normal.» Man, I",
+      "url": "https://x.com/teortaxestex/status/2139069485160022504",
+      "published_at": "2027-01-01T18:41:21Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "Minimax M4 tech report RL section seems to be massively fraudulent",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139050541921472710",
-      "handle": "databricks",
-      "url": "https://x.com/databricks/status/2139050541921472710",
-      "published_at": "2027-01-01T17:26:05Z",
-      "verified_at": "2027-01-01T17:47:10Z",
-      "excerpt": "Only a third of employees understand how AI agents work, according to a BCG survey of 10,000+ professionals.",
+      "id": "2139067448808653055",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139067448808653055",
+      "published_at": "2027-01-01T18:33:16Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "Crush splits its coding agent brain into two model slots, large and small. In this walkthrough, we wire",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139063464706330971",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139063464706330971",
+      "published_at": "2027-01-01T18:17:26Z",
+      "verified_at": "2027-01-01T18:21:30Z",
+      "excerpt": "Token Factory celebrates its first year serving production inference. Bring on 2027!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139055705500037341",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2139055705500037341",
+      "published_at": "2027-01-01T17:46:36Z",
+      "verified_at": "2027-01-01T18:21:30Z",
+      "excerpt": "Madara vs the Six Paths of Pain",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -793,6 +857,30 @@
       "prefix_chars": 24
     },
     {
+      "id": "2139050541921472710",
+      "handle": "databricks",
+      "url": "https://x.com/databricks/status/2139050541921472710",
+      "published_at": "2027-01-01T17:26:05Z",
+      "verified_at": "2027-01-01T17:47:10Z",
+      "excerpt": "Only a third of employees understand how AI agents work, according to a BCG survey of 10,000+ professionals.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139048849620799896",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2139048849620799896",
+      "published_at": "2027-01-01T17:19:22Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "That epic moment when the Ramones appeared on Scooby Do! Ramones You Should Never Have Opened That Door",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139045829520642474",
       "handle": "aravsrinivas",
       "url": "https://x.com/aravsrinivas/status/2139045829520642474",
@@ -961,12 +1049,36 @@
       "discovery": "public_live"
     },
     {
+      "id": "2138957154866663870",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2138957154866663870",
+      "published_at": "2027-01-01T11:15:00Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "太同意了，2026 年最有深度的几场 AI 访谈，都是中文的！ 大家也来说说，今年听过的 AI 访谈里，哪一期是你心中的年度最佳？",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138935925187248271",
       "handle": "scobleizer",
       "url": "https://x.com/scobleizer/status/2138935925187248271",
       "published_at": "2027-01-01T09:50:38Z",
       "verified_at": "2027-01-01T17:47:10Z",
       "excerpt": "At the robot fashion show in San Francisco tonight, I talked to many in robotics, and everybody's talking",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138923101199143335",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2138923101199143335",
+      "published_at": "2027-01-01T08:59:41Z",
+      "verified_at": "2027-01-01T18:47:09Z",
+      "excerpt": "January: Mistral plans to publish open weights for its Crash Dynamics physics model (Crashtral) on Hugging Fac",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1139,6 +1251,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2138872740509806606",
+      "handle": "openclaw",
+      "url": "https://x.com/openclaw/status/2138872740509806606",
+      "published_at": "2027-01-01T05:39:34Z",
+      "verified_at": "2027-01-01T12:47:18Z",
+      "excerpt": "We saw this coming when we got that infamous cease-and-desist letter. 🙊",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138689350909173836",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2138689350909173836",
@@ -1213,102 +1337,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
-    },
-    {
-      "id": "2139044823160008939",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2139044823160008939",
-      "published_at": "2027-01-01T17:03:22Z",
-      "verified_at": "2027-01-01T17:24:08Z",
-      "excerpt": "How does @OpenCode fare on agent swarms? The memory efficiency of their Rust rewrite really shines when you",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139042721658736762",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2139042721658736762",
-      "published_at": "2027-01-01T16:55:00Z",
-      "verified_at": "2027-01-01T17:24:08Z",
-      "excerpt": "📺 PROGRAM GUIDE: Friday, Jan 1, 2027 (PT) 🌅 THE HUMAN SPIRIT, 8:00 AM until Network Start at",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139006739697831984",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2139006739697831984",
-      "published_at": "2027-01-01T14:32:02Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "watching Goku vs Krillin live in 🇯🇵",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139041998954983753",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2139041998954983753",
-      "published_at": "2027-01-01T16:52:08Z",
-      "verified_at": "2027-01-01T17:47:10Z",
-      "excerpt": "SaveWisdom Card of the Day 🃏 \"What is one rule you have lived by?\" From Volume I: The",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139040744891367632",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139040744891367632",
-      "published_at": "2027-01-01T16:47:09Z",
-      "verified_at": "2027-01-01T17:24:08Z",
-      "excerpt": "well, the timeline is more complicated but the core facts are inescapable: if labs knew that it's possible",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138957391278289104",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2138957391278289104",
-      "published_at": "2027-01-01T11:15:56Z",
-      "verified_at": "2027-01-01T12:47:18Z",
-      "excerpt": "Anthropic admitted it \"unintentionally\" shared 2.5 years of Claude user data with third-party fraud detection ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138872740509806606",
-      "handle": "openclaw",
-      "url": "https://x.com/openclaw/status/2138872740509806606",
-      "published_at": "2027-01-01T05:39:34Z",
-      "verified_at": "2027-01-01T12:47:18Z",
-      "excerpt": "We saw this coming when we got that infamous cease-and-desist letter. 🙊",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138871308331160024",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138871308331160024",
-      "published_at": "2027-01-01T05:33:52Z",
-      "verified_at": "2027-01-01T15:47:09Z",
-      "excerpt": "today i was randomly reminded that i vibe named my own neighborhood of san francisco and the nytimes",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
