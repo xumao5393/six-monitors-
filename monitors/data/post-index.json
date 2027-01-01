@@ -1,62 +1,49 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-01T16:47:09Z",
+  "checked_at": "2027-01-01T17:24:08Z",
   "ok": true,
   "partial": true,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
-    "2138840699890266290": "2027-01-01T16:47:11Z",
-    "2138754888418893917": "2027-01-01T16:47:11Z",
-    "2138681634773729535": "2027-01-01T16:47:11Z",
     "2139008538194165856": "2027-01-01T17:47:26Z",
     "2138956711621022089": "2027-01-01T17:47:26Z",
-    "2139030858744942849": "2027-01-01T19:47:09Z"
+    "2139030858744942849": "2027-01-01T19:47:09Z",
+    "2139044824967749643": "2027-01-01T20:24:08Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-01T16:47:09Z",
-  "archives": [
-    {
-      "date": "2027-01-02",
-      "http": 404,
-      "parsed": false
-    },
-    {
-      "date": "2027-01-01",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2027-01-01T17:24:08Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-01T16:47:09Z",
+    "checked_at": "2027-01-01T17:24:08Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T16:46:34Z",
+        "latest_raw_at": "2027-01-01T17:03:22Z",
         "raw_within_1h": 23,
         "received": 300,
-        "matched": 97,
-        "latest_at": "2027-01-01T16:46:34Z"
+        "matched": 105,
+        "latest_at": "2027-01-01T17:03:22Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-01T16:46:34Z",
-        "raw_within_1h": 31,
+        "latest_raw_at": "2027-01-01T17:03:22Z",
+        "raw_within_1h": 23,
         "received": 300,
-        "matched": 82,
-        "latest_at": "2027-01-01T16:46:34Z"
+        "matched": 83,
+        "latest_at": "2027-01-01T17:03:22Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 115,
-    "latest_at": "2027-01-01T16:46:34Z"
+    "matched": 114,
+    "latest_at": "2027-01-01T17:03:22Z"
   },
   "authors": {
-    "hour": 499672,
+    "hour": 499673,
     "used": 2,
     "history": {
       "vista8": {
@@ -78,11 +65,9 @@
         "retried": true
       },
       "sama": {
-        "at": 1798789639,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+        "at": 1798824248,
+        "http": 0,
+        "state": "unavailable"
       },
       "op7418": {
         "at": 1798764429,
@@ -115,11 +100,9 @@
         "state": "unavailable"
       },
       "ehuanglu": {
-        "at": 1798714440,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-30T18:44:13Z"
+        "at": 1798824248,
+        "http": 0,
+        "state": "unavailable"
       },
       "huggingface": {
         "at": 1798724845,
@@ -387,18 +370,17 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-01T16:47:09Z",
+    "checked_at": "2027-01-01T17:24:08Z",
     "batch": {
-      "benedictevans": {
-        "at": 1798822029,
+      "ehuanglu": {
+        "at": 1798824248,
         "http": 0,
         "state": "unavailable"
       },
-      "karpathy": {
-        "at": 1798822029,
+      "sama": {
+        "at": 1798824248,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       }
     },
     "success": 0,
@@ -422,10 +404,13 @@
       "civitai",
       "darioamodei",
       "demishassabis",
+      "dotey",
       "drfeifei",
       "drjimfan",
       "dummerspast39",
+      "fchollet",
       "garymarcus",
+      "gdb",
       "googledeepmind",
       "hbcoop_",
       "huggingface",
@@ -455,44 +440,31 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-01T16:47:09Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2027-01-01T17:24:08Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-01T16:47:09Z",
+      "checked_at": "2027-01-01T17:24:08Z",
       "ok": true,
       "http": 200,
-      "rows": 6
+      "rows": 0
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-31T20:45:13Z",
-      "matched": 1,
-      "added": 1
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2027-01-01T07:31:24Z",
-      "matched": 9,
-      "added": 4
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 12,
+    "roster_discovered": 12,
     "roster_unverified": [],
-    "project_verified": 44,
+    "project_verified": 43,
     "handles": [
       "alexalbert__",
       "alibaba_qwen",
+      "amd",
       "andrewcurran_",
       "anthropicai",
       "aravsrinivas",
@@ -502,14 +474,11 @@
       "brianroemmele",
       "coreweave",
       "databricks",
-      "dotey",
       "ehuanglu",
       "elonmusk",
       "emollick",
       "fal",
-      "fchollet",
       "fireworksai_hq",
-      "gdb",
       "github",
       "goodside",
       "grok",
@@ -526,7 +495,6 @@
       "mattshumer_",
       "minchoi",
       "n8n_io",
-      "natolambert",
       "nebiusai",
       "nvidia",
       "nvidiaai",
@@ -538,7 +506,6 @@
       "satyanadella",
       "sawyermerritt",
       "scaling01",
-      "scobleizer",
       "simonw",
       "swyx",
       "teortaxestex",
@@ -551,58 +518,82 @@
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-01T16:46:34Z"
+    "latest_discovered_at": "2027-01-01T17:03:22Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 1,
-    "discovered": 290,
-    "requested": 16,
-    "confirmed": 15,
-    "reused": 45,
+    "archives": 0,
+    "discovered": 115,
+    "requested": 6,
+    "confirmed": 5,
+    "reused": 54,
     "rejected": 1,
     "failure_counts": {
       "text": 1
     },
     "items": 60,
-    "stale": 0,
+    "stale": 1,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 6,
-    "within_15m": 1,
-    "live_verified": 36,
-    "latest_verified_post_at": "2027-01-01T16:46:34Z",
-    "latest_post_age_seconds": 35,
+    "authors_within_1h": 7,
+    "within_15m": 0,
+    "live_verified": 35,
+    "latest_verified_post_at": "2027-01-01T17:03:22Z",
+    "latest_post_age_seconds": 1246,
     "within_1h": 7,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2027-01-01T16:46:34Z",
+    "latest_live_candidate_at": "2027-01-01T17:03:22Z",
     "author_rss_verified": 0,
-    "live_latest_age_seconds": 35,
+    "live_latest_age_seconds": 1246,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 1
   },
   "items": [
     {
-      "id": "2139033190824018145",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2139033190824018145",
-      "published_at": "2027-01-01T16:17:08Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "I am more sympathetic to the challenge to editors & prize committees in the AI literature crisis than",
+      "id": "2139044098577224070",
+      "handle": "amd",
+      "url": "https://x.com/amd/status/2139044098577224070",
+      "published_at": "2027-01-01T17:00:29Z",
+      "verified_at": "2027-01-01T17:24:08Z",
+      "excerpt": "One New Year’s resolution we can get behind: build yourself some help with those big 2027 plans. 💪",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139025859918877077",
-      "handle": "ylecun",
-      "url": "https://x.com/ylecun/status/2139025859918877077",
-      "published_at": "2027-01-01T15:48:00Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "Yes. @GuillaumeLample was leading a group working on AI for mathematics. They developed pretty cool tree searc",
+      "id": "2139042819691958735",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2139042819691958735",
+      "published_at": "2027-01-01T16:55:24Z",
+      "verified_at": "2027-01-01T17:24:08Z",
+      "excerpt": "I’ve been testing Grok 5 early. Unquestionably top 3. Very real argument it's #1 in the world right",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139042721658736762",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2139042721658736762",
+      "published_at": "2027-01-01T16:55:00Z",
+      "verified_at": "2027-01-01T17:24:08Z",
+      "excerpt": "📺 PROGRAM GUIDE: Friday, Jan 1, 2027 (PT) 🌅 THE HUMAN SPIRIT, 8:00 AM until Network Start at",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139040744891367632",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139040744891367632",
+      "published_at": "2027-01-01T16:47:09Z",
+      "verified_at": "2027-01-01T17:24:08Z",
+      "excerpt": "well, the timeline is more complicated but the core facts are inescapable: if labs knew that it's possible",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -633,72 +624,40 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139032743258562829",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139032743258562829",
-      "published_at": "2027-01-01T16:15:21Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "my battle with OpenAI Kremlinology is long and tiresome",
+      "id": "2139044823160008939",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139044823160008939",
+      "published_at": "2027-01-01T17:03:22Z",
+      "verified_at": "2027-01-01T17:24:08Z",
+      "excerpt": "How does @OpenCode fare on agent swarms? The memory efficiency of their Rust rewrite really shines when you",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139032516912972186",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139032516912972186",
-      "published_at": "2027-01-01T16:14:27Z",
+      "id": "2139033190824018145",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2139033190824018145",
+      "published_at": "2027-01-01T16:17:08Z",
       "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "but this was clearly bullshit. In 2021 you didn't remotely know how to train a GPT 4.5. Ffs,",
+      "excerpt": "I am more sympathetic to the challenge to editors & prize committees in the AI literature crisis than",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139030848791871678",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2139030848791871678",
-      "published_at": "2027-01-01T16:07:50Z",
+      "id": "2139025859918877077",
+      "handle": "ylecun",
+      "url": "https://x.com/ylecun/status/2139025859918877077",
+      "published_at": "2027-01-01T15:48:00Z",
       "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "Dropout Forcing Alibaba ATH and SJTU introduce a simple historical regularization for minute-scale video gener",
+      "excerpt": "Yes. @GuillaumeLample was leading a group working on AI for mathematics. They developed pretty cool tree searc",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2138823726552809906",
-      "handle": "anthropicai",
-      "url": "https://x.com/anthropicai/status/2138823726552809906",
-      "published_at": "2027-01-01T02:24:48Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "See the following Help Center articles for more details on the two incidents: Removing a fraud prevention test",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138788466439942280",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2138788466439942280",
-      "published_at": "2027-01-01T00:04:41Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "Grok 5 scores high on Transparency and Informativeness in AA-PersonalityBench Grok 5's strongest personality a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138788466439942280/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2139024376817447119",
@@ -795,40 +754,36 @@
       "discovery": "public_live"
     },
     {
-      "id": "2138839639616291045",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2138839639616291045",
-      "published_at": "2027-01-01T03:28:02Z",
-      "verified_at": "2027-01-01T10:47:10Z",
-      "excerpt": "skydive frees you from the UI",
+      "id": "2138823726552809906",
+      "handle": "anthropicai",
+      "url": "https://x.com/anthropicai/status/2138823726552809906",
+      "published_at": "2027-01-01T02:24:48Z",
+      "verified_at": "2027-01-01T16:47:09Z",
+      "excerpt": "See the following Help Center articles for more details on the two incidents: Removing a fraud prevention test",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
     },
     {
-      "id": "2138839447571669195",
-      "handle": "dotey",
-      "url": "https://x.com/dotey/status/2138839447571669195",
-      "published_at": "2027-01-01T03:27:16Z",
-      "verified_at": "2027-01-01T10:47:10Z",
-      "excerpt": "这么快就被社区备注了： “Anthropic 将两起隐私事件描述为近期的失误，披露缓慢，但细节显示，自2024年6月起，聊天标题就通过隐蔽追踪与 Sift 共享，而设备检查是一次秘密测试；这两起事件都是通过外部发现才曝光",
+      "id": "2138788466439942280",
+      "handle": "artificialanlys",
+      "url": "https://x.com/artificialanlys/status/2138788466439942280",
+      "published_at": "2027-01-01T00:04:41Z",
+      "verified_at": "2027-01-01T16:47:09Z",
+      "excerpt": "Grok 5 scores high on Transparency and Informativeness in AA-PersonalityBench Grok 5's strongest personality a",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-01",
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138796062785859693",
-      "handle": "fchollet",
-      "url": "https://x.com/fchollet/status/2138796062785859693",
-      "published_at": "2027-01-01T00:34:52Z",
-      "verified_at": "2027-01-01T10:47:10Z",
-      "excerpt": "Symbolic models will soon dominate computer vision. Gradients are so 2017.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "discovery": "public_live"
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138788466439942280/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2138759941276291359",
@@ -938,6 +893,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2139030848791871678",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2139030848791871678",
+      "published_at": "2027-01-01T16:07:50Z",
+      "verified_at": "2027-01-01T16:47:09Z",
+      "excerpt": "Dropout Forcing Alibaba ATH and SJTU introduce a simple historical regularization for minute-scale video gener",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2138957391278289104",
       "handle": "kimmonismus",
       "url": "https://x.com/kimmonismus/status/2138957391278289104",
@@ -956,30 +923,6 @@
       "published_at": "2027-01-01T11:15:00Z",
       "verified_at": "2027-01-01T11:47:11Z",
       "excerpt": "太同意了，2026 年最有深度的几场 AI 访谈，都是中文的！ 大家也来说说，今年听过的 AI 访谈里，哪一期是你心中的年度最佳？",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139008536508080164",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2139008536508080164",
-      "published_at": "2027-01-01T14:39:10Z",
-      "verified_at": "2027-01-01T14:47:26Z",
-      "excerpt": "Grandma's secret recipe for an agent that doesn't burn your budget: → 1 open model from @nebiustf →",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138935925187248271",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2138935925187248271",
-      "published_at": "2027-01-01T09:50:38Z",
-      "verified_at": "2027-01-01T10:47:10Z",
-      "excerpt": "At the robot fashion show in San Francisco tonight, I talked to many in robotics, and everybody's talking",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1022,28 +965,6 @@
       "discovery": "watch"
     },
     {
-      "id": "2138906024186978599",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2138906024186978599",
-      "published_at": "2027-01-01T07:51:49Z",
-      "verified_at": "2027-01-01T16:47:09Z",
-      "excerpt": "GROK 5 IS THE MOST UNIVERSALLY POWERFUL AI I HAVE EVER SEEN AND USED! I don’t need a",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138906024186978599/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138872740509806606",
       "handle": "openclaw",
       "url": "https://x.com/openclaw/status/2138872740509806606",
@@ -1074,18 +995,6 @@
       "published_at": "2027-01-01T04:23:23Z",
       "verified_at": "2027-01-01T12:47:18Z",
       "excerpt": "Ugh, my head. Even with the models helping some is this is wrecking me. We're going to need",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138822792862724404",
-      "handle": "natolambert",
-      "url": "https://x.com/natolambert/status/2138822792862724404",
-      "published_at": "2027-01-01T02:21:05Z",
-      "verified_at": "2027-01-01T10:47:10Z",
-      "excerpt": "Happy new year. We have a lot of hard problems to solve as an industry, and we need",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-01",
       "prefix_chars": 24,
@@ -1222,17 +1131,6 @@
       "prefix_chars": 24
     },
     {
-      "id": "2138706595420786953",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2138706595420786953",
-      "published_at": "2026-12-31T18:39:22Z",
-      "verified_at": "2027-01-01T13:47:11Z",
-      "excerpt": "Exactly this. And I think it’s gonna go further than most people think. For example, right now, you",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24
-    },
-    {
       "id": "2138689350909173836",
       "handle": "togethercompute",
       "url": "https://x.com/togethercompute/status/2138689350909173836",
@@ -1252,6 +1150,18 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138871308331160024",
+      "handle": "swyx",
+      "url": "https://x.com/swyx/status/2138871308331160024",
+      "published_at": "2027-01-01T05:33:52Z",
+      "verified_at": "2027-01-01T15:47:09Z",
+      "excerpt": "today i was randomly reminded that i vibe named my own neighborhood of san francisco and the nytimes",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2138687148886761526",
@@ -1284,18 +1194,6 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-01",
       "prefix_chars": 24
-    },
-    {
-      "id": "2138871308331160024",
-      "handle": "swyx",
-      "url": "https://x.com/swyx/status/2138871308331160024",
-      "published_at": "2027-01-01T05:33:52Z",
-      "verified_at": "2027-01-01T15:47:09Z",
-      "excerpt": "today i was randomly reminded that i vibe named my own neighborhood of san francisco and the nytimes",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2138681630868881792",
@@ -1380,6 +1278,76 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2026-12-31",
       "prefix_chars": 24
+    },
+    {
+      "id": "2139032743258562829",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139032743258562829",
+      "published_at": "2027-01-01T16:15:21Z",
+      "verified_at": "2027-01-01T16:47:09Z",
+      "excerpt": "my battle with OpenAI Kremlinology is long and tiresome",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139008536508080164",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139008536508080164",
+      "published_at": "2027-01-01T14:39:10Z",
+      "verified_at": "2027-01-01T14:47:26Z",
+      "excerpt": "Grandma's secret recipe for an agent that doesn't burn your budget: → 1 open model from @nebiustf →",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138906024186978599",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2138906024186978599",
+      "published_at": "2027-01-01T07:51:49Z",
+      "verified_at": "2027-01-01T16:47:09Z",
+      "excerpt": "GROK 5 IS THE MOST UNIVERSALLY POWERFUL AI I HAVE EVER SEEN AND USED! I don’t need a",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138906024186978599/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138706595420786953",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2138706595420786953",
+      "published_at": "2026-12-31T18:39:22Z",
+      "verified_at": "2027-01-01T13:47:11Z",
+      "excerpt": "Exactly this. And I think it’s gonna go further than most people think. For example, right now, you",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138839639616291045",
+      "handle": "gdb",
+      "url": "https://x.com/gdb/status/2138839639616291045",
+      "published_at": "2027-01-01T03:28:02Z",
+      "verified_at": "2027-01-01T10:47:10Z",
+      "excerpt": "skydive frees you from the UI",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
