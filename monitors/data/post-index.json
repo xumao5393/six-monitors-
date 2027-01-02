@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-02T05:47:09Z",
+  "checked_at": "2027-01-02T06:12:49Z",
   "ok": true,
   "partial": false,
-  "mode": "full",
+  "mode": "fast",
   "deferred": {
     "2139212367150145923": "2027-01-02T07:47:10Z",
     "2139102471804899523": "2027-01-02T07:47:10Z",
@@ -12,51 +12,40 @@
     "2139220957084762411": "2027-01-02T08:47:09Z",
     "2139135009378230724": "2027-01-02T08:47:09Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 6,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-02T05:47:09Z",
-  "archives": [
-    {
-      "date": "2027-01-02",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2027-01-01",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2027-01-02T06:12:49Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-02T05:47:09Z",
+    "checked_at": "2027-01-02T06:12:49Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T05:46:11Z",
-        "raw_within_1h": 3,
+        "latest_raw_at": "2027-01-02T05:56:41Z",
+        "raw_within_1h": 15,
         "received": 300,
-        "matched": 126,
-        "latest_at": "2027-01-02T05:00:29Z"
+        "matched": 124,
+        "latest_at": "2027-01-02T05:56:41Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T05:46:11Z",
-        "raw_within_1h": 3,
+        "latest_raw_at": "2027-01-02T05:49:01Z",
+        "raw_within_1h": 5,
         "received": 300,
-        "matched": 103,
-        "latest_at": "2027-01-02T05:00:29Z"
+        "matched": 109,
+        "latest_at": "2027-01-02T05:49:01Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 142,
-    "latest_at": "2027-01-02T05:00:29Z"
+    "matched": 141,
+    "latest_at": "2027-01-02T05:56:41Z"
   },
   "authors": {
-    "hour": 499685,
+    "hour": 499686,
     "used": 2,
     "history": {
       "vista8": {
@@ -83,9 +72,10 @@
         "latest_at": "2026-12-24T18:14:33Z"
       },
       "op7418": {
-        "at": 1798764429,
+        "at": 1798870369,
         "http": 0,
-        "state": "unavailable"
+        "state": "unavailable",
+        "retried": true
       },
       "testingcatalog": {
         "at": 1798793228,
@@ -93,7 +83,7 @@
         "state": "unavailable"
       },
       "openai": {
-        "at": 1798840048,
+        "at": 1798870369,
         "http": 200,
         "state": "ok",
         "count": 5,
@@ -387,35 +377,33 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-02T05:47:09Z",
+    "checked_at": "2027-01-02T06:12:49Z",
     "batch": {
-      "paulg": {
-        "at": 1798868829,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2027-01-01T19:47:14Z"
+      "op7418": {
+        "at": 1798870369,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
       },
-      "googledeepmind": {
-        "at": 1798868829,
+      "openai": {
+        "at": 1798870369,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T17:00:26Z"
+        "latest_at": "2026-12-23T17:41:47Z"
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {
-      "fc58b6a13d346e4ce5bc6fe2": 1798832834
-    },
-    "matched": 3,
-    "added": 3,
-    "latest_at": "2027-01-01T19:47:14Z",
+    "success": 1,
+    "state": "partial",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 10,
+    "reviewed_6h": 9,
     "older_only": [
       "googledeepmind",
+      "openai",
       "sama",
       "ylecun"
     ],
@@ -434,13 +422,15 @@
       "drjimfan",
       "dummerspast39",
       "garymarcus",
+      "gdb",
       "hbcoop_",
       "huggingface",
       "karminski3",
       "karpathy",
+      "lennysan",
       "markgurman",
       "midjourney",
-      "openai",
+      "op7418",
       "ourworldindata",
       "pewresearch",
       "pika_labs",
@@ -458,44 +448,27 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-02T05:47:09Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2027-01-02T06:12:49Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-02T05:47:09Z",
+      "checked_at": "2027-01-02T06:12:49Z",
       "ok": true,
       "http": 200,
       "rows": 2
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-31T20:45:13Z",
-      "matched": 0,
-      "added": 0
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2027-01-01T20:18:31Z",
-      "matched": 10,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 16,
-    "roster_discovered": 18,
-    "roster_unverified": [
-      "dotey",
-      "op7418"
-    ],
-    "project_verified": 37,
+    "roster_verified": 15,
+    "roster_discovered": 15,
+    "roster_unverified": [],
+    "project_verified": 36,
     "handles": [
       "alibaba_cloud",
       "amd",
@@ -507,13 +480,12 @@
       "baidu_inc",
       "brianroemmele",
       "databricks",
+      "dotey",
       "drfeifei",
       "ehuanglu",
       "emollick",
       "fal",
       "fchollet",
-      "fireworksai_hq",
-      "gdb",
       "github",
       "goodside",
       "gregisenberg",
@@ -525,7 +497,6 @@
       "kimmonismus",
       "kling_ai",
       "koltregaskes",
-      "lennysan",
       "llama_index",
       "lumalabsai",
       "mattshumer_",
@@ -551,96 +522,107 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2027-01-02T05:00:29Z"
+    "latest_discovered_at": "2027-01-02T05:56:41Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 376,
-    "requested": 16,
-    "confirmed": 13,
-    "reused": 47,
-    "rejected": 3,
-    "failure_counts": {
-      "text": 3
-    },
+    "archives": 0,
+    "discovered": 144,
+    "requested": 6,
+    "confirmed": 6,
+    "reused": 54,
+    "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 2,
+    "authors_within_1h": 5,
     "within_15m": 0,
-    "live_verified": 40,
-    "latest_verified_post_at": "2027-01-02T05:00:29Z",
-    "latest_post_age_seconds": 2800,
-    "within_1h": 2,
+    "live_verified": 42,
+    "latest_verified_post_at": "2027-01-02T05:56:41Z",
+    "latest_post_age_seconds": 968,
+    "within_1h": 6,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2027-01-02T05:00:29Z",
-    "author_rss_verified": 4,
-    "live_latest_age_seconds": 2800,
+    "latest_live_candidate_at": "2027-01-02T05:56:41Z",
+    "author_rss_verified": 2,
+    "live_latest_age_seconds": 968,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
     {
-      "id": "2139224628229033994",
+      "id": "2139239438027002153",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2139239438027002153",
+      "published_at": "2027-01-02T05:56:41Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "created by 香蕉吃不 (douyin)",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 19,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139239235085619239",
       "handle": "simonw",
-      "url": "https://x.com/simonw/status/2139224628229033994",
-      "published_at": "2027-01-02T04:57:50Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "TIL that What Do People Do All Day? by Richard Scarry (loved that book) was first published in",
+      "url": "https://x.com/simonw/status/2139239235085619239",
+      "published_at": "2027-01-02T05:55:53Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "You've got to build up antibodies to AI writing The tragedy of literary journals and prize committees falling",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139225293197844840",
+      "id": "2139238218117587304",
+      "handle": "dotey",
+      "url": "https://x.com/dotey/status/2139238218117587304",
+      "published_at": "2027-01-02T05:51:50Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "如果你想做出这样的小红书风格读书卡，不一定要用 nano banana 这样的画图模型，其实用 Claude、Gemini、GPT 这样的大语言模型就可以画出来，其中的插图完全可以用 SVG 替代。 可以试试 Open ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139237507225080094",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2139237507225080094",
+      "published_at": "2027-01-02T05:49:01Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "Curious what an agent-native computer can do? Meet Qwen Book. With an AI agent built right into the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139237312630292513",
       "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139225293197844840",
-      "published_at": "2027-01-02T05:00:29Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "Really bad. I 100% support Dario in one thing only: destroying Chinese distillation. Because I don't want more",
+      "url": "https://x.com/teortaxestex/status/2139237312630292513",
+      "published_at": "2027-01-02T05:48:15Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "Blows my mind that we are still talking about TFR and immigrants in 2027. Look folks, China has",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
-      "id": "2139086063172022613",
-      "handle": "paulg",
-      "url": "https://x.com/paulg/status/2139086063172022613",
-      "published_at": "2027-01-01T19:47:14Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "At first I thought this startup's revenue graph was by month. Ok, I thought, but not stellar. It's",
+      "id": "2139238935817777171",
+      "handle": "ehuanglu",
+      "url": "https://x.com/ehuanglu/status/2139238935817777171",
+      "published_at": "2027-01-02T05:54:42Z",
+      "verified_at": "2027-01-02T06:12:49Z",
+      "excerpt": "best AI film so far",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
-    },
-    {
-      "id": "2139033190824018145",
-      "handle": "emollick",
-      "url": "https://x.com/emollick/status/2139033190824018145",
-      "published_at": "2027-01-01T16:17:08Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "I am more sympathetic to the challenge to editors & prize committees in the AI literature crisis than",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24
-    },
-    {
-      "id": "2138823726552809906",
-      "handle": "anthropicai",
-      "url": "https://x.com/anthropicai/status/2138823726552809906",
-      "published_at": "2027-01-01T02:24:48Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "See the following Help Center articles for more details on the two incidents: Removing a fraud prevention test",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24
+      "prefix_chars": 15,
+      "discovery": "public_live"
     },
     {
       "id": "2139212698629910753",
@@ -697,38 +679,16 @@
       ]
     },
     {
-      "id": "2139121997666005489",
-      "handle": "lennysan",
-      "url": "https://x.com/lennysan/status/2139121997666005489",
-      "published_at": "2027-01-01T22:10:01Z",
-      "verified_at": "2027-01-01T23:53:33Z",
-      "excerpt": "I got early access to Grok 5 and asked it to turn Minard's map of Napoleon's march (the",
+      "id": "2139086063172022613",
+      "handle": "paulg",
+      "url": "https://x.com/paulg/status/2139086063172022613",
+      "published_at": "2027-01-01T19:47:14Z",
+      "verified_at": "2027-01-02T05:47:09Z",
+      "excerpt": "At first I thought this startup's revenue graph was by month. Ok, I thought, but not stellar. It's",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2139084602140729603",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2139084602140729603",
-      "published_at": "2027-01-01T19:41:26Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "发语音的人想省时间，收语音的人也想。 做了个开源的 Mac 语音输入法 Voco。按住右 Option 说话，松手填好文字，看一眼再发。 试试中途改口，说「周四下午三点，不对，周五三点」。输入框里只留下「周五下午三点」。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139084602140729603/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2139079904578998610",
@@ -755,28 +715,15 @@
       "discovery": "author_rss"
     },
     {
-      "id": "2139055705500037341",
-      "handle": "ehuanglu",
-      "url": "https://x.com/ehuanglu/status/2139055705500037341",
-      "published_at": "2027-01-01T17:46:36Z",
-      "verified_at": "2027-01-02T00:47:09Z",
-      "excerpt": "Madara vs the Six Paths of Pain",
+      "id": "2139033190824018145",
+      "handle": "emollick",
+      "url": "https://x.com/emollick/status/2139033190824018145",
+      "published_at": "2027-01-01T16:17:08Z",
+      "verified_at": "2027-01-02T05:47:09Z",
+      "excerpt": "I am more sympathetic to the challenge to editors & prize committees in the AI literature crisis than",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138893070368436303",
-      "handle": "gdb",
-      "url": "https://x.com/gdb/status/2138893070368436303",
-      "published_at": "2027-01-01T07:00:21Z",
-      "verified_at": "2027-01-01T23:53:33Z",
-      "excerpt": "happy new year! our mission of ensuring that AGI benefits all of humanity feels more important than ever.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24
     },
     {
       "id": "2138859289766986156",
@@ -798,6 +745,17 @@
           "check_with_original": true
         }
       ]
+    },
+    {
+      "id": "2138823726552809906",
+      "handle": "anthropicai",
+      "url": "https://x.com/anthropicai/status/2138823726552809906",
+      "published_at": "2027-01-01T02:24:48Z",
+      "verified_at": "2027-01-02T05:47:09Z",
+      "excerpt": "See the following Help Center articles for more details on the two incidents: Removing a fraud prevention test",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
     },
     {
       "id": "2138796062785859693",
@@ -882,46 +840,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139166318092050465",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2139166318092050465",
-      "published_at": "2027-01-02T01:06:08Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "The Manmade Invisible Rainbow Of Frequencies Around Us: How It May Impact Life. A good time to read",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139165394262790305",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2139165394262790305",
-      "published_at": "2027-01-02T01:02:28Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "What do a family caregiving app and a fix for AI citations have in common? Both were winning",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139165394262790305/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2139156720689844559",
       "handle": "koltregaskes",
       "url": "https://x.com/koltregaskes/status/2139156720689844559",
       "published_at": "2027-01-02T00:28:00Z",
       "verified_at": "2027-01-02T02:47:09Z",
       "excerpt": "I have to agree with Theo, Tim, and others that memory is mostly negative. I've continued to plough",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139212357301854354",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2139212357301854354",
+      "published_at": "2027-01-02T04:09:05Z",
+      "verified_at": "2027-01-02T04:47:10Z",
+      "excerpt": "Tencent just released Youtu-VL-GUI on Hugging Face A compact GUI-only computer-use agent that controls macOS, ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -964,30 +900,6 @@
       "published_at": "2027-01-01T23:59:33Z",
       "verified_at": "2027-01-02T02:47:09Z",
       "excerpt": "The US AND Israel conducted severe military strikes on Iran. Last time that happened Iran attacked data center",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139147012335706210",
-      "handle": "fireworksai_hq",
-      "url": "https://x.com/fireworksai_hq/status/2139147012335706210",
-      "published_at": "2027-01-01T23:49:25Z",
-      "verified_at": "2027-01-01T23:53:33Z",
-      "excerpt": "Fireworks are kind of our thing. Happy New Year from our team to yours.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139212357301854354",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2139212357301854354",
-      "published_at": "2027-01-02T04:09:05Z",
-      "verified_at": "2027-01-02T04:47:10Z",
-      "excerpt": "Tencent just released Youtu-VL-GUI on Hugging Face A compact GUI-only computer-use agent that controls macOS, ",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1154,6 +1066,28 @@
       ]
     },
     {
+      "id": "2139067448808653055",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139067448808653055",
+      "published_at": "2027-01-01T18:33:16Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Crush splits its coding agent brain into two model slots, large and small. In this walkthrough, we wire",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139067448808653055/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
       "id": "2139062860126855247",
       "handle": "github",
       "url": "https://x.com/github/status/2139062860126855247",
@@ -1304,28 +1238,6 @@
       ]
     },
     {
-      "id": "2139067448808653055",
-      "handle": "nebiusai",
-      "url": "https://x.com/nebiusai/status/2139067448808653055",
-      "published_at": "2027-01-01T18:33:16Z",
-      "verified_at": "2027-01-02T03:47:09Z",
-      "excerpt": "Crush splits its coding agent brain into two model slots, large and small. In this walkthrough, we wire",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139067448808653055/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2139059116894990647",
       "handle": "natolambert",
       "url": "https://x.com/natolambert/status/2139059116894990647",
@@ -1392,36 +1304,36 @@
       "prefix_chars": 24
     },
     {
+      "id": "2139225293197844840",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139225293197844840",
+      "published_at": "2027-01-02T05:00:29Z",
+      "verified_at": "2027-01-02T05:47:09Z",
+      "excerpt": "Really bad. I 100% support Dario in one thing only: destroying Chinese distillation. Because I don't want more",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139224628229033994",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2139224628229033994",
+      "published_at": "2027-01-02T04:57:50Z",
+      "verified_at": "2027-01-02T05:47:09Z",
+      "excerpt": "TIL that What Do People Do All Day? by Richard Scarry (loved that book) was first published in",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139211264199205243",
       "handle": "artificialanlys",
       "url": "https://x.com/artificialanlys/status/2139211264199205243",
       "published_at": "2027-01-02T04:04:44Z",
       "verified_at": "2027-01-02T04:47:10Z",
       "excerpt": "The benefit of higher effort depends on the workload. From low to max, Grok 5 gains 25 points",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139217188712239549",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139217188712239549",
-      "published_at": "2027-01-02T04:28:17Z",
-      "verified_at": "2027-01-02T04:47:10Z",
-      "excerpt": "> Those gifts are brought by a fat guy with a beard WHO IS NOT SANTA. His name",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139176960849035624",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2139176960849035624",
-      "published_at": "2027-01-02T01:48:26Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "If you find my writing useful, I have a birthday (it's my birthday) request: the California Brown Pelican",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1450,6 +1362,40 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2139166318092050465",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2139166318092050465",
+      "published_at": "2027-01-02T01:06:08Z",
+      "verified_at": "2027-01-02T01:47:09Z",
+      "excerpt": "The Manmade Invisible Rainbow Of Frequencies Around Us: How It May Impact Life. A good time to read",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139165394262790305",
+      "handle": "alibaba_cloud",
+      "url": "https://x.com/alibaba_cloud/status/2139165394262790305",
+      "published_at": "2027-01-02T01:02:28Z",
+      "verified_at": "2027-01-02T01:47:09Z",
+      "excerpt": "What do a family caregiving app and a fix for AI citations have in common? Both were winning",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139165394262790305/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     },
     {
       "id": "2139154203708989686",
@@ -1484,6 +1430,28 @@
       "archive_date": "2027-01-02",
       "prefix_chars": 24,
       "discovery": "public_live"
+    },
+    {
+      "id": "2139084602140729603",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2139084602140729603",
+      "published_at": "2027-01-01T19:41:26Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "发语音的人想省时间，收语音的人也想。 做了个开源的 Mac 语音输入法 Voco。按住右 Option 说话，松手填好文字，看一眼再发。 试试中途改口，说「周四下午三点，不对，周五三点」。输入框里只留下「周五下午三点」。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139084602140729603/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
