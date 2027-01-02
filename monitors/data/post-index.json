@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-02T06:12:49Z",
+  "checked_at": "2027-01-02T06:47:08Z",
   "ok": true,
   "partial": false,
-  "mode": "fast",
+  "mode": "full",
   "deferred": {
     "2139212367150145923": "2027-01-02T07:47:10Z",
     "2139102471804899523": "2027-01-02T07:47:10Z",
@@ -12,41 +12,52 @@
     "2139220957084762411": "2027-01-02T08:47:09Z",
     "2139135009378230724": "2027-01-02T08:47:09Z"
   },
-  "hour_requests": 6,
+  "hour_requests": 18,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-02T06:12:49Z",
-  "archives": [],
+  "fetched_at": "2027-01-02T06:47:08Z",
+  "archives": [
+    {
+      "date": "2027-01-02",
+      "http": 200,
+      "parsed": true
+    },
+    {
+      "date": "2027-01-01",
+      "http": 200,
+      "parsed": true
+    }
+  ],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-02T06:12:49Z",
+    "checked_at": "2027-01-02T06:47:08Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T05:56:41Z",
-        "raw_within_1h": 15,
+        "latest_raw_at": "2027-01-02T06:45:30Z",
+        "raw_within_1h": 29,
         "received": 300,
-        "matched": 124,
-        "latest_at": "2027-01-02T05:56:41Z"
+        "matched": 119,
+        "latest_at": "2027-01-02T06:45:30Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T05:49:01Z",
-        "raw_within_1h": 5,
+        "latest_raw_at": "2027-01-02T06:45:30Z",
+        "raw_within_1h": 22,
         "received": 300,
         "matched": 109,
-        "latest_at": "2027-01-02T05:49:01Z"
+        "latest_at": "2027-01-02T06:45:30Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 141,
-    "latest_at": "2027-01-02T05:56:41Z"
+    "matched": 131,
+    "latest_at": "2027-01-02T06:45:30Z"
   },
   "authors": {
     "hour": 499686,
-    "used": 2,
+    "used": 4,
     "history": {
       "vista8": {
         "at": 1798800430,
@@ -152,11 +163,9 @@
         "latest_at": "2027-01-01T00:04:41Z"
       },
       "_akhaliq": {
-        "at": 1798771917,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T16:24:17Z"
+        "at": 1798872428,
+        "http": 0,
+        "state": "unavailable"
       },
       "0xink_": {
         "at": 1798804031,
@@ -314,11 +323,9 @@
         "latest_at": "2027-01-01T19:47:14Z"
       },
       "pewresearch": {
-        "at": 1798768028,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-24T15:00:35Z"
+        "at": 1798872428,
+        "http": 0,
+        "state": "unavailable"
       },
       "pika_labs": {
         "at": 1798771629,
@@ -377,24 +384,21 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-02T06:12:49Z",
+    "checked_at": "2027-01-02T06:47:08Z",
     "batch": {
-      "op7418": {
-        "at": 1798870369,
+      "pewresearch": {
+        "at": 1798872428,
         "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "state": "unavailable"
       },
-      "openai": {
-        "at": 1798870369,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-23T17:41:47Z"
+      "_akhaliq": {
+        "at": 1798872428,
+        "http": 0,
+        "state": "unavailable"
       }
     },
-    "success": 1,
-    "state": "partial",
+    "success": 0,
+    "state": "unavailable",
     "reference": {},
     "matched": 0,
     "added": 0,
@@ -430,7 +434,6 @@
       "lennysan",
       "markgurman",
       "midjourney",
-      "op7418",
       "ourworldindata",
       "pewresearch",
       "pika_labs",
@@ -448,27 +451,41 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-02T06:12:49Z",
-      "ok": true,
-      "http": 200,
-      "rows": 4
+      "checked_at": "2027-01-02T06:47:08Z",
+      "ok": false,
+      "http": 200
     },
     "watch": {
-      "checked_at": "2027-01-02T06:12:49Z",
+      "checked_at": "2027-01-02T06:47:08Z",
       "ok": true,
       "http": 200,
       "rows": 2
     }
   },
-  "supplements": {},
+  "supplements": {
+    "signal": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2026-12-31T20:45:13Z",
+      "matched": 0,
+      "added": 0
+    },
+    "relay": {
+      "http": 200,
+      "ok": true,
+      "generated_at": "2027-01-01T20:18:31Z",
+      "matched": 8,
+      "added": 1
+    }
+  },
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 15,
-    "roster_discovered": 15,
+    "roster_verified": 16,
+    "roster_discovered": 16,
     "roster_unverified": [],
-    "project_verified": 36,
+    "project_verified": 40,
     "handles": [
       "alibaba_cloud",
       "amd",
@@ -479,13 +496,16 @@
       "artificialanlys",
       "baidu_inc",
       "brianroemmele",
+      "coreweave",
       "databricks",
       "dotey",
       "drfeifei",
       "ehuanglu",
+      "elonmusk",
       "emollick",
       "fal",
       "fchollet",
+      "fireworksai_hq",
       "github",
       "goodside",
       "gregisenberg",
@@ -505,7 +525,9 @@
       "nasa",
       "natolambert",
       "nebiusai",
+      "nooriefyi",
       "nousresearch",
+      "op7418",
       "openclaw",
       "paulg",
       "satyanadella",
@@ -522,36 +544,48 @@
       "vllm_project",
       "xudong07452910"
     ],
-    "latest_discovered_at": "2027-01-02T05:56:41Z"
+    "latest_discovered_at": "2027-01-02T06:45:30Z"
   },
   "retry_after": {},
   "stats": {
-    "archives": 0,
-    "discovered": 144,
-    "requested": 6,
-    "confirmed": 6,
-    "reused": 54,
+    "archives": 2,
+    "discovered": 369,
+    "requested": 12,
+    "confirmed": 12,
+    "reused": 48,
     "rejected": 0,
     "items": 60,
     "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
-    "authors_within_1h": 5,
-    "within_15m": 0,
-    "live_verified": 42,
-    "latest_verified_post_at": "2027-01-02T05:56:41Z",
-    "latest_post_age_seconds": 968,
-    "within_1h": 6,
+    "authors_within_1h": 7,
+    "within_15m": 1,
+    "live_verified": 40,
+    "latest_verified_post_at": "2027-01-02T06:45:30Z",
+    "latest_post_age_seconds": 98,
+    "within_1h": 11,
     "wire_verified": 1,
-    "latest_live_candidate_at": "2027-01-02T05:56:41Z",
+    "latest_live_candidate_at": "2027-01-02T06:45:30Z",
     "author_rss_verified": 2,
-    "live_latest_age_seconds": 968,
+    "live_latest_age_seconds": 98,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
+    {
+      "id": "2139247469091516709",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2139247469091516709",
+      "published_at": "2027-01-02T06:28:36Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "Spending the weekend desperately trying to come up with some credible predictions! (If you'd asked me for 30",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
     {
       "id": "2139239438027002153",
       "handle": "ehuanglu",
@@ -565,24 +599,48 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139239235085619239",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2139239235085619239",
-      "published_at": "2027-01-02T05:55:53Z",
-      "verified_at": "2027-01-02T06:12:49Z",
-      "excerpt": "You've got to build up antibodies to AI writing The tragedy of literary journals and prize committees falling",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2139238218117587304",
       "handle": "dotey",
       "url": "https://x.com/dotey/status/2139238218117587304",
       "published_at": "2027-01-02T05:51:50Z",
       "verified_at": "2027-01-02T06:12:49Z",
       "excerpt": "如果你想做出这样的小红书风格读书卡，不一定要用 nano banana 这样的画图模型，其实用 Claude、Gemini、GPT 这样的大语言模型就可以画出来，其中的插图完全可以用 SVG 替代。 可以试试 Open ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139251720576446798",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139251720576446798",
+      "published_at": "2027-01-02T06:45:30Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "If Nvidia finally does this I'll be very happy",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139245994827190726",
+      "handle": "nooriefyi",
+      "url": "https://x.com/nooriefyi/status/2139245994827190726",
+      "published_at": "2027-01-02T06:22:45Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "when you’re ruthlessly copying best practices, lock in and grind 80 hr weeks but when you are innovating",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139243545215037929",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2139243545215037929",
+      "published_at": "2027-01-02T06:13:01Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "This is easily the craziest Grok 5 demo I’ve made/seen. And it took just two prompts. The more",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -601,12 +659,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139237312630292513",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139237312630292513",
-      "published_at": "2027-01-02T05:48:15Z",
+      "id": "2139241922354979191",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2139241922354979191",
+      "published_at": "2027-01-02T06:06:34Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "I’ll be sharing this and more Grok 5 demos on YouTube this week! Subscribe here to see it",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139239235085619239",
+      "handle": "simonw",
+      "url": "https://x.com/simonw/status/2139239235085619239",
+      "published_at": "2027-01-02T05:55:53Z",
       "verified_at": "2027-01-02T06:12:49Z",
-      "excerpt": "Blows my mind that we are still talking about TFR and immigrants in 2027. Look folks, China has",
+      "excerpt": "You've got to build up antibodies to AI writing The tragedy of literary journals and prize committees falling",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -622,6 +692,41 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 15,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139241578413621408",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139241578413621408",
+      "published_at": "2027-01-02T06:05:12Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "As for immigrants, the only rational thing to discuss is, frankly, canceling birthright citizenship and mass d",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2138837956790206891",
+      "handle": "op7418",
+      "url": "https://x.com/op7418/status/2138837956790206891",
+      "published_at": "2027-01-01T03:21:21Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "之前在视频模型的参考变好的时候，大家经常用这个案例去玩，现在直接用大语言模型就可以完成了 而且还可以随意修改。比如我昨天做完，想临时加个“新年快乐”的部分，它就只改了最后那几帧，都不用重新渲染",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2139225296549425426",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2139225296549425426",
+      "published_at": "2027-01-02T05:00:30Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "昨天cuimao问用grok5测啥，我说测下编程、3d和写作。 没想到她开发出一个这么炫酷的3d游戏出来。 想到马斯克是个游戏迷，grok5游戏开发能力强，也符合逻辑，哈哈哈。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
       "discovery": "public_live"
     },
     {
@@ -780,6 +885,18 @@
       "prefix_chars": 24
     },
     {
+      "id": "2139214809984065747",
+      "handle": "brianroemmele",
+      "url": "https://x.com/brianroemmele/status/2139214809984065747",
+      "published_at": "2027-01-02T04:18:50Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "TONIGHT WORLD PREMIERE! 🔔 10:00 PM PT Dreamscape: H5: The Dreaming Place (Alexander Graham Bell) (premiere) TU",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139206040801743093",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2139206040801743093",
@@ -840,24 +957,24 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139156720689844559",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2139156720689844559",
-      "published_at": "2027-01-02T00:28:00Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "I have to agree with Theo, Tim, and others that memory is mostly negative. I've continued to plough",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2139212357301854354",
       "handle": "huggingpapers",
       "url": "https://x.com/huggingpapers/status/2139212357301854354",
       "published_at": "2027-01-02T04:09:05Z",
       "verified_at": "2027-01-02T04:47:10Z",
       "excerpt": "Tencent just released Youtu-VL-GUI on Hugging Face A compact GUI-only computer-use agent that controls macOS, ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139156720689844559",
+      "handle": "koltregaskes",
+      "url": "https://x.com/koltregaskes/status/2139156720689844559",
+      "published_at": "2027-01-02T00:28:00Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "I have to agree with Theo, Tim, and others that memory is mostly negative. I've continued to plough",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -902,6 +1019,18 @@
       "excerpt": "The US AND Israel conducted severe military strikes on Iran. Last time that happened Iran attacked data center",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139147012335706210",
+      "handle": "fireworksai_hq",
+      "url": "https://x.com/fireworksai_hq/status/2139147012335706210",
+      "published_at": "2027-01-01T23:49:25Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "Fireworks are kind of our thing. Happy New Year from our team to yours.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
       "prefix_chars": 24,
       "discovery": "public_live"
     },
@@ -972,18 +1101,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2139094631283667198",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2139094631283667198",
-      "published_at": "2027-01-01T20:21:17Z",
-      "verified_at": "2027-01-02T04:47:10Z",
-      "excerpt": "I genuinely think AI knocks out the power grid in a major city in 2027. And that won't",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2139094543618515440",
@@ -1238,6 +1355,18 @@
       ]
     },
     {
+      "id": "2139130809181254001",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2139130809181254001",
+      "published_at": "2027-01-01T22:45:02Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "Great work by the Tesla Supercharger team!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139059116894990647",
       "handle": "natolambert",
       "url": "https://x.com/natolambert/status/2139059116894990647",
@@ -1304,149 +1433,20 @@
       "prefix_chars": 24
     },
     {
-      "id": "2139225293197844840",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139225293197844840",
-      "published_at": "2027-01-02T05:00:29Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "Really bad. I 100% support Dario in one thing only: destroying Chinese distillation. Because I don't want more",
+      "id": "2138732196953309309",
+      "handle": "coreweave",
+      "url": "https://x.com/coreweave/status/2138732196953309309",
+      "published_at": "2026-12-31T20:21:06Z",
+      "verified_at": "2027-01-02T06:47:08Z",
+      "excerpt": "This run failed before training began because a file called tokenizer.pkl was missing. The training code needs",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
+      "archive_date": "2027-01-01",
       "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139224628229033994",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2139224628229033994",
-      "published_at": "2027-01-02T04:57:50Z",
-      "verified_at": "2027-01-02T05:47:09Z",
-      "excerpt": "TIL that What Do People Do All Day? by Richard Scarry (loved that book) was first published in",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139211264199205243",
-      "handle": "artificialanlys",
-      "url": "https://x.com/artificialanlys/status/2139211264199205243",
-      "published_at": "2027-01-02T04:04:44Z",
-      "verified_at": "2027-01-02T04:47:10Z",
-      "excerpt": "The benefit of higher effort depends on the workload. From low to max, Grok 5 gains 25 points",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139211146133700865",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2139211146133700865",
-      "published_at": "2027-01-02T04:04:16Z",
-      "verified_at": "2027-01-02T04:47:10Z",
-      "excerpt": "NVIDIA just released a GR00T 2 robotics checkpoint on Hugging Face Post-trained on RoboDojo demos for the ARX",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139201110988759254",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2139201110988759254",
-      "published_at": "2027-01-02T03:24:23Z",
-      "verified_at": "2027-01-02T03:47:09Z",
-      "excerpt": "We need a world cup for robots.",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139166318092050465",
-      "handle": "brianroemmele",
-      "url": "https://x.com/brianroemmele/status/2139166318092050465",
-      "published_at": "2027-01-02T01:06:08Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "The Manmade Invisible Rainbow Of Frequencies Around Us: How It May Impact Life. A good time to read",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139165394262790305",
-      "handle": "alibaba_cloud",
-      "url": "https://x.com/alibaba_cloud/status/2139165394262790305",
-      "published_at": "2027-01-02T01:02:28Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "What do a family caregiving app and a fix for AI citations have in common? Both were winning",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139165394262790305/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2139154203708989686",
-      "handle": "jiqizhixin",
-      "url": "https://x.com/jiqizhixin/status/2139154203708989686",
-      "published_at": "2027-01-02T00:18:00Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "StreamDLM-8B reaches 139.1 generated tokens per second and 100.9 ms first-output latency on one A100-80GB, com",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139154203708989686/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2139142007356641558",
-      "handle": "minchoi",
-      "url": "https://x.com/minchoi/status/2139142007356641558",
-      "published_at": "2027-01-01T23:29:32Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "10. Omenfire, a god game with lightning, fire and giant golems using Grok 5",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139084602140729603",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2139084602140729603",
-      "published_at": "2027-01-01T19:41:26Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "发语音的人想省时间，收语音的人也想。 做了个开源的 Mac 语音输入法 Voco。按住右 Option 说话，松手填好文字，看一眼再发。 试试中途改口，说「周四下午三点，不对，周五三点」。输入框里只留下「周五下午三点」。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139084602140729603/thumb_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138732196953309309/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
