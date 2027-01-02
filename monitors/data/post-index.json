@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-02T03:47:09Z",
+  "checked_at": "2027-01-02T04:00:33Z",
   "ok": true,
-  "partial": false,
-  "mode": "full",
+  "partial": true,
+  "mode": "fast",
   "deferred": {
     "2139140660573970652": "2027-01-02T04:47:09Z",
     "2139102471804899523": "2027-01-02T04:47:09Z",
@@ -12,30 +12,19 @@
     "2139135009378230724": "2027-01-02T05:47:09Z",
     "2139030858744942849": "2027-01-02T05:47:09Z"
   },
-  "hour_requests": 10,
+  "hour_requests": 0,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-02T03:47:09Z",
-  "archives": [
-    {
-      "date": "2027-01-02",
-      "http": 200,
-      "parsed": true
-    },
-    {
-      "date": "2027-01-01",
-      "http": 200,
-      "parsed": true
-    }
-  ],
+  "fetched_at": "2027-01-02T04:00:33Z",
+  "archives": [],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-02T03:47:09Z",
+    "checked_at": "2027-01-02T04:00:33Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
         "latest_raw_at": "2027-01-02T03:44:59Z",
-        "raw_within_1h": 22,
+        "raw_within_1h": 15,
         "received": 300,
         "matched": 120,
         "latest_at": "2027-01-02T03:34:58Z"
@@ -44,7 +33,7 @@
         "http": 200,
         "ok": true,
         "latest_raw_at": "2027-01-02T03:44:59Z",
-        "raw_within_1h": 38,
+        "raw_within_1h": 27,
         "received": 300,
         "matched": 107,
         "latest_at": "2027-01-02T03:34:58Z"
@@ -56,7 +45,7 @@
     "latest_at": "2027-01-02T03:34:58Z"
   },
   "authors": {
-    "hour": 499683,
+    "hour": 499684,
     "used": 2,
     "history": {
       "vista8": {
@@ -114,7 +103,7 @@
         "latest_at": "2026-12-24T17:00:26Z"
       },
       "drjimfan": {
-        "at": 1798832844,
+        "at": 1798862433,
         "http": 0,
         "state": "unavailable",
         "retried": true
@@ -142,11 +131,9 @@
         "latest_at": "2026-12-31T14:28:53Z"
       },
       "fchollet": {
-        "at": 1798757233,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2026-12-29T19:44:09Z"
+        "at": 1798862433,
+        "http": 0,
+        "state": "unavailable"
       },
       "minchoi": {
         "at": 1798847228,
@@ -388,39 +375,32 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-02T03:47:09Z",
+    "checked_at": "2027-01-02T04:00:33Z",
     "batch": {
-      "nasa": {
-        "at": 1798861629,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2027-01-01T18:41:46Z"
+      "fchollet": {
+        "at": 1798862433,
+        "http": 0,
+        "state": "unavailable"
       },
-      "anthropicai": {
-        "at": 1798861629,
-        "http": 200,
-        "state": "ok",
-        "count": 5,
-        "latest_at": "2027-01-01T02:24:48Z"
+      "drjimfan": {
+        "at": 1798862433,
+        "http": 0,
+        "state": "unavailable",
+        "retried": true
       }
     },
-    "success": 2,
-    "state": "ok",
-    "reference": {
-      "d417f852637518e9cf7db579": 1798813800,
-      "e37fa745292a36786ee2bac7": 1798828906
-    },
-    "matched": 4,
-    "added": 3,
-    "latest_at": "2027-01-01T18:41:46Z",
+    "success": 0,
+    "state": "unavailable",
+    "reference": {},
+    "matched": 0,
+    "added": 0,
+    "latest_at": null,
     "waiting": [],
-    "reviewed_6h": 16,
+    "reviewed_6h": 14,
     "older_only": [
       "darioamodei",
       "demishassabis",
       "karminski3",
-      "openai",
       "rasbt",
       "sama"
     ],
@@ -440,9 +420,11 @@
       "googledeepmind",
       "hbcoop_",
       "huggingface",
+      "jeffdean",
       "karpathy",
       "markgurman",
       "midjourney",
+      "openai",
       "ourworldindata",
       "paulg",
       "pewresearch",
@@ -460,41 +442,27 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-02T03:47:09Z",
-      "ok": false,
-      "http": 200
+      "checked_at": "2027-01-02T04:00:33Z",
+      "ok": true,
+      "http": 200,
+      "rows": 4
     },
     "watch": {
-      "checked_at": "2027-01-02T03:47:09Z",
+      "checked_at": "2027-01-02T04:00:33Z",
       "ok": true,
       "http": 200,
       "rows": 6
     }
   },
-  "supplements": {
-    "signal": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2026-12-31T20:45:13Z",
-      "matched": 1,
-      "added": 1
-    },
-    "relay": {
-      "http": 200,
-      "ok": true,
-      "generated_at": "2027-01-01T20:18:31Z",
-      "matched": 10,
-      "added": 2
-    }
-  },
+  "supplements": {},
   "link_checks": [],
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 18,
-    "roster_discovered": 18,
+    "roster_verified": 17,
+    "roster_discovered": 17,
     "roster_unverified": [],
-    "project_verified": 40,
+    "project_verified": 35,
     "handles": [
       "alibaba_cloud",
       "amd",
@@ -516,21 +484,17 @@
       "fireworksai_hq",
       "gdb",
       "github",
-      "goodside",
       "gregisenberg",
       "grok",
       "heygen",
       "huggingpapers",
-      "jeffdean",
       "jiqizhixin",
       "kimmonismus",
-      "kling_ai",
       "koltregaskes",
       "lennysan",
       "llama_index",
       "lumalabsai",
       "marclou",
-      "mattshumer_",
       "minchoi",
       "n8n_io",
       "nasa",
@@ -539,7 +503,6 @@
       "nousresearch",
       "nvidiaai",
       "op7418",
-      "rainmaker1973",
       "satyanadella",
       "sawyermerritt",
       "scaling01",
@@ -551,7 +514,6 @@
       "thsottiaux",
       "venturetwins",
       "vista8",
-      "vllm_project",
       "xudong07452910",
       "ylecun"
     ],
@@ -559,27 +521,27 @@
   },
   "retry_after": {},
   "stats": {
-    "archives": 2,
-    "discovered": 389,
-    "requested": 10,
-    "confirmed": 10,
-    "reused": 50,
+    "archives": 0,
+    "discovered": 137,
+    "requested": 0,
+    "confirmed": 0,
+    "reused": 54,
     "rejected": 0,
     "items": 60,
-    "stale": 0,
+    "stale": 6,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
-    "within_15m": 1,
-    "live_verified": 46,
+    "within_15m": 0,
+    "live_verified": 41,
     "latest_verified_post_at": "2027-01-02T03:34:58Z",
-    "latest_post_age_seconds": 731,
+    "latest_post_age_seconds": 1535,
     "within_1h": 5,
     "wire_verified": 2,
     "latest_live_candidate_at": "2027-01-02T03:34:58Z",
     "author_rss_verified": 3,
-    "live_latest_age_seconds": 731,
+    "live_latest_age_seconds": 1535,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
@@ -644,18 +606,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2139069586376909172",
-      "handle": "nasa",
-      "url": "https://x.com/nasa/status/2139069586376909172",
-      "published_at": "2027-01-01T18:41:46Z",
-      "verified_at": "2027-01-02T03:47:09Z",
-      "excerpt": "Every year, our photographers at NASA Headquarters select their top 100 photos of the year. Check out the",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "author_rss"
     },
     {
       "id": "2139176960849035624",
@@ -770,6 +720,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2139069586376909172",
+      "handle": "nasa",
+      "url": "https://x.com/nasa/status/2139069586376909172",
+      "published_at": "2027-01-01T18:41:46Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Every year, our photographers at NASA Headquarters select their top 100 photos of the year. Check out the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
+    {
       "id": "2139055705500037341",
       "handle": "ehuanglu",
       "url": "https://x.com/ehuanglu/status/2139055705500037341",
@@ -828,27 +790,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
-    },
-    {
-      "id": "2138859289766986156",
-      "handle": "jeffdean",
-      "url": "https://x.com/jeffdean/status/2138859289766986156",
-      "published_at": "2027-01-01T04:46:07Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "Happy New Year's, everyone! It has been an exciting and eventful 2026, & I hope everyone has an",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138859289766986156/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138823726552809906",
@@ -1083,24 +1024,24 @@
       ]
     },
     {
-      "id": "2139116526678716557",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2139116526678716557",
-      "published_at": "2027-01-01T21:48:17Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "Browse generations of Grok 5 by @SpaceXSI from @petergostev Stay tuned for availability and scores!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
       "id": "2139130809181254001",
       "handle": "elonmusk",
       "url": "https://x.com/elonmusk/status/2139130809181254001",
       "published_at": "2027-01-01T22:45:02Z",
       "verified_at": "2027-01-02T00:47:09Z",
       "excerpt": "Great work by the Tesla Supercharger team!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139116526678716557",
+      "handle": "arena",
+      "url": "https://x.com/arena/status/2139116526678716557",
+      "published_at": "2027-01-01T21:48:17Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "Browse generations of Grok 5 by @SpaceXSI from @petergostev Stay tuned for availability and scores!",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": null,
       "prefix_chars": 24,
@@ -1139,18 +1080,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2139094631283667198",
-      "handle": "mattshumer_",
-      "url": "https://x.com/mattshumer_/status/2139094631283667198",
-      "published_at": "2027-01-01T20:21:17Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "I genuinely think AI knocks out the power grid in a major city in 2027. And that won't",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2139094543618515440",
@@ -1197,18 +1126,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2139090045680189575",
-      "handle": "goodside",
-      "url": "https://x.com/goodside/status/2139090045680189575",
-      "published_at": "2027-01-01T20:03:03Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "If we really cared about beating China, the White House would invoke the Defense Production Act and guarantee",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2139067948232765445",
@@ -1323,21 +1240,21 @@
       ]
     },
     {
-      "id": "2139013781112193156",
-      "handle": "kling_ai",
-      "url": "https://x.com/kling_ai/status/2139013781112193156",
-      "published_at": "2027-01-01T15:00:01Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "Enjoy our limited-time New Year offer on Kling 4.5 Preview 1080p, available across Kling AI web and app!",
+      "id": "2139030848791871678",
+      "handle": "huggingpapers",
+      "url": "https://x.com/huggingpapers/status/2139030848791871678",
+      "published_at": "2027-01-01T16:07:50Z",
+      "verified_at": "2027-01-01T23:47:08Z",
+      "excerpt": "Dropout Forcing Alibaba ATH and SJTU introduce a simple historical regularization for minute-scale video gener",
       "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
+      "archive_date": "2027-01-02",
       "prefix_chars": 24,
       "discovery": "public_live",
       "media": [
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139013781112193156/thumb_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139030848791871678/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1355,40 +1272,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "watch"
-    },
-    {
-      "id": "2138999938126069934",
-      "handle": "rainmaker1973",
-      "url": "https://x.com/rainmaker1973/status/2138999938126069934",
-      "published_at": "2027-01-01T14:05:00Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "The patient returned home just three days after surgery, even though the operating surgeon remained on an enti",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138998941517853176",
-      "handle": "vllm_project",
-      "url": "https://x.com/vllm_project/status/2138998941517853176",
-      "published_at": "2027-01-01T14:01:02Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "100,000 GitHub stars. ⭐ In 2023, we introduced vLLM with a simple idea: make LLM serving fast, easy,",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138998941517853176/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
     },
     {
       "id": "2138998692371963985",
@@ -1458,28 +1341,6 @@
       "discovery": "public_live"
     },
     {
-      "id": "2139030848791871678",
-      "handle": "huggingpapers",
-      "url": "https://x.com/huggingpapers/status/2139030848791871678",
-      "published_at": "2027-01-01T16:07:50Z",
-      "verified_at": "2027-01-01T23:47:08Z",
-      "excerpt": "Dropout Forcing Alibaba ATH and SJTU introduce a simple historical regularization for minute-scale video gener",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139030848791871678/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
       "id": "2138811346380898393",
       "handle": "sawyermerritt",
       "url": "https://x.com/sawyermerritt/status/2138811346380898393",
@@ -1521,6 +1382,113 @@
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-01",
       "prefix_chars": 24
+    },
+    {
+      "id": "2138859289766986156",
+      "handle": "jeffdean",
+      "url": "https://x.com/jeffdean/status/2138859289766986156",
+      "published_at": "2027-01-01T04:46:07Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "Happy New Year's, everyone! It has been an exciting and eventful 2026, & I hope everyone has an",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138859289766986156/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ],
+      "stale": true
+    },
+    {
+      "id": "2139094631283667198",
+      "handle": "mattshumer_",
+      "url": "https://x.com/mattshumer_/status/2139094631283667198",
+      "published_at": "2027-01-01T20:21:17Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "I genuinely think AI knocks out the power grid in a major city in 2027. And that won't",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
+    },
+    {
+      "id": "2139090045680189575",
+      "handle": "goodside",
+      "url": "https://x.com/goodside/status/2139090045680189575",
+      "published_at": "2027-01-01T20:03:03Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "If we really cared about beating China, the White House would invoke the Defense Production Act and guarantee",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
+    },
+    {
+      "id": "2139013781112193156",
+      "handle": "kling_ai",
+      "url": "https://x.com/kling_ai/status/2139013781112193156",
+      "published_at": "2027-01-01T15:00:01Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "Enjoy our limited-time New Year offer on Kling 4.5 Preview 1080p, available across Kling AI web and app!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139013781112193156/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ],
+      "stale": true
+    },
+    {
+      "id": "2138999938126069934",
+      "handle": "rainmaker1973",
+      "url": "https://x.com/rainmaker1973/status/2138999938126069934",
+      "published_at": "2027-01-01T14:05:00Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "The patient returned home just three days after surgery, even though the operating surgeon remained on an enti",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "stale": true
+    },
+    {
+      "id": "2138998941517853176",
+      "handle": "vllm_project",
+      "url": "https://x.com/vllm_project/status/2138998941517853176",
+      "published_at": "2027-01-01T14:01:02Z",
+      "verified_at": "2027-01-01T21:47:28Z",
+      "excerpt": "100,000 GitHub stars. ⭐ In 2023, we introduced vLLM with a simple idea: make LLM serving fast, easy,",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138998941517853176/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ],
+      "stale": true
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
