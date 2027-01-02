@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "checked_at": "2027-01-02T02:47:09Z",
+  "checked_at": "2027-01-02T03:47:09Z",
   "ok": true,
-  "partial": true,
+  "partial": false,
   "mode": "full",
   "deferred": {
     "2139140660573970652": "2027-01-02T04:47:09Z",
@@ -12,9 +12,9 @@
     "2139135009378230724": "2027-01-02T05:47:09Z",
     "2139030858744942849": "2027-01-02T05:47:09Z"
   },
-  "hour_requests": 16,
+  "hour_requests": 10,
   "hour_link_requests": 0,
-  "fetched_at": "2027-01-02T02:47:09Z",
+  "fetched_at": "2027-01-02T03:47:09Z",
   "archives": [
     {
       "date": "2027-01-02",
@@ -29,34 +29,34 @@
   ],
   "live": {
     "state": "ok",
-    "checked_at": "2027-01-02T02:47:09Z",
+    "checked_at": "2027-01-02T03:47:09Z",
     "streams": {
       "b": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T02:42:41Z",
-        "raw_within_1h": 14,
+        "latest_raw_at": "2027-01-02T03:44:59Z",
+        "raw_within_1h": 22,
         "received": 300,
-        "matched": 123,
-        "latest_at": "2027-01-02T01:52:35Z"
+        "matched": 120,
+        "latest_at": "2027-01-02T03:34:58Z"
       },
       "a": {
         "http": 200,
         "ok": true,
-        "latest_raw_at": "2027-01-02T02:42:41Z",
-        "raw_within_1h": 13,
+        "latest_raw_at": "2027-01-02T03:44:59Z",
+        "raw_within_1h": 38,
         "received": 300,
-        "matched": 114,
-        "latest_at": "2027-01-02T02:09:22Z"
+        "matched": 107,
+        "latest_at": "2027-01-02T03:34:58Z"
       }
     },
     "partial": false,
     "received": 600,
-    "matched": 138,
-    "latest_at": "2027-01-02T02:09:22Z"
+    "matched": 133,
+    "latest_at": "2027-01-02T03:34:58Z"
   },
   "authors": {
-    "hour": 499682,
+    "hour": 499683,
     "used": 2,
     "history": {
       "vista8": {
@@ -100,10 +100,11 @@
         "latest_at": "2026-12-23T17:41:47Z"
       },
       "anthropicai": {
-        "at": 1798827690,
-        "http": 0,
-        "state": "unavailable",
-        "retried": true
+        "at": 1798861629,
+        "http": 200,
+        "state": "ok",
+        "count": 5,
+        "latest_at": "2027-01-01T02:24:48Z"
       },
       "googledeepmind": {
         "at": 1798836428,
@@ -305,11 +306,11 @@
         "state": "unavailable"
       },
       "nasa": {
-        "at": 1798757233,
+        "at": 1798861629,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-31T17:25:11Z"
+        "latest_at": "2027-01-01T18:41:46Z"
       },
       "ourworldindata": {
         "at": 1798760834,
@@ -387,31 +388,34 @@
         "state": "unavailable"
       }
     },
-    "checked_at": "2027-01-02T02:47:09Z",
+    "checked_at": "2027-01-02T03:47:09Z",
     "batch": {
-      "artificialanlys": {
-        "at": 1798858029,
+      "nasa": {
+        "at": 1798861629,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2027-01-01T00:04:41Z"
+        "latest_at": "2027-01-01T18:41:46Z"
       },
-      "sama": {
-        "at": 1798858029,
+      "anthropicai": {
+        "at": 1798861629,
         "http": 200,
         "state": "ok",
         "count": 5,
-        "latest_at": "2026-12-24T18:14:33Z"
+        "latest_at": "2027-01-01T02:24:48Z"
       }
     },
     "success": 2,
     "state": "ok",
-    "reference": {},
-    "matched": 3,
-    "added": 0,
-    "latest_at": "2027-01-01T00:04:41Z",
+    "reference": {
+      "d417f852637518e9cf7db579": 1798813800,
+      "e37fa745292a36786ee2bac7": 1798828906
+    },
+    "matched": 4,
+    "added": 3,
+    "latest_at": "2027-01-01T18:41:46Z",
     "waiting": [],
-    "reviewed_6h": 14,
+    "reviewed_6h": 16,
     "older_only": [
       "darioamodei",
       "demishassabis",
@@ -439,7 +443,6 @@
       "karpathy",
       "markgurman",
       "midjourney",
-      "nasa",
       "ourworldindata",
       "paulg",
       "pewresearch",
@@ -457,15 +460,15 @@
   },
   "wires": {
     "resets": {
-      "checked_at": "2027-01-02T02:47:09Z",
+      "checked_at": "2027-01-02T03:47:09Z",
       "ok": false,
       "http": 200
     },
     "watch": {
-      "checked_at": "2027-01-02T02:47:09Z",
+      "checked_at": "2027-01-02T03:47:09Z",
       "ok": true,
       "http": 200,
-      "rows": 7
+      "rows": 6
     }
   },
   "supplements": {
@@ -488,10 +491,10 @@
   "coverage": {
     "status": "within_1h",
     "roster_total": 55,
-    "roster_verified": 17,
-    "roster_discovered": 17,
+    "roster_verified": 18,
+    "roster_discovered": 18,
     "roster_unverified": [],
-    "project_verified": 37,
+    "project_verified": 40,
     "handles": [
       "alibaba_cloud",
       "amd",
@@ -515,6 +518,7 @@
       "github",
       "goodside",
       "gregisenberg",
+      "grok",
       "heygen",
       "huggingpapers",
       "jeffdean",
@@ -529,10 +533,14 @@
       "mattshumer_",
       "minchoi",
       "n8n_io",
+      "nasa",
+      "natolambert",
+      "nebiusai",
       "nousresearch",
       "nvidiaai",
       "op7418",
       "rainmaker1973",
+      "satyanadella",
       "sawyermerritt",
       "scaling01",
       "scobleizer",
@@ -541,46 +549,114 @@
       "teortaxestex",
       "testingcatalog",
       "thsottiaux",
-      "togethercompute",
       "venturetwins",
       "vista8",
       "vllm_project",
       "xudong07452910",
       "ylecun"
     ],
-    "latest_discovered_at": "2027-01-02T02:09:22Z"
+    "latest_discovered_at": "2027-01-02T03:34:58Z"
   },
   "retry_after": {},
   "stats": {
     "archives": 2,
-    "discovered": 379,
-    "requested": 16,
-    "confirmed": 14,
-    "reused": 44,
-    "rejected": 2,
-    "failure_counts": {
-      "text": 2
-    },
+    "discovered": 389,
+    "requested": 10,
+    "confirmed": 10,
+    "reused": 50,
+    "rejected": 0,
     "items": 60,
-    "stale": 2,
+    "stale": 0,
     "link_requested": 0,
     "link_only": 0,
     "conflicts": 0,
     "authors_within_1h": 3,
-    "within_15m": 0,
+    "within_15m": 1,
     "live_verified": 46,
-    "latest_verified_post_at": "2027-01-02T02:09:22Z",
-    "latest_post_age_seconds": 2267,
-    "within_1h": 4,
+    "latest_verified_post_at": "2027-01-02T03:34:58Z",
+    "latest_post_age_seconds": 731,
+    "within_1h": 5,
     "wire_verified": 2,
-    "latest_live_candidate_at": "2027-01-02T02:09:22Z",
-    "author_rss_verified": 2,
-    "live_latest_age_seconds": 2267,
+    "latest_live_candidate_at": "2027-01-02T03:34:58Z",
+    "author_rss_verified": 3,
+    "live_latest_age_seconds": 731,
     "newest_checked_lag_seconds": 0,
     "supplement_failures": [],
     "supplement_verified": 0
   },
   "items": [
+    {
+      "id": "2139203771507134890",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139203771507134890",
+      "published_at": "2027-01-02T03:34:58Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "> this fucking sanctimonuous handwringing tone yup, Opus is properly aligned to its true principal It took me",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139201444775694752",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2139201444775694752",
+      "published_at": "2027-01-02T03:25:43Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "224,000 NVIDIA cards has brought us this in just a few days. What if Elon runs them longer",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139195542550773962",
+      "handle": "xudong07452910",
+      "url": "https://x.com/xudong07452910/status/2139195542550773962",
+      "published_at": "2027-01-02T03:02:16Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "过去一年，Simon Willison 的 blog 我几乎是一路追过来的。 很喜欢他的一点是，每当有新模型发布，他总能想出一些我压根没想过的玩法，让我重新认识这些模型的能力边界。 他的 2026 年终总结也来了，标题叫",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139202769433108785",
+      "handle": "teortaxestex",
+      "url": "https://x.com/teortaxestex/status/2139202769433108785",
+      "published_at": "2027-01-02T03:30:59Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Elon's vibe engineered corporate governance and its consequences are starting to wear on me. Just shut up and",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139201110988759254",
+      "handle": "scobleizer",
+      "url": "https://x.com/scobleizer/status/2139201110988759254",
+      "published_at": "2027-01-02T03:24:23Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "We need a world cup for robots.",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
+      "id": "2139069586376909172",
+      "handle": "nasa",
+      "url": "https://x.com/nasa/status/2139069586376909172",
+      "published_at": "2027-01-01T18:41:46Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Every year, our photographers at NASA Headquarters select their top 100 photos of the year. Check out the",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "author_rss"
+    },
     {
       "id": "2139176960849035624",
       "handle": "simonw",
@@ -592,87 +668,6 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "public_live"
-    },
-    {
-      "id": "2139182229578539234",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2139182229578539234",
-      "published_at": "2027-01-02T02:09:22Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "The \"significant contribution\" the AI companies make towards the patents is building the agents that make the ",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139178006346363082",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2139178006346363082",
-      "published_at": "2027-01-02T01:52:35Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "I have a GrokBot that is telling me everything that's happening at CES, and this is an example",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139181159406075994",
-      "handle": "andrewcurran_",
-      "url": "https://x.com/andrewcurran_/status/2139181159406075994",
-      "published_at": "2027-01-02T02:05:07Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "To the people in the comments claiming this is not true because AI inventions and discoveries cannot be",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139084602140729603",
-      "handle": "vista8",
-      "url": "https://x.com/vista8/status/2139084602140729603",
-      "published_at": "2027-01-01T19:41:26Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "发语音的人想省时间，收语音的人也想。 做了个开源的 Mac 语音输入法 Voco。按住右 Option 说话，松手填好文字，看一眼再发。 试试中途改口，说「周四下午三点，不对，周五三点」。输入框里只留下「周五下午三点」。",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139084602140729603/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2139079904578998610",
-      "handle": "drfeifei",
-      "url": "https://x.com/drfeifei/status/2139079904578998610",
-      "published_at": "2027-01-01T19:22:46Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "We worked really hard in 2026, had a lot of fun, and now we are ready for 2027!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2138759941276291359",
-      "handle": "lumalabsai",
-      "url": "https://x.com/lumalabsai/status/2138759941276291359",
-      "published_at": "2026-12-31T22:11:20Z",
-      "verified_at": "2027-01-02T02:47:09Z",
-      "excerpt": "Our partnership with Publicis Groupe →",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24
     },
     {
       "id": "2139164642115019010",
@@ -739,6 +734,40 @@
       "archive_date": null,
       "prefix_chars": 24,
       "discovery": "author_rss"
+    },
+    {
+      "id": "2139084602140729603",
+      "handle": "vista8",
+      "url": "https://x.com/vista8/status/2139084602140729603",
+      "published_at": "2027-01-01T19:41:26Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "发语音的人想省时间，收语音的人也想。 做了个开源的 Mac 语音输入法 Voco。按住右 Option 说话，松手填好文字，看一眼再发。 试试中途改口，说「周四下午三点，不对，周五三点」。输入框里只留下「周五下午三点」。",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-02",
+      "prefix_chars": 24,
+      "discovery": "public_live",
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139084602140729603/thumb_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2139079904578998610",
+      "handle": "drfeifei",
+      "url": "https://x.com/drfeifei/status/2139079904578998610",
+      "published_at": "2027-01-01T19:22:46Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "We worked really hard in 2026, had a lot of fun, and now we are ready for 2027!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
     },
     {
       "id": "2139055705500037341",
@@ -865,6 +894,29 @@
       ]
     },
     {
+      "id": "2138759941276291359",
+      "handle": "lumalabsai",
+      "url": "https://x.com/lumalabsai/status/2138759941276291359",
+      "published_at": "2026-12-31T22:11:20Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "Our partnership with Publicis Groupe →",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2139182229578539234",
+      "handle": "andrewcurran_",
+      "url": "https://x.com/andrewcurran_/status/2139182229578539234",
+      "published_at": "2027-01-02T02:09:22Z",
+      "verified_at": "2027-01-02T02:47:09Z",
+      "excerpt": "The \"significant contribution\" the AI companies make towards the patents is building the agents that make the ",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139166318092050465",
       "handle": "brianroemmele",
       "url": "https://x.com/brianroemmele/status/2139166318092050465",
@@ -897,18 +949,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2139157224757108777",
-      "handle": "xudong07452910",
-      "url": "https://x.com/xudong07452910/status/2139157224757108777",
-      "published_at": "2027-01-02T00:30:00Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "2026 年 AI 圈的收官战，真是太精彩了！ 最后一天，Grok 5 和 River-1-Base 两个万亿参数模型同日亮相。 有意思的是，River 的联合创始人 Igor Babuschkin，当年也是 xAI 的",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2139156720689844559",
@@ -1055,6 +1095,18 @@
       "discovery": "public_live"
     },
     {
+      "id": "2139130809181254001",
+      "handle": "elonmusk",
+      "url": "https://x.com/elonmusk/status/2139130809181254001",
+      "published_at": "2027-01-01T22:45:02Z",
+      "verified_at": "2027-01-02T00:47:09Z",
+      "excerpt": "Great work by the Tesla Supercharger team!",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": null,
+      "prefix_chars": 24,
+      "discovery": "public_live"
+    },
+    {
       "id": "2139112765365293434",
       "handle": "swyx",
       "url": "https://x.com/swyx/status/2139112765365293434",
@@ -1075,18 +1127,6 @@
           "check_with_original": true
         }
       ]
-    },
-    {
-      "id": "2139101434130169926",
-      "handle": "teortaxestex",
-      "url": "https://x.com/teortaxestex/status/2139101434130169926",
-      "published_at": "2027-01-01T20:48:19Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "he's as low as the lowest elonbux chasers no idea what his claim to relevance even is",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
     },
     {
       "id": "2139098160651972820",
@@ -1384,54 +1424,12 @@
       ]
     },
     {
-      "id": "2138811346380898393",
-      "handle": "sawyermerritt",
-      "url": "https://x.com/sawyermerritt/status/2138811346380898393",
-      "published_at": "2027-01-01T01:35:36Z",
-      "verified_at": "2027-01-01T22:47:08Z",
-      "excerpt": "Tesla just registered another 219 Cybercabs for its robotaxi fleet in Texas, bringing its total registered Rob",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138811346380898393/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2138689350909173836",
-      "handle": "togethercompute",
-      "url": "https://x.com/togethercompute/status/2138689350909173836",
-      "published_at": "2026-12-31T17:30:50Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "here’s everything we shipped at together in 2026! 0:00 models 0:10 inference 1:22 together compiler 1:46 resea",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-01",
-      "prefix_chars": 24,
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2026/12/31/2138689350909173836/thumb_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2139173229206049228",
-      "handle": "simonw",
-      "url": "https://x.com/simonw/status/2139173229206049228",
-      "published_at": "2027-01-02T01:33:36Z",
-      "verified_at": "2027-01-02T01:47:09Z",
-      "excerpt": "I'm also finally ready to admit that the pelican benchmark may be saturated - here are the best",
+      "id": "2139067448808653055",
+      "handle": "nebiusai",
+      "url": "https://x.com/nebiusai/status/2139067448808653055",
+      "published_at": "2027-01-01T18:33:16Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Crush splits its coding agent brain into two model slots, large and small. In this walkthrough, we wire",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-02",
       "prefix_chars": 24,
@@ -1440,7 +1438,7 @@
         {
           "type": "image",
           "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139173229206049228/image_0.jpg",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2139067448808653055/thumb_0.jpg",
           "rights": "unverified",
           "origin": "public_index",
           "check_with_original": true
@@ -1448,46 +1446,12 @@
       ]
     },
     {
-      "id": "2139158877208002889",
-      "handle": "scobleizer",
-      "url": "https://x.com/scobleizer/status/2139158877208002889",
-      "published_at": "2027-01-02T00:36:34Z",
-      "verified_at": "2027-01-02T00:47:09Z",
-      "excerpt": "House cleaning! GrokBot now can unfollow accounts that are no longer active. This is huge, since GrokBot now",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": "2027-01-02",
-      "prefix_chars": 24,
-      "discovery": "public_live",
-      "media": [
-        {
-          "type": "image",
-          "kind": "post_preview",
-          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/02/2139158877208002889/image_0.jpg",
-          "rights": "unverified",
-          "origin": "public_index",
-          "check_with_original": true
-        }
-      ]
-    },
-    {
-      "id": "2139130809181254001",
-      "handle": "elonmusk",
-      "url": "https://x.com/elonmusk/status/2139130809181254001",
-      "published_at": "2027-01-01T22:45:02Z",
-      "verified_at": "2027-01-02T00:47:09Z",
-      "excerpt": "Great work by the Tesla Supercharger team!",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 24,
-      "discovery": "public_live"
-    },
-    {
-      "id": "2139099804097511834",
-      "handle": "kimmonismus",
-      "url": "https://x.com/kimmonismus/status/2139099804097511834",
-      "published_at": "2027-01-01T20:41:50Z",
-      "verified_at": "2027-01-01T21:47:28Z",
-      "excerpt": "Lots of rumors about GLM-5.5 right now. But if 2026 made one thing clear, it's that cracking down",
+      "id": "2139059116894990647",
+      "handle": "natolambert",
+      "url": "https://x.com/natolambert/status/2139059116894990647",
+      "published_at": "2027-01-01T18:00:09Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "We’re in a new era of open base models and I’m so happy. 2027 looking like a great",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-02",
       "prefix_chars": 24,
@@ -1516,29 +1480,47 @@
       ]
     },
     {
-      "id": "2139068911169708193",
-      "handle": "koltregaskes",
-      "url": "https://x.com/koltregaskes/status/2139068911169708193",
-      "published_at": "2027-01-01T18:39:05Z",
-      "verified_at": "2027-01-01T19:47:24Z",
-      "excerpt": "My end of 2026 yearly stats:",
-      "verification": "x_oembed_author_id_prefix",
-      "archive_date": null,
-      "prefix_chars": 22,
-      "discovery": "public_live",
-      "stale": true
-    },
-    {
-      "id": "2138767076810772855",
-      "handle": "arena",
-      "url": "https://x.com/arena/status/2138767076810772855",
-      "published_at": "2026-12-31T22:39:42Z",
-      "verified_at": "2027-01-01T20:47:08Z",
-      "excerpt": "What a year. Thank you to our incredible team and community! Interested in joining us in 2027?",
+      "id": "2138811346380898393",
+      "handle": "sawyermerritt",
+      "url": "https://x.com/sawyermerritt/status/2138811346380898393",
+      "published_at": "2027-01-01T01:35:36Z",
+      "verified_at": "2027-01-01T22:47:08Z",
+      "excerpt": "Tesla just registered another 219 Cybercabs for its robotaxi fleet in Texas, bringing its total registered Rob",
       "verification": "x_oembed_author_id_prefix",
       "archive_date": "2027-01-01",
       "prefix_chars": 24,
-      "stale": true
+      "media": [
+        {
+          "type": "image",
+          "kind": "post_preview",
+          "url": "https://pub-0708f297139a4d9a96070f16eb21ca4f.r2.dev/media/2027/01/01/2138811346380898393/image_0.jpg",
+          "rights": "unverified",
+          "origin": "public_index",
+          "check_with_original": true
+        }
+      ]
+    },
+    {
+      "id": "2138742482674540769",
+      "handle": "grok",
+      "url": "https://x.com/grok/status/2138742482674540769",
+      "published_at": "2026-12-31T21:01:58Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "Introducing Grok 5, now available in beta",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
+    },
+    {
+      "id": "2138738489374245137",
+      "handle": "satyanadella",
+      "url": "https://x.com/satyanadella/status/2138738489374245137",
+      "published_at": "2026-12-31T20:46:06Z",
+      "verified_at": "2027-01-02T03:47:09Z",
+      "excerpt": "MAI Cyber 2 Flash is now in MDASH. Our focus is making sure going into 27, we continuously",
+      "verification": "x_oembed_author_id_prefix",
+      "archive_date": "2027-01-01",
+      "prefix_chars": 24
     }
   ],
   "note": "items 核对 X 嵌入页作者、帖号与正文前缀。stale 排除，link_checks 只核对作者和帖号。帖内事实另行核实。"
